@@ -8,8 +8,6 @@
 
 [Windows 1.14.4 · Setup](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.5 ARM64](dist/OrangeCell-1.12.5-arm64-v8a-demo.apk) · [iOS 0.3.41 · IPA](dist/OrangeCell-iOS-0.3.41.ipa) · [SHA-256](dist/SHA256SUMS) · [GPL-3.0-or-later](LICENSE)
 
-从 Windows 1.14.3 / Android 1.12.3 起，打开设置会自动检查这里的新版本，下载并校验后再问你是否安装（Windows 需要管理员授权，Android 需要允许安装）。 / From these versions on, the settings check for new releases here, download and verify them, then ask before installing.
-
 我想要一个打字快、隐私设置清楚、也能看懂手滑拼音的输入法，于是做了橘脑一颗（OrangeCell），自己日常用。欢迎来当小白鼠，遇到问题提个 Issue 就好。
 
 **目前还是原型，请谨慎使用。** 虽然我已经在日常使用，但还有不少地方要打磨。已精简提示词和候选输出，但长输入和模型思考的 token 消耗仍可能比较大，建议先用小型模型试试。我用 Luna 和 Qwen3.8 27B 测下来效果还不错。
