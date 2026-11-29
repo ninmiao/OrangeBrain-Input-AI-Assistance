@@ -137,13 +137,16 @@ final class KeyboardUITests: XCTestCase {
             let unit = (w - 2 * Metrics.side - 9 * Metrics.keyGap) / 10
             let pitch = unit + Metrics.keyGap
             let secondRow = Int((Metrics.keyHeight + Metrics.rowGap) * scale)
-            let origins = (0..<10).map { Int((Metrics.side + CGFloat($0) * pitch + unit / 2) * scale) }
+            let origins = (0..<10).map { Int((Metrics.side + CGFloat($0) * pitch + unit / 4) * scale) }
             let gaps = (0..<9).map { Int((Metrics.side + CGFloat($0) * pitch + unit + Metrics.keyGap / 2) * scale) }
             func hasTenKeys(_ y: Int) -> Bool {
                 for i in gaps.indices {
                     let gap = color(x: gaps[i], y: y)
-                    if !differs(color(x: origins[i], y: y), gap) ||
-                        !differs(color(x: origins[i + 1], y: y), gap) { return false }
+                    let first = color(x: origins[i], y: y)
+                    let second = color(x: origins[i + 1], y: y)
+                    let required = gap.0 + gap.1 + gap.2 + 24
+                    if first.0 + first.1 + first.2 <= required ||
+                        second.0 + second.1 + second.2 <= required { return false }
                 }
                 return true
             }
