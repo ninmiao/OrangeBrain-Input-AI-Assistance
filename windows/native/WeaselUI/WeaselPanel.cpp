@@ -524,7 +524,7 @@ void WeaselPanel::_DrawOrangeCellStatus() {
   }
   m_statusAnim.Observe(line);
   CRect rc = m_layout->GetAuxiliaryRect();
-  orangecell::Draw(*m_pD2D, line, rc, m_pD2D->pPreeditFormat, m_statusAnim);
+  orangecell::Draw(*m_pD2D, line, rc, m_pD2D->pPreeditFormat, m_statusAnim, m_style);
   const bool running = m_statusAnim.Running();
   if (running && !m_statusTimer)
     m_statusTimer = ::SetTimer(m_hWnd, STATUS_ANIM_TIMER, 33, NULL);
