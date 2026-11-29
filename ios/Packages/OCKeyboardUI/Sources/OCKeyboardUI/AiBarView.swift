@@ -17,7 +17,8 @@ final class AiBarView: UIView {
         var seen = Set<KeyboardTool>()
         tools = Array(list.compactMap(KeyboardTool.init(rawValue:)).filter { seen.insert($0).inserted }.prefix(5))
         for (key, button) in buttons { button.isHidden = !tools.contains(key) }
-        buttons[.script]?.setTitle(traditional ? "繁" : "简", for: .normal)
+        buttons[.script]?.setImage(FunctionIcon.image(traditional ? "繁" : "简", character: true), for: .normal)
+        buttons[.script]?.accessibilityValue = traditional ? "繁体" : "简体"
         setNeedsLayout()
     }
 
@@ -81,8 +82,8 @@ final class AiBarView: UIView {
     required init?(coder: NSCoder) { fatalError("not used") }
 
     private func configure(_ button: UIButton, symbol: String, id: String, label: String) {
-        let configuration = UIImage.SymbolConfiguration(pointSize: 17, weight: .regular)
-        button.setImage(UIImage(systemName: symbol, withConfiguration: configuration), for: .normal)
+        button.setImage(FunctionIcon.image(symbol), for: .normal)
+        button.imageView?.contentMode = .center
         button.accessibilityIdentifier = id
         button.accessibilityLabel = label
         button.tintColor = KeyboardTheme.secondaryText

@@ -78,8 +78,7 @@ final class KeyButton: UIControl {
         accessibilityIdentifier = "oc.key." + spec.id
         if spec.title.hasPrefix("sf:") {
             let name = String(spec.title.dropFirst(3))
-            let configuration = UIImage.SymbolConfiguration(pointSize: 18, weight: .regular)
-            imageView.image = UIImage(systemName: name, withConfiguration: configuration)
+            imageView.image = FunctionIcon.image(name)
             imageView.tintColor = tint
             imageView.isHidden = false
             label.isHidden = true
