@@ -170,7 +170,8 @@ final class KeyButton: UIControl {
     override func endTracking(_ touch: UITouch?, with event: UIEvent?) {
         if let touch { onTouchMove?(touch.location(in: superview)) }
         let tapped = isHighlighted && !tapConsumed && (touch.map {
-            bounds.insetBy(dx: -12, dy: -12).contains($0.location(in: self))
+            let acceptedBounds = spec.action == .enter ? bounds : bounds.insetBy(dx: -12, dy: -12)
+            return acceptedBounds.contains($0.location(in: self))
         } ?? false)
         isHighlighted = false
         onTouchUp?(self)

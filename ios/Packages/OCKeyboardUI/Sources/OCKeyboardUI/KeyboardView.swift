@@ -69,6 +69,7 @@ public final class KeyboardView: UIView {
     private var keyButtons: [KeyButton] = []
     private var letterTaps = LetterTapOrder<String>(maximumWait: 0.045)
     private var letterTimer: Timer?
+    private var letterDocument: UUID?
     private var renderedLayout: KeyboardLayout?
     private var rows: [[RowItem]] = []
     private var candidates: [RimeCandidate] = []
@@ -372,7 +373,12 @@ public final class KeyboardView: UIView {
     }
 
     private func dispatchLetters(_ ids: [String]) {
+        guard letterDocument == controller.cursorTarget.document else {
+            cancelPendingLetters()
+            return
+        }
         for id in ids {
+            guard letterDocument == controller.cursorTarget.document else { break }
             guard let key = keyButtons.first(where: { $0.spec.id == id }), isPlainLetter(key) else { continue }
             controller.handle(key.spec.action, timestamp: key.lastTouchTimestamp)
         }
@@ -483,7 +489,12 @@ public final class KeyboardView: UIView {
     private func touchDown(_ key: KeyButton, at location: CGPoint?) -> Bool {
         guard !isMovingCursor else { return false }
         feedback()
-        if isPlainLetter(key) { letterTaps.begin(key.spec.id) }
+        if isPlainLetter(key) {
+            let document = controller.cursorTarget.document
+            if document != letterDocument { cancelPendingLetters() }
+            letterDocument = document
+            letterTaps.begin(key.spec.id)
+        }
         switch key.spec.action {
         case .delete:
             handleKey(.delete)

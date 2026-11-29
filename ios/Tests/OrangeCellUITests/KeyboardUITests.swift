@@ -130,20 +130,30 @@ final class KeyboardUITests: XCTestCase {
             abs(a.0 - b.0) + abs(a.1 - b.1) + abs(a.2 - b.2) > 24
         }
 
-        /// The keyboard starts where the left margin first turns into the keyboard background colour
-        /// (light 0xD1D3D9 or dark 0x2B2B2D) and stays that colour for a while. Below our view the system
-        /// draws its own bar (globe, dictation), so scanning down from the top is the reliable direction.
+        /// Locate the number row and QWERTY row by their key faces, independent
+        /// of the system's keyboard material, its rounded top, and appearance.
         var keyboardTop: CGFloat? {
-            let backgrounds: [(Int, Int, Int)] = [(0xD1, 0xD3, 0xD9), (0x2B, 0x2B, 0x2D)]
-            func near(_ a: (Int, Int, Int), _ b: (Int, Int, Int)) -> Bool { abs(a.0 - b.0) + abs(a.1 - b.1) + abs(a.2 - b.2) <= 12 }
-            var y = 0
-            while y < height - 24 {
-                let here = color(x: 2, y: y)
-                if let target = backgrounds.first(where: { near(here, $0) }),
-                   (1...20).allSatisfy({ near(color(x: 2, y: y + $0), target) }) {
-                    return CGFloat(y) / scale
+            let w = CGFloat(width) / scale
+            let unit = (w - 2 * Metrics.side - 9 * Metrics.keyGap) / 10
+            let pitch = unit + Metrics.keyGap
+            let secondRow = Int((Metrics.keyHeight + Metrics.rowGap) * scale)
+            let origins = (0..<10).map { Int((Metrics.side + CGFloat($0) * pitch + unit / 2) * scale) }
+            let gaps = (0..<9).map { Int((Metrics.side + CGFloat($0) * pitch + unit + Metrics.keyGap / 2) * scale) }
+            func hasTenKeys(_ y: Int) -> Bool {
+                for i in gaps.indices {
+                    let gap = color(x: gaps[i], y: y)
+                    if !differs(color(x: origins[i], y: y), gap) ||
+                        !differs(color(x: origins[i + 1], y: y), gap) { return false }
                 }
-                y += 1
+                return true
+            }
+            let sample = Int(4 * scale)
+            for y in (height / 2)..<(height - secondRow - sample) {
+                if hasTenKeys(y), hasTenKeys(y + sample),
+                   hasTenKeys(y + secondRow), hasTenKeys(y + secondRow + sample) {
+                    let keysTop = Metrics.top + Metrics.composition + Metrics.candidates + Metrics.aiBar + Metrics.keysGap
+                    return CGFloat(y) / scale - keysTop
+                }
             }
             return nil
         }

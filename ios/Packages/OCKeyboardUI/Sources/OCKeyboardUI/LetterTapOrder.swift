@@ -13,6 +13,10 @@ struct LetterTapOrder<ID: Equatable> {
     private var taps: [Tap] = []
     private var releasedFromOrdering: [ID] = []
 
+    init(maximumWait: TimeInterval) {
+        self.maximumWait = maximumWait
+    }
+
     var deadline: TimeInterval? {
         taps.compactMap(\.completedAt).min().map { $0 + maximumWait }
     }
