@@ -153,12 +153,23 @@ class AiSettingsActivity : AppCompatActivity() {
         val prefs = AppPrefs.defaultInstance().keyboard
         val colors = com.osfans.trime.ime.keyboard.KeyboardAccent.colors
         for ((title, pref) in listOf("浅色主题色" to prefs.lightAccent, "深色主题色" to prefs.darkAccent)) {
+            fun swatch(index: Int, prefix: String = ""): CharSequence {
+                val item = colors[index]
+                val rgb = if (pref === prefs.darkAccent) item.dark else item.light
+                return android.text.SpannableString("$prefix●  ${item.label}").apply {
+                    setSpan(android.text.style.ForegroundColorSpan(rgb), prefix.length, prefix.length + 1,
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+            }
             val index = colors.indexOfFirst { it.id == pref.getValue() }.coerceAtLeast(0)
-            button("$title · ${colors[index].label}") {
-                AlertDialog.Builder(this).setTitle(title).setSingleChoiceItems(colors.map { it.label }.toTypedArray(), index) { dialog, selected ->
+            val picker = Button(this).apply { isAllCaps = false; text = swatch(index, "$title · ") }
+            page.addView(picker)
+            picker.setOnClickListener {
+                val options = colors.indices.map { swatch(it) }.toTypedArray()
+                AlertDialog.Builder(this).setTitle(title).setSingleChoiceItems(options, colors.indexOfFirst { it.id == pref.getValue() }) { dialog, selected ->
                     pref.setValue(colors[selected].id)
+                    picker.text = swatch(selected, "$title · ")
                     dialog.dismiss()
-                    render()
                 }.show()
             }
         }
@@ -368,7 +379,7 @@ class AiSettingsActivity : AppCompatActivity() {
             page.addView(this)
         }
     }
-    private fun button(text: String, action: () -> Unit) { page.addView(Button(this).apply { this.text = text; isAllCaps = false; setOnClickListener { action() } }) }
+    private fun button(text: CharSequence, action: () -> Unit) { page.addView(Button(this).apply { this.text = text; isAllCaps = false; setOnClickListener { action() } }) }
     private fun toggle(text: String, checked: Boolean, action: (Boolean) -> Unit) { page.addView(Switch(this).apply { this.text = text; isChecked = checked; setPadding(0, dp(8), 0, dp(8)); setOnCheckedChangeListener { _, value -> action(value) } }) }
     private var autoSaveJob:Job?=null
     private var pendingSave:(()->Unit)?=null

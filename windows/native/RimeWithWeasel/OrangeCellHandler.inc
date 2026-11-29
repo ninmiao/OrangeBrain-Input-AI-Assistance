@@ -82,13 +82,14 @@ bool RimeWithWeaselHandler::_OrangeCellRespond(WeaselSessionId id,EatLine eat) {
     L"\nstatus.schema_id=orangecell\nctx.preedit="+escape_string(display)+L"\nctx.preedit.cursor=0,"+
     std::to_wstring(display.size())+L","+std::to_wstring(cursor)+L"\nctx.aux="+escape_string(_OrangeCellStatusLine(z,prefs))+
     L"\nctx.cand="+cs.str()+L"\nconfig.inline_preedit=0\n";
-  auto style=session.style;style.inline_preedit=false;
+  auto& style=session.style;style.inline_preedit=false;
   const auto& colors = orangecell::accents(WeaselSharedDataPath().wstring());
   const auto& accent = orangecell::findAccent(colors, m_current_dark_mode ? prefs.darkAccent : prefs.lightAccent);
   const auto rgb = m_current_dark_mode ? accent.dark : accent.light;
   style.hilited_candidate_back_color = style.prevpage_color = style.nextpage_color = orangecell::weaselColor(rgb);
   style.hilited_candidate_text_color = style.hilited_label_text_color =
       style.hilited_comment_text_color = orangecell::accentText(rgb);
+  if (m_ui && id == m_active_session) m_ui->style() = style;
   std::wstringstream ss;boost::archive::text_woarchive sa(ss);sa<<style;body+=L"style="+ss.str()+L"\n";
   if(!z.commit.empty()){body+=L"commit="+escape_string(z.commit)+L"\n";z.commit.clear();}
   body+=L".\n";return eat(header)&&eat(body);

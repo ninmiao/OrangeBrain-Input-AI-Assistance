@@ -12,11 +12,32 @@ struct KeyboardPreferencesView: View {
     }
 
     private func accentPicker(_ title: String, _ path: WritableKeyPath<KeyboardSettings, String>, dark: Bool) -> some View {
-        Picker(title, selection: setting(path)) {
-            ForEach(AccentPalette.colors) { item in
-                let rgb = dark ? item.dark : item.light
-                let color = Color(red: Double(rgb >> 16) / 255, green: Double((rgb >> 8) & 255) / 255, blue: Double(rgb & 255) / 255)
-                Label { Text(item.name) } icon: { Image(systemName: "circle.fill").foregroundStyle(color) }.tag(item.id)
+        let selection = setting(path)
+        func swatch(_ item: AccentPalette) -> some View {
+            let rgb = dark ? item.dark : item.light
+            let color = Color(red: Double(rgb >> 16) / 255, green: Double((rgb >> 8) & 255) / 255, blue: Double(rgb & 255) / 255)
+            return HStack {
+                Circle().fill(color).frame(width: 18, height: 18)
+                Text(item.name)
+            }
+        }
+        return NavigationLink {
+            List(AccentPalette.colors) { item in
+                Button {
+                    selection.wrappedValue = item.id
+                } label: {
+                    HStack {
+                        swatch(item)
+                        Spacer()
+                        if selection.wrappedValue == item.id { Image(systemName: "checkmark") }
+                    }
+                }.foregroundStyle(.primary)
+            }.navigationTitle(title)
+        } label: {
+            HStack {
+                Text(title)
+                Spacer()
+                swatch(AccentPalette.color(selection.wrappedValue))
             }
         }
     }

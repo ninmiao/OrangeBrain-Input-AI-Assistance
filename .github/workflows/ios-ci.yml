@@ -40,6 +40,7 @@ env:
 
 jobs:
   core-linux:
+    if: "!contains(github.event.head_commit.message, '[ios-ipa-only]')"
     name: core-linux
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -56,7 +57,7 @@ jobs:
       - name: Install build tools
         shell: bash
         run: |
-          bash ios/scripts/ci_step.sh apt -- bash -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cmake g++ make default-jdk-headless python3 && swift --version && cmake --version | head -n 1'
+          bash ios/scripts/ci_step.sh apt -- bash -c 'sed -i "s|http://|https://|g" /etc/apt/sources.list.d/ubuntu.sources && apt-get -o Acquire::Retries=2 update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cmake g++ make default-jdk-headless python3 && swift --version && cmake --version | head -n 1'
       - name: native-core C++ test (CMake, includes the C API cases)
         shell: bash
         run: |
@@ -160,7 +161,7 @@ jobs:
 
   quick:
     name: Simulator smoke
-    if: inputs.full != true && !contains(github.event.head_commit.message, '[ios-full]')
+    if: "!contains(github.event.head_commit.message, '[ios-ipa-only]') && inputs.full != true && !contains(github.event.head_commit.message, '[ios-full]')"
     needs: rime-data
     runs-on: macos-26
     timeout-minutes: 20

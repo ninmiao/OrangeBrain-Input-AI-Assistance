@@ -215,15 +215,15 @@ inline float Overshoot(float t) {  // 0..1 with a small bounce, like Android's O
 
 /** Draws the badges inside rc. [anim] supplies the timing of the last changes. */
 inline void Draw(weasel::D2D& d2d, const StatusLine& s, const RECT& rc, weasel::PtTextFormat& format,
-                 const StatusAnimation& anim) {
+                 const StatusAnimation& anim, const weasel::UIStyle& style) {
   using namespace detail;
   if (!d2d.dc || !d2d.m_pBrush || !d2d.d2Factory || !d2d.m_pWriteFactory) return;
   const auto m = Measure(d2d, s, format);
   // Lighter accents on a dark candidate window (color_scheme_dark).
-  const uint32_t back = d2d.m_style.back_color;
+  const uint32_t back = style.back_color;
   const float luminance = 0.299f * (back & 0xFF) + 0.587f * ((back >> 8) & 0xFF) + 0.114f * ((back >> 16) & 0xFF);
   const bool dark = luminance < 110;
-  const uint32_t accent = d2d.m_style.hilited_candidate_back_color, slate = dark ? 0xFFD9D2CC : kSlate,
+  const uint32_t accent = style.hilited_candidate_back_color, slate = dark ? 0xFFD9D2CC : kSlate,
                  muted = dark ? 0xFFA8A09A : kMuted;
   const ULONGLONG now = GetTickCount64();
   const float seconds = float(now - anim.start) / 1000.0f;
@@ -234,17 +234,25 @@ inline void Draw(weasel::D2D& d2d, const StatusLine& s, const RECT& rc, weasel::
     return D2D1::RoundedRect(D2D1::RectF(l, t, l + w, t + hh), rad, rad);
   };
 
-  // Language: 中 filled, EN outlined.
-  if (s.chinese) {
+  // Both the glyph and the outline carry the selected hue. Tint the active chip
+  // lightly so the letter itself remains visible in that hue.
+  auto chip = [&](const wchar_t* glyph, bool filled, float scale) {
+    const auto rect = rounded(x + stroke / 2, y + stroke / 2, m.chip - stroke, h - stroke, r);
+    if (filled) {
+      d2d.SetBrushColor(WithAlpha(accent, 0x28));
+      d2d.dc->FillRoundedRectangle(rect, d2d.m_pBrush.Get());
+    }
     d2d.SetBrushColor(accent);
-    d2d.dc->FillRoundedRectangle(rounded(x, y, m.chip, h, r), d2d.m_pBrush.Get());
-    DrawLabel(d2d, L"中", format, x, y, m.chip, h, d2d.m_style.hilited_candidate_text_color, 0.72f, true, true);
-  } else {
-    d2d.SetBrushColor(slate);
-    d2d.dc->DrawRoundedRectangle(rounded(x + stroke / 2, y + stroke / 2, m.chip - stroke, h - stroke, r),
-                                 d2d.m_pBrush.Get(), stroke);
-    DrawLabel(d2d, L"EN", format, x, y, m.chip, h, slate, 0.5f, true, true);
-  }
+    d2d.dc->DrawRoundedRectangle(rect, d2d.m_pBrush.Get(), stroke);
+    // Darken the foreground slightly on light paper for legible small glyphs.
+    auto channel = [&](int shift) {
+      const auto value = (accent >> shift) & 255u;
+      return (dark ? value : value * 2 / 3) << shift;
+    };
+    const auto ink = 0xff000000u | channel(0) | channel(8) | channel(16);
+    DrawLabel(d2d, glyph, format, x, y, m.chip, h, ink, scale, true, true);
+  };
+  chip(s.chinese ? L"中" : L"EN", s.chinese, s.chinese ? 0.72f : 0.5f);
   x += m.chip + m.gap;
 
   // Script: a card that turns over when 简 and 繁 switch.
@@ -257,16 +265,7 @@ inline void Draw(weasel::D2D& d2d, const StatusLine& s, const RECT& rc, weasel::
     D2D1_MATRIX_3X2_F old;
     d2d.dc->GetTransform(&old);
     d2d.dc->SetTransform(D2D1::Matrix3x2F::Scale(sx, 1, D2D1::Point2F(x + m.chip / 2, y + h / 2)) * old);
-    if (trad) {
-      d2d.SetBrushColor(accent);
-      d2d.dc->FillRoundedRectangle(rounded(x, y, m.chip, h, r), d2d.m_pBrush.Get());
-      DrawLabel(d2d, L"繁", format, x, y, m.chip, h, d2d.m_style.hilited_candidate_text_color, 0.72f, true, true);
-    } else {
-      d2d.SetBrushColor(accent);
-      d2d.dc->DrawRoundedRectangle(rounded(x + stroke / 2, y + stroke / 2, m.chip - stroke, h - stroke, r),
-                                   d2d.m_pBrush.Get(), stroke);
-      DrawLabel(d2d, L"简", format, x, y, m.chip, h, accent, 0.72f, true, true);
-    }
+    chip(trad ? L"繁" : L"简", trad, 0.72f);
     d2d.dc->SetTransform(old);
   }
   x += m.chip + m.gap;

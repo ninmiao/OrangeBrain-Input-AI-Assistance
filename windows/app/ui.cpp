@@ -285,6 +285,16 @@ class App {
       SetWindowLongPtrW(h, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(self));
     }
     if (!self) return DefWindowProcW(h, m, w, l);
+    if (m == WM_MEASUREITEM || m == WM_DRAWITEM) {
+      const int id = static_cast<int>(w);
+      if (id == LIGHT_ACCENT || id == DARK_ACCENT) {
+        if (m == WM_MEASUREITEM)
+          reinterpret_cast<MEASUREITEMSTRUCT*>(l)->itemHeight = self->px(26);
+        else
+          self->drawAccent(*reinterpret_cast<DRAWITEMSTRUCT*>(l), id == DARK_ACCENT);
+        return TRUE;
+      }
+    }
     if (m == WM_CTLCOLOREDIT || m == WM_CTLCOLORSTATIC) {
       if (auto brush = self->colorControl(w, l)) return reinterpret_cast<LRESULT>(brush);
     }
@@ -297,6 +307,30 @@ class App {
       return 0;
     }
     return DefWindowProcW(h, m, w, l);
+  }
+  void drawAccent(const DRAWITEMSTRUCT& item, bool dark) {
+    const auto& colors = orangecell::accents(appDirectory() / L"data");
+    if (item.itemID >= colors.size()) return;
+    const auto& choice = colors[item.itemID];
+    const auto rgb = dark ? choice.dark : choice.light;
+    const auto accent = COLORREF(orangecell::weaselColor(rgb) & 0xffffff);
+    const bool selected = (item.itemState & ODS_SELECTED) != 0;
+    const int saved = SaveDC(item.hDC);
+    FillRect(item.hDC, &item.rcItem, GetSysColorBrush(selected ? COLOR_HIGHLIGHT : COLOR_WINDOW));
+    RECT badge = item.rcItem;
+    InflateRect(&badge, -px(4), -px(2));
+    badge.right = badge.left + px(44);
+    SetBkMode(item.hDC, TRANSPARENT);
+    SetDCBrushColor(item.hDC, accent);
+    FillRect(item.hDC, &badge, static_cast<HBRUSH>(GetStockObject(DC_BRUSH)));
+    SetTextColor(item.hDC, orangecell::accentText(rgb) & 0xffffff);
+    DrawTextW(item.hDC, L"中 简", -1, &badge, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+    RECT name = item.rcItem;
+    name.left = badge.right + px(7);
+    SetTextColor(item.hDC, GetSysColor(selected ? COLOR_HIGHLIGHTTEXT : COLOR_WINDOWTEXT));
+    DrawTextW(item.hDC, wide(choice.label).c_str(), -1, &name, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+    if (item.itemState & ODS_FOCUS) DrawFocusRect(item.hDC, &item.rcItem);
+    RestoreDC(item.hDC, saved);
   }
   HBRUSH colorControl(WPARAM w, LPARAM l) {
     int id = GetDlgCtrlID(reinterpret_cast<HWND>(l));
@@ -339,7 +373,7 @@ class App {
     label(page, caption, y);
     auto h =
         item(page, combo ? L"COMBOBOX" : L"EDIT", L"",
-             WS_TABSTOP |
+             WS_TABSTOP | ((id == LIGHT_ACCENT || id == DARK_ACCENT) ? CBS_OWNERDRAWFIXED | CBS_HASSTRINGS : 0) |
                  (combo ? (fixed ? CBS_DROPDOWNLIST : CBS_DROPDOWN) | WS_VSCROLL
                         : WS_BORDER | ES_AUTOHSCROLL),
              id, y + 25, 28);
