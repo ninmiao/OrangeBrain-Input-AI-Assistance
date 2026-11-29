@@ -266,7 +266,7 @@ final class KeyboardUITests: XCTestCase {
     /// Candidate cells are as wide as their text: a two-character phrase is 62 pt (20 pt font, 22 pt
     /// padding) and phrases carry no comment, so the first cells of a phrase list are all this wide.
     private func candidate(_ index: Int) -> XCUICoordinate {
-        point(x: 4 + 62 * CGFloat(index) + 31, y: keyboardTop + Metrics.top + Metrics.composition + Metrics.candidates / 2)
+        point(x: 44 + 4 + 62 * CGFloat(index) + 31, y: keyboardTop + Metrics.top + Metrics.composition + Metrics.candidates / 2)
     }
 
     private func type(_ letters: String) {
@@ -333,6 +333,15 @@ final class KeyboardUITests: XCTestCase {
     }
 
     // MARK: typing
+
+    func testInstalledKeyboardCommitsFirstCandidate() {
+        let field = openHostAndFocus()
+        warmUp(field)
+        type("nihao")
+        Thread.sleep(forTimeInterval: 0.5)
+        candidate(0).tap()
+        waitForField(field, "the installed keyboard should commit 你好") { $0 == "你好" }
+    }
 
     func testRealExtensionTypesChineseAndEnglish() throws {
         let field = openHostAndFocus()
@@ -451,7 +460,7 @@ final class KeyboardUITests: XCTestCase {
     /// Where the candidate `index` sits when the first candidates are phrases of `characters[i]` characters
     /// (a phrase cell is 20 pt per character plus 22 pt of padding).
     private func candidate(_ index: Int, phraseLengths characters: [Int]) -> XCUICoordinate {
-        var x: CGFloat = 4
+        var x: CGFloat = 44 + 4
         for position in 0..<index { x += CGFloat(characters[position] * 20 + 22) }
         x += CGFloat(characters[index] * 20 + 22) / 2
         return point(x: x, y: keyboardTop + Metrics.top + Metrics.composition + Metrics.candidates / 2)

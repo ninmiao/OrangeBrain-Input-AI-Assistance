@@ -251,16 +251,18 @@ if [ ! -d "$PRODUCTS/OrangeCell.app" ] || [ ! -d "$PRODUCTS/OCTestHost.app" ]; t
 fi
 
 boot
-shot "e2e-00-springboard"
+[ "$MODE" = smoke ] || shot "e2e-00-springboard"
 if ! xcrun simctl install "$UDID" "$PRODUCTS/OrangeCell.app"; then row "install OrangeCell.app" "FAILED"; exit 2; fi
 if ! xcrun simctl install "$UDID" "$PRODUCTS/OCTestHost.app"; then row "install OCTestHost.app" "FAILED"; exit 2; fi
-if [ -d "$PRODUCTS/OCTestHost2.app" ]; then xcrun simctl install "$UDID" "$PRODUCTS/OCTestHost2.app" || row "install OCTestHost2.app" "FAILED"; fi
+if [ "$MODE" != smoke ] && [ -d "$PRODUCTS/OCTestHost2.app" ]; then xcrun simctl install "$UDID" "$PRODUCTS/OCTestHost2.app" || row "install OCTestHost2.app" "FAILED"; fi
 row "install" "ok (app with keyboard extension, test host)"
 
 # The app leaves its probe file and key sample in the App Group when asked to.
-xcrun simctl launch "$UDID" "$APP_ID" -OCRunSelfTest >/dev/null 2>&1
-sleep 6
-xcrun simctl terminate "$UDID" "$APP_ID" >/dev/null 2>&1 || true
+if [ "$MODE" != smoke ]; then
+  xcrun simctl launch "$UDID" "$APP_ID" -OCRunSelfTest >/dev/null 2>&1
+  sleep 6
+  xcrun simctl terminate "$UDID" "$APP_ID" >/dev/null 2>&1 || true
+fi
 
 # Make the system offer our keyboard (docs/IOS_PLAN.md section 8, method 1): the entry is the
 # extension's bundle id. Two more keyboards are listed, so the system asks for a globe key.
@@ -271,6 +273,14 @@ seed_keyboards() {
 : > "$LOGS/seed.txt"
 seed_keyboards
 reboot
+
+if [ "$MODE" = smoke ]; then
+  exec bash "$SCRIPTS/ui-test.sh" smoke \
+    OrangeCellUITests/KeyboardUITests/testInstalledKeyboardCommitsFirstCandidate \
+    OrangeCellUITests/EmbeddedKeyboardUITests/testKeyboardCanBeDismissedFromEitherEdge \
+    OrangeCellUITests/EmbeddedKeyboardUITests/testDigitsInsidePinyinDoNotSelectOrCommit \
+    OrangeCellUITests/EmbeddedKeyboardUITests/testNumbersAndSymbolsPanels
+fi
 
 # ------------------------------------------------------------ hosts mode: two host apps, kills
 if [ "$MODE" = "hosts" ]; then

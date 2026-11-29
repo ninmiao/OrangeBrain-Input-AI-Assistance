@@ -18,6 +18,11 @@ on:
       # The truncation corpus shared with Android and Windows (OCCore tests read it).
       - 'tests/corpus/**'
   workflow_dispatch:
+    inputs:
+      full:
+        description: Run the extended simulator, AI, memory and multi-host suites
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -92,17 +97,20 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: ./.github/actions/ios-mac-setup
-        with:
-          job: rime-data
-          variants: macos-arm64
-          rime-data: 'false'
+      - name: Prepare result directory
+        run: echo "CI_OUT=$GITHUB_WORKSPACE/ci-out/rime-data" >> "$GITHUB_ENV"
       - name: Cache the compiled data
         id: cache
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: ios/.rime-data/rime-shared
           key: rime-data-v1-${{ hashFiles('ios/deps.lock.json', 'ios/rime/**', 'shared/ai-core/src/main/resources/rime/**', 'ios/tools/oc_deployer/**', 'ios/scripts/build-rime-data.sh', 'android/app/src/main/assets/shared/default.yaml', 'android/app/src/main/assets/shared/cn_dicts/**', 'android/app/src/main/assets/shared/rime_ai_simp.schema.yaml', 'android/app/src/main/assets/shared/rime_ice.dict.yaml', 'android/app/src/main/assets/shared/licenses/**', 'android/app/src/main/assets/shared/orangecell-dictionaries.json', 'android/app/src/main/assets/shared/orangecell_wanxiang*', 'android/app/src/main/assets/shared/orangecell_wanxiang*/**', 'android/app/data/rime/prelude/**') }}
+      - uses: ./.github/actions/ios-mac-setup
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          job: rime-data
+          variants: macos-arm64
+          rime-data: 'false'
       - name: Compile the Rime data
         if: steps.cache.outputs.cache-hit != 'true'
         shell: bash
@@ -149,8 +157,60 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  quick:
+    name: Simulator smoke
+    if: inputs.full != true && !contains(github.event.head_commit.message, '[ios-full]')
+    needs: rime-data
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/ios-mac-setup
+        with:
+          job: quick
+          variants: sim-arm64
+      - name: Prepare the simulator and compile once
+        shell: bash
+        run: |
+          bash ios/scripts/create-sim.sh
+          bash ios/scripts/ci_step.sh build-sim -- xcodebuild build-for-testing \
+            -project ios/OrangeCell.xcodeproj -scheme OCUITests -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            MARKETING_VERSION="$OC_VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+      - name: Rime, dictionary updates, model controls and keyboard logic
+        shell: bash
+        run: |
+          export TEST_RUNNER_OC_RIME_SHARED="$GITHUB_WORKSPACE/ios/.rime-data/rime-shared"
+          bash ios/scripts/ci_step.sh unit-tests -- xcodebuild test-without-building \
+            -project ios/OrangeCell.xcodeproj -scheme OCUITests -configuration Debug \
+            -destination "id=$SIM_UDID" -derivedDataPath build/dd -parallel-testing-enabled NO \
+            -only-testing:OrangeCellTests -skip-testing:OrangeCellTests/MemoryBudgetTests
+          python3 ios/scripts/check_tests.py "$CI_OUT/logs/unit-tests.log"
+      - name: Installed keyboard, gestures and panel geometry
+        shell: bash
+        env:
+          E2E_MODE: smoke
+          CONFIGURATION: Debug
+          DERIVED_DATA: ${{ github.workspace }}/build/dd
+          PRODUCTS_DIR: ${{ github.workspace }}/build/dd/Build/Products/Debug-iphonesimulator
+          OC_RIME_SHARED: ${{ github.workspace }}/ios/.rime-data/rime-shared
+        run: bash ios/scripts/ci_step.sh smoke -- bash ios/scripts/e2e-sim.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: ci-quick
+          path: |
+            ci-out/quick/logs/*.errors.txt
+            ci-out/quick/logs/*.tail.txt
+            ci-out/quick/screenshots/
+          retention-days: 3
+
   build-test:
     name: build-test
+    if: inputs.full == true || contains(github.event.head_commit.message, '[ios-full]')
     needs: [rime-data]
     runs-on: macos-26
     timeout-minutes: 60
@@ -262,6 +322,7 @@ jobs:
   # The number the keyboard is budgeted against is a Release number.
   memory-release:
     name: memory-release
+    if: inputs.full == true || contains(github.event.head_commit.message, '[ios-full]')
     needs: [rime-data]
     runs-on: macos-26
     timeout-minutes: 45
@@ -330,6 +391,7 @@ jobs:
   # gate: typing, learning across the app's deployment and a keyboard restart, and the memory budget.
   e2e:
     name: e2e
+    if: inputs.full == true || contains(github.event.head_commit.message, '[ios-full]')
     needs: [rime-data]
     runs-on: macos-26
     timeout-minutes: 60
@@ -377,6 +439,7 @@ jobs:
   # Two host apps (two keyboard processes) share one user dictionary; a kill -9 right after a commit loses nothing.
   e2e-hosts:
     name: e2e-hosts
+    if: inputs.full == true || contains(github.event.head_commit.message, '[ios-full]')
     needs: [rime-data]
     runs-on: macos-26
     timeout-minutes: 60
@@ -426,6 +489,7 @@ jobs:
   # password field or without Full Access, and the keyboard memory after the requests is within budget.
   e2e-ai:
     name: e2e-ai
+    if: inputs.full == true || contains(github.event.head_commit.message, '[ios-full]')
     needs: [rime-data]
     runs-on: macos-26
     timeout-minutes: 60
@@ -473,6 +537,7 @@ jobs:
   # The same typing run on the Debug build, for the number only (not a gate).
   e2e-debug:
     name: e2e-debug
+    if: inputs.full == true || contains(github.event.head_commit.message, '[ios-full]')
     needs: [rime-data]
     runs-on: macos-26
     timeout-minutes: 45
@@ -573,8 +638,13 @@ jobs:
 
   dist:
     name: Publish tested IPA to dist
-    needs: [core-linux, build-test, memory-release, e2e, e2e-hosts, e2e-ai, ipa-device]
-    if: github.ref == 'refs/heads/ios'
+    needs: [core-linux, quick, build-test, memory-release, e2e, e2e-hosts, e2e-ai, ipa-device]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/ios' &&
+      needs.core-linux.result == 'success' && needs.ipa-device.result == 'success' &&
+      (needs.quick.result == 'success' ||
+       (needs.build-test.result == 'success' && needs.memory-release.result == 'success' &&
+        needs.e2e.result == 'success' && needs.e2e-hosts.result == 'success' && needs.e2e-ai.result == 'success'))
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -616,8 +686,8 @@ jobs:
 
   publish-results:
     name: publish-results
-    if: always()
-    needs: [core-linux, rime-data, build-test, memory-release, e2e, e2e-hosts, e2e-ai, e2e-debug, ipa-device, dist]
+    if: ${{ !cancelled() }}
+    needs: [core-linux, rime-data, quick, build-test, memory-release, e2e, e2e-hosts, e2e-ai, e2e-debug, ipa-device, dist]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

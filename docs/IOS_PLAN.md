@@ -236,6 +236,12 @@ ios/
 - **远程排错**：失败时可选开启 `action-tmate`，从 Windows 直接 SSH 进当次 macOS 机器查看（仅手动触发时启用，避免泄露）。
 - **并发**：同一分支新推送自动取消旧运行。
 
+### 当前 CI 测试入口
+
+普通推送跑共享 C++/Swift 测试、一台 iPhone 模拟器和真机架构打包。模拟器只编译一次，执行 Rime、模型与词库逻辑测试，以及实际扩展上屏、侧滑收起、数字混输和切换面板四个界面用例。IPA 与模拟器并行，快速测试通过后更新 dist 和 SideStore。
+
+修改输入引擎生命周期、内存、跨宿主学习或 AI 网络流程时，可以在推送的最后一个提交消息加上 [ios-full]，或在可用的手动 Actions 入口选择 full。完整回归仍执行多宿主、模拟 AI、内存、截图与全套 UI 测试。
+
 ### 6.3 IPA 与 SideStore
 
 `ios-ci.yml` 在 `ios` 分支构建真机 IPA 并验证主程序、键盘扩展的 App Group 权限。测试通过后将安装包写入 `dist/OrangeCell-iOS.ipa`，同步 SHA-256 和 `ci-results` 分支的 SideStore 订阅。订阅地址指向生成安装包的提交，SideStore 在手机上重新签名。
