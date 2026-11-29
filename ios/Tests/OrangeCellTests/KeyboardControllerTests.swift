@@ -1,0 +1,252 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import OCRime
+import XCTest
+@testable import OCKeyboardUI
+
+/// The keyboard logic against the real engine and the data CI compiles.
+final class KeyboardControllerTests: XCTestCase {
+    private func sharedDirectory() throws -> String {
+        guard let path = ProcessInfo.processInfo.environment["OC_RIME_SHARED"], !path.isEmpty else {
+            throw XCTSkip("OC_RIME_SHARED is not set")
+        }
+        return path
+    }
+
+    private func temporaryUserDirectory() -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("oc-kb-user-\(UUID().uuidString)", isDirectory: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: url) }
+        return url
+    }
+
+    /// Runs the main run loop until the condition holds (engine start and replay complete on main).
+    private func spin(timeout: TimeInterval = 30, until condition: () -> Bool) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            if condition() { return true }
+            RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+        }
+        return condition()
+    }
+
+    private struct Outcome {
+        var inserted: [String]
+        var unhandled: Int
+        var compositionWhileWaiting: String
+        var candidatesAfter: [String]
+    }
+
+    /// Types nihao right after the keyboard asked for its engine, then accepts the first candidate.
+    private func typeNihao(startDelay: TimeInterval, waitForEngineFirst: Bool) throws -> Outcome {
+        let output = ProxyFake()
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path, startDelay: startDelay))
+        let controller = KeyboardController(service: service, output: output)
+        controller.prepare()
+        if waitForEngineFirst { XCTAssertTrue(spin { controller.engineReady }, "the engine never became ready") }
+        for letter in "nihao" { controller.handle(.character(String(letter))) }
+        let waiting = controller.state.composition
+        XCTAssertTrue(spin { controller.state.candidates.first?.text == "你好" }, "candidates never arrived: \(controller.state)")
+        let candidates = controller.state.candidates.prefix(3).map(\.text)
+        controller.wordSegmentation = false
+        controller.handle(.space)
+        XCTAssertTrue(spin { !output.inserted.isEmpty }, "space committed nothing")
+        return Outcome(inserted: output.inserted, unhandled: controller.unhandledLetters,
+                       compositionWhileWaiting: waiting, candidatesAfter: Array(candidates))
+    }
+
+    func testChineseSymbolPagesKeepGeometryAndEnglishSymbolsLiteral() {
+        for numberRow in [false, true] {
+            func layout(_ panel: Panel) -> KeyboardLayout {
+                KeyboardLayout(panel: panel, mode: .chinese, shift: .off, returnKind: .standard,
+                               showGlobe: true, numberRow: numberRow, traits: .init(layout: .url))
+            }
+            func keys(in layout: KeyboardLayout) -> [String: KeySpec] {
+                Dictionary(uniqueKeysWithValues: layout.rows.flatMap { row in
+                    row.compactMap { item -> (String, KeySpec)? in
+                        guard case .key(let spec) = item else { return nil }
+                        return (spec.id, spec)
+                    }
+                })
+            }
+            let numbers = layout(.numbers)
+            let symbols = layout(.symbols)
+            let ascii = layout(.asciiSymbols)
+            let weights = numbers.rows.map { $0.map(\.weight) }
+            XCTAssertEqual(symbols.rows.map { $0.map(\.weight) }, weights)
+            XCTAssertEqual(ascii.rows.map { $0.map(\.weight) }, weights)
+
+            let numberKeys = keys(in: numbers)
+            let symbolKeys = keys(in: symbols)
+            let asciiKeys = keys(in: ascii)
+            XCTAssertEqual(numberKeys["symbols"]?.action, .panel(.symbols))
+            XCTAssertEqual(symbolKeys["ascii-symbols"]?.action, .panel(.asciiSymbols))
+            XCTAssertEqual(asciiKeys["numbers"]?.action, .panel(.numbers))
+            XCTAssertEqual(asciiKeys["language"]?.title, "中")
+            XCTAssertEqual(numberKeys["sym.。"]?.action, .character("."))
+            XCTAssertEqual(numberKeys["url.."]?.action, .urlShortcut("."))
+            XCTAssertEqual(numberKeys["url./"]?.action, .urlShortcut("/"))
+            XCTAssertEqual(numberKeys["sym.:"]?.title, "：")
+            XCTAssertEqual(numberKeys["sym.\""]?.title, "“”")
+            XCTAssertEqual(symbolKeys["sym.{"]?.action, .character("{"))
+            for mark in [".", ",", "?", "!", "'", ":", ";", "(", ")", "\"", "/"] {
+                XCTAssertEqual(asciiKeys["sym.\(mark)"]?.title, mark)
+                XCTAssertEqual(asciiKeys["sym.\(mark)"]?.action, .literal(mark))
+            }
+        }
+    }
+
+    func testAddressBarRetainsLanguageAndComposesPinyin() throws {
+        let output = ProxyFake()
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path))
+        let controller = KeyboardController(service: service, output: output)
+        controller.prepare()
+        controller.setTraits(.init(layout: .url), contextBefore: "", contextAfter: "")
+        XCTAssertEqual(controller.state.mode, .chinese)
+        for letter in "nihao" { controller.handle(.character(String(letter))) }
+        XCTAssertTrue(spin { controller.state.candidates.first?.text == "你好" })
+        controller.selectCandidate(at: 0)
+        XCTAssertTrue(spin { output.inserted.contains("你好") })
+        for letter in "www" { controller.handle(.character(String(letter))) }
+        controller.handle(.urlShortcut("."))
+        XCTAssertTrue(spin { output.inserted.joined().hasSuffix("www.") })
+        controller.handle(.urlShortcut("/"))
+        XCTAssertTrue(spin { output.inserted.joined().hasSuffix("www./") })
+        controller.handle(.language)
+        controller.setTraits(.init(), contextBefore: "", contextAfter: "")
+        controller.setTraits(.init(layout: .url), contextBefore: "", contextAfter: "")
+        XCTAssertEqual(controller.state.mode, .english)
+        controller.handle(.language)
+        XCTAssertEqual(controller.state.mode, .chinese)
+    }
+
+    /// A slow device: the engine needs a second after the keyboard appeared. Typing immediately must give the
+    /// same result as the normal path, and no letter may land in the document as plain text.
+    func testKeysTypedBeforeTheEngineIsReadyGiveTheNormalResult() throws {
+        let normal = try typeNihao(startDelay: 0, waitForEngineFirst: true)
+        let slow = try typeNihao(startDelay: 1.0, waitForEngineFirst: false)
+        XCTAssertEqual(normal.inserted, ["你好"])
+        XCTAssertEqual(slow.inserted, normal.inserted, "typing before the engine was ready changed the result")
+        XCTAssertEqual(slow.candidatesAfter, normal.candidatesAfter)
+        XCTAssertEqual(slow.unhandled, 0, "a letter fell through to plain text")
+        XCTAssertEqual(slow.compositionWhileWaiting, "nihao", "the typed letters show in the composition row while the engine starts")
+        ocInfo("f1.slowStart.inserted=\(slow.inserted.joined()) unhandled=\(slow.unhandled)")
+    }
+
+    /// Backspace and clear edit the buffered letters, they do not reach the document.
+    func testBackspaceEditsTheBufferedLettersWhileTheEngineStarts() throws {
+        let output = ProxyFake()
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path, startDelay: 1.0))
+        let controller = KeyboardController(service: service, output: output)
+        controller.prepare()
+        for letter in "nix" { controller.handle(.character(String(letter))) }
+        controller.handle(.delete)
+        XCTAssertEqual(controller.state.composition, "ni")
+        XCTAssertTrue(output.inserted.isEmpty)
+        XCTAssertEqual(output.deletions, 0, "the document must not change while the engine starts")
+        for letter in "hao" { controller.handle(.character(String(letter))) }
+        XCTAssertTrue(spin { controller.state.candidates.first?.text == "你好" })
+        XCTAssertEqual(controller.unhandledLetters, 0)
+    }
+
+    func testPendingURLCommitDoesNotEnterAnotherDocument() throws {
+        let output = ProxyFake()
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path))
+        let controller = KeyboardController(service: service, output: output)
+        controller.setTraits(.init(layout: .url), contextBefore: nil, contextAfter: nil)
+        for letter in "www" { controller.handle(.character(String(letter))) }
+        controller.handle(.urlShortcut("/"))
+        output.identifier = UUID()
+
+        // The proxy can already refer to the next field before UIKit reports the focus change.
+        var drained = false
+        service.refresh { _ in drained = true }
+        XCTAssertTrue(spin { drained })
+        XCTAssertTrue(output.inserted.isEmpty)
+    }
+
+    func testLanguageChangeKeepsPendingReturnAheadOfNewEnglishText() throws {
+        let output = ProxyFake()
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path))
+        let controller = KeyboardController(service: service, output: output)
+        for letter in "ni" { controller.handle(.character(String(letter))) }
+        controller.handle(.enter)
+        controller.handle(.language)
+        controller.handle(.character("X"))
+
+        XCTAssertTrue(spin { output.inserted.count == 2 })
+        XCTAssertEqual(output.inserted, ["ni", "X"])
+    }
+
+    func testPasteConfirmsTheNewestCompositionBeforeInserting() throws {
+        let output = ProxyFake()
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path))
+        let controller = KeyboardController(service: service, output: output)
+        for letter in "ni" { controller.handle(.character(String(letter))) }
+        XCTAssertTrue(spin { controller.state.candidates.first?.text == "你" })
+        for letter in "hao" { controller.handle(.character(String(letter))) }
+        controller.paste(" €")
+
+        XCTAssertTrue(spin { output.inserted.count == 2 })
+        XCTAssertEqual(output.inserted, ["你好", " €"])
+        XCTAssertFalse(controller.state.isComposing)
+    }
+
+    func testCollapsedCandidateGridDiscardsItsPendingRefresh() throws {
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path))
+        let controller = KeyboardController(service: service, output: nil)
+        for letter in "ni" { controller.handle(.character(String(letter))) }
+        XCTAssertTrue(spin { !controller.state.candidates.isEmpty })
+        controller.expandCandidates()
+        controller.collapseCandidates()
+
+        var drained = false
+        service.refresh { _ in drained = true }
+        XCTAssertTrue(spin { drained })
+        XCTAssertNil(controller.state.moreCandidates)
+    }
+}
+
+
+final class LetterTapOrderTests: XCTestCase {
+    func testReverseReleaseKeepsContactOrder() {
+        var taps = LetterTapOrder<String>(maximumWait: 0.045)
+        taps.begin("n")
+        taps.begin("i")
+        XCTAssertEqual(taps.finish("i", at: 1), [])
+        XCTAssertEqual(taps.finish("n", at: 1.02), ["n", "i"])
+        XCTAssertNil(taps.deadline)
+    }
+
+    func testCancelAndTimeoutDoNotInventOrDuplicateTaps() {
+        var taps = LetterTapOrder<Int>(maximumWait: 0.045)
+        taps.begin(1)
+        taps.begin(2)
+        XCTAssertEqual(taps.finish(2, at: 1), [])
+        XCTAssertEqual(taps.cancel(1), [2])
+        taps.begin(3)
+        taps.begin(4)
+        XCTAssertEqual(taps.finish(4, at: 2), [])
+        XCTAssertEqual(taps.expire(at: 2.04), [])
+        XCTAssertEqual(taps.expire(at: 2.05), [4])
+        taps.begin(5)
+        XCTAssertEqual(taps.finish(5, at: 2.06), [5])
+        XCTAssertEqual(taps.finish(3, at: 2.07), [3])
+        XCTAssertEqual(taps.finish(3, at: 2.08), [])
+    }
+
+    func testTextControlDrainsCompletedLettersAndCancelsUnfinishedOnes() {
+        var taps = LetterTapOrder<String>(maximumWait: 0.045)
+        taps.begin("a")
+        taps.begin("b")
+        XCTAssertEqual(taps.finish("b", at: 1), [])
+        XCTAssertEqual(taps.settle(), ["b"])
+        XCTAssertEqual(taps.finish("a", at: 1.01), [])
+        XCTAssertNil(taps.deadline)
+    }
+}

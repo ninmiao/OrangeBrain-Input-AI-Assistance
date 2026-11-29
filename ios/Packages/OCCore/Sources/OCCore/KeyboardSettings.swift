@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import Foundation
+
+/// Settings the main app writes and the keyboard reads (App Group `config/keyboard.json`).
+/// Without Full Access the keyboard cannot see the group and uses the defaults.
+public enum KeyboardTool: String, CaseIterable, Sendable {
+    case clipboard, script, emoji, assistant, settings, hide
+    public var title: String {
+        switch self {
+        case .clipboard: return "剪贴板"
+        case .script: return "简繁"
+        case .emoji: return "AI 表情"
+        case .assistant: return "AI 助手"
+        case .settings: return "AI 设置"
+        case .hide: return "收起键盘"
+        }
+    }
+}
+
+public struct KeyboardSettings: Codable, Equatable, Sendable {
+    /// The 1-0 row above qwerty. On by default, as on Android.
+    public var numberRow: Bool = true
+
+    public var vibration = false
+    public var sound = false
+    public var popup = true
+    public var swipeToDismiss = true
+    /// Height adjustment in points relative to the native portrait or landscape layout.
+    public var heightOffset = 0
+    public var grammarEnabled = true
+    public var schema = "orangecell_wanxiang"
+    public var lightAccent = "tabby"
+    public var darkAccent = "tabby"
+    public var appearance = "system"
+
+    public init(numberRow: Bool = true) {
+        self.numberRow = numberRow
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        numberRow = try c.decodeIfPresent(Bool.self, forKey: .numberRow) ?? true
+        vibration = try c.decodeIfPresent(Bool.self, forKey: .vibration) ?? false
+        sound = try c.decodeIfPresent(Bool.self, forKey: .sound) ?? false
+        swipeToDismiss = try c.decodeIfPresent(Bool.self, forKey: .swipeToDismiss) ?? true
+        popup = try c.decodeIfPresent(Bool.self, forKey: .popup) ?? true
+        heightOffset = max(-40, min(60, try c.decodeIfPresent(Int.self, forKey: .heightOffset) ?? 0))
+        grammarEnabled = try c.decodeIfPresent(Bool.self, forKey: .grammarEnabled) ?? true
+        schema = try c.decodeIfPresent(String.self, forKey: .schema) == "rime_ai_simp" ? "rime_ai_simp" : "orangecell_wanxiang"
+        lightAccent = try c.decodeIfPresent(String.self, forKey: .lightAccent) ?? "tabby"
+        darkAccent = try c.decodeIfPresent(String.self, forKey: .darkAccent) ?? "tabby"
+        appearance = try c.decodeIfPresent(String.self, forKey: .appearance) ?? "system"
+    }
+
+    public static let fileName = "keyboard.json"
+
+    public static func fileURL(in context: AppGroupContext) -> URL? {
+        context.sharedDirectory("config")?.appendingPathComponent(fileName)
+    }
+
+    public static func load(in context: AppGroupContext) -> KeyboardSettings {
+        guard let url = fileURL(in: context),
+              let data = try? Data(contentsOf: url),
+              let settings = try? JSONDecoder().decode(KeyboardSettings.self, from: data)
+        else { return KeyboardSettings() }
+        return settings
+    }
+
+    @discardableResult
+    public func save(in context: AppGroupContext) -> Bool {
+        guard let url = Self.fileURL(in: context), let data = try? JSONEncoder().encode(self) else { return false }
+        return (try? data.write(to: url, options: [.atomic])) != nil
+    }
+}

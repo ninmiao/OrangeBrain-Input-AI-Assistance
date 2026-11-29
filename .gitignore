@@ -28,6 +28,7 @@
 !/script/
 !/tests/
 !/docs/
+!/ios/
 
 # Local SDK, JDK, emulator, downloads and test credentials
 /.tools/
@@ -179,6 +180,8 @@ secrets.properties
 /docs/*
 !/docs/DEVELOPMENT.md
 !/docs/PUBLISHING.md
+!/docs/IOS_PLAN.md
+!/docs/IOS_SIDELOAD.md
 !/docs/ai/
 !/docs/windows/
 /docs/ai/*
@@ -245,7 +248,7 @@ secrets.properties
 
 !/dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe
 !/dist/OrangeCell-1.12.5-arm64-v8a-demo.apk
-!/dist/OrangeCell-iOS-0.3.41.ipa
+!/dist/OrangeCell-iOS-*.ipa
 !/dist/SHA256SUMS
 
 !/docs/ai/streaming-validation.md

@@ -1,0 +1,8 @@
+grammar:
+  language: orangecell_wanxiang_lts
+  collocation_max_length: 6
+  collocation_min_length: 2
+  collocation_penalty: -14
+  non_collocation_penalty: -6
+  weak_collocation_penalty: -100
+  rear_penalty: -18

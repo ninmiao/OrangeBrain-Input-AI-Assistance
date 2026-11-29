@@ -220,13 +220,13 @@ All three clients use librime for offline candidates and the same C++17 AI proto
 | --- | --- |
 | [Windows](windows/) | Weasel TSF 输入法、Win32 设置窗口；独立 C++ Broker 通过命名管道接收请求，用 WinHTTP 联网、DPAPI 保护 Key。 / Weasel TSF, native Win32 settings and a C++ broker using named pipes, WinHTTP and DPAPI. |
 | [Android](android/) | 基于 Trime，Kotlin 负责键盘、设置与系统适配，经 JNI 调用共享核心。 / Trime-based keyboard and settings in Kotlin, connected to the core through JNI. |
-| [iOS](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/tree/ios/ios) | SwiftUI 主应用、UIKit 键盘扩展；OCKeyboardUI 管键盘，OCRime 封装 librime，OCCore 连接共享 C++ 核心及 URLSession。 / SwiftUI host app and UIKit keyboard extension, with Swift packages for keyboard UI, librime and the AI client. |
+| [iOS](ios/) | SwiftUI 主应用、UIKit 键盘扩展；OCKeyboardUI 管键盘，OCRime 封装 librime，OCCore 连接共享 C++ 核心及 URLSession。 / SwiftUI host app and UIKit keyboard extension, with Swift packages for keyboard UI, librime and the AI client. |
 
 **从哪里开始 / Where to start**
 
-- Windows 和 Android 在 [main 分支](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/tree/main)，开发环境见 [构建说明](docs/DEVELOPMENT.md)。 / Build Windows and Android from main.
-- iPhone 源码在 [ios 分支](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/tree/ios/ios)。XcodeGen 根据 [project.yml](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/ios/project.yml) 生成工程，macOS runner 编译键盘扩展和主应用。 / The [iOS workflow](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/.github/workflows/ios-ci.yml) builds the XcodeGen project and packages the IPA.
-- [共享 AI 核心](shared/native-core/) · [Android 适配和共享资源](shared/ai-core/) · [中英文纠错语料](tests/corpus/) · [Windows / Android 安装包](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/tree/main/dist) · [iOS IPA 和校验值](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/tree/ios/dist)
+- Windows 和 Android 的工具链和命令见 [构建说明](docs/DEVELOPMENT.md)。 / See the [build guide](docs/DEVELOPMENT.md) for Windows and Android.
+- iPhone 源码在 [ios/](ios/)。XcodeGen 根据 [project.yml](ios/project.yml) 生成工程，macOS runner 编译键盘扩展和主应用。 / The [iOS workflow](.github/workflows/ios-ci.yml) builds the XcodeGen project and packages the IPA.
+- [共享 AI 核心](shared/native-core/) · [Android 适配和共享资源](shared/ai-core/) · [中英文纠错语料](tests/corpus/) · [三端安装包及校验值](dist/)
 
 ## 开源致谢 · Acknowledgements
 
@@ -248,9 +248,9 @@ Thanks to the authors and maintainers of Rime, Trime, Weasel, and the dictionari
 | [OkHttp](https://github.com/square/okhttp) / [Okio](https://github.com/square/okio) | Android HTTPS 与 I/O / Android HTTPS and I/O | Apache-2.0 · [组件说明 / Component notes](windows/THIRD-PARTY.md) |
 | [miniz 3.0.2](https://github.com/richgel999/miniz/tree/3.0.2) | Windows 词库 ZIP 解压 / Native Windows dictionary ZIP decompression | MIT · [License](windows/app/third_party/miniz/LICENSE) |
 
-雾凇内置词表来自官方 `nightly` 的 `cn_dicts.zip`（SHA-256 `2e682bf965577b113eebf69ab6f5a936d16e8b4a9ca2117e212ad34361cbc453`），词表来源署名保留在各文件头中。接入范围和修改见 [NOTICE](android/app/src/main/assets/shared/licenses/rime-ice/NOTICE.txt)。其他组件及依赖详见 [Windows 组件说明](windows/THIRD-PARTY.md)、[Android 依赖](gradle/libs.versions.toml)、[iOS 第三方声明](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/ios/ThirdPartyNotices.md) 和各组件的 LICENSE 文件。
+雾凇内置词表来自官方 `nightly` 的 `cn_dicts.zip`（SHA-256 `2e682bf965577b113eebf69ab6f5a936d16e8b4a9ca2117e212ad34361cbc453`），词表来源署名保留在各文件头中。接入范围和修改见 [NOTICE](android/app/src/main/assets/shared/licenses/rime-ice/NOTICE.txt)。其他组件及依赖详见 [Windows 组件说明](windows/THIRD-PARTY.md)、[Android 依赖](gradle/libs.versions.toml)、[iOS 第三方声明](ios/ThirdPartyNotices.md) 和各组件的 LICENSE 文件。
 
-The bundled Rime Ice tables come from the official `nightly` release’s `cn_dicts.zip` (SHA-256 `2e682bf965577b113eebf69ab6f5a936d16e8b4a9ca2117e212ad34361cbc453`); dictionary headers retain their original source credits. See the [integration notice](android/app/src/main/assets/shared/licenses/rime-ice/NOTICE.txt), [Windows component notes](windows/THIRD-PARTY.md), [Android dependencies](gradle/libs.versions.toml), and [iOS notices](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/ios/ThirdPartyNotices.md) for details.
+The bundled Rime Ice tables come from the official `nightly` release’s `cn_dicts.zip` (SHA-256 `2e682bf965577b113eebf69ab6f5a936d16e8b4a9ca2117e212ad34361cbc453`); dictionary headers retain their original source credits. See the [integration notice](android/app/src/main/assets/shared/licenses/rime-ice/NOTICE.txt), [Windows component notes](windows/THIRD-PARTY.md), [Android dependencies](gradle/libs.versions.toml), and [iOS notices](ios/ThirdPartyNotices.md) for details.
 
 ## 许可证 · License
 
