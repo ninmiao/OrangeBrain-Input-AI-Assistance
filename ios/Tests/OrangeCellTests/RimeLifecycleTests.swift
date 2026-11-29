@@ -85,6 +85,16 @@ final class RimeLifecycleTests: XCTestCase {
         service.stopSync()
     }
 
+    func testIdleSessionReopenedAfterMemoryWarningKeepsItsInputMode() throws {
+        let service = RimeService(configuration: try makeConfiguration(userData: temporaryUserDirectory()))
+        defer { service.stopSync() }
+        XCTAssertTrue(service.setAsciiModeSync(true).asciiMode)
+
+        service.handleMemoryWarning()
+        XCTAssertFalse(service.isRunning)
+        XCTAssertTrue(service.refreshSync().asciiMode)
+    }
+
     // MARK: R1 (b): contention never reaches librime's recovery
 
     func testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary() throws {

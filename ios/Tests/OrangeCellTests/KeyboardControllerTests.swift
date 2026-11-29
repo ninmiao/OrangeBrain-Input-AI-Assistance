@@ -54,6 +54,47 @@ final class KeyboardControllerTests: XCTestCase {
                        compositionWhileWaiting: waiting, candidatesAfter: Array(candidates))
     }
 
+    func testChineseSymbolPagesKeepGeometryAndEnglishSymbolsLiteral() {
+        for numberRow in [false, true] {
+            func layout(_ panel: Panel) -> KeyboardLayout {
+                KeyboardLayout(panel: panel, mode: .chinese, shift: .off, returnKind: .standard,
+                               showGlobe: true, numberRow: numberRow, traits: .init(layout: .url))
+            }
+            func keys(in layout: KeyboardLayout) -> [String: KeySpec] {
+                Dictionary(uniqueKeysWithValues: layout.rows.flatMap { row in
+                    row.compactMap { item -> (String, KeySpec)? in
+                        guard case .key(let spec) = item else { return nil }
+                        return (spec.id, spec)
+                    }
+                })
+            }
+            let numbers = layout(.numbers)
+            let symbols = layout(.symbols)
+            let ascii = layout(.asciiSymbols)
+            let weights = numbers.rows.map { $0.map(\.weight) }
+            XCTAssertEqual(symbols.rows.map { $0.map(\.weight) }, weights)
+            XCTAssertEqual(ascii.rows.map { $0.map(\.weight) }, weights)
+
+            let numberKeys = keys(in: numbers)
+            let symbolKeys = keys(in: symbols)
+            let asciiKeys = keys(in: ascii)
+            XCTAssertEqual(numberKeys["symbols"]?.action, .panel(.symbols))
+            XCTAssertEqual(symbolKeys["ascii-symbols"]?.action, .panel(.asciiSymbols))
+            XCTAssertEqual(asciiKeys["numbers"]?.action, .panel(.numbers))
+            XCTAssertEqual(asciiKeys["language"]?.title, "中")
+            XCTAssertEqual(numberKeys["sym.。"]?.action, .character("."))
+            XCTAssertEqual(numberKeys["url.."]?.action, .urlShortcut("."))
+            XCTAssertEqual(numberKeys["url./"]?.action, .urlShortcut("/"))
+            XCTAssertEqual(numberKeys["sym.:"]?.title, "：")
+            XCTAssertEqual(numberKeys["sym.\""]?.title, "“”")
+            XCTAssertEqual(symbolKeys["sym.{"]?.action, .character("{"))
+            for mark in [".", ",", "?", "!", "'", ":", ";", "(", ")", "\"", "/"] {
+                XCTAssertEqual(asciiKeys["sym.\(mark)"]?.title, mark)
+                XCTAssertEqual(asciiKeys["sym.\(mark)"]?.action, .literal(mark))
+            }
+        }
+    }
+
     func testAddressBarRetainsLanguageAndComposesPinyin() throws {
         let output = ProxyFake()
         let service = RimeService(configuration: RimeServiceConfiguration(
@@ -67,9 +108,9 @@ final class KeyboardControllerTests: XCTestCase {
         controller.selectCandidate(at: 0)
         XCTAssertTrue(spin { output.inserted.contains("你好") })
         for letter in "www" { controller.handle(.character(String(letter))) }
-        controller.handle(.character("."))
+        controller.handle(.urlShortcut("."))
         XCTAssertTrue(spin { output.inserted.joined().hasSuffix("www.") })
-        controller.handle(.character("/"))
+        controller.handle(.urlShortcut("/"))
         XCTAssertTrue(spin { output.inserted.joined().hasSuffix("www./") })
         controller.handle(.language)
         controller.setTraits(.init(), contextBefore: "", contextAfter: "")
@@ -107,5 +148,66 @@ final class KeyboardControllerTests: XCTestCase {
         for letter in "hao" { controller.handle(.character(String(letter))) }
         XCTAssertTrue(spin { controller.state.candidates.first?.text == "你好" })
         XCTAssertEqual(controller.unhandledLetters, 0)
+    }
+
+    func testPendingURLCommitDoesNotEnterAnotherDocument() throws {
+        let output = ProxyFake()
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path))
+        let controller = KeyboardController(service: service, output: output)
+        controller.setTraits(.init(layout: .url), contextBefore: nil, contextAfter: nil)
+        for letter in "www" { controller.handle(.character(String(letter))) }
+        controller.handle(.urlShortcut("/"))
+        output.identifier = UUID()
+
+        // The proxy can already refer to the next field before UIKit reports the focus change.
+        var drained = false
+        service.refresh { _ in drained = true }
+        XCTAssertTrue(spin { drained })
+        XCTAssertTrue(output.inserted.isEmpty)
+    }
+
+    func testLanguageChangeKeepsPendingReturnAheadOfNewEnglishText() throws {
+        let output = ProxyFake()
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path))
+        let controller = KeyboardController(service: service, output: output)
+        for letter in "ni" { controller.handle(.character(String(letter))) }
+        controller.handle(.enter)
+        controller.handle(.language)
+        controller.handle(.character("X"))
+
+        XCTAssertTrue(spin { output.inserted.count == 2 })
+        XCTAssertEqual(output.inserted, ["ni", "X"])
+    }
+
+    func testPasteConfirmsTheNewestCompositionBeforeInserting() throws {
+        let output = ProxyFake()
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path))
+        let controller = KeyboardController(service: service, output: output)
+        for letter in "ni" { controller.handle(.character(String(letter))) }
+        XCTAssertTrue(spin { controller.state.candidates.first?.text == "你" })
+        for letter in "hao" { controller.handle(.character(String(letter))) }
+        controller.paste(" €")
+
+        XCTAssertTrue(spin { output.inserted.count == 2 })
+        XCTAssertEqual(output.inserted, ["你好", " €"])
+        XCTAssertFalse(controller.state.isComposing)
+    }
+
+    func testCollapsedCandidateGridDiscardsItsPendingRefresh() throws {
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path))
+        let controller = KeyboardController(service: service, output: nil)
+        for letter in "ni" { controller.handle(.character(String(letter))) }
+        XCTAssertTrue(spin { !controller.state.candidates.isEmpty })
+        controller.expandCandidates()
+        controller.collapseCandidates()
+
+        var drained = false
+        service.refresh { _ in drained = true }
+        XCTAssertTrue(spin { drained })
+        XCTAssertNil(controller.state.moreCandidates)
     }
 }

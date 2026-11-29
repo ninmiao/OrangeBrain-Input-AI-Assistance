@@ -17,7 +17,7 @@ final class ProxyFake: KeyboardTextOutput {
     private var shownAfter = ""
     var lag = true
     var traits = TextTraits()
-    let identifier = UUID()
+    var identifier = UUID()
     private(set) var inserted: [String] = []
     private(set) var deletions = 0
     var returnKeyKind: ReturnKeyKind { .standard }

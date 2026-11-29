@@ -206,6 +206,8 @@ public final class RimeService {
     private var sessionGeneration = -1
     private var lastError: Error?
     private var leased = false
+    private var traditional: Bool?
+    private var asciiMode: Bool?
 
     public init(configuration: RimeServiceConfiguration) {
         self.configuration = configuration
@@ -233,9 +235,18 @@ public final class RimeService {
 
     /// Starts the engine and opens the session now (otherwise they start with the first key). Completion on main.
     public func start(completion: ((Error?) -> Void)? = nil) {
+        scheduleStart(completion.map { handler in { error, _ in handler(error) } })
+    }
+
+    public func start(reportingDictionaryMode completion: @escaping (Error?, UserDictionaryMode) -> Void) {
+        scheduleStart(completion)
+    }
+
+    private func scheduleStart(_ completion: ((Error?, UserDictionaryMode) -> Void)?) {
         runtime.queue.async { [self] in
             let error = startLocked()
-            if let completion { DispatchQueue.main.async { completion(error) } }
+            let mode = runtime.userDictionaryMode
+            if let completion { DispatchQueue.main.async { completion(error, mode) } }
         }
     }
 
@@ -299,6 +310,13 @@ public final class RimeService {
         deliver(completion) { self.processLocked(key, literalDigits: literalDigits) }
     }
 
+    public func moveCompositionCursor(by offset: Int, completion: @escaping (RimeUpdate) -> Void) {
+        deliver(completion) {
+            guard let session = self.activeSession() else { return Self.failedUpdate }
+            return self.finish(session, handled: session.moveCompositionCursor(by: offset))
+        }
+    }
+
     /// Selects the candidate at `index`. With `expecting`, nothing is selected when the candidate at that
     /// index is not the one the person saw (the list moved on in the meantime).
     public func select(candidateAt index: Int, expecting: String? = nil, completion: @escaping (RimeUpdate) -> Void) {
@@ -313,9 +331,23 @@ public final class RimeService {
         deliver(completion) { self.clearLocked() }
     }
 
-    public func setTraditional(_ enabled: Bool, completion: @escaping (RimeUpdate) -> Void) {
+    /// Confirms the current composition before a literal insert, including any raw tail.
+    public func commitComposition(completion: @escaping (RimeUpdate) -> Void) {
         deliver(completion) {
             guard let session = self.activeSession() else { return Self.failedUpdate }
+            let raw = session.rawInput()
+            let handled = session.commitComposition()
+            var update = self.finish(session, handled: handled)
+            if update.commit == nil, !raw.isEmpty { update.commit = raw }
+            return update
+        }
+    }
+
+    public func setTraditional(_ enabled: Bool, completion: @escaping (RimeUpdate) -> Void) {
+        deliver(completion) {
+            let session = self.activeSession()
+            self.traditional = enabled
+            guard let session else { return Self.failedUpdate }
             session.setOption("traditionalization", enabled)
             return self.finish(session, handled: true)
         }
@@ -386,6 +418,8 @@ public final class RimeService {
             lastError = RimeEngineError.sessionUnavailable
             return lastError
         }
+        if let traditional { fresh.setOption("traditionalization", traditional) }
+        if let asciiMode { fresh.setOption("ascii_mode", asciiMode) }
         session = fresh
         sessionGeneration = runtime.generation
         lastError = nil
@@ -459,7 +493,9 @@ public final class RimeService {
     }
 
     private func setAsciiModeLocked(_ enabled: Bool) -> RimeUpdate {
-        guard let session = activeSession() else { return Self.failedUpdate }
+        let session = activeSession()
+        asciiMode = enabled
+        guard let session else { return Self.failedUpdate }
         session.setOption("ascii_mode", enabled)
         return finish(session, handled: true)
     }

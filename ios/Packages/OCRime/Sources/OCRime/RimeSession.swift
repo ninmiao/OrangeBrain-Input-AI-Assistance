@@ -70,6 +70,20 @@ final class RimeSession {
         api.pointee.clear_composition(id)
     }
 
+    func moveCompositionCursor(by offset: Int) -> Bool {
+        let input = rawInput()
+        guard !input.isEmpty, offset != 0 else { return false }
+        let bytes = input.utf8
+        let positions = input.indices.map { bytes.distance(from: bytes.startIndex, to: $0) } + [bytes.count]
+        let caret = api.pointee.get_caret_pos(id)
+        let current = positions.lastIndex(where: { $0 <= caret }) ?? 0
+        let distance = min(max(offset, -current), positions.count - 1 - current)
+        let target = positions[current + distance]
+        guard target != caret else { return false }
+        api.pointee.set_caret_pos(id, target)
+        return true
+    }
+
     /// A key no processor handles. librime commits the pending user-dictionary transaction when a key stays
     /// unhandled (`Memory::OnUnhandledKey`), so this writes what was just learned to disk without
     /// waiting for the next commit or for the session to end.

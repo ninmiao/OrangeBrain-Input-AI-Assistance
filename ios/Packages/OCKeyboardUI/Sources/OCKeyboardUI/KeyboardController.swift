@@ -10,6 +10,7 @@ public struct KeyboardState: Equatable {
     public var panel: Panel = .letters
     /// The composition (pinyin typed so far).
     public var composition: String = ""
+    public var compositionCursor: Int?
     public var englishPreview = ""
     public var candidates: [RimeCandidate] = []
     public var highlighted: Int = 0
@@ -87,6 +88,16 @@ public final class KeyboardController {
     /// Tells changes made by the host from changes made by the keyboard (a composition is dropped when the
     /// person moves the caret).
     private var hostTracker = HostChangeTracker()
+    /// Pending edits belong to the field and caret position that issued them.
+    private struct OutputContext: Equatable {
+        let generation: Int
+        let document: UUID?
+    }
+
+    private var outputGeneration = 0
+    private var outputContext: OutputContext {
+        OutputContext(generation: outputGeneration, document: output?.documentIdentifier)
+    }
     /// The language before a Latin-only field (email, password, digits) switched the keyboard to EN.
     private var modeBeforeForcing: InputMode?
     private static func now() -> TimeInterval { ProcessInfo.processInfo.systemUptime }
@@ -98,15 +109,20 @@ public final class KeyboardController {
     private enum Outstanding: Equatable {
         case letter(Character)
         case backspace
+        case cursorMove
         case other
     }
     private var outstanding: [Outstanding] = []
     private var issued = 0
     private var completed = 0
+    private var latestOperationDestination: OutputContext?
+    private var deferredOutput: [(sequence: Int, edit: (KeyboardController) -> Void)] = []
+    private var candidateExpansion = 0
     /// Bumped when the service is replaced or the screen state is reset: answers of older epochs commit text
     /// but are not rendered.
     private var epoch = 0
     private var lastApplied = RimeUpdate()
+    private var preparation = 0
     private var shownAt: Date?
     /// True while the keyboard is English only because there is no engine at all.
     private var englishOnlyBecauseNoEngine = false
@@ -122,6 +138,7 @@ public final class KeyboardController {
     }
 
     public func attach(output: KeyboardTextOutput?) {
+        if self.output !== output { hostInputContextChanged() }
         self.output = output
     }
 
@@ -225,7 +242,14 @@ public final class KeyboardController {
             if traits.hasText != state.traits.hasText { state.traits.hasText = traits.hasText }
             applyAutoCapitalization(before: contextBefore)
         }
-        if external { state.englishPreview = ""; if composingNow { clearComposition() } }
+        if external { hostInputContextChanged() }
+    }
+
+    func hostInputContextChanged() {
+        outputGeneration += 1
+        deferredOutput.removeAll()
+        state.englishPreview = ""
+        clearComposition()
     }
 
     private func applyAutoCapitalization(before: String?) {
@@ -255,27 +279,32 @@ public final class KeyboardController {
     /// ready are queued behind it.
     public func prepare() {
         guard let started = service else { return }
+        preparation += 1
+        let currentPreparation = preparation
         engineReady = false
         shownAt = Date()
         timings = KeyboardTimings()
-        started.start { [weak self] error in
-            guard let self, self.service === started else { return }
+        started.start(reportingDictionaryMode: { [weak self] error, dictionaryMode in
+            guard let self, self.service === started, self.preparation == currentPreparation else { return }
             if let shownAt = self.shownAt { self.timings.engineReadyMs = Date().timeIntervalSince(shownAt) * 1000 }
             if let error {
                 self.state.notice = "词库载入失败，字母会按原样输入（\(error)）"
             } else {
                 self.engineReady = true
-                if started.userDictionaryMode == .busy {
+                if dictionaryMode == .busy {
                     self.state.notice = "用户词库正被另一个窗口使用，这次不记忆新词"
                 } else if self.state.notice != nil && !self.englishOnlyBecauseNoEngine {
                     self.state.notice = nil
                 }
             }
-        }
+        })
     }
 
     /// The keyboard went away: the session is closed, which flushes and closes the user dictionary.
     public func deactivate() {
+        outputGeneration += 1
+        deferredOutput.removeAll()
+        preparation += 1
         epoch += 1
         outstanding = []
         engineReady = false
@@ -294,6 +323,8 @@ public final class KeyboardController {
         aiEvents?.keyboardUserInput()
         switch action {
         case .character(let text): tapCharacter(text)
+        case .literal(let text): tapLiteral(text)
+        case .urlShortcut(let text): tapURLShortcut(text)
         case .space: tapSpace()
         case .enter: tapReturn()
         case .delete: tapDelete()
@@ -316,14 +347,6 @@ public final class KeyboardController {
             send(key, outstanding: .letter(letter), rawFallback: text)
             return
         }
-        if state.traits.layout == .url, text == "." || text == "/" {
-            if composingNow, service != nil {
-                send(.enter, outstanding: .other, rawFallback: nil) { [weak self] in self?.insert(text) }
-            } else {
-                insert(text)
-            }
-            return
-        }
         // 中 mode: punctuation goes through Rime's punctuator (full-width marks, paired quotes, candidate lists),
         // like on Android. If Rime does not take the key the character is inserted as it is.
         if state.mode == .chinese, service != nil, text.count == 1, let scalar = text.unicodeScalars.first,
@@ -334,12 +357,26 @@ public final class KeyboardController {
         // Everything else is plain text; a composition on its way is committed first, and the text follows
         // that commit (the answers arrive in order).
         if isLetter, englishOnlyBecauseNoEngine { unhandledLetters += 1 }
-        if composingNow, service != nil {
-            commitFirstCandidate(then: { [weak self] in self?.insert(text) })
-        } else {
-            insert(text)
-        }
+        tapLiteral(text)
         if state.mode == .english, state.shift == .once, isLetter { state.shift = .off }
+    }
+
+    func tapLiteral(_ text: String) {
+        guard composingNow, let service else {
+            editAfterPendingOperations { $0.insert(text) }
+            return
+        }
+        enqueue(.other, then: { [weak self] in self?.insert(text) }) { completion in
+            service.commitComposition(completion: completion)
+        }
+    }
+
+    func tapURLShortcut(_ text: String) {
+        guard composingNow, service != nil else {
+            editAfterPendingOperations { $0.insert(text) }
+            return
+        }
+        send(.enter, outstanding: .other, rawFallback: nil) { [weak self] in self?.insert(text) }
     }
 
     func tapSpace() {
@@ -347,7 +384,7 @@ public final class KeyboardController {
             let key = wordSegmentation && state.mode == .chinese ? RimeKey(code: 39) : .space
             send(key, outstanding: .other, rawFallback: nil, service: service)
         } else {
-            insert(" ")
+            editAfterPendingOperations { $0.insert(" ") }
         }
     }
 
@@ -357,7 +394,7 @@ public final class KeyboardController {
             // Return confirms the typed letters as they are (Rime commits the raw input).
             send(.enter, outstanding: .other, rawFallback: nil)
         } else {
-            insert("\n")
+            editAfterPendingOperations { $0.insert("\n") }
         }
     }
 
@@ -365,10 +402,12 @@ public final class KeyboardController {
         if composingNow, service != nil {
             send(.backspace, outstanding: .backspace, rawFallback: nil)
         } else {
-            output?.deleteBackward()
-            if !state.englishPreview.isEmpty { state.englishPreview.removeLast() }
-            hostTracker.ownChange(now: Self.now())
-            onActivity?()
+            editAfterPendingOperations { keyboard in
+                keyboard.output?.deleteBackward()
+                if !keyboard.state.englishPreview.isEmpty { keyboard.state.englishPreview.removeLast() }
+                keyboard.hostTracker.ownChange(now: Self.now())
+                keyboard.onActivity?()
+            }
         }
     }
 
@@ -420,25 +459,40 @@ public final class KeyboardController {
             switch operation {
             case .letter(let c): raw.append(c)
             case .backspace: if !raw.isEmpty { raw.removeLast() }
-            case .other: break
+            case .cursorMove, .other: break
             }
         }
         return String(raw)
     }
 
-    func moveCursor(by offset: Int) {
-        guard offset != 0 else { return }
+    struct CursorTarget: Equatable {
+        let document: UUID?
+        let composition: Bool
+        let epoch: Int
+    }
+
+    var cursorTarget: CursorTarget {
+        CursorTarget(document: output?.documentIdentifier, composition: composingNow, epoch: epoch)
+    }
+
+    func moveCursor(by offset: Int, target: CursorTarget) -> Bool {
+        guard cursorTarget == target else { return false }
+        guard offset != 0 else { return true }
         aiEvents?.keyboardUserInput()
-        if composingNow {
-            for _ in 0..<abs(offset) { send(offset < 0 ? .left : .right, outstanding: .other, rawFallback: nil) }
-        } else { output?.moveCursor(by: offset) }
+        if target.composition {
+            guard let service else { return false }
+            enqueue(.cursorMove) { service.moveCompositionCursor(by: offset, completion: $0) }
+        } else {
+            if !state.englishPreview.isEmpty { state.englishPreview = "" }
+            output?.moveCursor(by: offset)
+        }
+        return true
     }
 
     func paste(_ text: String) {
         guard !text.isEmpty else { return }
         aiEvents?.keyboardUserInput()
-        if composingNow { commitFirstCandidate { [weak self] in self?.insert(text) } }
-        else { insert(text) }
+        tapLiteral(text)
     }
 
     func setTraditional(_ enabled: Bool) {
@@ -455,24 +509,27 @@ public final class KeyboardController {
         guard let service, visible.indices.contains(index) else { return }
         aiEvents?.keyboardUserInput()
         let expected = visible[index].text
-        issued += 1
-        let myEpoch = epoch
-        service.select(candidateAt: index, expecting: expected) { [weak self] update in
-            self?.answered(update, epoch: myEpoch, letter: nil, rawFallback: nil)
+        enqueue(.other) { completion in
+            service.select(candidateAt: index, expecting: expected, completion: completion)
         }
     }
 
     /// The expanded grid wants every candidate Rime offers (the bar only holds the first few).
     public func expandCandidates() {
         guard let service, state.isComposing else { return }
+        candidateExpansion += 1
+        let expansion = candidateExpansion
         let myEpoch = epoch
+        let requestedAfter = issued
         service.refresh(limit: 120) { [weak self] update in
-            guard let self, myEpoch == self.epoch, self.completed == self.issued, update.isComposing else { return }
+            guard let self, expansion == self.candidateExpansion, myEpoch == self.epoch,
+                  requestedAfter == self.issued, self.completed == requestedAfter, update.isComposing else { return }
             self.state.moreCandidates = update.candidates
         }
     }
 
     public func collapseCandidates() {
+        candidateExpansion += 1
         state.moreCandidates = nil
     }
 
@@ -495,12 +552,16 @@ public final class KeyboardController {
     }
 
     private func resetScreen() {
-        state.composition = ""
-        state.englishPreview = ""
-        state.candidates = []
-        state.isComposing = false
-        state.highlighted = 0
+        var next = state
+        next.composition = ""
+        next.compositionCursor = nil
+        next.englishPreview = ""
+        next.candidates = []
+        next.isComposing = false
+        next.highlighted = 0
+        next.moreCandidates = nil
         lastApplied = RimeUpdate()
+        state = next
     }
 
     // MARK: sending to the engine and handling the answers
@@ -508,21 +569,32 @@ public final class KeyboardController {
     private func send(_ key: RimeKey, outstanding op: Outstanding, rawFallback: String?, service explicit: RimeService? = nil,
                       then: (() -> Void)? = nil) {
         guard let service = explicit ?? self.service else { return }
-        issued += 1
-        outstanding.append(op)
-        showOptimistic()
-        let myEpoch = epoch
-        var typedLetter: Character?
-        if case .letter(let letter) = op { typedLetter = letter }
-        service.process(key, literalDigits: state.mode == .chinese && !state.traits.isPrivate) { [weak self] update in
-            self?.answered(update, epoch: myEpoch, letter: typedLetter, rawFallback: rawFallback, then: then)
+        let literalDigits = state.mode == .chinese && !state.traits.isPrivate
+        enqueue(op, rawFallback: rawFallback, then: then) { completion in
+            service.process(key, literalDigits: literalDigits, completion: completion)
         }
     }
 
-    private func answered(_ update: RimeUpdate, epoch answeredEpoch: Int, letter: Character?, rawFallback: String?,
-                          then: (() -> Void)? = nil) {
+    private func enqueue(_ operation: Outstanding, rawFallback: String? = nil, then: (() -> Void)? = nil,
+                         work: (@escaping (RimeUpdate) -> Void) -> Void) {
+        let myEpoch = epoch
+        let destination = outputContext
+        latestOperationDestination = destination
+        issued += 1
+        outstanding.append(operation)
+        showOptimistic()
+        work { [weak self] update in
+            self?.answered(update, epoch: myEpoch, destination: destination, operation: operation,
+                           rawFallback: rawFallback, then: then)
+        }
+    }
+
+    private func answered(_ update: RimeUpdate, epoch answeredEpoch: Int, destination: OutputContext,
+                          operation: Outstanding, rawFallback: String?, then: (() -> Void)?) {
         completed += 1
+        defer { deliverDeferredOutput() }
         if answeredEpoch == epoch, !outstanding.isEmpty { outstanding.removeFirst() }
+        guard destination == outputContext else { return }
         if update.engineFailed {
             if state.notice == nil || !state.notice!.hasPrefix("输入引擎") {
                 state.notice = "输入引擎没有启动，字母会按原样输入"
@@ -530,14 +602,16 @@ public final class KeyboardController {
         }
         if let commit = update.commit {
             insert(commit)
-        } else if !update.handled, let fallback = rawFallback {
+        }
+        if !update.handled, let fallback = rawFallback, destination == outputContext {
             // Rime did not take the key (or there was no engine): the person must not lose it. A letter that
             // falls through counts against the gate.
-            if letter != nil { unhandledLetters += 1 }
+            if case .letter = operation { unhandledLetters += 1 }
             insert(fallback)
         }
+        guard destination == outputContext else { return }
         then?()
-        guard answeredEpoch == epoch else { return }
+        guard answeredEpoch == epoch, destination == outputContext else { return }
         lastApplied = update
         if completed == issued {
             apply(update)
@@ -546,28 +620,50 @@ public final class KeyboardController {
         }
     }
 
+    /// A language change can reset the preview while a previous commit is still on its way.
+    private func editAfterPendingOperations(_ edit: @escaping (KeyboardController) -> Void) {
+        let destination = outputContext
+        guard completed < issued, latestOperationDestination == destination else { edit(self); return }
+        deferredOutput.append((issued, { keyboard in
+            if keyboard.outputContext == destination { edit(keyboard) }
+        }))
+    }
+
+    private func deliverDeferredOutput() {
+        while let next = deferredOutput.first, next.sequence <= completed {
+            deferredOutput.removeFirst()
+            next.edit(self)
+        }
+    }
+
     /// While answers are outstanding the screen shows what was typed: the engine's last composition (as
     /// letters) with the waiting keys applied.
     private func showOptimistic() {
+        guard outstanding.contains(where: { $0 != .cursorMove }) else { return }
         var letters = Array(lastApplied.rawInput)
         for op in outstanding {
             switch op {
             case .letter(let letter): letters.append(letter)
             case .backspace: if !letters.isEmpty { letters.removeLast() }
-            case .other: break
+            case .cursorMove, .other: break
             }
         }
-        guard !outstanding.isEmpty else { return }
-        state.composition = String(letters)
-        state.isComposing = true
+        var next = state
+        next.compositionCursor = nil
+        next.composition = String(letters)
+        next.isComposing = true
+        state = next
     }
 
     private func apply(_ update: RimeUpdate) {
-        state.moreCandidates = nil
-        state.composition = update.preedit
-        state.candidates = update.candidates
-        state.highlighted = update.highlighted
-        state.isComposing = update.isComposing
+        var next = state
+        next.moreCandidates = nil
+        next.composition = update.preedit
+        next.compositionCursor = update.isComposing ? update.cursor : nil
+        next.candidates = update.candidates
+        next.highlighted = update.highlighted
+        next.isComposing = update.isComposing
+        state = next
         if !update.candidates.isEmpty, timings.firstCandidatesMs == nil, let shownAt {
             timings.firstCandidatesMs = Date().timeIntervalSince(shownAt) * 1000
         }
@@ -575,17 +671,6 @@ public final class KeyboardController {
     }
 
     // MARK: helpers
-
-    /// Commits the first candidate (a symbol or digit was tapped while composing).
-    private func commitFirstCandidate(then: @escaping () -> Void) {
-        guard let service else { then(); return }
-        let expected = state.candidates.first?.text
-        issued += 1
-        let myEpoch = epoch
-        service.select(candidateAt: 0, expecting: expected) { [weak self] update in
-            self?.answered(update, epoch: myEpoch, letter: nil, rawFallback: nil, then: then)
-        }
-    }
 
     private func insert(_ text: String) {
         if state.mode == .english, !state.traits.isPrivate, text.count == 1,

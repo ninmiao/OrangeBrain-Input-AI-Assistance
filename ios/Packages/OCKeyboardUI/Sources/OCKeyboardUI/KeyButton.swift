@@ -5,13 +5,15 @@ import UIKit
 /// and reports touch-down (for the popup and haptics) and a completed tap.
 final class KeyButton: UIControl {
     private(set) var spec: KeySpec
-    var onTouchDown: ((KeyButton) -> Void)?
+    var onTouchDown: ((KeyButton, CGPoint?) -> Bool)?
+    var onTouchMove: ((CGPoint) -> Void)?
     var onExit: (() -> Void)?
     var onTouchUp: ((KeyButton) -> Void)?
     var onTap: ((KeyButton) -> Void)?
     /// When the touch of the last completed tap happened (system uptime, the clock of UITouch).
     /// Double taps are measured with it: it does not drift when the main thread is busy.
     private(set) var lastTouchTimestamp: TimeInterval = ProcessInfo.processInfo.systemUptime
+    private var tapConsumed = false
 
     private var accent = KeyboardTheme.dynamic(light: 0xE58B42, dark: 0xF5AC69)
     private var onAccent = UIColor.black
@@ -143,13 +145,17 @@ final class KeyButton: UIControl {
 
     // MARK: touches
 
+    func consumeTap() { tapConsumed = true }
+
     override func beginTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
+        tapConsumed = false
+        guard onTouchDown?(self, touch.location(in: superview)) != false else { return false }
         isHighlighted = true
-        onTouchDown?(self)
         return true
     }
 
     override func continueTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
+        onTouchMove?(touch.location(in: superview))
         let inside = bounds.insetBy(dx: -12, dy: -12).contains(touch.location(in: self))
         if spec.action == .enter && !bounds.contains(touch.location(in: self)) {
             onExit?()
@@ -161,11 +167,12 @@ final class KeyButton: UIControl {
     }
 
     override func endTracking(_ touch: UITouch?, with event: UIEvent?) {
-        let inside = isHighlighted
+        if let touch { onTouchMove?(touch.location(in: superview)) }
+        let tapped = isHighlighted && !tapConsumed
         isHighlighted = false
         onTouchUp?(self)
         lastTouchTimestamp = touch?.timestamp ?? ProcessInfo.processInfo.systemUptime
-        if inside { onTap?(self) }
+        if tapped { onTap?(self) }
     }
 
     override func cancelTracking(with event: UIEvent?) {
@@ -175,8 +182,7 @@ final class KeyButton: UIControl {
 
     /// For XCUITest: an accessibility activation taps the key.
     override func accessibilityActivate() -> Bool {
-        guard spec.enabled else { return false }
-        onTouchDown?(self)
+        guard spec.enabled, onTouchDown?(self, nil) != false else { return false }
         onTouchUp?(self)
         lastTouchTimestamp = ProcessInfo.processInfo.systemUptime
         onTap?(self)

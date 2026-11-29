@@ -62,6 +62,7 @@ open class OCKeyboardViewController: UIInputViewController {
 
     open override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = KeyboardTheme.background
         proxyOutput = ProxyOutput(owner: self)
         controller = KeyboardController(service: nil, output: proxyOutput)
         controller.onActivity = { [weak self] in self?.scheduleDiagnostics() }
@@ -114,10 +115,9 @@ open class OCKeyboardViewController: UIInputViewController {
         keyboardView.soundEnabled = hasFullAccess && settings.sound
         keyboardView.popupEnabled = settings.popup
         keyboardView.swipeToDismiss = settings.swipeToDismiss
-        keyboardView.overrideUserInterfaceStyle = settings.appearance == "light" ? .light : settings.appearance == "dark" ? .dark : .unspecified
+        view.overrideUserInterfaceStyle = settings.appearance == "light" ? .light : settings.appearance == "dark" ? .dark : .unspecified
         keyboardView.returnKind = ReturnKeyKind(textDocumentProxy.returnKeyType ?? .default)
         // Whatever field is focused now: its traits decide the panel, the language, the capitals and the AI row.
-        documentID = textDocumentProxy.documentIdentifier
         fieldTraits = nil
         fieldChanged(newField: true)
         restoreDraft()
@@ -134,8 +134,8 @@ open class OCKeyboardViewController: UIInputViewController {
         scheduleDiagnostics()
     }
 
-    open override func viewDidDisappear(_ animated: Bool) {
-        super.viewDidDisappear(animated)
+    open override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
         keyboardWentAway()
     }
 
@@ -143,6 +143,7 @@ open class OCKeyboardViewController: UIInputViewController {
     /// closes the user dictionary (another keyboard process may want it next).
     private func keyboardWentAway() {
         keyboardView?.stopDeleteRepeat()
+        keyboardView?.stopSpaceCursor()
         // Android commits the typed letters as composing text when the keyboard goes away; here the composition
         // lives in the keyboard, never in the host text, so it is discarded (docs/IOS_PLAN.md section 15).
         ai?.finish()
@@ -175,7 +176,10 @@ open class OCKeyboardViewController: UIInputViewController {
         let traits = TextTraits(proxy, hasText: proxy.hasText)
         let identifier = proxy.documentIdentifier
         if newField || identifier != documentID || fieldTraits == nil {
-            if let previous = documentID, previous != identifier { controller.clearComposition() }
+            if let previous = documentID, previous != identifier {
+                keyboardView?.stopSpaceCursor()
+                controller.hostInputContextChanged()
+            }
             documentID = identifier
             fieldTraits = traits
             controller.setTraits(traits, contextBefore: before, contextAfter: after)
@@ -250,6 +254,9 @@ open class OCKeyboardViewController: UIInputViewController {
                 if Self.draft?.token == token { Self.draft = nil }
             }
         }
+        keyboardView.stopSpaceCursor()
+        keyboardView.stopDeleteRepeat()
+        controller.hostInputContextChanged()
         dismissKeyboard()
     }
 

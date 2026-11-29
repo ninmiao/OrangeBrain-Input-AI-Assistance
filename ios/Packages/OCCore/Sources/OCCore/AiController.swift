@@ -176,6 +176,7 @@ public final class AiController {
     /// A text field was focused. `sensitive` is the verdict of the privacy rules for that field.
     public func start(sensitive: Bool) {
         session += 1; revision += 1; active = true; suppress = false; applying = false; manualHold = false
+        stopAwaitingStart()
         directTarget = nil; target = nil; captureTask?.cancel(); commitTask?.cancel()
         chinese = editor.isChinese
         keyboardGeneration += 1
@@ -187,6 +188,7 @@ public final class AiController {
 
     public func finish() {
         active = false; session += 1; revision += 1; manualHold = false
+        stopAwaitingStart()
         captureTask?.cancel(); commitTask?.cancel(); coordinator.invalidate()
         target = nil; directTarget = nil
     }
@@ -194,14 +196,21 @@ public final class AiController {
     /// The configuration changed (the app wrote it): nothing running matches it any more.
     public func configChanged() {
         revision += 1
-        coordinator.invalidate()
-        if active && !suppress { refresh(manual: false) }
-        draw()
+        stopAwaitingStart()
+        manualHold = false
+        if !canCaptureAutomatically(config) { commitTask?.cancel() }
+        if suppress {
+            captureTask?.cancel()
+            coordinator.invalidate()
+        } else {
+            refresh(manual: false)
+        }
     }
 
     /// A key, a candidate tap or anything else the person did: it ends a manual hold and drops what is running.
     public func userInput() {
         suppress = false; directTarget = nil; revision += 1; manualHold = false
+        stopAwaitingStart()
         captureTask?.cancel(); commitTask?.cancel(); coordinator.invalidate()
     }
 
@@ -212,8 +221,7 @@ public final class AiController {
         directTarget = nil
         commitTask?.cancel()
         let c = config
-        guard active, !sensitive, c.consent, !suppress, !applying, !manualHold, c.automatic,
-              c.enabled || c.assistantEnabled, !text.isEmpty else { return }
+        guard canCaptureAutomatically(c), !suppress, !applying, !manualHold, !text.isEmpty else { return }
         let session = self.session
         commitTask = Task { [weak self] in
             for _ in 0..<10 {
@@ -221,7 +229,8 @@ public final class AiController {
                 if self.editor.contextBefore.hasSuffix(text) { break }
                 try? await Task.sleep(nanoseconds: 50_000_000)
             }
-            guard let self, !Task.isCancelled, self.session == session, self.active, !self.manualHold, !self.suppress, !self.applying else { return }
+            guard let self, !Task.isCancelled, self.session == session, self.canCaptureAutomatically(self.config),
+                  !self.manualHold, !self.suppress, !self.applying else { return }
             self.directTarget = self.captureDirect(manual: false).flatMap { $0.input.input.hasSuffix(text) ? $0 : nil }
             if self.directTarget != nil {
                 self.revision += 1
@@ -241,6 +250,7 @@ public final class AiController {
         if let target, target.contextBefore + "\u{0}" + target.contextAfter == context { return }
         if let directTarget, directTarget.contextBefore + "\u{0}" + directTarget.contextAfter == context { return }
         manualHold = false
+        stopAwaitingStart()
         directTarget = nil
         revision += 1
         captureTask?.cancel(); coordinator.invalidate()
@@ -255,8 +265,11 @@ public final class AiController {
             chinese = language; keyboardGeneration += 1; suppress = false; directTarget = nil
         }
         revision += 1
-        coordinator.invalidate()
-        if !suppress { refresh(manual: false) }
+        if suppress {
+            coordinator.invalidate()
+        } else {
+            refresh(manual: false)
+        }
     }
 
     // MARK: the AI keys
@@ -280,6 +293,7 @@ public final class AiController {
         } else {
             // Any other key takes over: the running correction / assistant / emoji request is cancelled and its
             // late replies are dropped.
+            stopAwaitingStart()
             lastKind = kind; awaitingStart = true
             // Until the person types, edits or moves the caret, background Rime and editor events must not
             // start an automatic request that would replace this one.
@@ -287,7 +301,7 @@ public final class AiController {
             awaitingTask = Task { [weak self] in
                 try? await Task.sleep(nanoseconds: 2_500_000_000)
                 guard let self, !Task.isCancelled, self.awaitingStart else { return }
-                self.awaitingStart = false
+                self.stopAwaitingStart()
                 self.draw()
             }
             revision += 1
@@ -298,10 +312,17 @@ public final class AiController {
 
     private var awaitingTask: Task<Void, Never>?
 
+    private func stopAwaitingStart() {
+        awaitingStart = false
+        awaitingTask?.cancel()
+        awaitingTask = nil
+    }
+
     /// Long press on an AI key.
     public func cancelRequest() {
         guard isBusy else { return }
-        awaitingStart = false; manualHold = false; captureTask?.cancel(); coordinator.invalidate()
+        stopAwaitingStart()
+        manualHold = false; captureTask?.cancel(); coordinator.invalidate()
         show("已取消 AI 请求")
     }
 
@@ -355,18 +376,23 @@ public final class AiController {
 
     // MARK: request
 
+    private func canCaptureAutomatically(_ c: AiConfig) -> Bool {
+        active && !sensitive && c.consent && c.automatic && (c.enabled || c.assistantEnabled) && editor.hasFullAccess
+    }
+
     private func refresh(manual: Bool, emoji: Bool = false) {
         captureTask?.cancel()
         coordinator.invalidate()
+        guard manual || canCaptureAutomatically(config) else { return }
         captureTask = Task { [weak self] in
             await Task.yield()   // let the text and Rime state settle after the event that brought us here
             guard let self, !Task.isCancelled else { return }
             let c = self.config
-            if !manual && !c.automatic { return }
+            guard manual || self.canCaptureAutomatically(c) else { return }
             self.target = self.capture(manual: manual)
             guard let snapshot = self.target, !snapshot.input.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 if manual && self.active { self.show("请先输入或选中文字") }
-                self.awaitingStart = false
+                self.stopAwaitingStart()
                 self.draw()
                 return
             }
@@ -385,14 +411,14 @@ public final class AiController {
             }
             self.calls.put(AiCall(endpoint: c.endpoint, key: key, model: c.model, timeoutMs: c.timeoutMs,
                                   parameters: self.parameters(c), provider: c.provider, request: request))
-            self.coordinator.submit(request, enabled: true, sensitive: self.sensitive, debounceMs: manual ? 0 : c.debounceMs)
+            self.coordinator.submitAfterInvalidation(request, debounceMs: manual ? 0 : c.debounceMs)
         }
     }
 
     private func published(_ update: AiState) {
         state = update
         if case .ready(let request, let result) = update { ready = (request, result) } else { ready = nil }
-        if update != .idle { awaitingStart = false }
+        if update != .idle { stopAwaitingStart() }
         draw()
     }
 

@@ -139,6 +139,40 @@ final class AiControllerTests: XCTestCase {
         XCTAssertEqual(bar.phase, .done)
     }
 
+    func testDisablingAutomaticAIDropsItsLateResultsAndStillAllowsManualRequests() async {
+        compose("nihao")
+        let automaticStarted = await eventually { transport.count == 1 }
+        XCTAssertTrue(automaticStarted)
+        guard let partial = transport.pending(at: 0)?.onPartial else { return }
+
+        config.automatic = false
+        controller.configChanged()
+        partial(AiResult(candidates: ["late automatic response"], streaming: true))
+        compose("nihaoa")
+        try? await Task.sleep(nanoseconds: 150_000_000)
+        XCTAssertEqual(transport.count, 1)
+        XCTAssertTrue(bar.items.isEmpty)
+
+        controller.requestAssistant()
+        let manualStarted = await eventually { transport.count == 2 }
+        XCTAssertTrue(manualStarted)
+        XCTAssertEqual(controller.lastKind, .assistant)
+    }
+
+    func testTypingBeforeAManualCaptureClearsItsBusyState() async {
+        config.automatic = false
+        editor.setDocument(before: "你好")
+        controller.requestEmoji()
+        XCTAssertTrue(controller.isBusy)
+
+        controller.userInput()
+        XCTAssertFalse(controller.isBusy)
+        controller.requestEmoji()
+        let manualStarted = await eventually { transport.count == 1 }
+        XCTAssertTrue(manualStarted)
+        XCTAssertEqual(controller.lastKind, .emoji)
+    }
+
     // MARK: the 1.12.1 rules
 
     func testAManualAssistantKeyTakesOverTheRunningAutomaticRequestAndItsLateDataIsDropped() async {

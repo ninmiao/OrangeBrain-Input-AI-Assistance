@@ -77,6 +77,46 @@ final class EmbeddedKeyboardUITests: XCTestCase {
         wait("the selected sentence was not committed") { self.fieldText == "我要吃火锅" }
     }
 
+    private func dragSpace(from x: CGFloat, by distance: CGFloat) {
+        let start = key("space").coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.5))
+        let end = start.withOffset(CGVector(dx: distance, dy: 0))
+        start.press(forDuration: 0.65, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
+    }
+
+    func testHoldingSpaceMovesTheDocumentCaretWithoutTypingSpace() {
+        launch()
+        key("language").tap()
+        type("abcdef")
+        key("space").tap()
+        XCTAssertEqual(fieldText, "abcdef ")
+        key("space").press(forDuration: 0.6)
+        XCTAssertEqual(fieldText, "abcdef ")
+
+        dragSpace(from: 0.08, by: -30) // across the left edge of the key, two characters left
+        key("x").tap()
+        XCTAssertEqual(fieldText, "abcdexf ")
+        dragSpace(from: 0.92, by: 18) // across the right edge of the key, one character right
+        key("y").tap()
+        XCTAssertEqual(fieldText, "abcdexfy ")
+
+        dragSpace(from: 0.5, by: -120)
+        key("z").tap()
+        XCTAssertEqual(fieldText, "zabcdexfy ")
+    }
+
+    func testHoldingSpaceEditsTheRimeCaretWithoutCommitting() {
+        launch()
+        key("language").tap(); type("ab")
+        key("language").tap(); type("nihao")
+        wait("composition missing") { self.composition == "nihao" }
+        dragSpace(from: 0.5, by: -30)
+        XCTAssertEqual(fieldText, "ab")
+
+        key("d7").tap()
+        key("return").tap()
+        wait("the digit did not insert at the Rime caret") { self.fieldText == "abnih7ao" }
+    }
+
     func testDeleteEditsCompositionThenDocument() {
         launch()
         key("language").tap()                     // EN
@@ -184,13 +224,22 @@ final class EmbeddedKeyboardUITests: XCTestCase {
         XCTAssertTrue(key("sym.#").waitForExistence(timeout: 5))
         key("sym.#").tap()
         wait("# was not inserted") { self.fieldText == "12，-3“”#" }
+        key("ascii-symbols").tap()
+        XCTAssertEqual(key("space").frame, bottom)
+        XCTAssertEqual(key("delete").frame.minY, delete.minY, accuracy: 1)
+        XCTAssertEqual(key("language").label, "中")
+        let ascii = ".,?!':;()\"/"
+        for mark in ascii { key("sym.\(mark)").tap() }
+        wait("ASCII punctuation was changed in 中 mode") { self.fieldText == "12，-3“”#" + ascii }
+        key("numbers").tap()
+        XCTAssertTrue(key("sym.，").exists)
         key("letters").tap()
         XCTAssertTrue(key("q").waitForExistence(timeout: 5))
         // English mode: ASCII punctuation as it is.
         key("language").tap()
         key("numbers").tap()
         key("sym.,").tap()
-        wait("the ASCII comma was not inserted") { self.fieldText == "12，-3“”#," }
+        wait("the ASCII comma was not inserted") { self.fieldText == "12，-3“”#" + ascii + "," }
     }
 
     func testNumberRowTypesDigitsInBothModes() {

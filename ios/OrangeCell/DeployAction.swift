@@ -25,11 +25,12 @@ enum DeployAction {
         var finishedAt: Date
     }
 
-    static func run(bundle: Bundle = .main) -> Outcome {
+    static func run(bundle: Bundle = .main, isCancelled: () -> Bool = { false }) -> Outcome {
         let now = Date()
         func fail(_ message: String) -> Outcome {
             Outcome(success: false, message: message, stamp: nil, userDirectory: nil, finishedAt: now)
         }
+        guard !isCancelled() else { return fail("已取消。") }
         let context = AppGroupContext.detect(bundle: bundle)
         guard let shared = RimeDataLocator.sharedDataDirectory(bundle: bundle) else {
             return fail("应用里没有找到编译好的词库")
@@ -44,13 +45,11 @@ enum DeployAction {
         let fileManager = FileManager.default
         let staging = directories.staging
         let temporary = container.appendingPathComponent(RimeDataLocator.stagingFolderName + ".tmp-" + UUID().uuidString, isDirectory: true)
-        try? fileManager.removeItem(at: temporary)
-        guard RimeDeployer.deployConfigFile(sharedData: shared, userData: directories.user, stagingData: temporary) else {
-            try? fileManager.removeItem(at: temporary)
-            return fail("librime 部署 default.yaml 失败")
-        }
+        defer { try? fileManager.removeItem(at: temporary) }
+        let deployed = RimeDeployer.deployConfigFile(sharedData: shared, userData: directories.user, stagingData: temporary)
+        guard !isCancelled() else { return fail("已取消。") }
+        guard deployed else { return fail("librime 部署 default.yaml 失败") }
         guard fileManager.fileExists(atPath: temporary.appendingPathComponent("default.yaml").path) else {
-            try? fileManager.removeItem(at: temporary)
             return fail("部署没有产生 default.yaml")
         }
         let bundled = RimeDataLocator.dataStamp(sharedDirectory: shared)
@@ -61,9 +60,9 @@ enum DeployAction {
             deployedAt: ISO8601DateFormatter().string(from: now))
         do {
             try JSONEncoder().encode(build).write(to: temporary.appendingPathComponent(RimeBuildStamp.fileName), options: [.atomic])
+            guard !isCancelled() else { return fail("已取消。") }
             try swapIn(temporary, as: staging)
         } catch {
-            try? fileManager.removeItem(at: temporary)
             return fail("无法放置部署结果：\(error.localizedDescription)")
         }
         do {

@@ -47,10 +47,16 @@ public final class AiRequestCoordinator {
     /// Nothing is sent when AI is not enabled, the field is sensitive or the input is blank; the previous
     /// request is always dropped first.
     public func submit(_ request: AiRequest?, enabled: Bool, sensitive: Bool, debounceMs: Int64 = 200) {
-        let debounceMs: Int64 = debounceMs <= 0 ? 0 : min(max(debounceMs, 50), 2000)
         invalidate()
         guard enabled, !sensitive, let request,
               !request.input.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        submitAfterInvalidation(request, debounceMs: debounceMs)
+    }
+
+    /// The keyboard already cancelled the previous request before capturing the latest text.
+    func submitAfterInvalidation(_ request: AiRequest, debounceMs: Int64) {
+        guard current == nil, task == nil else { return }
+        let debounceMs: Int64 = debounceMs <= 0 ? 0 : min(max(debounceMs, 50), 2000)
         current = request
         let token = generation
         let flag = FinishedFlag()

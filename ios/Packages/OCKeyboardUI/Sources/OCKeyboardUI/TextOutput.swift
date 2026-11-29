@@ -71,8 +71,9 @@ public final class KeyInputTextOutput: KeyboardTextOutput {
     public var returnKeyKind: ReturnKeyKind { ReturnKeyKind(input.returnKeyType ?? .default) }
 
     public func moveCursor(by offset: Int) {
-        guard let text = textInput, let selection = text.selectedTextRange,
-              let target = text.position(from: selection.start, offset: offset) else { return }
+        guard offset != 0, let text = textInput, let selection = text.selectedTextRange else { return }
+        let target = text.position(from: selection.start, offset: offset)
+            ?? (offset < 0 ? text.beginningOfDocument : text.endOfDocument)
         text.selectedTextRange = text.textRange(from: target, to: target)
     }
 

@@ -6,9 +6,14 @@ import UIKit
 
 struct KeyboardPreferencesView: View {
     @EnvironmentObject private var model: AiSettingsModel
+    @State private var heightPreview: Int?
 
     private func setting<T>(_ path: WritableKeyPath<KeyboardSettings, T>) -> Binding<T> {
         Binding(get: { model.keyboard[keyPath: path] }, set: { model.setKeyboard(path, $0) })
+    }
+
+    private func saveHeight(_ height: Int) {
+        if height != model.keyboard.heightOffset { model.setKeyboard(\.heightOffset, height) }
     }
 
     private func accentPicker(_ title: String, _ path: WritableKeyPath<KeyboardSettings, String>, dark: Bool) -> some View {
@@ -63,10 +68,20 @@ struct KeyboardPreferencesView: View {
                 }
                 accentPicker("浅色主题色", \.lightAccent, dark: false)
                 accentPicker("深色主题色", \.darkAccent, dark: true)
-                LabeledContent("键盘高度调整", value: "\(model.keyboard.heightOffset) pt")
-                Slider(value: Binding(get: { Double(model.keyboard.heightOffset) },
-                                      set: { model.setKeyboard(\.heightOffset, Int($0)) }), in: -40...60, step: 5)
-                    .accessibilityLabel("键盘高度调整")
+                LabeledContent("键盘高度调整", value: "\(heightPreview ?? model.keyboard.heightOffset) pt")
+                Slider(value: Binding(get: { Double(heightPreview ?? model.keyboard.heightOffset) },
+                                      set: { value in
+                                          if heightPreview == nil { saveHeight(Int(value)) }
+                                          else { heightPreview = Int(value) }
+                                      }), in: -40...60, step: 5, onEditingChanged: { editing in
+                    if editing {
+                        heightPreview = model.keyboard.heightOffset
+                    } else if let height = heightPreview {
+                        heightPreview = nil
+                        saveHeight(height)
+                    }
+                })
+                .accessibilityLabel("键盘高度调整")
             }
             Section("按键反馈") {
                 Toggle("按键震动", isOn: setting(\.vibration))

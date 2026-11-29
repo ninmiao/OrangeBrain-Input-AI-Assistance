@@ -30,8 +30,17 @@ public final class KeyboardView: UIView {
     public var onDismiss: (() -> Void)?
     public var swipeToDismiss = true
     private let dismissButton = UIButton(type: .system)
-    private var cursorOrigin: CGFloat = 0
-    private var cursorSteps = 0
+    private enum SpaceTouch {
+        case pending(origin: CGPoint, location: CGPoint)
+        case dragging(x: CGFloat, target: KeyboardController.CursorTarget)
+    }
+    private var spaceTouch: SpaceTouch?
+    private weak var spaceKey: KeyButton?
+    private var spaceTimer: Timer?
+    private var isMovingCursor: Bool {
+        if case .dragging? = spaceTouch { return true }
+        return false
+    }
 
     private var lightAccent = AccentPalette.tabby.light, darkAccent = AccentPalette.tabby.dark
     public func setAccents(light: String, dark: String) {
@@ -165,7 +174,10 @@ public final class KeyboardView: UIView {
 
     public required init?(coder: NSCoder) { fatalError("not used") }
 
-    deinit { deleteTimer?.invalidate() }
+    deinit {
+        deleteTimer?.invalidate()
+        spaceTimer?.invalidate()
+    }
 
     // MARK: rendering
 
@@ -178,9 +190,7 @@ public final class KeyboardView: UIView {
     }
 
     private func render(_ state: KeyboardState) {
-        let text = state.isComposing ? state.composition : (state.notice ?? state.englishPreview)
-        compositionLabel.text = text
-        compositionLabel.accessibilityLabel = text.isEmpty ? nil : text
+        renderComposition(state)
         let candidatesChanged = state.candidates != candidates
         let highlightChanged = state.highlighted != highlighted
         candidates = state.candidates
@@ -188,22 +198,38 @@ public final class KeyboardView: UIView {
         if candidatesChanged {
             candidateView.reloadData()
             candidateView.setContentOffset(.zero, animated: false)
-            gridView?.candidates = candidates
         } else if highlightChanged {
             candidateView.reloadData()
         }
         // The expand key exists while there are candidates; the grid closes with them.
-        expandButton.isHidden = candidates.isEmpty
+        if expandButton.isHidden != candidates.isEmpty {
+            expandButton.isHidden = candidates.isEmpty
+            setNeedsLayout()
+        }
         if candidates.isEmpty && gridOpen { closeGrid() }
-        aiBar.apply(state.ai)
         if gridOpen { gridView?.candidates = state.moreCandidates ?? candidates }
-        if let index = state.ai.expandedIndex, state.ai.items.indices.contains(index) {
-            presentTextPanel().show(item: state.ai.items[index], index: index)
-        } else {
-            textPanel?.isHidden = true
+        if state.ai != aiBar.state {
+            aiBar.apply(state.ai)
+            if let index = state.ai.expandedIndex, state.ai.items.indices.contains(index) {
+                presentTextPanel().show(item: state.ai.items[index], index: index)
+            } else {
+                textPanel?.isHidden = true
+            }
         }
         reloadLayoutIfNeeded()
-        setNeedsLayout()
+    }
+
+    private func renderComposition(_ state: KeyboardState) {
+        let text = state.isComposing ? state.composition : (state.notice ?? state.englishPreview)
+        var displayed = text
+        if state.isComposing, let cursor = state.compositionCursor, (0...text.count).contains(cursor),
+           isMovingCursor || cursor < text.count {
+            displayed.insert("▏", at: text.index(text.startIndex, offsetBy: cursor))
+        }
+        if compositionLabel.text != displayed {
+            compositionLabel.text = displayed
+            compositionLabel.accessibilityLabel = text.isEmpty ? nil : text
+        }
     }
 
     @objc private func toggleGrid() {
@@ -243,7 +269,6 @@ public final class KeyboardView: UIView {
         grid.candidates = candidates
         grid.isHidden = false
         controller.expandCandidates()
-        setNeedsLayout()
         expandButton.setImage(FunctionIcon.image("chevron.up"), for: .normal)
         expandButton.accessibilityLabel = "收起候选"
         setNeedsLayout()
@@ -278,6 +303,7 @@ public final class KeyboardView: UIView {
         }
         renderedLayout = layout
         rows = layout.rows
+        stopSpaceCursor()
         keyButtons.forEach { $0.removeFromSuperview() }
         keyButtons = []
         for row in rows {
@@ -298,17 +324,15 @@ public final class KeyboardView: UIView {
 
     private func wire(_ button: KeyButton) {
         let spec = button.spec
-        button.onTouchDown = { [weak self] key in self?.touchDown(key) }
+        button.onTouchDown = { [weak self] key, location in self?.touchDown(key, at: location) ?? false }
         button.onTouchUp = { [weak self] key in self?.touchUp(key) }
         switch spec.action {
         case .delete:
             break   // acts on touch down and repeats while held
         case .space:
-            let hold = UILongPressGestureRecognizer(target: self, action: #selector(spaceHeld(_:)))
-            hold.minimumPressDuration = 0.35
-            hold.allowableMovement = 14
-            button.addGestureRecognizer(hold)
+            button.onTouchMove = { [weak self] point in self?.trackSpace(at: point) }
             button.onTap = { [weak self] _ in self?.controller.handle(.space) }
+            button.accessibilityHint = "长按后左右滑动移动光标"
         case .enter:
             button.onExit = { [weak self] in self?.stopDeleteRepeat() }
             button.onTap = { [weak self] _ in
@@ -325,19 +349,65 @@ public final class KeyboardView: UIView {
         }
     }
 
-    @objc private func dismissSwiped() { onDismiss?() }
+    @objc private func dismissSwiped() {
+        guard !isMovingCursor else { return }
+        onDismiss?()
+    }
 
-    @objc private func spaceHeld(_ gesture: UILongPressGestureRecognizer) {
-        let x = gesture.location(in: self).x
-        if gesture.state == .began {
-            cursorOrigin = x
-            cursorSteps = 0
-            feedback()
-        } else if gesture.state == .changed {
-            let steps = Int((x - cursorOrigin) / 12)
-            controller.moveCursor(by: steps - cursorSteps)
-            cursorSteps = steps
+    private func startSpaceHold(_ key: KeyButton, at point: CGPoint) {
+        finishSpaceTouch()
+        spaceKey = key
+        spaceTouch = .pending(origin: point, location: point)
+        let timer = Timer(fire: Date(timeIntervalSinceNow: 0.35), interval: 0, repeats: false) { [weak self] _ in
+            self?.activateSpaceCursor()
         }
+        RunLoop.main.add(timer, forMode: .common)
+        spaceTimer = timer
+    }
+
+    private func activateSpaceCursor() {
+        spaceTimer = nil
+        guard let key = spaceKey, key.window != nil, key.isTracking,
+              case .pending(_, let location)? = spaceTouch else { return }
+        spaceTouch = .dragging(x: location.x, target: controller.cursorTarget)
+        key.consumeTap()
+        for other in keyButtons where other !== key && other.isTracking { other.consumeTap() }
+        stopDeleteRepeat()
+        hidePopup()
+        renderComposition(controller.state)
+        feedback()
+    }
+
+    private func trackSpace(at point: CGPoint) {
+        switch spaceTouch {
+        case .pending(let origin, _):
+            let dx = point.x - origin.x
+            let dy = point.y - origin.y
+            if dx * dx + dy * dy > 14 * 14 { finishSpaceTouch() }
+            else { spaceTouch = .pending(origin: origin, location: point) }
+        case .dragging(let x, let target):
+            let step: CGFloat = 12
+            let count = Int((point.x - x) / step)
+            guard count != 0 else { return }
+            spaceTouch = .dragging(x: x + CGFloat(count) * step, target: target)
+            if !controller.moveCursor(by: count, target: target) { stopSpaceCursor() }
+        case nil: break
+        }
+    }
+
+    public func stopSpaceCursor() {
+        spaceKey?.consumeTap()
+        spaceKey?.isHighlighted = false
+        finishSpaceTouch()
+    }
+
+    private func finishSpaceTouch() {
+        let wasMoving = isMovingCursor
+        spaceTouch = nil
+        spaceKey = nil
+        spaceTimer?.invalidate()
+        spaceTimer = nil
+        if wasMoving { renderComposition(controller.state) }
     }
 
     // MARK: feedback
@@ -349,7 +419,8 @@ public final class KeyboardView: UIView {
         if soundEnabled { UIDevice.current.playInputClick() }
     }
 
-    private func touchDown(_ key: KeyButton) {
+    private func touchDown(_ key: KeyButton, at location: CGPoint?) -> Bool {
+        guard !isMovingCursor else { return false }
         feedback()
         switch key.spec.action {
         case .delete:
@@ -358,15 +429,19 @@ public final class KeyboardView: UIView {
         case .enter:
             returnHeldToDelete = false
             startDeleteRepeat(key)
+        case .space:
+            if let location { startSpaceHold(key, at: location) }
         case .character(let text) where popupEnabled && controller.state.panel == .letters && text.count == 1:
             showPopup(for: key, text: text)
         default:
             break
         }
+        return true
     }
 
     private func touchUp(_ key: KeyButton) {
         if heldKey === key { stopDeleteRepeat() }
+        if spaceKey === key { finishSpaceTouch() }
         hidePopup()
     }
 
@@ -481,7 +556,18 @@ public final class KeyboardView: UIView {
 
     public override func safeAreaInsetsDidChange() {
         super.safeAreaInsetsDidChange()
+        stopSpaceCursor()
         setNeedsLayout()
+    }
+
+    public override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil { stopSpaceCursor() }
+    }
+
+    public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hit = super.hitTest(point, with: event)
+        return isMovingCursor && hit != nil ? self : hit
     }
 
     public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
@@ -489,8 +575,12 @@ public final class KeyboardView: UIView {
         if previousTraitCollection?.verticalSizeClass != traitCollection.verticalSizeClass {
             invalidateIntrinsicContentSize()
             stopDeleteRepeat()
+            stopSpaceCursor()
+            setNeedsLayout()
         }
-        candidateView.reloadData()
+        if previousTraitCollection?.hasDifferentColorAppearance(comparedTo: traitCollection) != false {
+            candidateView.reloadData()
+        }
     }
 }
 
@@ -576,10 +666,10 @@ extension KeyboardView: UIInputViewAudioFeedback {
 
 extension KeyboardView: UIGestureRecognizerDelegate {
     public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
-        guard let swipe = gestureRecognizer as? UISwipeGestureRecognizer, swipeToDismiss, !gridOpen,
+        guard let swipe = gestureRecognizer as? UISwipeGestureRecognizer, swipeToDismiss, !isMovingCursor, !gridOpen,
               textPanel?.isHidden != false, let key = touch.view as? KeyButton else { return false }
         switch key.spec.action {
-        case .character, .shift, .panel: break
+        case .character, .literal, .urlShortcut, .shift, .panel: break
         default: return false
         }
         let x = touch.location(in: self).x

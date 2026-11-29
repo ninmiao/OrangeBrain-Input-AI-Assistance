@@ -8,7 +8,7 @@ public enum InputMode: Equatable {
 }
 
 public enum Panel: Equatable {
-    case letters, numbers, symbols
+    case letters, numbers, symbols, asciiSymbols
     /// The number, phone or decimal pad of a field that only takes digits.
     case numeric
 }
@@ -19,6 +19,8 @@ public enum ShiftState: Equatable {
 
 enum KeyAction: Equatable {
     case character(String)
+    case literal(String)
+    case urlShortcut(String)
     case space
     case enter
     case delete
@@ -64,7 +66,7 @@ struct KeyboardLayout {
     let shift: ShiftState
     let returnKind: ReturnKeyKind
     let showGlobe: Bool
-    /// The 1-0 row above qwerty (Android has it on by default); only on the letters panel.
+    /// Shows the digit row above QWERTY and reserves an extra row on the symbol panels.
     var numberRow = true
     /// What the host field is (email, URL, digits only, ...).
     var traits = TextTraits()
@@ -74,6 +76,7 @@ struct KeyboardLayout {
         case .letters: return letterRows
         case .numbers: return numberRows
         case .symbols: return symbolRows
+        case .asciiSymbols: return asciiSymbolRows
         case .numeric: return numericRows
         }
     }
@@ -100,9 +103,13 @@ struct KeyboardLayout {
     // MARK: numbers and symbols
 
     private var chinese: Bool { mode == .chinese }
+    private var symbolDigits: [RowItem] { symbolKeys(["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]) }
 
-    private func symbolKeys(_ symbols: [String], weight: CGFloat = 10) -> [RowItem] {
-        symbols.map { .key(KeySpec(id: "sym.\($0)", action: .character($0), title: $0, weight: weight, style: .normal)) }
+    private func symbolKeys(_ symbols: [String], weight: CGFloat = 10, legends: [String: String] = [:],
+                            action: (String) -> KeyAction = KeyAction.character) -> [RowItem] {
+        symbols.map {
+            .key(KeySpec(id: "sym.\($0)", action: action($0), title: legends[$0] ?? $0, weight: weight, style: .normal))
+        }
     }
 
     /// A key whose legend is `title` and which sends `send` (ASCII: Rime's punctuator turns it into the
@@ -112,15 +119,13 @@ struct KeyboardLayout {
     }
 
     private var numberRows: [[RowItem]] {
-        let digits = symbolKeys(["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"])
-        // The same keys in both modes: in 中 mode Rime maps them (: becomes the full-width colon, " pairs up
-        // into the curly quotes, - stays a hyphen so dates and URLs are not broken).
-        let second = symbolKeys(["-", "/", ":", ";", "(", ")", "$", "&", "@", "\""])
+        let second = symbolKeys(["-", "/", ":", ";", "(", ")", "$", "&", "@", "\""],
+                                legends: chinese ? ["/": "／", ":": "：", ";": "；", "(": "（", ")": "）", "$": "￥", "\"": "“”"] : [:])
         let third = chinese
             ? punctuationKeys([("。", "."), ("，", ","), ("、", "\\"), ("？", "?"), ("！", "!")], weight: 14)
             : symbolKeys([".", ",", "?", "!", "'"], weight: 14)
         let extra = numberRow ? [symbolKeys(["+", "=", "%", "#", "*", "_", "<", ">", "[", "]"])] : []
-        return [digits] + extra + [second, [symbolsKey] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
+        return [symbolDigits] + extra + [second, [symbolsKey] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
     }
 
     private var symbolRows: [[RowItem]] {
@@ -129,7 +134,16 @@ struct KeyboardLayout {
         let third = chinese
             ? punctuationKeys([("。", "."), ("，", ","), ("、", "\\"), ("？", "?"), ("！", "!")], weight: 14)
             : symbolKeys([".", ",", "?", "!", "'"], weight: 14)
-        let digits = numberRow ? [symbolKeys(["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"])] : []
+        let digits = numberRow ? [symbolDigits] : []
+        let next = chinese ? asciiSymbolsKey : numbersKey15
+        return digits + [first, second, [next] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
+    }
+
+    private var asciiSymbolRows: [[RowItem]] {
+        let digits = numberRow ? [symbolDigits] : []
+        let first = symbolKeys(["-", "/", ":", ";", "(", ")", "$", "&", "@", "\""], action: KeyAction.literal)
+        let second = symbolKeys(["[", "]", "{", "}", "#", "*", "_", "\\", "+", "="], action: KeyAction.literal)
+        let third = symbolKeys([".", ",", "?", "!", "'"], weight: 14, action: KeyAction.literal)
         return digits + [first, second, [numbersKey15] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
     }
 
@@ -195,6 +209,10 @@ struct KeyboardLayout {
         .key(KeySpec(id: "symbols", action: .panel(.symbols), title: "#+=", weight: 15, style: .modifier))
     }
 
+    private var asciiSymbolsKey: RowItem {
+        .key(KeySpec(id: "ascii-symbols", action: .panel(.asciiSymbols), title: "ASCII", weight: 15, style: .modifier))
+    }
+
     private var lettersKey: RowItem {
         .key(KeySpec(id: "letters", action: .panel(.letters), title: "ABC", weight: 12, style: .modifier))
     }
@@ -218,7 +236,10 @@ struct KeyboardLayout {
         default: extras = []
         }
         for extra in extras {
-            row.append(.key(KeySpec(id: "sym.\(extra)", action: .character(extra), title: extra, weight: 10, style: .normal)))
+            let url = traits.layout == .url
+            let id = url ? "url.\(extra)" : "sym.\(extra)"
+            let action: KeyAction = url ? .urlShortcut(extra) : .character(extra)
+            row.append(.key(KeySpec(id: id, action: action, title: extra, weight: 10, style: .normal)))
             spaceWeight -= 10
         }
         row.append(.key(KeySpec(id: "space", action: .space, title: chinese ? "空格" : "space", weight: spaceWeight, style: .normal)))
