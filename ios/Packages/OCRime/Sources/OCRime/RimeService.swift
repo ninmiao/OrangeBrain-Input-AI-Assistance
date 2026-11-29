@@ -295,8 +295,8 @@ public final class RimeService {
 
     // MARK: typing, asynchronous (completion on main, in issue order)
 
-    public func process(_ key: RimeKey, completion: @escaping (RimeUpdate) -> Void) {
-        deliver(completion) { self.processLocked(key) }
+    public func process(_ key: RimeKey, literalDigits: Bool = false, completion: @escaping (RimeUpdate) -> Void) {
+        deliver(completion) { self.processLocked(key, literalDigits: literalDigits) }
     }
 
     /// Selects the candidate at `index`. With `expecting`, nothing is selected when the candidate at that
@@ -434,9 +434,9 @@ public final class RimeService {
         return update
     }
 
-    private func processLocked(_ key: RimeKey) -> RimeUpdate {
+    private func processLocked(_ key: RimeKey, literalDigits: Bool = false) -> RimeUpdate {
         guard let session = activeSession() else { return Self.failedUpdate }
-        return finish(session, handled: session.process(key))
+        return finish(session, handled: literalDigits ? session.processKeyboardKey(key) : session.process(key))
     }
 
     private func selectLocked(_ index: Int, expecting: String?) -> RimeUpdate {

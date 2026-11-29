@@ -306,15 +306,15 @@ final class AiSettingsModel: ObservableObject {
     }
 
     func refreshModels(_ id: String) async {
-        guard let original = policy(id), let key = vault?.read(policyID: id, endpoint: original.endpoint) else {
-            notice = "请先为此 Policy 配置 Key"; return
-        }
+        guard let original = policy(id) else { return }
+        let key = vault?.read(policyID: id, endpoint: original.endpoint)
         do {
             let (ids, definitions) = try await PolicyDiscovery.models(endpoint: original.endpoint, key: key)
             guard policy(id) == original else { notice = "Policy 已更改，请重新刷新"; return }
-            editPolicy(id, "已更新 \(ids.count) 个模型及推理参数") { policy in
+            editPolicy(id, definitions.isEmpty ? "已更新 \(ids.count) 个模型，参数使用本地能力表" : "已更新 \(ids.count) 个模型及推理参数") { policy in
+                guard policy.endpoint == original.endpoint else { throw AiStoreError("连接已修改，请重新刷新。") }
                 policy.discoveredModels = ids
-                var models = Dictionary(uniqueKeysWithValues: policy.catalog.models.map { ($0.id, $0) })
+                var models = Dictionary(policy.catalog.models.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
                 for var fresh in definitions {
                     let retained = models[fresh.id]?.parameters.filter { $0.key != "reasoning_effort" } ?? []
                     fresh.parameters = retained + fresh.parameters

@@ -168,9 +168,9 @@ public final class KeyboardView: UIView {
     }
 
     private func render(_ state: KeyboardState) {
-        let text = state.isComposing ? state.composition : (state.notice ?? "")
+        let text = state.isComposing ? state.composition : (state.notice ?? state.englishPreview)
         compositionLabel.text = text
-        compositionLabel.accessibilityLabel = state.isComposing ? state.composition : nil
+        compositionLabel.accessibilityLabel = text.isEmpty ? nil : text
         let candidatesChanged = state.candidates != candidates
         let highlightChanged = state.highlighted != highlighted
         candidates = state.candidates

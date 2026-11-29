@@ -128,6 +128,16 @@ final class EmbeddedKeyboardUITests: XCTestCase {
         wait("candidates should be back in 中 mode") { self.element("oc.candidate.0").exists }
     }
 
+    func testDigitsInsidePinyinDoNotSelectOrCommit() {
+        launch()
+        type("pingguo"); key("d1").tap(); key("d7").tap(); type("pro")
+        XCTAssertEqual(fieldText, "")
+        key("return").tap()
+        wait("mixed pinyin was lost or committed too early") { self.fieldText == "pingguo17pro" }
+        key("language").tap(); type("test")
+        wait("English input preview missing") { self.composition == "test" }
+    }
+
     func testKeyboardCanBeDismissedFromEitherEdge() {
         launch()
         let field = app.textViews["oc.testhost.field"]

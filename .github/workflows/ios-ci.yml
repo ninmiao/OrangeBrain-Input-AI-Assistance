@@ -14,6 +14,7 @@ on:
       # Rime data that Android ships and iOS compiles from the same files.
       - 'android/app/src/main/assets/shared/**'
       - 'android/app/data/rime/prelude/**'
+      - 'shared/ai-core/src/main/resources/rime/**'
       # The truncation corpus shared with Android and Windows (OCCore tests read it).
       - 'tests/corpus/**'
   workflow_dispatch:
@@ -589,7 +590,17 @@ jobs:
           set -euo pipefail
           cp "build/ipa/OrangeCell-iOS-$OC_VERSION.ipa" dist/OrangeCell-iOS.ipa
           (cd dist && sha256sum -- *.exe *.apk *.ipa > SHA256SUMS)
-          git add -- dist/OrangeCell-iOS.ipa dist/SHA256SUMS
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          log = Path("UPDATE_LOG.md")
+          text = log.read_text(encoding="utf-8")
+          version = os.environ["OC_VERSION"]
+          text, count = re.subn(r"(?m)^(\| iOS 预览包（分支 .+?） \| )\d+\.\d+\.\d+", lambda m: m[1] + version, text)
+          assert count == 1
+          log.write_text(text, encoding="utf-8")
+          PY
+          git add -- dist/OrangeCell-iOS.ipa dist/SHA256SUMS UPDATE_LOG.md
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git diff --cached --quiet || git commit -m "Publish iOS $OC_VERSION in dist"

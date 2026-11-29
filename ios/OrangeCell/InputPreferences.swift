@@ -11,6 +11,13 @@ struct KeyboardPreferencesView: View {
         Binding(get: { model.keyboard[keyPath: path] }, set: { model.setKeyboard(path, $0) })
     }
 
+    private func move(_ id: String, by distance: Int) {
+        model.update { c in
+            guard let i = c.functionKeys.firstIndex(of: id), c.functionKeys.indices.contains(i + distance) else { return }
+            c.functionKeys.swapAt(i, i + distance)
+        }
+    }
+
     var body: some View {
         Form {
             Section("布局") {
@@ -48,7 +55,19 @@ struct KeyboardPreferencesView: View {
                     }))
                     .disabled(!enabled && model.config.functionKeys.count >= 5)
                 }
-                Text("按启用顺序排列，最多五个。所有功能也可从键盘的 ⋯ 菜单使用。").font(.footnote)
+                ForEach(Array(model.config.functionKeys.enumerated()), id: \.element) { index, id in
+                    if let tool = KeyboardTool(rawValue: id) {
+                        HStack {
+                            Text("\(index + 1). \(tool.title)")
+                            Spacer()
+                            Button { move(id, by: -1) } label: { Image(systemName: "arrow.up") }
+                                .disabled(index == 0).accessibilityLabel("上移" + tool.title)
+                            Button { move(id, by: 1) } label: { Image(systemName: "arrow.down") }
+                                .disabled(index + 1 == model.config.functionKeys.count).accessibilityLabel("下移" + tool.title)
+                        }.buttonStyle(.borderless)
+                    }
+                }
+                Text("最多五个，可用箭头排序。键盘 ⋯ 菜单可打开所有功能。").font(.footnote)
             }
             if !model.notice.isEmpty { Text(model.notice).font(.footnote) }
         }

@@ -10,6 +10,7 @@ public struct KeyboardState: Equatable {
     public var panel: Panel = .letters
     /// The composition (pinyin typed so far).
     public var composition: String = ""
+    public var englishPreview = ""
     public var candidates: [RimeCandidate] = []
     public var highlighted: Int = 0
     public var isComposing: Bool = false
@@ -167,6 +168,7 @@ public final class KeyboardController {
 
     /// Inserts text for the AI logic (an adopted candidate): not a key press, nothing to tell the AI about.
     public func insertForAi(_ text: String) {
+        state.englishPreview = ""
         output?.insertText(text)
         hostTracker.ownChange(now: Self.now())
         onActivity?()
@@ -186,6 +188,7 @@ public final class KeyboardController {
     /// the capitals and the return key. A field of the same kind keeps the language the person chose.
     public func setTraits(_ traits: TextTraits, contextBefore: String?, contextAfter: String?) {
         let old = state.traits
+        if traits.isPrivate || traits != old { state.englishPreview = "" }
         state.traits = traits
         hostTracker.reset(before: contextBefore, after: contextAfter)
         // Latin-only fields (email, URL, password, digits) switch to EN and the language comes back afterwards.
@@ -222,7 +225,7 @@ public final class KeyboardController {
             if traits.hasText != state.traits.hasText { state.traits.hasText = traits.hasText }
             applyAutoCapitalization(before: contextBefore)
         }
-        if external, composingNow { clearComposition() }
+        if external { state.englishPreview = ""; if composingNow { clearComposition() } }
     }
 
     private func applyAutoCapitalization(before: String?) {
@@ -307,7 +310,8 @@ public final class KeyboardController {
     /// A key from the letters panel or the symbol panels.
     func tapCharacter(_ text: String) {
         let isLetter = text.count == 1 && text.unicodeScalars.allSatisfy { ("a"..."z").contains(Character($0)) || ("A"..."Z").contains(Character($0)) }
-        if state.panel == .letters, isLetter, state.mode == .chinese, service != nil,
+        let mixedDigit = composingNow && !state.traits.isPrivate && text.utf8.count == 1 && text.utf8.allSatisfy { (48...57).contains($0) }
+        if (state.panel == .letters && isLetter || mixedDigit), state.mode == .chinese, service != nil,
            let letter = text.lowercased().first, let key = RimeKey.character(letter) {
             send(key, outstanding: .letter(letter), rawFallback: text)
             return
@@ -354,6 +358,7 @@ public final class KeyboardController {
             send(.backspace, outstanding: .backspace, rawFallback: nil)
         } else {
             output?.deleteBackward()
+            if !state.englishPreview.isEmpty { state.englishPreview.removeLast() }
             hostTracker.ownChange(now: Self.now())
             onActivity?()
         }
@@ -483,6 +488,7 @@ public final class KeyboardController {
 
     private func resetScreen() {
         state.composition = ""
+        state.englishPreview = ""
         state.candidates = []
         state.isComposing = false
         state.highlighted = 0
@@ -499,7 +505,7 @@ public final class KeyboardController {
         let myEpoch = epoch
         var typedLetter: Character?
         if case .letter(let letter) = op { typedLetter = letter }
-        service.process(key) { [weak self] update in
+        service.process(key, literalDigits: state.mode == .chinese && !state.traits.isPrivate) { [weak self] update in
             self?.answered(update, epoch: myEpoch, letter: typedLetter, rawFallback: rawFallback)
         }
     }
@@ -573,6 +579,10 @@ public final class KeyboardController {
     }
 
     private func insert(_ text: String) {
+        if state.mode == .english, !state.traits.isPrivate, text.count == 1,
+           let c = text.first, c.isLetter || c.isNumber || c == "'" || c == "-" {
+            state.englishPreview = String((state.englishPreview + text).suffix(64))
+        } else { state.englishPreview = "" }
         output?.insertText(text)
         hostTracker.ownChange(now: Self.now())
         onActivity?()

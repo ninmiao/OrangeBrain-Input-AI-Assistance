@@ -25,7 +25,7 @@ enum PolicyDiscovery {
         return data
     }
 
-    static func models(endpoint: String, key: String) async throws -> ([String], [ModelDefinition]) {
+    static func models(endpoint: String, key: String?) async throws -> ([String], [ModelDefinition]) {
         let gemini = ApiRouting.isGemini(endpoint)
         guard var url = URLComponents(string: endpoint), url.scheme == "https", url.host != nil,
               url.user == nil, url.password == nil, url.query == nil, url.fragment == nil,
@@ -38,7 +38,11 @@ enum PolicyDiscovery {
         repeat {
             guard let address = url.url else { throw AiStoreError("接口地址无效") }
             var request = URLRequest(url: address, timeoutInterval: 15)
-            request.setValue(gemini ? key : "Bearer " + key, forHTTPHeaderField: gemini ? "x-goog-api-key" : "Authorization")
+            if let key, !key.isEmpty {
+                request.setValue(gemini ? key : "Bearer " + key, forHTTPHeaderField: gemini ? "x-goog-api-key" : "Authorization")
+            } else if address.host?.lowercased() != "openrouter.ai" {
+                throw AiStoreError("请先为此 Policy 配置 Key")
+            }
             let data = try await fetch(request, limit: remaining)
             remaining -= data.count
             guard let page = try JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -49,7 +53,13 @@ enum PolicyDiscovery {
             guard token.count <= 4096, seen.count < 20, seen.insert(token).inserted else { throw AiStoreError("模型列表分页无效") }
             url.queryItems = [URLQueryItem(name: "pageToken", value: token)]
         } while true
-        let data = try JSONSerialization.data(withJSONObject: [gemini ? "models" : "data": rows])
+        return try decode(rows: rows, endpoint: endpoint)
+    }
+
+    static func decode(rows: [[String: Any]], endpoint: String) throws -> ([String], [ModelDefinition]) {
+        let gemini = ApiRouting.isGemini(endpoint)
+        let field = gemini ? "models" : "data"
+        let data = try JSONSerialization.data(withJSONObject: [field: rows])
         let args: [String: Any] = ["body": String(decoding: data, as: UTF8.self), "gemini": gemini]
         guard let ids = try NativeCore.call(op: "modelsDecode", args: args) as? [String], !ids.isEmpty else {
             throw AiStoreError("服务未返回可用模型")

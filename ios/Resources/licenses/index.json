@@ -1,6 +1,7 @@
 {
   "comment": "Components that ship inside the iOS app. Texts are in <id>/ next to this file; rime-shared/licenses holds the data licenses.",
   "components": [
+    {"id": "zipfoundation", "name": "ZIPFoundation（词表解压）", "license": "MIT", "url": "https://github.com/weichsel/ZIPFoundation", "files": ["LICENSE.txt"]},
     {"id": "orangecell", "name": "橘脑一颗 OrangeCell", "license": "GPL-3.0-or-later", "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance", "files": ["LICENSE.txt"]},
     {"id": "librime", "name": "librime（含 lua / octagram / predict / qjs 插件）", "license": "BSD-3-Clause", "url": "https://github.com/rime/librime", "files": ["LICENSE.txt"]},
     {"id": "librime-lua", "name": "librime-lua", "license": "BSD-3-Clause", "url": "https://github.com/hchunhui/librime-lua", "files": ["LICENSE.txt"]},
@@ -21,6 +22,7 @@
     {"id": "fcitx5-prebuilder", "name": "fcitx5-prebuilder（iOS 预编译静态库的来源）", "license": "MIT", "url": "https://github.com/fcitx-contrib/fcitx5-prebuilder", "files": ["LICENSE.txt"]}
   ],
   "data": [
+    {"id": "rime-ice", "name": "雾凇拼音词表（iDvel 及贡献者）", "license": "GPL-3.0-only", "url": "https://github.com/iDvel/rime-ice", "folder": "rime-shared/licenses/rime-ice", "files": ["LICENSE.txt", "NOTICE.txt"]},
     {"id": "wanxiang", "name": "万象拼音词库与转写规则（amzxyz 及贡献者）", "license": "CC BY 4.0", "url": "https://github.com/amzxyz/rime-wanxiang", "folder": "rime-shared/licenses/wanxiang", "files": ["LICENSE.txt", "NOTICE.txt"]}
   ]
 }

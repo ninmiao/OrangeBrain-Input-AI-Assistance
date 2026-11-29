@@ -13,7 +13,7 @@ options:
 packages:
   ZIPFoundation:
     url: https://github.com/weichsel/ZIPFoundation.git
-    revision: 02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0
+    revision: e7048f0569f0ba37df26f8357f560b9d25e9a284
   OCCore:
     path: Packages/OCCore
   OCRime:
@@ -232,6 +232,7 @@ targets:
     sources:
       - path: Tests/OrangeCellTests
       - path: OrangeCell/DictionaryInstaller.swift
+      - path: OrangeCell/PolicyDiscovery.swift
     settings:
       groups: [rimeLink]
       base:

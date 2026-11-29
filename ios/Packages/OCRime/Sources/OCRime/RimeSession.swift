@@ -41,6 +41,23 @@ final class RimeSession {
         api.pointee.process_key(id, key.code, key.mask) != 0
     }
 
+    // A digit inside pinyin is literal input (product names, train numbers). Rime normally
+    // interprets it as a candidate number. The soft keyboard already selects candidates by tap.
+    func processKeyboardKey(_ key: RimeKey) -> Bool {
+        guard key.mask == 0, (48...57).contains(key.code) || (65...90).contains(key.code) || (97...122).contains(key.code),
+              let scalar = UnicodeScalar(UInt32(key.code)) else { return process(key) }
+        let input = rawInput()
+        guard !input.isEmpty, (48...57).contains(key.code) || input.utf8.contains(where: { (48...57).contains($0) }),
+              input.utf8.allSatisfy({ $0 < 128 }) else { return process(key) }
+        guard input.utf8.count < 300 else { return true }
+        let caret = min(api.pointee.get_caret_pos(id), input.utf8.count)
+        var next = input
+        next.insert(Character(scalar), at: next.index(next.startIndex, offsetBy: caret))
+        guard next.withCString({ api.pointee.set_input(id, $0) }) != 0 else { return false }
+        api.pointee.set_caret_pos(id, caret + 1)
+        return true
+    }
+
     func selectCandidate(at index: Int) -> Bool {
         api.pointee.select_candidate(id, index) != 0
     }
