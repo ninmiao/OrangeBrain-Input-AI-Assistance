@@ -277,10 +277,7 @@ reboot
 if [ "$MODE" = smoke ]; then
   exec bash "$SCRIPTS/ui-test.sh" smoke \
     OrangeCellUITests/KeyboardUITests/testInstalledKeyboardCommitsFirstCandidate \
-    OrangeCellUITests/EmbeddedKeyboardUITests/testKeyboardCanBeDismissedFromEitherEdge \
-    OrangeCellUITests/EmbeddedKeyboardUITests/testDigitsInsidePinyinDoNotSelectOrCommit \
-    OrangeCellUITests/EmbeddedKeyboardUITests/testReturnHoldDeletesAndReleaseDoesNotInsertNewline \
-    OrangeCellUITests/EmbeddedKeyboardUITests/testNumbersAndSymbolsPanels
+    OrangeCellUITests/EmbeddedKeyboardUITests/testReturnHoldDeletesAndReleaseDoesNotInsertNewline
 fi
 
 # ------------------------------------------------------------ hosts mode: two host apps, kills

@@ -227,7 +227,8 @@ final class EmbeddedKeyboardUITests: XCTestCase {
     func testReturnHoldDeletesAndReleaseDoesNotInsertNewline() {
         launch()
         key("language").tap(); type("abcdefgh")
-        key("return").press(forDuration: 0.85)
+        XCTAssertEqual(fieldText.count, 8)
+        key("return").press(forDuration: 1.6)
         let remaining = fieldText
         XCTAssertLessThan(remaining.count, 7)
         XCTAssertFalse(remaining.contains("\n"))

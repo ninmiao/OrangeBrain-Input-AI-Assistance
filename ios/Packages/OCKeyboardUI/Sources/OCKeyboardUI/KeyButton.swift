@@ -6,6 +6,7 @@ import UIKit
 final class KeyButton: UIControl {
     private(set) var spec: KeySpec
     var onTouchDown: ((KeyButton) -> Void)?
+    var onExit: (() -> Void)?
     var onTouchUp: ((KeyButton) -> Void)?
     var onTap: ((KeyButton) -> Void)?
     /// When the touch of the last completed tap happened (system uptime, the clock of UITouch).
@@ -150,6 +151,11 @@ final class KeyButton: UIControl {
 
     override func continueTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
         let inside = bounds.insetBy(dx: -12, dy: -12).contains(touch.location(in: self))
+        if spec.action == .enter && !bounds.contains(touch.location(in: self)) {
+            onExit?()
+            isHighlighted = false
+            return false
+        }
         if inside != isHighlighted { isHighlighted = inside }
         return true
     }

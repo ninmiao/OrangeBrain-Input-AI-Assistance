@@ -64,6 +64,8 @@ public final class KeyboardView: UIView {
     private var highlighted = 0
     private var popup: UILabel?
     private var deleteTimer: Timer?
+    private weak var heldKey: KeyButton?
+    private var returnHeldToDelete = false
     private let impact = UIImpactFeedbackGenerator(style: .light)
 
     // MARK: sizes
@@ -308,11 +310,11 @@ public final class KeyboardView: UIView {
             button.addGestureRecognizer(hold)
             button.onTap = { [weak self] _ in self?.controller.handle(.space) }
         case .enter:
-            let hold = UILongPressGestureRecognizer(target: self, action: #selector(returnHeld(_:)))
-            hold.minimumPressDuration = 0.45
-            hold.cancelsTouchesInView = true
-            button.addGestureRecognizer(hold)
-            button.onTap = { [weak self] _ in self?.controller.handle(.enter) }
+            button.onExit = { [weak self] in self?.stopDeleteRepeat() }
+            button.onTap = { [weak self] _ in
+                guard let self, !self.returnHeldToDelete else { return }
+                self.controller.handle(.enter)
+            }
             button.accessibilityHint = "长按连续删除"
         case .globe:
             if let target = globeTarget, let action = globeAction {
@@ -320,16 +322,6 @@ public final class KeyboardView: UIView {
             }
         default:
             button.onTap = { [weak self] key in self?.controller.handle(key.spec.action, timestamp: key.lastTouchTimestamp) }
-        }
-    }
-
-    @objc private func returnHeld(_ gesture: UILongPressGestureRecognizer) {
-        switch gesture.state {
-        case .began: stopDeleteRepeat(); repeatDelete()
-        case .changed:
-            if let key = gesture.view, !key.bounds.contains(gesture.location(in: key)) { stopDeleteRepeat() }
-        case .ended, .cancelled, .failed: stopDeleteRepeat()
-        default: break
         }
     }
 
@@ -362,7 +354,10 @@ public final class KeyboardView: UIView {
         switch key.spec.action {
         case .delete:
             controller.handle(.delete)
-            startDeleteRepeat()
+            startDeleteRepeat(key)
+        case .enter:
+            returnHeldToDelete = false
+            startDeleteRepeat(key)
         case .character(let text) where popupEnabled && controller.state.panel == .letters && text.count == 1:
             showPopup(for: key, text: text)
         default:
@@ -371,29 +366,33 @@ public final class KeyboardView: UIView {
     }
 
     private func touchUp(_ key: KeyButton) {
-        if key.spec.action == .delete { stopDeleteRepeat() }
+        if heldKey === key { stopDeleteRepeat() }
         hidePopup()
     }
 
-    private func startDeleteRepeat() {
+    private func startDeleteRepeat(_ key: KeyButton) {
         stopDeleteRepeat()
+        heldKey = key
         scheduleDeleteTimer(after: 0.45)
     }
 
     private func repeatDelete() {
+        guard let key = heldKey, key.window != nil else { stopDeleteRepeat(); return }
+        if key.spec.action == .enter { returnHeldToDelete = true }
         controller.handle(.delete)
         scheduleDeleteTimer(after: 0.08)
     }
 
     /// In the common run loop modes: a timer in the default mode stops while UIKit tracks a touch.
     private func scheduleDeleteTimer(after interval: TimeInterval) {
-        let timer = Timer(timeInterval: interval, repeats: false) { [weak self] _ in self?.repeatDelete() }
+        let timer = Timer(fire: Date(timeIntervalSinceNow: interval), interval: 0, repeats: false) { [weak self] _ in self?.repeatDelete() }
         RunLoop.main.add(timer, forMode: .common)
         deleteTimer = timer
     }
 
     /// Stops a held delete (the keyboard goes away or turns while a finger is down: no touch-up will come).
     public func stopDeleteRepeat() {
+        heldKey = nil
         deleteTimer?.invalidate()
         deleteTimer = nil
     }

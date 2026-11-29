@@ -80,7 +80,7 @@ import timber.log.Timber
 open class TrimeInputMethodService : LifecycleInputMethodService() {
     private lateinit var rime: RimeSession
     private var aiController: com.osfans.trime.ai.android.AiKeyboardController? = null
-    fun createAiView(): View = aiController?.createView() ?: View(this)
+    fun createAiView(): View = aiController?.createView() ?: View(this).apply { visibility = View.GONE }
     fun createAiFunctionMenu(onChosen: () -> Unit): View? = aiController?.functionMenu(onChosen)
     fun notifyAiUserInput() { aiController?.userInput() }
     fun wordSegmentationActive():Boolean {
