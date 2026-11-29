@@ -67,6 +67,8 @@ public final class KeyboardView: UIView {
     private let candidateLayout = UICollectionViewFlowLayout()
     private lazy var candidateView = UICollectionView(frame: .zero, collectionViewLayout: candidateLayout)
     private var keyButtons: [KeyButton] = []
+    private var letterTaps = LetterTapOrder<String>(maximumWait: 0.045)
+    private var letterTimer: Timer?
     private var renderedLayout: KeyboardLayout?
     private var rows: [[RowItem]] = []
     private var candidates: [RimeCandidate] = []
@@ -243,6 +245,7 @@ public final class KeyboardView: UIView {
         grid.onSelect = { [weak self] index in
             guard let self else { return }
             self.feedback()
+            self.settlePendingLetters()
             self.controller.selectCandidate(at: index)
             self.closeGrid()
         }
@@ -301,6 +304,7 @@ public final class KeyboardView: UIView {
                 return
             }
         }
+        cancelPendingLetters()
         renderedLayout = layout
         rows = layout.rows
         stopSpaceCursor()
@@ -326,18 +330,22 @@ public final class KeyboardView: UIView {
         let spec = button.spec
         button.onTouchDown = { [weak self] key, location in self?.touchDown(key, at: location) ?? false }
         button.onTouchUp = { [weak self] key in self?.touchUp(key) }
+        button.onTouchCancelled = { [weak self] key in
+            guard let self, self.isPlainLetter(key) else { return }
+            self.dispatchLetters(self.letterTaps.cancel(key.spec.id))
+        }
         switch spec.action {
         case .delete:
             break   // acts on touch down and repeats while held
         case .space:
             button.onTouchMove = { [weak self] point in self?.trackSpace(at: point) }
-            button.onTap = { [weak self] _ in self?.controller.handle(.space) }
+            button.onTap = { [weak self] _ in self?.handleKey(.space) }
             button.accessibilityHint = "长按后左右滑动移动光标"
         case .enter:
             button.onExit = { [weak self] in self?.stopDeleteRepeat() }
             button.onTap = { [weak self] _ in
                 guard let self, !self.returnHeldToDelete else { return }
-                self.controller.handle(.enter)
+                self.handleKey(.enter)
             }
             button.accessibilityHint = "长按连续删除"
         case .globe:
@@ -345,12 +353,64 @@ public final class KeyboardView: UIView {
                 button.addTarget(target, action: action, for: .allTouchEvents)
             }
         default:
-            button.onTap = { [weak self] key in self?.controller.handle(key.spec.action, timestamp: key.lastTouchTimestamp) }
+            button.onTap = { [weak self] key in
+                guard let self else { return }
+                if self.isPlainLetter(key) {
+                    let now = ProcessInfo.processInfo.systemUptime
+                    self.dispatchLetters(self.letterTaps.expire(at: now) + self.letterTaps.finish(key.spec.id, at: now))
+                } else {
+                    self.handleKey(key.spec.action, timestamp: key.lastTouchTimestamp)
+                }
+            }
         }
+    }
+
+    private func isPlainLetter(_ key: KeyButton) -> Bool {
+        guard controller.state.panel == .letters, case .character(let text) = key.spec.action,
+              let value = text.utf8.first, text.utf8.count == 1 else { return false }
+        return (65...90).contains(value) || (97...122).contains(value)
+    }
+
+    private func dispatchLetters(_ ids: [String]) {
+        for id in ids {
+            guard let key = keyButtons.first(where: { $0.spec.id == id }), isPlainLetter(key) else { continue }
+            controller.handle(key.spec.action, timestamp: key.lastTouchTimestamp)
+        }
+        letterTimer?.invalidate()
+        letterTimer = nil
+        if let deadline = letterTaps.deadline {
+            let remaining = max(deadline - ProcessInfo.processInfo.systemUptime, 0)
+            let timer = Timer(timeInterval: remaining, repeats: false) { [weak self] _ in
+                guard let self else { return }
+                self.dispatchLetters(self.letterTaps.expire(at: ProcessInfo.processInfo.systemUptime))
+            }
+            RunLoop.main.add(timer, forMode: .common)
+            letterTimer = timer
+        }
+    }
+
+    private func settlePendingLetters() {
+        // Confirmed letters precede a control. A finger still down may not add
+        // new text after the control has changed the composition or destination.
+        for key in keyButtons where key.isTracking && isPlainLetter(key) { key.consumeTap() }
+        dispatchLetters(letterTaps.settle())
+    }
+
+    func cancelPendingLetters() {
+        for key in keyButtons where key.isTracking && isPlainLetter(key) { key.consumeTap() }
+        _ = letterTaps.settle()
+        letterTimer?.invalidate()
+        letterTimer = nil
+    }
+
+    private func handleKey(_ action: KeyAction, timestamp: TimeInterval = ProcessInfo.processInfo.systemUptime) {
+        settlePendingLetters()
+        controller.handle(action, timestamp: timestamp)
     }
 
     @objc private func dismissSwiped() {
         guard !isMovingCursor else { return }
+        cancelPendingLetters()
         onDismiss?()
     }
 
@@ -369,6 +429,7 @@ public final class KeyboardView: UIView {
         spaceTimer = nil
         guard let key = spaceKey, key.window != nil, key.isTracking,
               case .pending(_, let location)? = spaceTouch else { return }
+        settlePendingLetters()
         spaceTouch = .dragging(x: location.x, target: controller.cursorTarget)
         key.consumeTap()
         for other in keyButtons where other !== key && other.isTracking { other.consumeTap() }
@@ -422,9 +483,10 @@ public final class KeyboardView: UIView {
     private func touchDown(_ key: KeyButton, at location: CGPoint?) -> Bool {
         guard !isMovingCursor else { return false }
         feedback()
+        if isPlainLetter(key) { letterTaps.begin(key.spec.id) }
         switch key.spec.action {
         case .delete:
-            controller.handle(.delete)
+            handleKey(.delete)
             startDeleteRepeat(key)
         case .enter:
             returnHeldToDelete = false
@@ -454,7 +516,7 @@ public final class KeyboardView: UIView {
     private func repeatDelete() {
         guard let key = heldKey, key.window != nil else { stopDeleteRepeat(); return }
         if key.spec.action == .enter { returnHeldToDelete = true }
-        controller.handle(.delete)
+        handleKey(.delete)
         scheduleDeleteTimer(after: 0.08)
     }
 
@@ -567,12 +629,34 @@ public final class KeyboardView: UIView {
 
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let hit = super.hitTest(point, with: event)
-        return isMovingCursor && hit != nil ? self : hit
+        if isMovingCursor { return hit == nil ? nil : self }
+        guard hit === self, !gridOpen, textPanel?.isHidden != false, controller.state.panel == .letters else { return hit }
+
+        // Fill only enclosed seams. Inset/outer whitespace, the toolbars and
+        // the face of an existing key keep their UIKit hit-test behavior.
+        let m = Self.metrics(landscape: isLandscape)
+        let letters = keyButtons.filter { $0.isEnabled && isPlainLetter($0) }
+        let left = letters.last { $0.frame.minY <= point.y && point.y < $0.frame.maxY &&
+            point.x >= $0.frame.maxX && point.x - $0.frame.maxX <= m.keyGap }
+        let right = letters.first { $0.frame.minY <= point.y && point.y < $0.frame.maxY &&
+            point.x <= $0.frame.minX && $0.frame.minX - point.x <= m.keyGap }
+        if let left, let right, right.frame.minX - left.frame.maxX <= m.keyGap + 1 {
+            return point.x - left.frame.maxX <= right.frame.minX - point.x ? left : right
+        }
+        let above = letters.last { $0.frame.minX <= point.x && point.x < $0.frame.maxX &&
+            point.y >= $0.frame.maxY && point.y - $0.frame.maxY <= m.rowGap }
+        let below = letters.first { $0.frame.minX <= point.x && point.x < $0.frame.maxX &&
+            point.y <= $0.frame.minY && $0.frame.minY - point.y <= m.rowGap }
+        if let above, let below, below.frame.minY - above.frame.maxY <= m.rowGap + 1 {
+            return point.y - above.frame.maxY <= below.frame.minY - point.y ? above : below
+        }
+        return hit
     }
 
     public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
         super.traitCollectionDidChange(previousTraitCollection)
         if previousTraitCollection?.verticalSizeClass != traitCollection.verticalSizeClass {
+            cancelPendingLetters()
             invalidateIntrinsicContentSize()
             stopDeleteRepeat()
             stopSpaceCursor()
@@ -606,6 +690,7 @@ extension KeyboardView: UICollectionViewDataSource, UICollectionViewDelegateFlow
 
     public func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         feedback()
+        settlePendingLetters()
         controller.selectCandidate(at: indexPath.item)
     }
 }

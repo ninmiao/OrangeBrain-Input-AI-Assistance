@@ -53,6 +53,17 @@ final class EmbeddedKeyboardUITests: XCTestCase {
 
     // MARK: typing
 
+    func testLetterGapRoutesToTheNearestKey() {
+        launch()
+        let first = key("n").frame
+        let second = key("m").frame
+        XCTAssertGreaterThan(second.minX, first.maxX)
+        let point = CGPoint(x: first.maxX + (second.minX - first.maxX) * 0.25, y: first.midY)
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(CGVector(dx: point.x - app.frame.minX, dy: point.y - app.frame.minY)).tap()
+        wait("a tap between n and m should choose the nearer n") { self.composition == "n" }
+    }
+
     func testNihaoThenChooseTheFirstCandidate() {
         launch()
         type("nihao")

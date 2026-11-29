@@ -62,7 +62,14 @@ open class OCKeyboardViewController: UIInputViewController {
 
     open override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = KeyboardTheme.background
+        // The iOS 26 input host draws a single system surface around the extension.
+        // An opaque fill here makes a straight edge across that rounded surface.
+        if #available(iOS 26, *) {
+            view.isOpaque = false
+            view.backgroundColor = .clear
+        } else {
+            view.backgroundColor = KeyboardTheme.background
+        }
         proxyOutput = ProxyOutput(owner: self)
         controller = KeyboardController(service: nil, output: proxyOutput)
         controller.onActivity = { [weak self] in self?.scheduleDiagnostics() }
@@ -75,6 +82,10 @@ open class OCKeyboardViewController: UIInputViewController {
         controller.aiEvents = ai.events
         self.ai = ai
         keyboardView = KeyboardView(controller: controller)
+        if #available(iOS 26, *) {
+            keyboardView.isOpaque = false
+            keyboardView.backgroundColor = .clear
+        }
         keyboardView.onDismiss = { [weak self] in self?.hideKeyboard() }
         keyboardView.aiBar.onTool = { [weak self] tool in self?.perform(tool) }
         keyboardView.translatesAutoresizingMaskIntoConstraints = false
@@ -142,6 +153,7 @@ open class OCKeyboardViewController: UIInputViewController {
     /// Hidden or in the background: drop what is being composed and close the session, which flushes and
     /// closes the user dictionary (another keyboard process may want it next).
     private func keyboardWentAway() {
+        keyboardView?.cancelPendingLetters()
         keyboardView?.stopDeleteRepeat()
         keyboardView?.stopSpaceCursor()
         // Android commits the typed letters as composing text when the keyboard goes away; here the composition
@@ -177,6 +189,7 @@ open class OCKeyboardViewController: UIInputViewController {
         let identifier = proxy.documentIdentifier
         if newField || identifier != documentID || fieldTraits == nil {
             if let previous = documentID, previous != identifier {
+                keyboardView?.cancelPendingLetters()
                 keyboardView?.stopSpaceCursor()
                 controller.hostInputContextChanged()
             }

@@ -9,6 +9,7 @@ final class KeyButton: UIControl {
     var onTouchMove: ((CGPoint) -> Void)?
     var onExit: (() -> Void)?
     var onTouchUp: ((KeyButton) -> Void)?
+    var onTouchCancelled: ((KeyButton) -> Void)?
     var onTap: ((KeyButton) -> Void)?
     /// When the touch of the last completed tap happened (system uptime, the clock of UITouch).
     /// Double taps are measured with it: it does not drift when the main thread is busy.
@@ -168,16 +169,19 @@ final class KeyButton: UIControl {
 
     override func endTracking(_ touch: UITouch?, with event: UIEvent?) {
         if let touch { onTouchMove?(touch.location(in: superview)) }
-        let tapped = isHighlighted && !tapConsumed
+        let tapped = isHighlighted && !tapConsumed && (touch.map {
+            bounds.insetBy(dx: -12, dy: -12).contains($0.location(in: self))
+        } ?? false)
         isHighlighted = false
         onTouchUp?(self)
         lastTouchTimestamp = touch?.timestamp ?? ProcessInfo.processInfo.systemUptime
-        if tapped { onTap?(self) }
+        if tapped { onTap?(self) } else { onTouchCancelled?(self) }
     }
 
     override func cancelTracking(with event: UIEvent?) {
         isHighlighted = false
         onTouchUp?(self)
+        onTouchCancelled?(self)
     }
 
     /// For XCUITest: an accessibility activation taps the key.

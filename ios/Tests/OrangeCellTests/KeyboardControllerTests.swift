@@ -211,3 +211,42 @@ final class KeyboardControllerTests: XCTestCase {
         XCTAssertNil(controller.state.moreCandidates)
     }
 }
+
+
+final class LetterTapOrderTests: XCTestCase {
+    func testReverseReleaseKeepsContactOrder() {
+        var taps = LetterTapOrder<String>(maximumWait: 0.045)
+        taps.begin("n")
+        taps.begin("i")
+        XCTAssertEqual(taps.finish("i", at: 1), [])
+        XCTAssertEqual(taps.finish("n", at: 1.02), ["n", "i"])
+        XCTAssertNil(taps.deadline)
+    }
+
+    func testCancelAndTimeoutDoNotInventOrDuplicateTaps() {
+        var taps = LetterTapOrder<Int>(maximumWait: 0.045)
+        taps.begin(1)
+        taps.begin(2)
+        XCTAssertEqual(taps.finish(2, at: 1), [])
+        XCTAssertEqual(taps.cancel(1), [2])
+        taps.begin(3)
+        taps.begin(4)
+        XCTAssertEqual(taps.finish(4, at: 2), [])
+        XCTAssertEqual(taps.expire(at: 2.04), [])
+        XCTAssertEqual(taps.expire(at: 2.05), [4])
+        taps.begin(5)
+        XCTAssertEqual(taps.finish(5, at: 2.06), [5])
+        XCTAssertEqual(taps.finish(3, at: 2.07), [3])
+        XCTAssertEqual(taps.finish(3, at: 2.08), [])
+    }
+
+    func testTextControlDrainsCompletedLettersAndCancelsUnfinishedOnes() {
+        var taps = LetterTapOrder<String>(maximumWait: 0.045)
+        taps.begin("a")
+        taps.begin("b")
+        XCTAssertEqual(taps.finish("b", at: 1), [])
+        XCTAssertEqual(taps.settle(), ["b"])
+        XCTAssertEqual(taps.finish("a", at: 1.01), [])
+        XCTAssertNil(taps.deadline)
+    }
+}

@@ -201,6 +201,13 @@ jobs:
           OC_RIME_SHARED: ${{ github.workspace }}/ios/.rime-data/rime-shared
         run: bash ios/scripts/ci_step.sh smoke -- bash ios/scripts/e2e-sim.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: keyboard-smoke-screenshots
+          path: ci-out/quick/screenshots/system-*.png
+          if-no-files-found: ignore
+          retention-days: 3
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: failure()
         with:
           name: ci-quick
