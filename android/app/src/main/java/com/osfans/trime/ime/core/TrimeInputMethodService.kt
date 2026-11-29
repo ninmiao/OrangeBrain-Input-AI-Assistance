@@ -530,6 +530,7 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
         restarting: Boolean,
     ) {
         Timber.d("onStartInput: restarting=$restarting")
+        inputView?.cancelPendingKeyboardTaps()
         aiController?.start(attribute)
         postRimeJob {
             if (restarting) {

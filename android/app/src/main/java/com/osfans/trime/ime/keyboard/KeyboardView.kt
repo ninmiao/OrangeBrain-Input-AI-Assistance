@@ -110,6 +110,16 @@ class KeyboardView(
     private var mComboMode = false
     private val mDistances = IntArray(MAX_NEARBY_KEYS)
 
+    private data class LetterContact(val keyIndex: Int, var eligible: Boolean = true)
+    private data class LetterRelease(val keyIndex: Int, val x: Int, val y: Int, val time: Long)
+
+    private val overlappingLetters = linkedMapOf<Int, LetterContact>()
+    private val letterOrder = LetterTapOrder<LetterRelease>(45)
+    private var trackingOverlap = false
+    private var barrierPointer: Int? = null
+    private var barrierDownTime = 0L
+    private val expireLetters = Runnable { dispatchLetters(letterOrder.expire(SystemClock.uptimeMillis())) }
+
     // For multi-tap
     private var mLastSentIndex = -1
     private var mLastTapTime: Long = -1
@@ -659,10 +669,49 @@ class KeyboardView(
                 }
             }
         }
-        if (primaryIndex == -1) {
-            primaryIndex = closestKey
+        if (primaryIndex == NOT_A_KEY) {
+            primaryIndex = if (enableProximityCorrection) nearestLetterInSeam(x, y, nearestKeyIndices) ?: closestKey else closestKey
         }
         return primaryIndex
+    }
+
+    private fun isLetter(key: Key): Boolean = key.code in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z
+
+    private fun nearestLetterInSeam(x: Int, y: Int, nearby: IntArray): Int? {
+        var left = NOT_A_KEY
+        var right = NOT_A_KEY
+        var above = NOT_A_KEY
+        var below = NOT_A_KEY
+        var leftDistance = Int.MAX_VALUE
+        var rightDistance = Int.MAX_VALUE
+        var aboveDistance = Int.MAX_VALUE
+        var belowDistance = Int.MAX_VALUE
+        for (index in nearby) {
+            val key = mKeys[index]
+            if (!isLetter(key)) continue
+            if (y >= key.y && y < key.y + key.height) {
+                val dl = x - (key.x + key.width)
+                val dr = key.x - x
+                if (dl >= 0 && dl < leftDistance) { left = index; leftDistance = dl }
+                if (dr >= 0 && dr < rightDistance) { right = index; rightDistance = dr }
+            }
+            if (x >= key.x && x < key.x + key.width) {
+                val da = y - (key.y + key.height)
+                val db = key.y - y
+                if (da >= 0 && da < aboveDistance) { above = index; aboveDistance = da }
+                if (db >= 0 && db < belowDistance) { below = index; belowDistance = db }
+            }
+        }
+        // Only fill narrow seams bounded on both sides. The existing nearest
+        // key fallback still handles intentional spacing and outside edges.
+        val maximumSeam = (14 * resources.displayMetrics.density).toInt()
+        return when {
+            left != NOT_A_KEY && right != NOT_A_KEY && leftDistance + rightDistance <= maximumSeam ->
+                if (leftDistance <= rightDistance) left else right
+            above != NOT_A_KEY && below != NOT_A_KEY && aboveDistance + belowDistance <= maximumSeam ->
+                if (aboveDistance <= belowDistance) above else below
+            else -> null
+        }
     }
 
     private fun releaseKey(code: Int) {
@@ -848,7 +897,175 @@ class KeyboardView(
     }
 
     @SuppressLint("ClickableViewAccessibility")
+    private fun tapX(event: MotionEvent, index: Int) = event.getX(index).toInt() - paddingLeft
+
+    private fun tapY(event: MotionEvent, index: Int): Int {
+        val y = event.getY(index).toInt() - paddingTop
+        return if (y >= -mVerticalCorrection) y + mVerticalCorrection else y
+    }
+
+    private fun eligibleLetter(index: Int): Boolean {
+        val key = mKeys.getOrNull(index) ?: return false
+        return isLetter(key) && key.click?.isRepeatable == false &&
+            !key.hasAction(KeyBehavior.COMBO) && !key.hasAction(KeyBehavior.LONG_CLICK) &&
+            !key.hasAction(KeyBehavior.SWIPE_LEFT) && !key.hasAction(KeyBehavior.SWIPE_RIGHT) &&
+            !key.hasAction(KeyBehavior.SWIPE_UP) && !key.hasAction(KeyBehavior.SWIPE_DOWN)
+    }
+
+    private fun addLetter(id: Int, key: Int, preview: Boolean) {
+        overlappingLetters[id] = LetterContact(key)
+        letterOrder.begin(id)
+        if (preview) {
+            keyboardActionListener?.onPress(mKeys[key].code)
+            showPreview(key, KeyBehavior.CLICK)
+        }
+    }
+
+    private fun dispatchLetters(ready: List<LetterRelease>) {
+        for (letter in ready) {
+            if (!trackingOverlap || !isAttachedToWindow || keyboardActionListener == null) break
+            detectAndSendKey(letter.keyIndex, letter.x, letter.y, letter.time)
+        }
+        removeCallbacks(expireLetters)
+        letterOrder.deadline?.let { postDelayed(expireLetters, (it - SystemClock.uptimeMillis()).coerceAtLeast(0)) }
+    }
+
+    fun cancelPendingLetters() {
+        if (!trackingOverlap) return
+        trackingOverlap = false
+        barrierPointer = null
+        heldReturn = null
+        spaceCursorMode = false
+        overlappingLetters.clear()
+        letterOrder.settle()
+        removeCallbacks(expireLetters)
+        cancelAllJobs()
+        mOldPointerCount = 1
+        mAbortKey = true
+        showPreview(NOT_A_KEY)
+    }
+
+    private fun insideLetter(contact: LetterContact, x: Int, y: Int): Boolean {
+        val key = mKeys[contact.keyIndex]
+        val slop = (8 * resources.displayMetrics.density).toInt()
+        return x >= key.x - slop && x < key.x + key.width + slop &&
+            y >= key.y - slop && y < key.y + key.height + slop
+    }
+
+    private fun handleLetterOverlap(event: MotionEvent): Boolean {
+        val action = event.actionMasked
+        val index = event.actionIndex
+        if (!trackingOverlap) {
+            if (action != MotionEvent.ACTION_POINTER_DOWN || event.pointerCount != 2 ||
+                mAbortKey || mOldPointerCount > 1 || mComboCount > 0 ||
+                mCurrentKey != mDownKey || !eligibleLetter(mDownKey)
+            ) return false
+            val newKey = getKeyIndices(tapX(event, index), tapY(event, index))
+            if (!eligibleLetter(newKey)) return false
+            val olderIndex = 1 - index
+            if (!insideLetter(LetterContact(mDownKey), tapX(event, olderIndex), tapY(event, olderIndex))) return false
+
+            cancelAllJobs()
+            trackingOverlap = true
+            mComboMode = false
+            mComboCount = 0
+            addLetter(event.getPointerId(olderIndex), mDownKey, preview = false)
+        }
+
+        if (action == MotionEvent.ACTION_CANCEL) {
+            barrierPointer?.let { forwardBarrier(event, it) }
+            cancelPendingLetters()
+            return true
+        }
+
+        val id = event.getPointerId(index)
+        barrierPointer?.let { pointer ->
+            val indexOfPointer = event.findPointerIndex(pointer)
+            if (indexOfPointer >= 0 &&
+                (action == MotionEvent.ACTION_MOVE || id == pointer && action != MotionEvent.ACTION_POINTER_DOWN)
+            ) forwardBarrier(event, pointer)
+            if (action == MotionEvent.ACTION_UP) cancelPendingLetters()
+            return true
+        }
+
+        val now = SystemClock.uptimeMillis()
+        dispatchLetters(letterOrder.expire(now))
+        if (!trackingOverlap) return true
+
+        when (action) {
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                val key = getKeyIndices(tapX(event, index), tapY(event, index))
+                if (eligibleLetter(key)) {
+                    addLetter(id, key, preview = true)
+                } else {
+                    // A control acts after already confirmed letters and changes
+                    // the meaning of the older contacts still on the keyboard.
+                    dispatchLetters(letterOrder.settle())
+                    if (!trackingOverlap) return true
+                    overlappingLetters.clear()
+                    showPreview(NOT_A_KEY)
+                    barrierPointer = id
+                    barrierDownTime = event.eventTime
+                    forwardBarrier(event, id)
+                }
+            }
+
+            MotionEvent.ACTION_MOVE -> {
+                for (position in 0 until event.pointerCount) {
+                    val pointer = event.getPointerId(position)
+                    val contact = overlappingLetters[pointer] ?: continue
+                    if (contact.eligible && !insideLetter(contact, tapX(event, position), tapY(event, position))) {
+                        contact.eligible = false
+                        dispatchLetters(letterOrder.cancel(pointer))
+                    }
+                }
+            }
+
+            MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_UP -> {
+                val contact = overlappingLetters.remove(id)
+                val x = tapX(event, index)
+                val y = tapY(event, index)
+                val canceled = event.flags and MotionEvent.FLAG_CANCELED != 0
+                if (contact != null && contact.eligible && !canceled && insideLetter(contact, x, y)) {
+                    dispatchLetters(letterOrder.finish(id, LetterRelease(contact.keyIndex, x, y, event.eventTime), now))
+                } else {
+                    dispatchLetters(letterOrder.cancel(id))
+                }
+                if (action == MotionEvent.ACTION_UP) {
+                    cancelPendingLetters()
+                } else if (trackingOverlap) showPreview(overlappingLetters.values.lastOrNull { it.eligible }?.keyIndex ?: NOT_A_KEY)
+            }
+        }
+        return true
+    }
+
+    private fun forwardBarrier(event: MotionEvent, id: Int) {
+        val index = event.findPointerIndex(id)
+        if (index < 0) return
+        val action = when (event.actionMasked) {
+            MotionEvent.ACTION_POINTER_DOWN -> MotionEvent.ACTION_DOWN
+            MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_UP ->
+                if (event.flags and MotionEvent.FLAG_CANCELED != 0) MotionEvent.ACTION_CANCEL else MotionEvent.ACTION_UP
+            else -> event.actionMasked
+        }
+        val single = MotionEvent.obtain(
+            barrierDownTime, event.eventTime, action, event.getX(index), event.getY(index), event.metaState,
+        )
+        try {
+            legacyTouchEvent(single)
+        } finally {
+            single.recycle()
+        }
+    }
+
     override fun onTouchEvent(me: MotionEvent): Boolean {
+        if (trackingOverlap || heldReturn == null && !spaceCursorMode && me.actionMasked == MotionEvent.ACTION_POINTER_DOWN) {
+            if (handleLetterOverlap(me)) return true
+        }
+        return legacyTouchEvent(me)
+    }
+
+    private fun legacyTouchEvent(me: MotionEvent): Boolean {
         heldReturn?.let { key ->
             when (me.actionMasked) {
                 MotionEvent.ACTION_MOVE -> {
@@ -1142,7 +1359,7 @@ class KeyboardView(
                 cancelAllJobs()
                 mAbortKey = true
                 showPreview(NOT_A_KEY)
-                invalidateKey(mKeys[mCurrentKey])
+                invalidateKey(mKeys.getOrNull(mCurrentKey))
             }
         }
         mLastX = touchX
@@ -1167,6 +1384,7 @@ class KeyboardView(
     }
 
     fun onDetach() {
+        cancelPendingLetters()
         spaceCursorMode = false
         heldReturn = null
         cancelAllJobs()

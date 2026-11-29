@@ -402,8 +402,10 @@ public final class KeyboardView: UIView {
         dispatchLetters(letterTaps.settle())
     }
 
-    func cancelPendingLetters() {
-        for key in keyButtons where key.isTracking && isPlainLetter(key) { key.consumeTap() }
+    func cancelPendingLetters() { cancelPendingLetters(except: nil) }
+
+    private func cancelPendingLetters(except startingKey: KeyButton?) {
+        for key in keyButtons where key !== startingKey && key.isTracking && isPlainLetter(key) { key.consumeTap() }
         _ = letterTaps.settle()
         letterTimer?.invalidate()
         letterTimer = nil
@@ -491,7 +493,7 @@ public final class KeyboardView: UIView {
         feedback()
         if isPlainLetter(key) {
             let document = controller.cursorTarget.document
-            if document != letterDocument { cancelPendingLetters() }
+            if document != letterDocument { cancelPendingLetters(except: key) }
             letterDocument = document
             letterTaps.begin(key.spec.id)
         }
@@ -504,6 +506,8 @@ public final class KeyboardView: UIView {
             startDeleteRepeat(key)
         case .space:
             if let location { startSpaceHold(key, at: location) }
+        case .globe:
+            cancelPendingLetters()
         case .character(let text) where popupEnabled && controller.state.panel == .letters && text.count == 1:
             showPopup(for: key, text: text)
         default:

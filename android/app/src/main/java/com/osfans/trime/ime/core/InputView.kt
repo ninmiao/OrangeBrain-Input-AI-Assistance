@@ -97,6 +97,11 @@ class InputView(
     private val quickBar: QuickBar = inputComponent.quickBar
     private val preedit: PreeditModule = inputComponent.preedit
     private val keyboardWindow: KeyboardWindow = inputComponent.keyboardWindow
+
+    fun cancelPendingKeyboardTaps() {
+        keyboardWindow.cancelPendingLetters()
+    }
+
     private val liquidWindow: LiquidWindow = inputComponent.liquidWindow
     private val compactCandidate: CompactCandidateModule = inputComponent.candidate.compactCandidateModule
     private val suggestionCandidate: SuggestionCandidateModule = inputComponent.candidate.suggestionCandidateModule

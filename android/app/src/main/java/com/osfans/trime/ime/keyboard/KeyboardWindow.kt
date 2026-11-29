@@ -321,6 +321,10 @@ class KeyboardWindow(
         currentKeyboardView?.onEnterKeyLabelUpdate(label)
     }
 
+    fun cancelPendingLetters() {
+        currentKeyboardView?.cancelPendingLetters()
+    }
+
     override fun onAttached() {
         currentKeyboardView?.keyboardActionListener = keyboardActionListener
     }
