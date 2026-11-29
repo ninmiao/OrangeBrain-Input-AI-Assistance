@@ -67,7 +67,7 @@ class CompactCandidateModule(
     val adapter by lazy {
         CompactCandidateViewAdapter(theme).apply {
             setOnItemClickListener { _, view, position ->
-                service.notifyAiUserInput()
+                service.onCandidateSelection()
                 rime.launchOnReady { it.selectCandidate(position) }
             }
             setOnItemLongClickListener { _, view, position ->

@@ -83,6 +83,12 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
     fun createAiView(): View = aiController?.createView() ?: View(this).apply { visibility = View.GONE }
     fun createAiFunctionMenu(onChosen: () -> Unit): View? = aiController?.functionMenu(onChosen)
     fun notifyAiUserInput() { aiController?.userInput() }
+
+    fun onCandidateSelection() {
+        // The selected candidate belongs to the currently visible composition.
+        inputView?.cancelPendingKeyboardTaps()
+        notifyAiUserInput()
+    }
     fun wordSegmentationActive():Boolean {
         val info=currentInputEditorInfo ?: return false
         val kind=info.inputType and android.text.InputType.TYPE_MASK_CLASS

@@ -116,7 +116,7 @@ abstract class BaseUnrolledCandidateWindow(
     fun bindCandidateUiViewHolder(holder: CandidateViewHolder) {
         holder.itemView.run {
             setOnClickListener { view ->
-                service.notifyAiUserInput()
+                service.onCandidateSelection()
                 rime.launchOnReady { it.selectCandidate(holder.idx) }
             }
             setOnLongClickListener { view ->

@@ -100,7 +100,7 @@ class CandidatesView(
         PagedCandidatesUi(
             ctx,
             theme,
-            onCandidateClick = { index -> service.notifyAiUserInput(); rime.launchOnReady { it.selectPagedCandidate(index) } },
+            onCandidateClick = { index -> service.onCandidateSelection(); rime.launchOnReady { it.selectPagedCandidate(index) } },
             onPrevPage = { rime.launchOnReady { it.changeCandidatePage(true) } },
             onNextPage = { rime.launchOnReady { it.changeCandidatePage(false) } },
         )
