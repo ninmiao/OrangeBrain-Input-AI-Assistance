@@ -66,6 +66,11 @@ final class KeyboardControllerTests: XCTestCase {
         XCTAssertTrue(spin { controller.state.candidates.first?.text == "你好" })
         controller.selectCandidate(at: 0)
         XCTAssertTrue(spin { output.inserted.contains("你好") })
+        for letter in "www" { controller.handle(.character(String(letter))) }
+        controller.handle(.character("."))
+        XCTAssertTrue(spin { output.inserted.joined().hasSuffix("www.") })
+        controller.handle(.character("/"))
+        XCTAssertTrue(spin { output.inserted.joined().hasSuffix("www./") })
         controller.handle(.language)
         controller.setTraits(.init(), contextBefore: "", contextAfter: "")
         controller.setTraits(.init(layout: .url), contextBefore: "", contextAfter: "")

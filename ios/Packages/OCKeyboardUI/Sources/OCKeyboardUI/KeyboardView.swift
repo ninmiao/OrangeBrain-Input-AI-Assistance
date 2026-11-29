@@ -108,13 +108,13 @@ public final class KeyboardView: UIView {
         compositionLabel.textColor = KeyboardTheme.secondaryText
         compositionLabel.accessibilityIdentifier = "oc.composition"
         addSubview(compositionLabel)
-        toolsButton.setImage(UIImage(systemName: "ellipsis.circle"), for: .normal)
+        toolsButton.setImage(FunctionIcon.image("ellipsis.circle"), for: .normal)
         toolsButton.accessibilityIdentifier = "oc.tools"
         toolsButton.accessibilityLabel = "输入法功能与设置"
         toolsButton.showsMenuAsPrimaryAction = true
         toolsButton.tintColor = KeyboardTheme.secondaryText
         addSubview(toolsButton)
-        dismissButton.setImage(UIImage(systemName: "keyboard.chevron.compact.down"), for: .normal)
+        dismissButton.setImage(FunctionIcon.image("keyboard.chevron.compact.down"), for: .normal)
         dismissButton.tintColor = KeyboardTheme.secondaryText
         dismissButton.accessibilityIdentifier = "oc.hide"
         dismissButton.accessibilityLabel = "收起键盘"
@@ -148,8 +148,7 @@ public final class KeyboardView: UIView {
         aiBar.onEmoji = { [weak controller] in controller?.aiEmojiTapped() }
         aiBar.onCancel = { [weak controller] in controller?.aiCancelTapped() }
 
-        let chevron = UIImage.SymbolConfiguration(pointSize: 14, weight: .semibold)
-        expandButton.setImage(UIImage(systemName: "chevron.down", withConfiguration: chevron), for: .normal)
+        expandButton.setImage(FunctionIcon.image("chevron.down"), for: .normal)
         expandButton.tintColor = KeyboardTheme.secondaryText
         expandButton.accessibilityIdentifier = "oc.expand"
         expandButton.accessibilityLabel = "展开候选"
@@ -170,8 +169,10 @@ public final class KeyboardView: UIView {
 
     private func currentLayout() -> KeyboardLayout {
         let state = controller.state
+        var traits = state.traits
+        if state.isComposing { traits.hasText = true }
         return KeyboardLayout(panel: state.panel, mode: state.mode, shift: state.shift,
-                              returnKind: returnKind, showGlobe: showsGlobeKey, numberRow: numberRowEnabled, traits: state.traits)
+                              returnKind: returnKind, showGlobe: showsGlobeKey, numberRow: numberRowEnabled, traits: traits)
     }
 
     private func render(_ state: KeyboardState) {
@@ -241,8 +242,7 @@ public final class KeyboardView: UIView {
         grid.isHidden = false
         controller.expandCandidates()
         setNeedsLayout()
-        let chevron = UIImage.SymbolConfiguration(pointSize: 14, weight: .semibold)
-        expandButton.setImage(UIImage(systemName: "chevron.up", withConfiguration: chevron), for: .normal)
+        expandButton.setImage(FunctionIcon.image("chevron.up"), for: .normal)
         expandButton.accessibilityLabel = "收起候选"
         setNeedsLayout()
     }
@@ -251,8 +251,7 @@ public final class KeyboardView: UIView {
         gridOpen = false
         gridView?.isHidden = true
         controller.collapseCandidates()
-        let chevron = UIImage.SymbolConfiguration(pointSize: 14, weight: .semibold)
-        expandButton.setImage(UIImage(systemName: "chevron.down", withConfiguration: chevron), for: .normal)
+        expandButton.setImage(FunctionIcon.image("chevron.down"), for: .normal)
         expandButton.accessibilityLabel = "展开候选"
     }
 

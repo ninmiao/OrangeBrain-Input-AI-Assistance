@@ -316,6 +316,14 @@ public final class KeyboardController {
             send(key, outstanding: .letter(letter), rawFallback: text)
             return
         }
+        if state.traits.layout == .url, text == "." || text == "/" {
+            if composingNow, service != nil {
+                send(.enter, outstanding: .other, rawFallback: nil) { [weak self] in self?.insert(text) }
+            } else {
+                insert(text)
+            }
+            return
+        }
         // 中 mode: punctuation goes through Rime's punctuator (full-width marks, paired quotes, candidate lists),
         // like on Android. If Rime does not take the key the character is inserted as it is.
         if state.mode == .chinese, service != nil, text.count == 1, let scalar = text.unicodeScalars.first,
@@ -497,7 +505,8 @@ public final class KeyboardController {
 
     // MARK: sending to the engine and handling the answers
 
-    private func send(_ key: RimeKey, outstanding op: Outstanding, rawFallback: String?, service explicit: RimeService? = nil) {
+    private func send(_ key: RimeKey, outstanding op: Outstanding, rawFallback: String?, service explicit: RimeService? = nil,
+                      then: (() -> Void)? = nil) {
         guard let service = explicit ?? self.service else { return }
         issued += 1
         outstanding.append(op)
@@ -506,7 +515,7 @@ public final class KeyboardController {
         var typedLetter: Character?
         if case .letter(let letter) = op { typedLetter = letter }
         service.process(key, literalDigits: state.mode == .chinese && !state.traits.isPrivate) { [weak self] update in
-            self?.answered(update, epoch: myEpoch, letter: typedLetter, rawFallback: rawFallback)
+            self?.answered(update, epoch: myEpoch, letter: typedLetter, rawFallback: rawFallback, then: then)
         }
     }
 
