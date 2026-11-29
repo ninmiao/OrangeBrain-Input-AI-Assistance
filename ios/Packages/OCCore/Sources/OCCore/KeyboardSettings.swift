@@ -3,12 +3,45 @@ import Foundation
 
 /// Settings the main app writes and the keyboard reads (App Group `config/keyboard.json`).
 /// Without Full Access the keyboard cannot see the group and uses the defaults.
+public enum KeyboardTool: String, CaseIterable, Sendable {
+    case clipboard, script, emoji, assistant, settings, hide
+    public var title: String {
+        switch self {
+        case .clipboard: return "剪贴板"
+        case .script: return "简繁"
+        case .emoji: return "AI 表情"
+        case .assistant: return "AI 助手"
+        case .settings: return "AI 设置"
+        case .hide: return "收起键盘"
+        }
+    }
+}
+
 public struct KeyboardSettings: Codable, Equatable, Sendable {
     /// The 1-0 row above qwerty. On by default, as on Android.
     public var numberRow: Bool = true
 
+    public var vibration = false
+    public var sound = false
+    public var popup = true
+    /// Height adjustment in points relative to the native portrait or landscape layout.
+    public var heightOffset = 0
+    public var schema = "orangecell_wanxiang"
+    public var appearance = "system"
+
     public init(numberRow: Bool = true) {
         self.numberRow = numberRow
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        numberRow = try c.decodeIfPresent(Bool.self, forKey: .numberRow) ?? true
+        vibration = try c.decodeIfPresent(Bool.self, forKey: .vibration) ?? false
+        sound = try c.decodeIfPresent(Bool.self, forKey: .sound) ?? false
+        popup = try c.decodeIfPresent(Bool.self, forKey: .popup) ?? true
+        heightOffset = max(-40, min(60, try c.decodeIfPresent(Int.self, forKey: .heightOffset) ?? 0))
+        schema = try c.decodeIfPresent(String.self, forKey: .schema) == "rime_ai_simp" ? "rime_ai_simp" : "orangecell_wanxiang"
+        appearance = try c.decodeIfPresent(String.self, forKey: .appearance) ?? "system"
     }
 
     public static let fileName = "keyboard.json"

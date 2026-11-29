@@ -119,7 +119,8 @@ struct KeyboardLayout {
         let third = chinese
             ? punctuationKeys([("。", "."), ("，", ","), ("、", "\\"), ("？", "?"), ("！", "!")], weight: 14)
             : symbolKeys([".", ",", "?", "!", "'"], weight: 14)
-        return [digits, second, [symbolsKey] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
+        let extra = numberRow ? [symbolKeys(["+", "=", "%", "#", "*", "_", "<", ">", "[", "]"])] : []
+        return [digits] + extra + [second, [symbolsKey] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
     }
 
     private var symbolRows: [[RowItem]] {
@@ -128,7 +129,8 @@ struct KeyboardLayout {
         let third = chinese
             ? punctuationKeys([("。", "."), ("，", ","), ("、", "\\"), ("？", "?"), ("！", "!")], weight: 14)
             : symbolKeys([".", ",", "?", "!", "'"], weight: 14)
-        return [first, second, [numbersKey15] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
+        let digits = numberRow ? [symbolKeys(["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"])] : []
+        return digits + [first, second, [numbersKey15] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
     }
 
     // MARK: number, phone and decimal pad
@@ -210,17 +212,15 @@ struct KeyboardLayout {
         } else {
             row.append(.key(KeySpec(id: "language", action: .language, title: chinese ? "中" : "EN", weight: 12, style: .modifier)))
         }
-        if panel == .letters {
-            let extras: [String]
-            switch traits.layout {
-            case .email: extras = ["@", "."]
-            case .url: extras = [".", "/"]
-            default: extras = []
-            }
-            for extra in extras {
-                row.append(.key(KeySpec(id: "sym.\(extra)", action: .character(extra), title: extra, weight: 10, style: .normal)))
-                spaceWeight -= 10
-            }
+        let extras: [String]
+        switch traits.layout {
+        case .email: extras = ["@", "."]
+        case .url: extras = [".", "/"]
+        default: extras = []
+        }
+        for extra in extras {
+            row.append(.key(KeySpec(id: "sym.\(extra)", action: .character(extra), title: extra, weight: 10, style: .normal)))
+            spaceWeight -= 10
         }
         row.append(.key(KeySpec(id: "space", action: .space, title: chinese ? "空格" : "space", weight: spaceWeight, style: .normal)))
         let accent = returnKind != .standard && traits.returnEnabled

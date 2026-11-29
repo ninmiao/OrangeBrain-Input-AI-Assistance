@@ -15,7 +15,7 @@ final class AiSettingsModel: ObservableObject {
     @Published private(set) var testing: Set<String> = []
     @Published private(set) var backendName = "—"
     @Published var notice = ""
-    @Published var numberRow = true
+    @Published private(set) var keyboard = KeyboardSettings()
     /// The cloud consent dialog is up (Android: "允许发送到云端 AI").
     @Published var showConsent = false
 
@@ -36,8 +36,9 @@ final class AiSettingsModel: ObservableObject {
     // MARK: reading
 
     func reload() {
+        store?.reload()
         if let store { config = store.config }
-        numberRow = KeyboardSettings.load(in: context).numberRow
+        keyboard = KeyboardSettings.load(in: context)
         vault = CredentialVault(context: context)
         backendName = vault?.backendName ?? "—"
         refreshKeys()
@@ -125,10 +126,12 @@ final class AiSettingsModel: ObservableObject {
         change(needsConsent: value) { $0.consent = value }
     }
 
-    func setNumberRow(_ value: Bool) {
-        numberRow = value
-        KeyboardSettings(numberRow: value).save(in: context)
-        notice = "数字行设置已保存，下次打开键盘生效"
+    func setKeyboard<T>(_ field: WritableKeyPath<KeyboardSettings, T>, _ value: T) {
+        var next = KeyboardSettings.load(in: context)
+        next[keyPath: field] = value
+        guard next.save(in: context) else { notice = "设置未保存，请检查 App Group"; return }
+        keyboard = next
+        notice = "键盘设置已保存"
     }
 
     // MARK: policies
@@ -302,9 +305,35 @@ final class AiSettingsModel: ObservableObject {
         (policy(id)?.localOverride ?? policy(id)?.active?.pack ?? PromptPackage.builtin).upgraded()
     }
 
+    func refreshModels(_ id: String) async {
+        guard let original = policy(id), let key = vault?.read(policyID: id, endpoint: original.endpoint) else {
+            notice = "请先为此 Policy 配置 Key"; return
+        }
+        do {
+            let (ids, definitions) = try await PolicyDiscovery.models(endpoint: original.endpoint, key: key)
+            guard policy(id) == original else { notice = "Policy 已更改，请重新刷新"; return }
+            editPolicy(id, "已更新 \(ids.count) 个模型及推理参数") { policy in
+                policy.discoveredModels = ids
+                var models = Dictionary(uniqueKeysWithValues: policy.catalog.models.map { ($0.id, $0) })
+                for var fresh in definitions {
+                    let retained = models[fresh.id]?.parameters.filter { $0.key != "reasoning_effort" } ?? []
+                    fresh.parameters = retained + fresh.parameters
+                    models[fresh.id] = fresh
+                }
+                policy.catalog.models = models.values.sorted { $0.id < $1.id }
+            }
+        } catch { notice = "更新模型失败：\(error.localizedDescription)" }
+    }
+
     // MARK: latency test
 
-    func testLatency(_ id: String) {
+    private var benchmarks: [String: Task<Void, Never>] = [:]
+
+    func stopTests(_ ids: [String]) {
+        for id in ids { benchmarks[id]?.cancel() }
+    }
+
+    func testLatency(_ id: String, chinese: Bool = true, input: AiInput? = nil) {
         guard !testing.contains(id), let store, let c = store.configForPolicy(id) else { return }
         let name = policy(id)?.name ?? id
         guard let key = vault?.read(policyID: id, endpoint: c.endpoint) else {
@@ -315,15 +344,15 @@ final class AiSettingsModel: ObservableObject {
         latency[id] = "正在测试 \(name)…（一次请求）"
         let request = AiRequest(
             stamp: RequestStamp(editorSession: 0, inputRevision: 0, promptGeneration: c.generation, keyboardGeneration: 0, apiGeneration: c.generation),
-            input: AiLatencySamples.input(chinese: true, c),
-            systemPrompt: AiStore.systemPrompt(c, chinese: true, assistant: c.assistantEnabled),
+            input: input ?? AiLatencySamples.input(chinese: chinese, c),
+            systemPrompt: AiStore.systemPrompt(c, chinese: chinese, assistant: c.assistantEnabled),
             completionEnabled: c.completion, candidateCount: c.candidateCount, outputTokenBudget: c.outputTokenBudget,
             assistantEnabled: c.assistantEnabled)
         let call = AiCall(endpoint: c.endpoint, key: key, model: c.model, timeoutMs: c.timeoutMs, parameters: AiStore.parameters(for: c),
                           provider: c.provider, request: request)
         let routes = AiLoopbackRoutes.load(in: context)
         let line = summary(policy(id) ?? c.snapshotPolicy(name: name))
-        Task {
+        benchmarks[id] = Task {
             let started = ContinuousClock.now
             func milliseconds() -> Int {
                 let elapsed = ContinuousClock.now - started
@@ -341,7 +370,9 @@ final class AiSettingsModel: ObservableObject {
                 else { reason = AiFailure.detail(error) }
                 latency[id] = "\(name) · 测试失败：\(reason)（\(milliseconds()) ms）"
             }
+            if Task.isCancelled { latency[id] = "\(name) · 已停止" }
             testing.remove(id)
+            benchmarks[id] = nil
         }
     }
 }

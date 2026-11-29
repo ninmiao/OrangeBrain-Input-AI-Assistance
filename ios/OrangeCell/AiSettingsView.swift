@@ -57,7 +57,7 @@ struct NumberSetting: View {
 }
 
 struct AiSettingsView: View {
-    @StateObject private var model = AiSettingsModel()
+    @EnvironmentObject private var model: AiSettingsModel
     @State private var importing = false
     @State private var exporting: JSONFile?
     @State private var exportName = "orangecell-config.json"
@@ -105,6 +105,8 @@ struct AiSettingsView: View {
 
     private var cloudSection: some View {
         Section {
+            LabeledContent("当前 Policy", value: model.selectedPolicy?.name ?? "—")
+            Button("重置 AI 请求") { model.update("已通知键盘重新加载 AI 配置") { _ in } }
             Picker("AI 增强（自动）", selection: Binding(get: { AiMode.of(model.config) }, set: { model.setMode($0) })) {
                 ForEach(AiMode.allCases, id: \.self) { Text($0.title).tag($0) }
             }
@@ -148,13 +150,10 @@ struct AiSettingsView: View {
     }
 
     private var keyboardSection: some View {
-        Section {
-            Toggle("字母键盘顶部数字行", isOn: Binding(get: { model.numberRow }, set: { model.setNumberRow($0) }))
-                .accessibilityIdentifier("oc.ai.numberrow")
-        } header: {
-            Text("键盘")
-        } footer: {
-            Text("按键震动和按键音跟随系统「键盘」设置里的触感与声音，需要开启「完全访问」。")
+        Section("工具与键盘") {
+            NavigationLink("键盘与按键反馈", value: Route.keyboard)
+            NavigationLink("词库与输入方案", value: Route.dictionary)
+            NavigationLink("一键测速（最多 5 个 Policy）", value: Route.benchmark)
         }
     }
 
@@ -210,9 +209,12 @@ struct AiSettingsView: View {
 
 struct PolicyEditorView: View {
     let policyID: String
-    @StateObject private var model = AiSettingsModel()
+    @EnvironmentObject private var model: AiSettingsModel
     @Environment(\.dismiss) private var dismiss
     @State private var name = ""
+    @State private var refreshing = false
+    @State private var providers: [PolicyDiscovery.Provider] = []
+    @State private var refreshingProviders = false
     @State private var model_ = ""
     @State private var provider = ""
     @State private var showConnection = false
@@ -304,12 +306,41 @@ struct PolicyEditorView: View {
     private func connectionSection(_ policy: AiPolicy) -> some View {
         Section {
             LabeledContent("接口") { Text(policy.endpoint).font(.footnote).multilineTextAlignment(.trailing).textSelection(.enabled) }
+            Menu("选择模型 · " + policy.model) {
+                ForEach(Set(policy.catalog.models.map(\.id) + policy.discoveredModels + [policy.model]).sorted(), id: \.self) { id in
+                    Button(id) { model_ = id; model.editPolicy(policyID) { $0.model = id } }
+                }
+            }
+            Button(refreshing ? "更新中…" : "更新模型列表与推理参数") {
+                refreshing = true
+                Task { await model.refreshModels(policyID); refreshing = false }
+            }.disabled(refreshing)
             TextField("模型", text: $model_)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
                 .accessibilityIdentifier("oc.policy.model")
                 .onSubmit { model.editPolicy(policyID, "模型已保存") { $0.model = model_.trimmingCharacters(in: .whitespacesAndNewlines) } }
             if ApiRouting.isOpenRouter(policy.endpoint) {
+                Menu("选择供应商 · " + (policy.provider.isEmpty ? "自动路由" : policy.provider)) {
+                    Button("自动路由") { provider = ""; model.editPolicy(policyID) { $0.provider = "" } }
+                    ForEach(providers) { row in
+                        Button(row.name + " · " + row.id) { provider = row.id; model.editPolicy(policyID) { $0.provider = row.id } }
+                    }
+                }
+                Button(refreshingProviders ? "更新中…" : "更新所选模型的供应商") {
+                    let captured = policy.model
+                    refreshingProviders = true
+                    Task {
+                        defer { refreshingProviders = false }
+                        do {
+                            let rows = try await PolicyDiscovery.providers(model: captured)
+                            guard model.policy(policyID)?.model == captured else { return }
+                            providers = rows
+                            model.notice = "找到 \(rows.count) 个供应商"
+                        } catch { model.notice = error.localizedDescription }
+                    }
+                }.disabled(refreshingProviders)
+                .onChange(of: policy.model) { _, _ in providers = [] }
                 TextField("供应商（留空自动路由）", text: $provider)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
@@ -372,6 +403,7 @@ struct PolicyEditorView: View {
 
     private func testSection(_ policy: AiPolicy) -> some View {
         Section {
+            NavigationLink("一键测速（最多 5 个 Policy）", value: Route.benchmark)
             Button(model.testing.contains(policyID) ? "测试中…" : "测试当前 Policy 延迟") { model.testLatency(policyID) }
                 .disabled(model.testing.contains(policyID))
                 .accessibilityIdentifier("oc.policy.latency")

@@ -30,6 +30,14 @@ struct HomeView: View {
                 .padding(.vertical, 4)
             }
 
+            Section("输入法设置") {
+                NavigationLink(value: Route.ai) { Label("AI 云端候选", systemImage: "sparkles") }
+                    .accessibilityIdentifier("oc.home.ai")
+                NavigationLink(value: Route.keyboard) { Label("键盘与按键反馈", systemImage: "keyboard") }
+                NavigationLink(value: Route.dictionary) { Label("词库与输入方案", systemImage: "character.book.closed") }
+                NavigationLink(value: Route.benchmark) { Label("一键测速", systemImage: "speedometer") }
+            }
+
             Section("启用键盘") {
                 step(1, "打开「设置」→「通用」→「键盘」→「键盘」→「添加新键盘…」，选择「橘脑一颗」。")
                 step(2, "点进已添加的「橘脑一颗」，打开「允许完全访问」。离线输入不需要；在线 AI 联网时才需要。")
@@ -52,10 +60,6 @@ struct HomeView: View {
             }
 
             Section {
-                NavigationLink(value: Route.ai) {
-                    Label("AI 云端候选", systemImage: "sparkles")
-                }
-                .accessibilityIdentifier("oc.home.ai")
                 NavigationLink(value: Route.diagnostics) {
                     Label("诊断", systemImage: "stethoscope")
                 }

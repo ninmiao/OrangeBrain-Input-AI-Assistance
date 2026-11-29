@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import Foundation
+#if canImport(Darwin)
+import Darwin
+#endif
 
 /// Where the AI configuration lives: App Group `config/ai-config.json` (no keys in it), written by the app,
 /// read by the keyboard. `state/config-stamp` changes with every write so the keyboard can reload.
@@ -62,6 +65,11 @@ public final class AiStore: @unchecked Sendable {
         return current
     }
 
+    public func reload() {
+        lock.lock(); defer { lock.unlock() }
+        if let data = try? Data(contentsOf: file), let loaded = try? JSONDecoder().decode(AiConfig.self, from: data) { current = loaded }
+    }
+
     // MARK: defaults and migrations (Android AiStore init, policyVersion 7)
 
     private func migrate() {
@@ -118,6 +126,18 @@ public final class AiStore: @unchecked Sendable {
     @discardableResult
     public func update(_ transform: (inout AiConfig) throws -> Void) throws -> AiConfig {
         lock.lock(); defer { lock.unlock() }
+        #if canImport(Darwin)
+        // The app and extension may both edit this file. Lock a stable sibling across atomic replaces.
+        try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let descriptor = Darwin.open(file.path + ".lock", O_RDWR | O_CREAT, S_IRUSR | S_IWUSR)
+        guard descriptor >= 0 else { throw AiStoreError("无法打开设置锁") }
+        defer { Darwin.close(descriptor) }
+        guard flock(descriptor, LOCK_EX) == 0 else { throw AiStoreError("设置正在使用") }
+        defer { flock(descriptor, LOCK_UN) }
+        #endif
+        if FileManager.default.fileExists(atPath: file.path) {
+            current = try JSONDecoder().decode(AiConfig.self, from: Data(contentsOf: file))
+        }
         let old = current
         var next = old
         try transform(&next)

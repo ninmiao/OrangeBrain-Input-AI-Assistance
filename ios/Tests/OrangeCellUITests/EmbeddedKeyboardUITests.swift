@@ -66,13 +66,15 @@ final class EmbeddedKeyboardUITests: XCTestCase {
         XCTAssertFalse(element("oc.candidate.0").exists, "candidates must disappear after committing")
     }
 
-    func testSentenceIsCommittedBySpace() {
+    func testSpaceMarksBoundaryUntilCandidateSelected() {
         launch()
         type("woyaochihuoguo")
         wait("candidates never showed") { self.element("oc.candidate.0").exists }
         saveShot("embedded-sentence-light")
         key("space").tap()
-        wait("space did not commit the first candidate") { self.fieldText == "我要吃火锅" }
+        XCTAssertEqual(fieldText, "")
+        element("oc.candidate.0").tap()
+        wait("the selected sentence was not committed") { self.fieldText == "我要吃火锅" }
     }
 
     func testDeleteEditsCompositionThenDocument() {
@@ -128,7 +130,13 @@ final class EmbeddedKeyboardUITests: XCTestCase {
 
     func testNumbersAndSymbolsPanels() {
         launch()
+        let bottom = key("space").frame
+        let delete = key("delete").frame
+        let letters = key("q").frame
         key("numbers").tap()
+        XCTAssertEqual(key("space").frame, bottom)
+        XCTAssertEqual(key("delete").frame.minY, delete.minY, accuracy: 1)
+        XCTAssertEqual(key("sym.1").frame.height, letters.height, accuracy: 1)
         XCTAssertTrue(key("sym.1").waitForExistence(timeout: 5))
         key("sym.1").tap(); key("sym.2").tap()
         wait("digits were not inserted") { self.fieldText == "12" }
@@ -145,6 +153,8 @@ final class EmbeddedKeyboardUITests: XCTestCase {
         wait("the quotes did not pair") { self.fieldText == "12，-3“”" }
         saveShot("embedded-numbers-light")
         key("symbols").tap()
+        XCTAssertEqual(key("space").frame, bottom)
+        XCTAssertEqual(key("delete").frame.minY, delete.minY, accuracy: 1)
         XCTAssertTrue(key("sym.#").waitForExistence(timeout: 5))
         key("sym.#").tap()
         wait("# was not inserted") { self.fieldText == "12，-3“”#" }

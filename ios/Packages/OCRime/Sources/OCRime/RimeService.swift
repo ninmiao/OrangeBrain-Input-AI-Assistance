@@ -308,6 +308,14 @@ public final class RimeService {
         deliver(completion) { self.clearLocked() }
     }
 
+    public func setTraditional(_ enabled: Bool, completion: @escaping (RimeUpdate) -> Void) {
+        deliver(completion) {
+            guard let session = self.activeSession() else { return Self.failedUpdate }
+            session.setOption("traditionalization", enabled)
+            return self.finish(session, handled: true)
+        }
+    }
+
     public func setAsciiMode(_ enabled: Bool, completion: @escaping (RimeUpdate) -> Void) {
         deliver(completion) { self.setAsciiModeLocked(enabled) }
     }

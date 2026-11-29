@@ -351,8 +351,8 @@ final class KeyboardUITests: XCTestCase {
         type("woyaochihuoguo")
         Thread.sleep(forTimeInterval: 1)
         saveShot("system-3-sentence")
-        spaceKey.tap()
-        waitForField(field, "space should commit 我要吃火锅") { $0 == "你好我要吃火锅" }
+        candidate(0).tap()
+        waitForField(field, "selecting the sentence should commit 我要吃火锅") { $0 == "你好我要吃火锅" }
         saveShot("system-4-committed")
 
         // backspace while composing edits the composition, not the document
@@ -429,7 +429,7 @@ final class KeyboardUITests: XCTestCase {
         settle(field)
         type("woyaochihuoguo")
         Thread.sleep(forTimeInterval: 1)
-        spaceKey.tap()
+        candidate(0).tap()
         waitForField(field, "typing must still work after the app deployed") { $0 == "拟好我要吃火锅" }
 
         // the keyboard process dies (as when the system reclaims memory); a new one starts

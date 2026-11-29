@@ -58,6 +58,8 @@ final class DiagnosticsModel: ObservableObject {
 
     /// Explicit action: recompile the configuration into the App Group and tell the keyboard.
     func deploy() {
+        guard !isLoading else { return }
+        isLoading = true
         Task.detached(priority: .userInitiated) {
             let outcome = DeployAction.run()
             DeployAction.save(outcome)

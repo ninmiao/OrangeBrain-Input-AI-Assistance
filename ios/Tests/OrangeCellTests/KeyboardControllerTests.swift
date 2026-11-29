@@ -47,6 +47,7 @@ final class KeyboardControllerTests: XCTestCase {
         let waiting = controller.state.composition
         XCTAssertTrue(spin { controller.state.candidates.first?.text == "你好" }, "candidates never arrived: \(controller.state)")
         let candidates = controller.state.candidates.prefix(3).map(\.text)
+        controller.wordSegmentation = false
         controller.handle(.space)
         XCTAssertTrue(spin { !output.inserted.isEmpty }, "space committed nothing")
         return Outcome(inserted: output.inserted, unhandled: controller.unhandledLetters,

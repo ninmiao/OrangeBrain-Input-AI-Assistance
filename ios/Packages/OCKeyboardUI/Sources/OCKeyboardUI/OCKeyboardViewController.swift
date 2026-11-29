@@ -39,6 +39,8 @@ open class OCKeyboardViewController: UIInputViewController {
     private var proxyOutput: ProxyOutput!
     private var ai: AiKeyboardController?
     private lazy var groupContext = AppGroupContext.detect()
+    private var toolsConfig = AiConfig()
+    private var localTraditional = false
     private var documentID: UUID?
     private var fieldTraits: TextTraits?
     private var heightConstraint: NSLayoutConstraint?
@@ -70,6 +72,7 @@ open class OCKeyboardViewController: UIInputViewController {
         controller.aiEvents = ai.events
         self.ai = ai
         keyboardView = KeyboardView(controller: controller)
+        keyboardView.aiBar.onTool = { [weak self] tool in self?.perform(tool) }
         keyboardView.translatesAutoresizingMaskIntoConstraints = false
         keyboardView.globeTarget = self   // weak in the view: the controller owns the view, not the other way round
         keyboardView.globeAction = #selector(handleInputModeList(from:with:))
@@ -95,10 +98,18 @@ open class OCKeyboardViewController: UIInputViewController {
             constraint.isActive = true
             heightConstraint = constraint
         }
-        configureEngine()
+        let settings = hasFullAccess ? KeyboardSettings.load(in: groupContext) : KeyboardSettings()
+        configureEngine(schema: settings.schema)
+        toolsConfig = hasFullAccess ? AiConfigFile.read(in: groupContext) ?? AiConfig() : AiConfig()
+        if !hasFullAccess { toolsConfig.traditional = localTraditional }
+        applyTools()
         // Settings the app writes into the App Group (Full Access); without them the defaults apply.
-        keyboardView.numberRowEnabled = hasFullAccess ? KeyboardSettings.load(in: AppGroupContext.detect()).numberRow : true
-        keyboardView.hapticsEnabled = hasFullAccess
+        keyboardView.numberRowEnabled = settings.numberRow
+        keyboardView.heightOffset = CGFloat(settings.heightOffset)
+        keyboardView.hapticsEnabled = hasFullAccess && settings.vibration
+        keyboardView.soundEnabled = hasFullAccess && settings.sound
+        keyboardView.popupEnabled = settings.popup
+        keyboardView.overrideUserInterfaceStyle = settings.appearance == "light" ? .light : settings.appearance == "dark" ? .dark : .unspecified
         keyboardView.returnKind = ReturnKeyKind(textDocumentProxy.returnKeyType ?? .default)
         // Whatever field is focused now: its traits decide the panel, the language, the capitals and the AI row.
         documentID = textDocumentProxy.documentIdentifier
@@ -177,13 +188,63 @@ open class OCKeyboardViewController: UIInputViewController {
     }
 
     private func currentHeight() -> CGFloat {
-        KeyboardView.preferredHeight(landscape: traitCollection.verticalSizeClass == .compact, numberRow: keyboardView?.numberRowEnabled ?? true)
+        KeyboardView.preferredHeight(landscape: traitCollection.verticalSizeClass == .compact, numberRow: keyboardView?.numberRowEnabled ?? true) + (keyboardView?.heightOffset ?? 0)
+    }
+
+    private func applyTools() {
+        let config = toolsConfig
+        controller.wordSegmentation = config.wordSegmentation
+        controller.setTraditional(config.traditional)
+        keyboardView.aiBar.configureTools(config.functionKeys, traditional: config.traditional)
+        let modes = AiMode.allCases.map { mode in
+            UIAction(title: mode.title, attributes: hasFullAccess && (mode == .none || config.consent) ? [] : .disabled,
+                     state: AiMode.of(config) == mode ? .on : .off) { [weak self] _ in
+                self?.changeTools { $0 = mode.applying(to: $0) }
+            }
+        }
+        let policies = config.policies.map { policy in
+            UIAction(title: policy.name, state: policy.id == config.selectedPolicyId ? .on : .off) { [weak self] _ in
+                self?.changeTools { c in if let latest = c.policies.first(where: { $0.id == policy.id }) { c = c.applying(latest) } }
+            }
+        }
+        let settings = UIMenu(title: "AI 设置", children: [
+            UIMenu(title: "AI 增强", children: modes), UIMenu(title: "当前 Policy", children: policies),
+            UIAction(title: "重置 AI 请求", attributes: hasFullAccess ? [] : .disabled) { [weak self] _ in self?.changeTools { _ in } },
+        ])
+        keyboardView.aiBar.settingsMenu = settings
+        var actions: [UIMenuElement] = KeyboardTool.allCases.filter { $0 != .settings }.map { key in
+            UIAction(title: key.title) { [weak self] _ in self?.perform(key) }
+        }
+        actions.append(settings)
+        keyboardView.toolsButton.menu = UIMenu(children: actions)
+    }
+
+    private func changeTools(_ change: (inout AiConfig) -> Void) {
+        guard hasFullAccess, let store = AiStore(context: groupContext),
+              let next = try? store.update(change) else { return }
+        toolsConfig = next
+        ai?.reloadConfigIfChanged(force: true)
+        applyTools()
+    }
+
+    private func perform(_ tool: KeyboardTool) {
+        switch tool {
+        case .assistant: controller.aiAssistantTapped()
+        case .emoji: controller.aiEmojiTapped()
+        case .script:
+            if hasFullAccess { changeTools { $0.traditional.toggle() } }
+            else { localTraditional.toggle(); toolsConfig.traditional = localTraditional; applyTools() }
+        case .clipboard:
+            if hasFullAccess, let text = UIPasteboard.general.string { controller.paste(text) }
+        case .hide: dismissKeyboard()
+        case .settings: break // Presented by the settings button's native menu.
+        }
     }
 
     // MARK: engine
 
     /// Finds the data and the user directory and (re)creates the Rime front door when needed.
-    private func configureEngine() {
+    private func configureEngine(schema: String) {
         let context = AppGroupContext.detect()
         guard let shared = RimeDataLocator.sharedDataDirectory(),
               let directories = RimeDataLocator.keyboardDirectories(context: context, hasFullAccess: hasFullAccess)
@@ -211,7 +272,7 @@ open class OCKeyboardViewController: UIInputViewController {
         }
         let configuration = RimeServiceConfiguration(
             sharedDataDirectory: shared.path, userDataDirectory: directories.user.path,
-            stagingDirectory: staging?.path, exportSnapshotOnIdle: directories.syncExport != nil)
+            schemaID: schema, stagingDirectory: staging?.path, userDictionarySchema: schema, exportSnapshotOnIdle: directories.syncExport != nil)
         let stamp = DeployStamp.read(in: context)
         if configuration != currentConfiguration {
             controller.setService(RimeService(configuration: configuration))

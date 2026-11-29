@@ -5,7 +5,7 @@ import SwiftUI
 enum Route: Hashable {
     case diagnostics
     case licenses
-    case ai
+    case ai, keyboard, dictionary, benchmark
     case policy(String)
 }
 
@@ -41,6 +41,7 @@ struct OrangeCellApp: App {
 }
 
 struct RootView: View {
+    @StateObject private var settings = AiSettingsModel()
     /// `-OCOpenDiagnostics` / `-OCOpenLicenses` (launch arguments) land straight on that
     /// page; the CI screenshots use them.
     @State private var path: [Route] = {
@@ -61,6 +62,9 @@ struct RootView: View {
                         DiagnosticsView()
                     case .licenses:
                         LicensesView()
+                    case .keyboard: KeyboardPreferencesView()
+                    case .dictionary: DictionaryPreferencesView()
+                    case .benchmark: BenchmarkView()
                     case .ai:
                         AiSettingsView()
                     case .policy(let id):
@@ -68,5 +72,6 @@ struct RootView: View {
                     }
                 }
         }
+        .environmentObject(settings)
     }
 }

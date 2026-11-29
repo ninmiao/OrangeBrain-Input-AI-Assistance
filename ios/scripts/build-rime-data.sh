@@ -45,9 +45,10 @@ for f in key_bindings.yaml punctuation.yaml symbols.yaml; do
   fi
 done
 cp -R -L "$ANDROID_SHARED"/orangecell_wanxiang* "$WORK/src/"
+cp -R -L "$ANDROID_SHARED/cn_dicts" "$ANDROID_SHARED/rime_ice.dict.yaml" "$ANDROID_SHARED/rime_ai_simp.schema.yaml" "$WORK/src/"
 cp "$IOS_DIR/rime/default.custom.yaml" "$WORK/user/"
 echo "sources:"
-(cd "$WORK/src" && find . -type f | sort | head -n 40)
+(cd "$WORK/src" && find . -type f | sort | sed -n '1,40p')
 
 # ---- 2. deployer -----------------------------------------------------------------
 clang -O2 -arch arm64 -mmacosx-version-min=13.3 -Wall \
@@ -74,6 +75,7 @@ done
 cp "$IOS_DIR/rime/default.custom.yaml" "$RESULT/default.custom.yaml"
 mkdir -p "$RESULT/licenses/wanxiang"
 cp "$ANDROID_SHARED/licenses/wanxiang/"* "$RESULT/licenses/wanxiang/"
+cp -R "$ANDROID_SHARED/licenses/rime-ice" "$RESULT/licenses/rime-ice"
 
 python3 - "$WORK" "$RESULT" "$ANDROID_SHARED" "$REPO" <<'PY'
 import datetime, hashlib, json, os, re, subprocess, sys
@@ -132,7 +134,7 @@ for item in sorted(files, key=lambda f: -f["size"])[:12]:
 PY
 
 # Compiled files must exist, otherwise the keyboard would fall back to deploying.
-for required in default.yaml orangecell_wanxiang.schema.yaml; do
+for required in default.yaml orangecell_wanxiang.schema.yaml rime_ai_simp.schema.yaml rime_ice.table.bin rime_ice.prism.bin; do
   [ -f "$RESULT/build/$required" ] || { echo "ERROR: build/$required was not produced" >&2; exit 1; }
 done
 ls "$RESULT/build"/*.table.bin "$RESULT/build"/*.prism.bin >/dev/null

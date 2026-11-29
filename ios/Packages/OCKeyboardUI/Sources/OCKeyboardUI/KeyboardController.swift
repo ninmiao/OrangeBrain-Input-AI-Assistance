@@ -71,6 +71,7 @@ public final class KeyboardController {
     /// Called after text was inserted or removed (the keyboard extension uses it to
     /// refresh its diagnostics a little later).
     public var onActivity: (() -> Void)?
+    public var wordSegmentation = true
     public weak var aiHandler: AiBarHandler?
     public weak var aiEvents: KeyboardAiEvents?
     /// Letters that went into the document as plain text although 中 mode (or the dictionary) was meant:
@@ -331,7 +332,8 @@ public final class KeyboardController {
 
     func tapSpace() {
         if composingNow, let service {
-            send(.space, outstanding: .other, rawFallback: nil, service: service)
+            let key = wordSegmentation && state.mode == .chinese ? RimeKey(code: 39) : .space
+            send(key, outstanding: .other, rawFallback: nil, service: service)
         } else {
             insert(" ")
         }
@@ -398,10 +400,27 @@ public final class KeyboardController {
 
     // MARK: candidates
 
-    public func selectCandidate(at index: Int) {
-        guard let service, state.candidates.indices.contains(index) else { return }
+    func paste(_ text: String) {
+        guard !text.isEmpty else { return }
         aiEvents?.keyboardUserInput()
-        let expected = state.candidates[index].text
+        if composingNow { commitFirstCandidate { [weak self] in self?.insert(text) } }
+        else { insert(text) }
+    }
+
+    func setTraditional(_ enabled: Bool) {
+        let myEpoch = epoch
+        service?.setTraditional(enabled) { [weak self] update in
+            guard let self, self.epoch == myEpoch, self.completed == self.issued else { return }
+            self.lastApplied = update
+            self.apply(update)
+        }
+    }
+
+    public func selectCandidate(at index: Int) {
+        let visible = state.moreCandidates ?? state.candidates
+        guard let service, visible.indices.contains(index) else { return }
+        aiEvents?.keyboardUserInput()
+        let expected = visible[index].text
         issued += 1
         let myEpoch = epoch
         service.select(candidateAt: index, expecting: expected) { [weak self] update in

@@ -8,6 +8,19 @@ final class AiBarView: UIView {
     var onItem: ((Int) -> Void)?
     var onAssistant: (() -> Void)?
     var onEmoji: (() -> Void)?
+    var onTool: ((KeyboardTool) -> Void)?
+    private var tools: [KeyboardTool] = [.clipboard, .script, .emoji, .assistant]
+    private var buttons: [KeyboardTool: UIButton] = [:]
+    var settingsMenu: UIMenu? { didSet { buttons[.settings]?.menu = settingsMenu } }
+
+    func configureTools(_ list: [String], traditional: Bool) {
+        var seen = Set<KeyboardTool>()
+        tools = Array(list.compactMap(KeyboardTool.init(rawValue:)).filter { seen.insert($0).inserted }.prefix(5))
+        for (key, button) in buttons { button.isHidden = !tools.contains(key) }
+        buttons[.script]?.setTitle(traditional ? "繁" : "简", for: .normal)
+        setNeedsLayout()
+    }
+
     var onCancel: (() -> Void)?
 
     private let dot = UILabel()
@@ -50,6 +63,18 @@ final class AiBarView: UIView {
             button.addGestureRecognizer(UILongPressGestureRecognizer(target: self, action: #selector(longPressed(_:))))
             addSubview(button)
         }
+        buttons = [.emoji: emojiButton, .assistant: assistantButton]
+        for key in [KeyboardTool.clipboard, .script, .settings, .hide] {
+            let button = UIButton(type: .system)
+            let symbol = key == .clipboard ? "doc.on.clipboard" : key == .hide ? "keyboard.chevron.compact.down" : "slider.horizontal.3"
+            configure(button, symbol: symbol, id: "oc.ai." + key.rawValue, label: key.title)
+            if key == .script { button.setImage(nil, for: .normal) }
+            if key == .settings { button.showsMenuAsPrimaryAction = true }
+            else { button.addAction(UIAction { [weak self] _ in self?.onTool?(key) }, for: .touchUpInside) }
+            buttons[key] = button
+            addSubview(button)
+        }
+        configureTools(tools.map(\.rawValue), traditional: false)
         apply(.disabled)
     }
 
@@ -166,9 +191,10 @@ final class AiBarView: UIView {
         super.layoutSubviews()
         let height = bounds.height
         dot.frame = CGRect(x: 6, y: 0, width: 16, height: height)
-        let trailing = 2 * keyWidth + 4
-        emojiButton.frame = CGRect(x: bounds.width - 2 * keyWidth - 2, y: 0, width: keyWidth, height: height)
-        assistantButton.frame = CGRect(x: bounds.width - keyWidth - 2, y: 0, width: keyWidth, height: height)
+        let trailing = CGFloat(tools.count) * keyWidth + 4
+        for (index, tool) in tools.enumerated() {
+            buttons[tool]?.frame = CGRect(x: bounds.width - trailing + 2 + CGFloat(index) * keyWidth, y: 0, width: keyWidth, height: height)
+        }
         let area = CGRect(x: 24, y: 0, width: max(0, bounds.width - 24 - trailing), height: height)
         scroll.frame = area
         hintLabel.frame = area

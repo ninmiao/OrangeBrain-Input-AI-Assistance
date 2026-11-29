@@ -27,9 +27,16 @@ public final class KeyboardView: UIView {
     /// Haptics need Full Access in a keyboard extension.
     public var hapticsEnabled = false { didSet { if hapticsEnabled { impact.prepare() } } }
 
+    public var soundEnabled = false
+    public var popupEnabled = true
+    public var heightOffset: CGFloat = 0 {
+        didSet { if oldValue != heightOffset { invalidateIntrinsicContentSize(); setNeedsLayout() } }
+    }
+
     private let compositionLabel = UILabel()
     private let separator = UIView()
-    private let aiBar = AiBarView()
+    let aiBar = AiBarView()
+    let toolsButton = UIButton(type: .system)
     private let expandButton = UIButton(type: .system)
     /// Created when first needed: a hidden collection view and text view still cost memory in the keyboard process.
     private var gridView: CandidateGridView?
@@ -88,6 +95,12 @@ public final class KeyboardView: UIView {
         compositionLabel.textColor = KeyboardTheme.secondaryText
         compositionLabel.accessibilityIdentifier = "oc.composition"
         addSubview(compositionLabel)
+        toolsButton.setImage(UIImage(systemName: "ellipsis.circle"), for: .normal)
+        toolsButton.accessibilityIdentifier = "oc.tools"
+        toolsButton.accessibilityLabel = "输入法功能与设置"
+        toolsButton.showsMenuAsPrimaryAction = true
+        toolsButton.tintColor = KeyboardTheme.secondaryText
+        addSubview(toolsButton)
 
         candidateLayout.scrollDirection = .horizontal
         candidateLayout.minimumLineSpacing = 0
@@ -176,8 +189,8 @@ public final class KeyboardView: UIView {
         grid.onSelect = { [weak self] index in
             guard let self else { return }
             self.feedback()
-            self.closeGrid()
             self.controller.selectCandidate(at: index)
+            self.closeGrid()
         }
         addSubview(grid)
         gridView = grid
@@ -277,10 +290,8 @@ public final class KeyboardView: UIView {
     /// Haptics and the key click need Full Access in a keyboard extension (`hapticsEnabled`). The generator is
     /// prepared again after every tap so the next one has no latency.
     private func feedback() {
-        guard hapticsEnabled else { return }
-        impact.impactOccurred()
-        impact.prepare()
-        UIDevice.current.playInputClick()
+        if hapticsEnabled { impact.impactOccurred(); impact.prepare() }
+        if soundEnabled { UIDevice.current.playInputClick() }
     }
 
     private func touchDown(_ key: KeyButton) {
@@ -289,7 +300,7 @@ public final class KeyboardView: UIView {
         case .delete:
             controller.handle(.delete)
             startDeleteRepeat()
-        case .character(let text) where controller.state.panel == .letters && text.count == 1:
+        case .character(let text) where popupEnabled && controller.state.panel == .letters && text.count == 1:
             showPopup(for: key, text: text)
         default:
             break
@@ -351,7 +362,7 @@ public final class KeyboardView: UIView {
     // MARK: layout
 
     public override var intrinsicContentSize: CGSize {
-        CGSize(width: UIView.noIntrinsicMetric, height: Self.preferredHeight(landscape: isLandscape, numberRow: numberRowEnabled))
+        CGSize(width: UIView.noIntrinsicMetric, height: Self.preferredHeight(landscape: isLandscape, numberRow: numberRowEnabled) + heightOffset)
     }
 
     public override func layoutSubviews() {
@@ -362,7 +373,8 @@ public final class KeyboardView: UIView {
         let left = safeAreaInsets.left
         let right = safeAreaInsets.right
         let usable = max(width - left - right, 0)
-        compositionLabel.frame = CGRect(x: left + 12, y: m.top, width: max(usable - 24, 0), height: m.composition)
+        toolsButton.frame = CGRect(x: left, y: 0, width: 36, height: m.top + m.composition)
+        compositionLabel.frame = CGRect(x: left + 40, y: m.top, width: max(usable - 44, 0), height: m.composition)
         let candidateTop = m.top + m.composition
         let expand = expandButton.isHidden ? 0 : m.expandWidth
         candidateView.frame = CGRect(x: left, y: candidateTop, width: max(usable - expand, 0), height: m.candidates)
@@ -371,8 +383,7 @@ public final class KeyboardView: UIView {
         aiBar.frame = CGRect(x: left, y: aiTop, width: usable, height: m.aiBar)
         separator.frame = CGRect(x: 0, y: aiTop, width: width, height: 1 / max(traitCollection.displayScale, 1))
 
-        // Key rows share the height under the AI bar equally: a panel with four rows has taller keys than
-        // the letters panel with its number row, and the keyboard keeps one height.
+        // Letters, numbers and symbols share the same row geometry.
         let keysTop = m.keysTop
         let rowCount = max(rows.count, 1)
         let available = max(bounds.height - keysTop - m.bottom, 0)
