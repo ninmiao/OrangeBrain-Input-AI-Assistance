@@ -116,6 +116,7 @@ class KeyboardView(
     private val overlappingLetters = linkedMapOf<Int, LetterContact>()
     private val letterOrder = LetterTapOrder<LetterRelease>(45)
     private var trackingOverlap = false
+    private var discardOverlapStream = false
     private var barrierPointer: Int? = null
     private var barrierDownTime = 0L
     private val expireLetters = Runnable { dispatchLetters(letterOrder.expire(SystemClock.uptimeMillis())) }
@@ -932,6 +933,7 @@ class KeyboardView(
 
     fun cancelPendingLetters() {
         if (!trackingOverlap) return
+        discardOverlapStream = true
         trackingOverlap = false
         barrierPointer = null
         heldReturn = null
@@ -1059,6 +1061,8 @@ class KeyboardView(
     }
 
     override fun onTouchEvent(me: MotionEvent): Boolean {
+        if (me.actionMasked == MotionEvent.ACTION_DOWN) discardOverlapStream = false
+        if (discardOverlapStream) return true
         if (trackingOverlap || heldReturn == null && !spaceCursorMode && me.actionMasked == MotionEvent.ACTION_POINTER_DOWN) {
             if (handleLetterOverlap(me)) return true
         }
