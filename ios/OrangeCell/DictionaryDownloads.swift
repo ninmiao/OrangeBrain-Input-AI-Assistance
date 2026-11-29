@@ -38,17 +38,30 @@ final class DictionaryDownloads: ObservableObject {
     private let bundle = RimeDataLocator.sharedDataDirectory()
     private var compiler: String { RimeEngine.version() ?? "unknown" }
 
-    init() { reload() }
+    private struct BundledManifest: Decodable {
+        struct Entry: Decodable {
+            struct Asset: Decodable { let sha256: String }
+            let version: String
+            let asset: Asset
+        }
+        let dictionary: Entry
+        let iceDictionary: Entry
+    }
+    private let bundled: [DictionaryAsset: BundledManifest.Entry]
+    init() {
+        if let url = RimeDataLocator.sharedDataDirectory()?.appendingPathComponent("templates/orangecell-dictionaries.json"),
+           let data = try? Data(contentsOf: url), let list = try? JSONDecoder().decode(BundledManifest.self, from: data) {
+            bundled = [.wanxiang: list.dictionary, .ice: list.iceDictionary]
+        } else { bundled = [:] }
+        reload()
+    }
 
     func reload() {
-        guard let bundle else { return }
-        let manifest = bundle.appendingPathComponent("templates/orangecell-dictionaries.json")
-        let json = (try? Data(contentsOf: manifest)).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
         for kind in DictionaryAsset.allCases {
             if let root, let r = DictionaryReceipt.read(kind, in: root), r.installed(kind, in: root, compiler: compiler) != nil {
                 versions[kind] = "\(r.version) · \(r.sha256.prefix(8))"
-            } else if kind != .grammar, let info = json?[kind == .ice ? "iceDictionary" : "dictionary"] as? [String: Any] {
-                versions[kind] = (info["version"] as? String ?? "") + " · 内置"
+            } else if let info = bundled[kind] {
+                versions[kind] = info.version + " · 内置"
             } else { versions[kind] = "未下载" }
         }
     }
@@ -80,7 +93,9 @@ final class DictionaryDownloads: ObservableObject {
                 } else {
                     let download = try await DictionaryInstaller.discover(kind, compiler: compiler)
                     receipt = download.receipt
-                    if old?.sha256 == receipt.sha256, old?.installed(kind, in: root, compiler: compiler) != nil {
+                    let installed = old?.installed(kind, in: root, compiler: compiler)
+                    let currentDigest = installed == nil ? bundled[kind]?.asset.sha256 : old?.sha256
+                    if currentDigest == receipt.sha256 {
                         message = "\(kind.title)已是最新版。"; return
                     }
                     progress = 0
