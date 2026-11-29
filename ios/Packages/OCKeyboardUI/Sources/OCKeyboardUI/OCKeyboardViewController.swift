@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import Darwin
 import OCCore
 import OCRime
 import UIKit
@@ -173,6 +174,7 @@ open class OCKeyboardViewController: UIInputViewController {
         let traits = TextTraits(proxy, hasText: proxy.hasText)
         let identifier = proxy.documentIdentifier
         if newField || identifier != documentID || fieldTraits == nil {
+            if let previous = documentID, previous != identifier { controller.clearComposition() }
             documentID = identifier
             fieldTraits = traits
             controller.setTraits(traits, contextBefore: before, contextAfter: after)
@@ -319,7 +321,7 @@ open class OCKeyboardViewController: UIInputViewController {
                 if (try? fm.destinationOfSymbolicLink(atPath: link.path)) != model.path {
                     let tmp = directories.user.appendingPathComponent(".gram-" + UUID().uuidString)
                     if (try? fm.createSymbolicLink(at: tmp, withDestinationURL: model)) != nil {
-                        if rename(tmp.path, link.path) != 0 { try? fm.removeItem(at: tmp) }
+                        if Darwin.rename(tmp.path, link.path) != 0 { try? fm.removeItem(at: tmp) }
                     }
                 }
                 if (try? fm.destinationOfSymbolicLink(atPath: link.path)) == model.path {

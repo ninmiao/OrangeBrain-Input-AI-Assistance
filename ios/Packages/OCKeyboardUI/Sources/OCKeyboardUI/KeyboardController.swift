@@ -188,7 +188,7 @@ public final class KeyboardController {
     /// the capitals and the return key. A field of the same kind keeps the language the person chose.
     public func setTraits(_ traits: TextTraits, contextBefore: String?, contextAfter: String?) {
         let old = state.traits
-        if traits.isPrivate || traits != old { state.englishPreview = "" }
+        state.englishPreview = ""
         state.traits = traits
         hostTracker.reset(before: contextBefore, after: contextAfter)
         // Latin-only fields (email, URL, password, digits) switch to EN and the language comes back afterwards.
