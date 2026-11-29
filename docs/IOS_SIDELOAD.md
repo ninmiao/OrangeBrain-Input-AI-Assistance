@@ -111,3 +111,7 @@
 - https://github.com/SideStore/SideStore/releases （0.6.4、0.7.0-alpha 发布说明）
 - https://github.com/nab138/iloader （iloader 官方仓库，v2.4.2，2026-11-20）
 - https://iloader.app
+
+## 键盘与词库
+
+主应用首页可调整键盘、更新词库或进入 Policy 设置。按键区从两侧边缘向内滑或点右上角按钮可收起键盘。模型和资源设置说明见 [iPhone 输入体验与 Android 设置对照](IOS_KEYBOARD_REVIEW.md)。

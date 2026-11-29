@@ -8,6 +8,7 @@ import UIKit
 public protocol KeyboardTextOutput: AnyObject {
     func insertText(_ text: String)
     func deleteBackward()
+    func moveCursor(by offset: Int)
     var returnKeyKind: ReturnKeyKind { get }
     /// The text before and after the caret as the host reports it: nil when empty, limited by the host (often to
     /// the current paragraph), and late (it catches up with an insert at the next `textDidChange`).
@@ -22,6 +23,7 @@ public protocol KeyboardTextOutput: AnyObject {
 }
 
 extension KeyboardTextOutput {
+    public func moveCursor(by offset: Int) {}
     public var contextBefore: String? { nil }
     public var contextAfter: String? { nil }
     public var selectedText: String? { nil }
@@ -67,6 +69,12 @@ public final class KeyInputTextOutput: KeyboardTextOutput {
     public func insertText(_ text: String) { input.insertText(text) }
     public func deleteBackward() { input.deleteBackward() }
     public var returnKeyKind: ReturnKeyKind { ReturnKeyKind(input.returnKeyType ?? .default) }
+
+    public func moveCursor(by offset: Int) {
+        guard let text = textInput, let selection = text.selectedTextRange,
+              let target = text.position(from: selection.start, offset: offset) else { return }
+        text.selectedTextRange = text.textRange(from: target, to: target)
+    }
 
     private var textInput: UITextInput? { input as? UITextInput }
 

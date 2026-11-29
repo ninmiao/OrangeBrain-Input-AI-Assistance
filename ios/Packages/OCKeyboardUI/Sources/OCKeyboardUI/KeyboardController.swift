@@ -400,6 +400,27 @@ public final class KeyboardController {
 
     // MARK: candidates
 
+    var draftInput: String? {
+        guard composingNow else { return nil }
+        var raw = Array(lastApplied.rawInput)
+        for operation in outstanding {
+            switch operation {
+            case .letter(let c): raw.append(c)
+            case .backspace: if !raw.isEmpty { raw.removeLast() }
+            case .other: break
+            }
+        }
+        return String(raw)
+    }
+
+    func moveCursor(by offset: Int) {
+        guard offset != 0 else { return }
+        aiEvents?.keyboardUserInput()
+        if composingNow {
+            for _ in 0..<abs(offset) { send(offset < 0 ? .left : .right, outstanding: .other, rawFallback: nil) }
+        } else { output?.moveCursor(by: offset) }
+    }
+
     func paste(_ text: String) {
         guard !text.isEmpty else { return }
         aiEvents?.keyboardUserInput()

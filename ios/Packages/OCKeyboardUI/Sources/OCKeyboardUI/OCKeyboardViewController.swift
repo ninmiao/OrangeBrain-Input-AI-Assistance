@@ -11,6 +11,7 @@ private final class ProxyOutput: KeyboardTextOutput {
     init(owner: UIInputViewController) { self.owner = owner }
 
     func insertText(_ text: String) { owner?.textDocumentProxy.insertText(text) }
+    func moveCursor(by offset: Int) { owner?.textDocumentProxy.adjustTextPosition(byCharacterOffset: offset) }
     func deleteBackward() { owner?.textDocumentProxy.deleteBackward() }
     var returnKeyKind: ReturnKeyKind { ReturnKeyKind(owner?.textDocumentProxy.returnKeyType ?? .default) }
     var contextBefore: String? { owner?.textDocumentProxy.documentContextBeforeInput }
@@ -72,6 +73,7 @@ open class OCKeyboardViewController: UIInputViewController {
         controller.aiEvents = ai.events
         self.ai = ai
         keyboardView = KeyboardView(controller: controller)
+        keyboardView.onDismiss = { [weak self] in self?.hideKeyboard() }
         keyboardView.aiBar.onTool = { [weak self] tool in self?.perform(tool) }
         keyboardView.translatesAutoresizingMaskIntoConstraints = false
         keyboardView.globeTarget = self   // weak in the view: the controller owns the view, not the other way round
@@ -99,7 +101,7 @@ open class OCKeyboardViewController: UIInputViewController {
             heightConstraint = constraint
         }
         let settings = hasFullAccess ? KeyboardSettings.load(in: groupContext) : KeyboardSettings()
-        configureEngine(schema: settings.schema)
+        configureEngine(settings: settings)
         toolsConfig = hasFullAccess ? AiConfigFile.read(in: groupContext) ?? AiConfig() : AiConfig()
         if !hasFullAccess { toolsConfig.traditional = localTraditional }
         applyTools()
@@ -109,12 +111,14 @@ open class OCKeyboardViewController: UIInputViewController {
         keyboardView.hapticsEnabled = hasFullAccess && settings.vibration
         keyboardView.soundEnabled = hasFullAccess && settings.sound
         keyboardView.popupEnabled = settings.popup
+        keyboardView.swipeToDismiss = settings.swipeToDismiss
         keyboardView.overrideUserInterfaceStyle = settings.appearance == "light" ? .light : settings.appearance == "dark" ? .dark : .unspecified
         keyboardView.returnKind = ReturnKeyKind(textDocumentProxy.returnKeyType ?? .default)
         // Whatever field is focused now: its traits decide the panel, the language, the capitals and the AI row.
         documentID = textDocumentProxy.documentIdentifier
         fieldTraits = nil
         fieldChanged(newField: true)
+        restoreDraft()
     }
 
     open override func viewWillLayoutSubviews() {
@@ -227,6 +231,34 @@ open class OCKeyboardViewController: UIInputViewController {
         applyTools()
     }
 
+    private struct Draft {
+        let token = UUID()
+        let document: UUID, before: Int?, after: Int?, raw: String, date: Date
+    }
+    private static var draft: Draft?
+
+    private func hideKeyboard() {
+        Self.draft = nil
+        if !controller.state.traits.isPrivate, let raw = controller.draftInput, !raw.isEmpty {
+            Self.draft = Draft(document: textDocumentProxy.documentIdentifier, before: textDocumentProxy.documentContextBeforeInput?.suffix(64).hashValue,
+                               after: textDocumentProxy.documentContextAfterInput?.prefix(64).hashValue, raw: raw, date: Date())
+            let token = Self.draft?.token
+            DispatchQueue.main.asyncAfter(deadline: .now() + 120) {
+                if Self.draft?.token == token { Self.draft = nil }
+            }
+        }
+        dismissKeyboard()
+    }
+
+    private func restoreDraft() {
+        guard let draft = Self.draft else { return }
+        Self.draft = nil
+        guard Date().timeIntervalSince(draft.date) < 120, !controller.state.traits.isPrivate,
+              textDocumentProxy.documentIdentifier == draft.document, textDocumentProxy.documentContextBeforeInput?.suffix(64).hashValue == draft.before,
+              textDocumentProxy.documentContextAfterInput?.prefix(64).hashValue == draft.after, controller.isChineseMode else { return }
+        for character in draft.raw { controller.tapCharacter(String(character)) }
+    }
+
     private func perform(_ tool: KeyboardTool) {
         switch tool {
         case .assistant: controller.aiAssistantTapped()
@@ -236,7 +268,7 @@ open class OCKeyboardViewController: UIInputViewController {
             else { localTraditional.toggle(); toolsConfig.traditional = localTraditional; applyTools() }
         case .clipboard:
             if hasFullAccess, let text = UIPasteboard.general.string { controller.paste(text) }
-        case .hide: dismissKeyboard()
+        case .hide: hideKeyboard()
         case .settings: break // Presented by the settings button's native menu.
         }
     }
@@ -244,7 +276,9 @@ open class OCKeyboardViewController: UIInputViewController {
     // MARK: engine
 
     /// Finds the data and the user directory and (re)creates the Rime front door when needed.
-    private func configureEngine(schema: String) {
+    private func configureEngine(settings: KeyboardSettings) {
+        var schema = settings.schema
+        var grammarRevision: String?
         let context = AppGroupContext.detect()
         guard let shared = RimeDataLocator.sharedDataDirectory(),
               let directories = RimeDataLocator.keyboardDirectories(context: context, hasFullAccess: hasFullAccess)
@@ -270,9 +304,33 @@ open class OCKeyboardViewController: UIInputViewController {
         } else {
             lastUserBuild = nil
         }
+        if hasFullAccess, let root = context.containerURL?.appendingPathComponent("dictionary-assets") {
+            let kind: DictionaryAsset = schema == DictionaryAsset.ice.schema ? .ice : .wanxiang
+            let compiler = RimeEngine.version() ?? "unknown"
+            if let build = DictionaryReceipt.read(kind, in: root)?.installed(kind, in: root, compiler: compiler) {
+                staging = build
+            }
+            if kind == .wanxiang, settings.grammarEnabled,
+               let receipt = DictionaryReceipt.read(.grammar, in: root),
+               let model = receipt.installed(.grammar, in: root, compiler: compiler) {
+                // Octagram resolves .gram in the user or shared data directory, outside build/.
+                let link = directories.user.appendingPathComponent("orangecell_wanxiang_lts.gram")
+                let fm = FileManager.default
+                if (try? fm.destinationOfSymbolicLink(atPath: link.path)) != model.path {
+                    let tmp = directories.user.appendingPathComponent(".gram-" + UUID().uuidString)
+                    if (try? fm.createSymbolicLink(at: tmp, withDestinationURL: model)) != nil {
+                        if rename(tmp.path, link.path) != 0 { try? fm.removeItem(at: tmp) }
+                    }
+                }
+                if (try? fm.destinationOfSymbolicLink(atPath: link.path)) == model.path {
+                    schema = "orangecell_wanxiang_lts"; grammarRevision = receipt.sha256
+                }
+            }
+        }
         let configuration = RimeServiceConfiguration(
             sharedDataDirectory: shared.path, userDataDirectory: directories.user.path,
-            schemaID: schema, stagingDirectory: staging?.path, userDictionarySchema: schema, exportSnapshotOnIdle: directories.syncExport != nil)
+            modules: grammarRevision == nil ? RimeEngine.minimalModules : ["default", "octagram"],
+            schemaID: schema, stagingDirectory: staging?.path, assetRevision: grammarRevision, userDictionarySchema: schema, exportSnapshotOnIdle: directories.syncExport != nil)
         let stamp = DeployStamp.read(in: context)
         if configuration != currentConfiguration {
             controller.setService(RimeService(configuration: configuration))

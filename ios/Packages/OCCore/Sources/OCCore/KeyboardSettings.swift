@@ -24,8 +24,10 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
     public var vibration = false
     public var sound = false
     public var popup = true
+    public var swipeToDismiss = true
     /// Height adjustment in points relative to the native portrait or landscape layout.
     public var heightOffset = 0
+    public var grammarEnabled = true
     public var schema = "orangecell_wanxiang"
     public var appearance = "system"
 
@@ -38,8 +40,10 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
         numberRow = try c.decodeIfPresent(Bool.self, forKey: .numberRow) ?? true
         vibration = try c.decodeIfPresent(Bool.self, forKey: .vibration) ?? false
         sound = try c.decodeIfPresent(Bool.self, forKey: .sound) ?? false
+        swipeToDismiss = try c.decodeIfPresent(Bool.self, forKey: .swipeToDismiss) ?? true
         popup = try c.decodeIfPresent(Bool.self, forKey: .popup) ?? true
         heightOffset = max(-40, min(60, try c.decodeIfPresent(Int.self, forKey: .heightOffset) ?? 0))
+        grammarEnabled = try c.decodeIfPresent(Bool.self, forKey: .grammarEnabled) ?? true
         schema = try c.decodeIfPresent(String.self, forKey: .schema) == "rime_ai_simp" ? "rime_ai_simp" : "orangecell_wanxiang"
         appearance = try c.decodeIfPresent(String.self, forKey: .appearance) ?? "system"
     }

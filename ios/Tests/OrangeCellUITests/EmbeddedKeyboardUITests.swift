@@ -128,6 +128,22 @@ final class EmbeddedKeyboardUITests: XCTestCase {
         wait("candidates should be back in 中 mode") { self.element("oc.candidate.0").exists }
     }
 
+    func testKeyboardCanBeDismissedFromEitherEdge() {
+        launch()
+        let field = app.textViews["oc.testhost.field"]
+        for left in [true, false] {
+            let source = key(left ? "q" : "p").coordinate(withNormalizedOffset: CGVector(dx: left ? 0.25 : 0.75, dy: 0.5))
+            let end = source.withOffset(CGVector(dx: left ? 125 : -125, dy: 0))
+            source.press(forDuration: 0.02, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
+            wait("keyboard stayed on screen after an edge swipe") { !self.key("space").isHittable }
+            XCTAssertEqual(fieldText, "")
+            field.tap()
+            XCTAssertTrue(key("space").waitForExistence(timeout: 5))
+        }
+        element("oc.hide").tap()
+        wait("hide button did not dismiss") { !self.key("space").isHittable }
+    }
+
     func testNumbersAndSymbolsPanels() {
         launch()
         let bottom = key("space").frame

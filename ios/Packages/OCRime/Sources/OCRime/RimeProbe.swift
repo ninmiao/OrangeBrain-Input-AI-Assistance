@@ -52,6 +52,15 @@ public enum RimeProbe {
 /// Deployment from the main app (never from the keyboard): compiles configuration into the
 /// shared user directory so the keyboard picks it up (`DeployStamp` tells it to restart).
 public enum RimeDeployer {
+    public static func compileVocabulary(sources: URL, scratch: URL, output: URL) -> Bool {
+        let runtime = RimeRuntime.shared
+        return runtime.queue.sync {
+            runtime.finalizeLocked()
+            return RimeEngine(directories: .init(sharedData: sources.path, userData: scratch.path,
+                                                 stagingData: output.path)).deployWorkspace()
+        }
+    }
+
     /// Returns whether librime reported success. Stops the process's engine first; the app
     /// does not type, so nothing is running.
     @discardableResult

@@ -372,6 +372,17 @@ struct PolicyEditorView: View {
                     ParameterRow(parameter: parameter, value: policy.modelValues[policy.model]?[parameter.key]) { value in
                         model.setParameter(policy: policyID, model: policy.model, key: parameter.key, value: value)
                     }
+                    .id(policy.model + "/" + parameter.key)
+                }
+                Button("恢复当前模型的服务端默认参数") {
+                    model.editPolicy(policyID) { $0.modelValues.removeValue(forKey: policy.model) }
+                }
+                DisclosureGroup("查看当前请求参数") {
+                    let params = AiStore.parameters(for: applied)
+                    if params.isEmpty { Text("服务端默认") }
+                    ForEach(params.keys.sorted(), id: \.self) { key in
+                        LabeledContent(key, value: params[key]?.content ?? "")
+                    }
                 }
             } header: {
                 Text("模型与参数（速度 / 推理强度）")
@@ -467,6 +478,7 @@ struct ParameterRow: View {
                     .onSubmit(commit)
             }
             .onAppear { text = value?.content ?? "" }
+            .onChange(of: value) { _, newValue in text = newValue?.content ?? "" }
         }
     }
 

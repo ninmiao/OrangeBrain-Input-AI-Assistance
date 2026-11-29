@@ -27,6 +27,12 @@ public final class KeyboardView: UIView {
     /// Haptics need Full Access in a keyboard extension.
     public var hapticsEnabled = false { didSet { if hapticsEnabled { impact.prepare() } } }
 
+    public var onDismiss: (() -> Void)?
+    public var swipeToDismiss = true
+    private let dismissButton = UIButton(type: .system)
+    private var cursorOrigin: CGFloat = 0
+    private var cursorSteps = 0
+
     public var soundEnabled = false
     public var popupEnabled = true
     public var heightOffset: CGFloat = 0 {
@@ -101,6 +107,18 @@ public final class KeyboardView: UIView {
         toolsButton.showsMenuAsPrimaryAction = true
         toolsButton.tintColor = KeyboardTheme.secondaryText
         addSubview(toolsButton)
+        dismissButton.setImage(UIImage(systemName: "keyboard.chevron.compact.down"), for: .normal)
+        dismissButton.tintColor = KeyboardTheme.secondaryText
+        dismissButton.accessibilityIdentifier = "oc.hide"
+        dismissButton.accessibilityLabel = "收起键盘"
+        dismissButton.addAction(UIAction { [weak self] _ in self?.onDismiss?() }, for: .touchUpInside)
+        addSubview(dismissButton)
+        for direction in [UISwipeGestureRecognizer.Direction.left, .right] {
+            let swipe = UISwipeGestureRecognizer(target: self, action: #selector(dismissSwiped))
+            swipe.direction = direction
+            swipe.delegate = self
+            addGestureRecognizer(swipe)
+        }
 
         candidateLayout.scrollDirection = .horizontal
         candidateLayout.minimumLineSpacing = 0
@@ -276,12 +294,33 @@ public final class KeyboardView: UIView {
         switch spec.action {
         case .delete:
             break   // acts on touch down and repeats while held
+        case .space:
+            let hold = UILongPressGestureRecognizer(target: self, action: #selector(spaceHeld(_:)))
+            hold.minimumPressDuration = 0.35
+            hold.allowableMovement = 14
+            button.addGestureRecognizer(hold)
+            button.onTap = { [weak self] _ in self?.controller.handle(.space) }
         case .globe:
             if let target = globeTarget, let action = globeAction {
                 button.addTarget(target, action: action, for: .allTouchEvents)
             }
         default:
             button.onTap = { [weak self] key in self?.controller.handle(key.spec.action, timestamp: key.lastTouchTimestamp) }
+        }
+    }
+
+    @objc private func dismissSwiped() { onDismiss?() }
+
+    @objc private func spaceHeld(_ gesture: UILongPressGestureRecognizer) {
+        let x = gesture.location(in: self).x
+        if gesture.state == .began {
+            cursorOrigin = x
+            cursorSteps = 0
+            feedback()
+        } else if gesture.state == .changed {
+            let steps = Int((x - cursorOrigin) / 12)
+            controller.moveCursor(by: steps - cursorSteps)
+            cursorSteps = steps
         }
     }
 
@@ -374,7 +413,8 @@ public final class KeyboardView: UIView {
         let right = safeAreaInsets.right
         let usable = max(width - left - right, 0)
         toolsButton.frame = CGRect(x: left, y: 0, width: 36, height: m.top + m.composition)
-        compositionLabel.frame = CGRect(x: left + 40, y: m.top, width: max(usable - 44, 0), height: m.composition)
+        compositionLabel.frame = CGRect(x: left + 40, y: m.top, width: max(usable - 84, 0), height: m.composition)
+        dismissButton.frame = CGRect(x: width - right - 40, y: 0, width: 40, height: m.top + m.composition)
         let candidateTop = m.top + m.composition
         let expand = expandButton.isHidden ? 0 : m.expandWidth
         candidateView.frame = CGRect(x: left, y: candidateTop, width: max(usable - expand, 0), height: m.candidates)
@@ -505,4 +545,19 @@ final class CandidateCell: UICollectionViewCell {
 /// are wanted (and the person has keyboard clicks switched on in Settings).
 extension KeyboardView: UIInputViewAudioFeedback {
     public var enableInputClicksWhenVisible: Bool { true }
+}
+
+
+extension KeyboardView: UIGestureRecognizerDelegate {
+    public func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        guard let swipe = gestureRecognizer as? UISwipeGestureRecognizer, swipeToDismiss, !gridOpen,
+              textPanel?.isHidden != false, let key = touch.view as? KeyButton else { return false }
+        switch key.spec.action {
+        case .character, .shift, .panel: break
+        default: return false
+        }
+        let x = touch.location(in: self).x
+        let edge: CGFloat = 30
+        return swipe.direction == .right ? x <= safeAreaInsets.left + edge : x >= bounds.width - safeAreaInsets.right - edge
+    }
 }

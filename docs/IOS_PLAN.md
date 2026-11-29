@@ -236,18 +236,14 @@ ios/
 - **远程排错**：失败时可选开启 `action-tmate`，从 Windows 直接 SSH 进当次 macOS 机器查看（仅手动触发时启用，避免泄露）。
 - **并发**：同一分支新推送自动取消旧运行。
 
-### 6.3 `ios-release.yml`（仅手动、仅 `main`）
+### 6.3 IPA 与 SideStore
 
-1. 版本号与构建号（构建号 = 运行序号，SideStore 靠它判断有无更新）。
-2. 真机架构编译，`CODE_SIGNING_ALLOWED=NO`；对 `.app` 和 `.appex` 做临时签名（`codesign -s -`，带上工程里的 entitlements，SideStore 重签时据此申请 App Group 等能力）；打成 `OrangeCell-iOS-<版本>.ipa`。fcitx5-ios 和仓输入法的 CI 都是这样产出侧载包的。
-3. 发布到 GitHub Release，同时写 SHA256。
-4. 更新 `ios/sidestore/source.json`（版本、构建号、下载地址、大小、更新说明）并提交到 `main`；手机上 SideStore 添加一次这个源，以后在 SideStore 里点更新即可，不用再下文件。
-5. **整个流程不需要任何 Apple 证书或密钥**，CI 里没有签名秘密需要保护。签名只发生在你手机上的 SideStore 里，用的是你自己的免费 Apple ID。
-6. 发布包同样放进仓库 `dist/`（与 Android / Windows 一致），`SHA256SUMS` 加一行。
+`ios-ci.yml` 在 `ios` 分支构建真机 IPA 并验证主程序、键盘扩展的 App Group 权限。测试通过后将安装包写入 `dist/OrangeCell-iOS.ipa`，同步 SHA-256 和 `ci-results` 分支的 SideStore 订阅。订阅地址指向生成安装包的提交，SideStore 在手机上重新签名。
 
-### 6.4 `ios-deps.yml`（手动）
+### 6.4 原生依赖
 
-下载 prebuilder 的 `ios` / `macos` 发布包 → 校验 → 上传到本仓库 Release `ios-deps-YYYYMMDD` → 提 PR 更新 `ios/deps.lock.json`。上游滚动更新不会悄悄改变我们的构建。
+构建按 `ios/deps.lock.json` 从上游取得原生库并核验 SHA-256。下文 M0–M2 的旧 Release 名称仅记录当时的分发方式。
+
 
 ## 7. 签名与分发
 

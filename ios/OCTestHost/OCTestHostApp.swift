@@ -122,6 +122,7 @@ final class EmbeddedHostViewController: UIViewController, UITextViewDelegate {
         )
         keyboardController.setTraits(TextTraits(capitalization: .none), contextBefore: nil, contextAfter: nil)
         let keyboard = KeyboardView(controller: keyboardController)
+        keyboard.onDismiss = { [weak textView] in textView?.resignFirstResponder() }
         keyboard.translatesAutoresizingMaskIntoConstraints = false
         let container = UIInputView(frame: CGRect(x: 0, y: 0, width: 0, height: KeyboardView.preferredHeight(landscape: false)),
                                     inputViewStyle: .keyboard)

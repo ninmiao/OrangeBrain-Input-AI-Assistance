@@ -48,6 +48,7 @@ final class RimeRuntime {
         var userData: String
         var modules: [String]?
         var stagingData: String? = nil
+        var assetRevision: String? = nil
         var startDelay: TimeInterval = 0
     }
 
@@ -161,12 +162,16 @@ final class RimeRuntime {
                 userDictionaryMode = .off
             }
         }
-        let hold = userDictionaryMode == .learning ? nil : SchemaConfigHold(schemaID: service.userDictionarySchema)
+        let schemaIDs = Set(["orangecell_wanxiang", "orangecell_wanxiang_lts", "rime_ai_simp", service.userDictionarySchema])
+        let holds = userDictionaryMode == .learning ? [] : schemaIDs.compactMap { SchemaConfigHold(schemaID: $0) }
+        defer { withExtendedLifetime(holds) {} }
         guard let session = RimeSession(generation: generation) else {
             if tookLock { userdbLock?.release(); userdbLock = nil; userDictionaryMode = .off }
             return nil
         }
-        withExtendedLifetime(hold) {}
+        if let id = service.schemaID, session.currentSchema() != id {
+            _ = session.selectSchema(id)
+        }
         session.onClose = { [weak self] closedGeneration in
             self?.queue.async { self?.sessionClosed(generation: closedGeneration) }
         }
@@ -221,7 +226,7 @@ public final class RimeService {
     private var runtimeConfiguration: RimeRuntime.Configuration {
         .init(sharedData: configuration.sharedDataDirectory, userData: configuration.userDataDirectory,
               modules: configuration.modules, stagingData: configuration.stagingDirectory,
-              startDelay: configuration.startDelay)
+              assetRevision: configuration.assetRevision, startDelay: configuration.startDelay)
     }
 
     // MARK: lifecycle
@@ -380,9 +385,6 @@ public final class RimeService {
         guard let fresh = runtime.openSession(configuration) else {
             lastError = RimeEngineError.sessionUnavailable
             return lastError
-        }
-        if let schemaID = configuration.schemaID, fresh.currentSchema() != schemaID {
-            _ = fresh.selectSchema(schemaID)
         }
         session = fresh
         sessionGeneration = runtime.generation

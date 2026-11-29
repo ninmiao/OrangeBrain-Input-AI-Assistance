@@ -141,6 +141,16 @@ public final class RimeEngine {
         return ok
     }
 
+    func deployWorkspace() -> Bool {
+        guard let api = rime_get_api(), !isInitialized else { return false }
+        traits = makeTraits()
+        traits.prebuilt_data_dir = traits.staging_dir
+        api.pointee.setup(&traits)
+        api.pointee.deployer_initialize(&traits)
+        defer { api.pointee.finalize() }
+        return api.pointee.deploy() != 0
+    }
+
     private func makeTraits() -> RimeTraits {
         for path in [directories.sharedData, directories.userData] + (directories.stagingData.map { [$0] } ?? []) {
             try? FileManager.default.createDirectory(atPath: path, withIntermediateDirectories: true)

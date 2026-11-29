@@ -16,6 +16,8 @@ struct KeyboardPreferencesView: View {
             Section("布局") {
                 Toggle("字母键盘顶部数字行", isOn: setting(\.numberRow))
                     .accessibilityIdentifier("oc.ai.numberrow")
+                Toggle("从键盘两侧向内滑动收起", isOn: setting(\.swipeToDismiss))
+                Text("在字母或数字键区从左边向右滑，或从右边向左滑。长按空格后左右拖动可移动光标。").font(.footnote)
                 Picker("键盘外观", selection: setting(\.appearance)) {
                     Text("跟随系统").tag("system")
                     Text("浅色").tag("light")
@@ -56,21 +58,48 @@ struct KeyboardPreferencesView: View {
 
 struct DictionaryPreferencesView: View {
     @EnvironmentObject private var model: AiSettingsModel
-    @StateObject private var diagnostics = DiagnosticsModel()
+    @EnvironmentObject private var downloads: DictionaryDownloads
 
     var body: some View {
         Form {
-            Picker("当前词库", selection: Binding(get: { model.keyboard.schema },
-                                              set: { model.setKeyboard(\.schema, $0) })) {
-                Text("万象拼音").tag("orangecell_wanxiang")
-                Text("雾凇拼音").tag("rime_ai_simp")
+            Section("离线拼音") {
+                Picker("当前词库", selection: Binding(get: { model.keyboard.schema },
+                                                   set: { model.setKeyboard(\.schema, $0) })) {
+                    Text("万象拼音").tag(DictionaryAsset.wanxiang.schema)
+                    Text("雾凇拼音").tag(DictionaryAsset.ice.schema)
+                }
+                Toggle("启用万象语法模型", isOn: Binding(get: { model.keyboard.grammarEnabled },
+                                                    set: { model.setKeyboard(\.grammarEnabled, $0) }))
+                    .disabled(model.keyboard.schema == DictionaryAsset.ice.schema)
+                Text("两套词表随包安装。语法模型单独下载，在万象模式下帮助长句选词。重新打开键盘生效。")
+                    .font(.footnote)
             }
-            Text("两套词表均随 IPA 安装。重新打开键盘后使用所选方案。").font(.footnote)
-            Button("重新部署配置") { diagnostics.deploy() }.disabled(diagnostics.isLoading)
-            if let outcome = diagnostics.deployOutcome { Text(outcome.message) }
+            Section("从 GitHub 更新") {
+                ForEach(DictionaryAsset.allCases, id: \.self) { kind in
+                    VStack(alignment: .leading) {
+                        Button("下载或更新" + kind.title) { downloads.start(kind) }
+                            .disabled(downloads.active != nil)
+                        Text(downloads.versions[kind] ?? "").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                Button("重新部署当前词库") {
+                    downloads.start(model.keyboard.schema == DictionaryAsset.ice.schema ? .ice : .wanxiang, redeploy: true)
+                }.disabled(downloads.active != nil)
+            }
+            if downloads.active != nil || !downloads.message.isEmpty {
+                Section("更新状态") {
+                    Text(downloads.message)
+                    if let progress = downloads.progress {
+                        ProgressView(value: progress).accessibilityValue("\(Int(100 * progress))%")
+                    }
+                    if downloads.transfer != nil { Button(downloads.paused ? "继续下载" : "暂停下载") { downloads.pauseOrResume() } }
+                    if downloads.active != nil { Button("取消本次更新", role: .cancel) { downloads.cancel() } }
+                }
+            }
             if !model.notice.isEmpty { Text(model.notice).font(.footnote) }
         }
         .navigationTitle("词库与输入方案")
+        .onAppear { downloads.reload() }
     }
 }
 

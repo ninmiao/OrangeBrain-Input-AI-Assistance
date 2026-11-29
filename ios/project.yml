@@ -11,6 +11,9 @@ options:
   developmentLanguage: zh-Hans
 
 packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation.git
+    revision: 02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0
   OCCore:
     path: Packages/OCCore
   OCRime:
@@ -113,6 +116,7 @@ targets:
           - UIInterfaceOrientationPortrait
     dependencies:
       - target: OrangeCellKeyboard
+      - package: ZIPFoundation
       - package: OCCore
       - package: OCRime
       - sdk: JavaScriptCore.framework
@@ -227,12 +231,14 @@ targets:
     platform: iOS
     sources:
       - path: Tests/OrangeCellTests
+      - path: OrangeCell/DictionaryInstaller.swift
     settings:
       groups: [rimeLink]
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.ninmiao.orangecell.tests
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
+      - package: ZIPFoundation
       - package: OCCore
       - package: OCRime
       - package: OCKeyboardUI

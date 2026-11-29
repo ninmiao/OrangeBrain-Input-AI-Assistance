@@ -30,10 +30,11 @@ public enum AiConfigFile {
     }
 }
 
-public struct AiStoreError: Error, Equatable, CustomStringConvertible, Sendable {
+public struct AiStoreError: LocalizedError, Equatable, CustomStringConvertible, Sendable {
     public let message: String
     public init(_ message: String) { self.message = message }
     public var description: String { message }
+    public var errorDescription: String? { message }
 }
 
 /// The app side of the configuration: loading, validated updates, policies. Mirrors Android `AiStore`.
@@ -314,6 +315,14 @@ public final class AiStore: @unchecked Sendable {
                 edited.modelValues = [:]
                 edited.discoveredModels = []
                 if !ApiRouting.isOpenRouter(edited.endpoint) { edited.provider = "" }
+            }
+            try Self.validate(edited.catalog)
+            for (model, values) in edited.modelValues {
+                if let definition = Self.definition(endpoint: edited.endpoint, model: model, catalog: edited.catalog) {
+                    let filtered = Self.filter(values, with: definition)
+                    try Self.validateWire(filtered)
+                    edited.modelValues[model] = filtered
+                }
             }
             c.policies[index] = edited
             if c.selectedPolicyId == id { c = c.applying(edited) }

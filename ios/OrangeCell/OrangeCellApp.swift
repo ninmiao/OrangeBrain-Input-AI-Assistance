@@ -41,6 +41,7 @@ struct OrangeCellApp: App {
 }
 
 struct RootView: View {
+    @StateObject private var downloads = DictionaryDownloads()
     @StateObject private var settings = AiSettingsModel()
     /// `-OCOpenDiagnostics` / `-OCOpenLicenses` (launch arguments) land straight on that
     /// page; the CI screenshots use them.
@@ -73,5 +74,6 @@ struct RootView: View {
                 }
         }
         .environmentObject(settings)
+        .environmentObject(downloads)
     }
 }

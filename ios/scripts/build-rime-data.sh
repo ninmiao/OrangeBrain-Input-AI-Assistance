@@ -47,6 +47,9 @@ done
 cp -R -L "$ANDROID_SHARED"/orangecell_wanxiang* "$WORK/src/"
 cp -R -L "$ANDROID_SHARED/cn_dicts" "$ANDROID_SHARED/rime_ice.dict.yaml" "$ANDROID_SHARED/rime_ai_simp.schema.yaml" "$WORK/src/"
 cp "$IOS_DIR/rime/default.custom.yaml" "$WORK/user/"
+sed 's/schema_id: orangecell_wanxiang$/schema_id: orangecell_wanxiang_lts/' "$WORK/src/orangecell_wanxiang.schema.yaml" > "$WORK/src/orangecell_wanxiang_lts.schema.yaml"
+cat "$IOS_DIR/rime/grammar.yaml" >> "$WORK/src/orangecell_wanxiang_lts.schema.yaml"
+echo '    - schema: orangecell_wanxiang_lts' >> "$WORK/user/default.custom.yaml"
 echo "sources:"
 (cd "$WORK/src" && find . -type f | sort | sed -n '1,40p')
 
@@ -73,6 +76,9 @@ for f in default.yaml key_bindings.yaml punctuation.yaml symbols.yaml; do
   cp "$WORK/src/$f" "$RESULT/$f"
 done
 cp "$IOS_DIR/rime/default.custom.yaml" "$RESULT/default.custom.yaml"
+mkdir -p "$RESULT/templates"
+cp "$REPO/shared/ai-core/src/main/resources/rime/"{orangecell_wanxiang.schema.yaml,orangecell_ice.schema.yaml,ice-extra-entries.txt} "$RESULT/templates/"
+cp "$IOS_DIR/rime/grammar.yaml" "$ANDROID_SHARED/orangecell-dictionaries.json" "$RESULT/templates/"
 mkdir -p "$RESULT/licenses/wanxiang"
 cp "$ANDROID_SHARED/licenses/wanxiang/"* "$RESULT/licenses/wanxiang/"
 cp -R "$ANDROID_SHARED/licenses/rime-ice" "$RESULT/licenses/rime-ice"
@@ -134,7 +140,7 @@ for item in sorted(files, key=lambda f: -f["size"])[:12]:
 PY
 
 # Compiled files must exist, otherwise the keyboard would fall back to deploying.
-for required in default.yaml orangecell_wanxiang.schema.yaml rime_ai_simp.schema.yaml rime_ice.table.bin rime_ice.prism.bin; do
+for required in default.yaml orangecell_wanxiang_lts.schema.yaml orangecell_wanxiang.schema.yaml rime_ai_simp.schema.yaml rime_ice.table.bin rime_ice.prism.bin; do
   [ -f "$RESULT/build/$required" ] || { echo "ERROR: build/$required was not produced" >&2; exit 1; }
 done
 ls "$RESULT/build"/*.table.bin "$RESULT/build"/*.prism.bin >/dev/null
