@@ -8,7 +8,7 @@
 | --- | --- |
 | Windows 本地安装包 | 1.14.3（`OrangeCell-Windows-1.14.3-Setup-x86-arm64.exe`，x86 / x64 / ARM64）已在 `dist/`；ARM64 真机尚未验证 |
 | Android 本地安装包 | 1.12.3 ARM64 demo 已在 `dist/`，模拟器已测试应用内更新；S26 待更新 |
-| iOS 预览包（分支 `ios`） | 0.2.14（M1，GitHub 预发布 `ios-nightly` 的未签名 IPA，用 SideStore 安装）；拼音输入已在模拟器里端到端验证，真机尚未验证，AI 候选还没有 |
+| iOS 预览包（分支 `ios`） | 0.3.23 · `dist/OrangeCell-iOS.ipa`，SideStore 重签安装，含离线输入与在线 AI |
 | 源码提示词 | 纠错模式返回一个候选；助手模式以单次流式请求返回纠错和助手两个候选；前后文默认 50 / 0 |
 | 安装包提示词 | Windows 1.12.5 与 Android 1.10.3 使用独立的纠错和助手提示词 |
 | LLM 接入 | OpenAI、OpenRouter、Google Gemini 在线 API，始终发送完整提示词；Preset 已移除 |
@@ -23,6 +23,10 @@
 - 不记录 Key、设备密码、个人输入内容或其他凭据。
 
 ## 待发布
+
+### 2026-11-29 · iOS 安装包迁入 dist
+
+- 上次通过模拟器测试的 0.3.23 已迁入 dist，SHA-256 与原包一致。后续构建通过测试后更新同一文件。SideStore 源指向已提交的 IPA，第三方依赖从上游按锁定哈希下载。
 
 ### 2026-11-25 · iOS 0.3.x · M2 进行中：AI 条、协调器、传输、设置页（分支 `ios`）
 

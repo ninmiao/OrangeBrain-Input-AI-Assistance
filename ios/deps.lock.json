@@ -6,28 +6,22 @@
     "ios": "2026-11-06T21:55:51Z",
     "macos": "2026-11-17T05:19:32Z"
   },
-  "mirrorTag": "ios-deps-20261124",
-  "mirror": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/releases/download/ios-deps-20261124",
   "variants": {
     "os64": {
       "suffix": "",
-      "upstream": "https://github.com/fcitx-contrib/fcitx5-prebuilder/releases/download/ios",
-      "mirrorPrefix": ""
+      "upstream": "https://github.com/fcitx-contrib/fcitx5-prebuilder/releases/download/ios"
     },
     "sim-arm64": {
       "suffix": "-arm64",
-      "upstream": "https://github.com/fcitx-contrib/fcitx5-prebuilder/releases/download/ios",
-      "mirrorPrefix": ""
+      "upstream": "https://github.com/fcitx-contrib/fcitx5-prebuilder/releases/download/ios"
     },
     "sim-x86_64": {
       "suffix": "-x86_64",
-      "upstream": "https://github.com/fcitx-contrib/fcitx5-prebuilder/releases/download/ios",
-      "mirrorPrefix": ""
+      "upstream": "https://github.com/fcitx-contrib/fcitx5-prebuilder/releases/download/ios"
     },
     "macos-arm64": {
       "suffix": "-arm64",
-      "upstream": "https://github.com/fcitx-contrib/fcitx5-prebuilder/releases/download/macos",
-      "mirrorPrefix": "macos-"
+      "upstream": "https://github.com/fcitx-contrib/fcitx5-prebuilder/releases/download/macos"
     }
   },
   "defaultVariants": [

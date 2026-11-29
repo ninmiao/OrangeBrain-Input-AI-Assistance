@@ -6,7 +6,7 @@
 ## 1. 准备（约 5 分钟）
 
 需要：
-- 一部 iPhone，系统 iOS 15.0 或更高，并且设置了锁屏密码（官方要求设备必须有密码）。
+- 一部 iPhone，系统 iOS 17.0 或更高，并且设置了锁屏密码（官方要求设备必须有密码）。
 - 一根能传数据的 USB 线。
 - 一台 64 位 Windows 电脑（不支持 32 位 Windows，也不支持 ARM 版 Windows 10；Win11 通常没问题）。
 - 一个 Apple ID。登录用的账号不必是手机上登录的那个，注意大小写和密码。
@@ -59,7 +59,7 @@
 4. 安装后 App Group 会变成 `group.io.github.ninmiao.orangecell.<TEAMID>`，这是正常的，应用已经处理好，不用理会。
 
 如果源加载失败或装不上：
-1. 在手机 Safari 打开 https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/releases/tag/ios-nightly ，下载 .ipa 文件到「文件」App。
+1. 在手机 Safari 打开 [dist 中的 iPhone 安装包](https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/ios/dist/OrangeCell-iOS.ipa)，下载 IPA到「文件」App。
 2. 打开 SideStore，在「我的 App」页点左上角或右上角的「+」（位置按界面为准「待核实」），选择刚下载的 .ipa，SideStore 会重新签名并安装。
 3. 也可以在电脑上用 iloader 的 Import IPA 功能装（iloader 官方 README 列出了此功能），但手机端用「+」更简单。
 

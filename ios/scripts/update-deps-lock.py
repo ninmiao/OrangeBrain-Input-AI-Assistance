@@ -9,22 +9,20 @@ come from the digests GitHub computes for each release asset (unauthenticated
 API, two requests). Review the diff, then run ios/scripts/fetch-deps.sh to
 confirm that the downloaded files really match.
 
-    python ios/scripts/update-deps-lock.py [--mirror-tag ios-deps-YYYYMMDD]
+    python ios/scripts/update-deps-lock.py
 """
-import argparse
-import datetime
 import json
 import pathlib
 import urllib.request
 
 REPO = "fcitx-contrib/fcitx5-prebuilder"
 PACKAGES = ["librime", "boost", "glog", "leveldb", "lua", "marisa", "opencc", "yaml-cpp", "zstd"]
-# variant -> (release tag, file suffix, mirror file prefix)
+# variant -> (release tag, file suffix)
 VARIANTS = {
-    "os64": ("ios", "", ""),
-    "sim-arm64": ("ios", "-arm64", ""),
-    "sim-x86_64": ("ios", "-x86_64", ""),
-    "macos-arm64": ("macos", "-arm64", "macos-"),
+    "os64": ("ios", ""),
+    "sim-arm64": ("ios", "-arm64"),
+    "sim-x86_64": ("ios", "-x86_64"),
+    "macos-arm64": ("macos", "-arm64"),
 }
 LOCK = pathlib.Path(__file__).resolve().parent.parent / "deps.lock.json"
 
@@ -39,20 +37,15 @@ def release(tag: str) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--mirror-tag", default=None)
-    args = parser.parse_args()
-
     releases = {tag: release(tag) for tag in {v[0] for v in VARIANTS.values()}}
     assets = {tag: {a["name"]: a for a in r["assets"]} for tag, r in releases.items()}
 
     previous = json.loads(LOCK.read_text(encoding="utf8")) if LOCK.exists() else {}
-    mirror_tag = args.mirror_tag or previous.get("mirrorTag") or "ios-deps-" + datetime.date.today().strftime("%Y%m%d")
 
     packages = {}
     for name in PACKAGES:
         entry = {}
-        for variant, (tag, suffix, _prefix) in VARIANTS.items():
+        for variant, (tag, suffix) in VARIANTS.items():
             asset = assets[tag][f"{name}{suffix}.tar.bz2"]
             digest = asset["digest"]
             assert digest.startswith("sha256:"), digest
@@ -64,15 +57,12 @@ def main() -> None:
         "comment": "Prebuilt static libraries from fcitx5-prebuilder (MIT). The upstream releases are rolling, so every file is pinned by SHA-256; fetch-deps.sh refuses anything else.",
         "upstream": f"https://github.com/{REPO}/releases/download/ios",
         "upstreamUpdatedAt": {tag: r.get("updated_at") for tag, r in releases.items()},
-        "mirrorTag": mirror_tag,
-        "mirror": f"https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/releases/download/{mirror_tag}",
         "variants": {
             variant: {
                 "suffix": suffix,
                 "upstream": f"https://github.com/{REPO}/releases/download/{tag}",
-                "mirrorPrefix": prefix,
             }
-            for variant, (tag, suffix, prefix) in VARIANTS.items()
+            for variant, (tag, suffix) in VARIANTS.items()
         },
         "defaultVariants": ["os64", "sim-arm64"],
         "packages": packages,

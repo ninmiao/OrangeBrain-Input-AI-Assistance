@@ -49,6 +49,11 @@ def entitlement_keys(path):
 
 
 keys_app, keys_appex = entitlement_keys(app), entitlement_keys(appex)
+expected_path = "ios/expected-entitlements.json"
+with open(expected_path, encoding="utf8") as policy:
+    expected = set(json.load(policy))
+if keys_app != expected or keys_appex != expected:
+    sys.exit(f"Unexpected app or extension entitlements: {keys_app}, {keys_appex}, expected {expected}")
 print("app entitlements   :", sorted(keys_app))
 print("appex entitlements :", sorted(keys_appex))
 with open(out, "w", encoding="utf8") as handle:

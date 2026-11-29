@@ -11,8 +11,7 @@
 #
 # Variants: os64 = device, sim-arm64 = arm64 simulator, sim-x86_64 = Intel simulator.
 # Downloads are cached in $OC_DEPS_CACHE (default ios/.deps-cache) so CI can
-# cache that directory. Each file is fetched from the project's mirror release
-# first and from the upstream 'ios' release second; the hash decides.
+# cache that directory. Upstream archives are accepted only when their SHA-256 matches the lock.
 set -euo pipefail
 
 IOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -28,7 +27,7 @@ sha256_of() {
 PY="${PYTHON:-python3}"
 command -v "$PY" >/dev/null 2>&1 || PY=python
 
-# One line per file: variant<TAB>package<TAB>suffix<TAB>sha256<TAB>upstream<TAB>mirror
+# One line per file: variant<TAB>package<TAB>suffix<TAB>sha256<TAB>upstream
 plan() {
   "$PY" - "$LOCK" "$@" <<'PY'
 import json, sys
@@ -40,11 +39,10 @@ for variant in wanted:
     info = lock["variants"][variant]
     suffix = info["suffix"]
     upstream = info.get("upstream", lock["upstream"])
-    prefix = info.get("mirrorPrefix", "")
     for package, entry in lock["packages"].items():
         name = f"{package}{suffix}.tar.bz2"
         print("\t".join([variant, package, name, entry[variant]["sha256"],
-                         f'{upstream}/{name}', f'{lock["mirror"]}/{prefix}{name}']))
+                         f'{upstream}/{name}']))
 PY
 }
 
@@ -66,7 +64,7 @@ for variant in $variants_wanted; do
   rm -rf "${DEST_ROOT:?}/$variant"
   mkdir -p "$DEST_ROOT/$variant" "$CACHE/dl/$variant"
 
-  while IFS=$'\t' read -r v package name expected upstream mirror; do
+  while IFS=$'\t' read -r v package name expected upstream; do
     [ "$v" = "$variant" ] || continue
     file="$CACHE/dl/$variant/$name"
     if [ -f "$file" ] && [ "$(sha256_of "$file")" != "$expected" ]; then
@@ -75,20 +73,12 @@ for variant in $variants_wanted; do
     fi
     if [ ! -f "$file" ]; then
       echo "[$variant] downloading $name"
-      ok=0
-      for url in "$mirror" "$upstream"; do
-        if curl -fsSL --retry 3 --retry-delay 2 -o "$file.part" "$url"; then
-          if [ "$(sha256_of "$file.part")" = "$expected" ]; then
-            mv "$file.part" "$file"; ok=1; echo "[$variant]   from $url"; break
-          fi
-          echo "[$variant]   hash mismatch from $url (got $(sha256_of "$file.part"), want $expected)" >&2
-          rm -f "$file.part"
-        fi
-      done
-      if [ "$ok" != 1 ]; then
-        echo "ERROR: could not obtain $name with SHA-256 $expected" >&2
+      curl -fsSL --retry 3 --retry-delay 2 -o "$file.part" "$upstream"
+      if [ "$(sha256_of "$file.part")" != "$expected" ]; then
+        echo "ERROR: $upstream no longer matches the pinned SHA-256" >&2
         exit 1
       fi
+      mv "$file.part" "$file"
     fi
     # Boost is header-only apart from three small archives; skip its 6000 headers.
     if [ "$package" = "boost" ]; then

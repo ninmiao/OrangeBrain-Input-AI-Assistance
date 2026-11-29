@@ -1,10 +1,7 @@
 name: iOS CI
 
 # Builds and tests the iOS port on GitHub-hosted runners (there is no Mac here)
-# and publishes the results to the orphan branch `ci-results`, which
-# ios/scripts/ci_wait.py reads (docs/IOS_PLAN.md section 6). Pushes to the `ios`
-# branch additionally refresh the `ios-nightly` prerelease and the SideStore
-# source. No Apple certificate or API key is used anywhere.
+# and publishes verified device IPAs to the ios branch's dist directory.
 
 on:
   push:
@@ -573,63 +570,43 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  release:
-    name: release
+  dist:
+    name: Publish tested IPA to dist
     needs: [core-linux, build-test, memory-release, e2e, e2e-hosts, e2e-ai, ipa-device]
     if: github.ref == 'refs/heads/ios'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
     permissions:
       contents: write
-    # A release that is running is never cancelled by a newer push. GitHub keeps only one *pending* job per
-    # group and drops older pending ones, so at most the newest waiting release survives: the newest build
-    # wins. publish-release.sh and ci_publish.py also refuse to replace a newer published build.
-    concurrency:
-      group: ios-release
-      cancel-in-progress: false
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - name: Prepare
-        shell: bash
-        run: |
-          echo "CI_OUT=$GITHUB_WORKSPACE/ci-out/release" >> "$GITHUB_ENV"
-          mkdir -p "$GITHUB_WORKSPACE/ci-out/release/logs"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: ipa-device
-          path: dist-ipa
-      - name: Publish the ios-nightly prerelease and write the SideStore source
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash ios/scripts/ci_step.sh release -- bash ios/scripts/publish-release.sh
-      - name: Summary
-        if: always()
+          path: build/ipa
+      - name: Commit IPA and checksums
         shell: bash
         run: |
-          {
-            echo "#### release"
-            echo "- release: https://github.com/$GITHUB_REPOSITORY/releases/tag/ios-nightly"
-            echo "- SideStore source: https://raw.githubusercontent.com/$GITHUB_REPOSITORY/ci-results/sidestore/source.json"
-            ls -l dist-ipa 2>/dev/null | sed 's/^/- /' || true
-          } > "$CI_OUT/summary.md"
-      - name: Upload job results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+          set -euo pipefail
+          cp "build/ipa/OrangeCell-iOS-$OC_VERSION.ipa" dist/OrangeCell-iOS.ipa
+          (cd dist && sha256sum -- *.exe *.apk *.ipa > SHA256SUMS)
+          git add -- dist/OrangeCell-iOS.ipa dist/SHA256SUMS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet || git commit -m "Publish iOS $OC_VERSION in dist"
+          git push origin HEAD:refs/heads/ios
+          python3 ios/scripts/make-source.py --ipa dist/OrangeCell-iOS.ipa --version "$OC_VERSION" \
+            --build "$GITHUB_RUN_NUMBER" --repo "$GITHUB_REPOSITORY" --commit "$(git rev-parse HEAD)" \
+            --entitlements-json build/ipa/entitlements.json --out ci-out/dist/sidestore/source.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: ci-release
-          path: |
-            ci-out/release
-            !ci-out/release/logs/*.log
-          if-no-files-found: ignore
+          name: ci-dist
+          path: ci-out/dist/
           retention-days: 7
 
   publish-results:
     name: publish-results
     if: always()
-    needs: [core-linux, rime-data, build-test, memory-release, e2e, e2e-hosts, e2e-ai, e2e-debug, ipa-device, release]
+    needs: [core-linux, rime-data, build-test, memory-release, e2e, e2e-hosts, e2e-ai, e2e-debug, ipa-device, dist]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
