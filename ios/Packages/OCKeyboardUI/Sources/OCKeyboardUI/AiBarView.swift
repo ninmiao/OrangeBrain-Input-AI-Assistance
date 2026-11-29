@@ -163,7 +163,7 @@ final class AiBarView: UIView {
             configuration.baseForegroundColor = KeyboardTheme.text
             configuration.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8)
             var title = AttributedString(item.label)
-            title.font = item.isEmoji ? UIFont.systemFont(ofSize: 16) : UIFont.systemFont(ofSize: 15)
+            title.font = KeyboardTheme.candidateFont
             configuration.attributedTitle = title
             button.configuration = configuration
             button.tag = index

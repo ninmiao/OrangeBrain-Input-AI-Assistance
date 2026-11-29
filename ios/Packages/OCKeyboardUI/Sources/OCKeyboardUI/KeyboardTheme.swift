@@ -39,7 +39,7 @@ enum KeyboardTheme {
     static let keyCornerRadius: CGFloat = 6
     static let keyFont = UIFont.systemFont(ofSize: 24, weight: .regular)
     static let modifierFont = UIFont.systemFont(ofSize: 16, weight: .regular)
-    static let candidateFont = UIFont.systemFont(ofSize: 20, weight: .regular)
+    static let candidateFont = UIFont.systemFont(ofSize: 15, weight: .regular)
     static let commentFont = UIFont.systemFont(ofSize: 12, weight: .regular)
     static let compositionFont = UIFont.systemFont(ofSize: 13, weight: .regular)
 }
