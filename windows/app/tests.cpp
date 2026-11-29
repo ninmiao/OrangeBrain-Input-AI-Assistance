@@ -155,6 +155,11 @@ int main(int argc, char** argv) {
     rejects([&] { decodeWire("Z1\tzh\t0\t6869\t\t"); },
             "Invalid framing rejected");
     auto p = defaultPolicy();
+    auto emoji = decodeWire("Z4\ten\t0\t6869\t\t\temoticon");
+    auto emojiPrompt = requestPayload(c, p, emoji)["instructions"].get<std::string>();
+    check(emoji.manual && emoji.emoticon && !manual.emoticon &&
+          emojiPrompt.find("array of 5 strings") != std::string::npos,
+          "Emoticons use their own prompt even with automatic AI off");
     auto payload = requestPayload(c, p, raw);
     auto compact = J::parse(payload["input"].get<std::string>());
     check(compact.contains("b") && !compact.contains("a"),

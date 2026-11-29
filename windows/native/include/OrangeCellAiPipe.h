@@ -27,7 +27,7 @@ inline std::wstring unhex(const std::string& s) {
 }
 class AiPipe {
  public:
-  struct Work { DWORD session;uint64_t revision;std::string input;bool chinese,traditional;std::string before,after;bool manual=false; };
+  struct Work { DWORD session;uint64_t revision;std::string input;bool chinese,traditional;std::string before,after;bool manual=false,emoticon=false; };
   struct Result { DWORD session;uint64_t revision;std::vector<std::wstring> candidates;bool segmentation=true,enterOriginal=true,spaceOriginal=false;std::wstring error;bool assistantEnabled=false,streaming=false; };
   explicit AiPipe(std::wstring testPipe={}):nameOverride(std::move(testPipe)),thread([this]{run();}) {}
   ~AiPipe() {
@@ -112,7 +112,7 @@ class AiPipe {
       { std::lock_guard<std::mutex> lock(mutex);if(stop||token!=generation){CloseHandle(h);continue;}pipe=h;missing=false;statusText=L"请求中…"; }
       DWORD mode=PIPE_READMODE_MESSAGE;SetNamedPipeHandleState(h,&mode,nullptr,nullptr);
       std::string payload="Z4\t"+std::string(w.chinese?"zh":"en")+"\t"+(w.traditional?"1":"0")+"\t"+hex(w.input)+"\t"+hex(w.before)+"\t"+hex(w.after);
-      if(w.manual)payload+="\tassistant";
+      if(w.manual)payload+=w.emoticon ? "\temoticon" : "\tassistant";
       char output[131072];DWORD bytes=0;OVERLAPPED ov{};ov.hEvent=CreateEventW(nullptr,TRUE,FALSE,nullptr);
       const auto deadline=GetTickCount64()+65000;
       auto operation=[&](bool writing,void* buffer,DWORD length) {
@@ -149,8 +149,13 @@ class AiPipe {
             }
             r.streaming=fields.size()>=7&&fields[6]=="1";
             bool more=r.streaming;
-            statusText=!r.error.empty()?(r.candidates.empty()?L"请求失败":L"部分返回"):more?(r.candidates.empty()?L"请求中…":L"助手生成中…"):
-              (r.candidates.empty()?L"无结果":r.assistantEnabled&&r.candidates.size()==1?L"助手未完成":L"✓ 已返回");
+            if (!r.error.empty()) statusText = r.candidates.empty() ? L"请求失败" : L"部分返回";
+            else if (more && r.candidates.empty()) statusText = L"请求中…";
+            else if (more) statusText = w.emoticon ? L"表情生成中…" : L"助手生成中…";
+            else if (r.candidates.empty()) statusText = L"无结果";
+            else if (w.emoticon && r.candidates.size() < 5) statusText = L"部分返回";
+            else if (!w.emoticon && r.assistantEnabled && r.candidates.size() == 1) statusText = L"助手未完成";
+            else statusText = L"✓ 已返回";
             completed=!more;result=std::move(r);
             if(!more)break;
           } else break;

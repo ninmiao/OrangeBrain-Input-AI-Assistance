@@ -11,6 +11,7 @@
 
 #include "dictionary.h"
 #include "service.h"
+#include "../native/include/OrangeCellAccent.h"
 #include "updater.h"
 namespace zw {
 namespace {
@@ -38,6 +39,8 @@ enum Id {
   SERVICE_STATUS,
   SERVICE_RESTART,
   AI_SHORTCUT,
+  LIGHT_ACCENT,
+  DARK_ACCENT,
   NAME = 300,
   ENDPOINT,
   MODEL,
@@ -156,7 +159,7 @@ class App {
   std::vector<std::string> benchmarkIds_;
   HWND window_ = nullptr;
   std::map<int, HWND> controls_;
-  static constexpr int PAGE_COUNT = 5;
+  static constexpr int PAGE_COUNT = 6;
   Page pages_[PAGE_COUNT];
   HFONT font_ = nullptr, smallFont_ = nullptr;
   int dpi_ = 96, tab_ = 0;
@@ -404,7 +407,7 @@ class App {
     make(window_, L"BUTTON", L"删除 / Delete", WS_TABSTOP, DELETE_POLICY);
     auto tabs = make(window_, WC_TABCONTROLW, L"", WS_TABSTOP, TABS);
     for (auto caption : {L"输入 / Input", L"方案 / Policy", L"测速 / Benchmark",
-                         L"词库 / Dictionary", L"提示词 / Prompts"}) {
+                         L"词库 / Dictionary", L"提示词 / Prompts", L"外观 / Theme"}) {
       TCITEMW ti{};
       ti.mask = TCIF_TEXT;
       ti.pszText = const_cast<LPWSTR>(caption);
@@ -423,7 +426,7 @@ class App {
     check(0, SEGMENTATION, L"空格分词 / Phrase boundaries", 140);
     field(0, LANGUAGE, L"中英快捷键 / Language shortcut", 176, true, true);
     field(0, SCRIPT, L"繁简快捷键 / Script shortcut", 235, true, true);
-    field(0, AI_SHORTCUT, L"AI 重试／召唤助手 / AI shortcut", 294, true, true);
+    field(0, AI_SHORTCUT, L"AI 助手快捷键（Shift+F8 生成表情）", 294, true, true);
     column_ = 1;
     field(0, DEBOUNCE, L"停顿 / Debounce (50–2000 ms)", 12);
     field(0, TIMEOUT, L"总超时 / Timeout (1000–60000 ms)", 82);
@@ -501,6 +504,10 @@ class App {
     column_ = 1;
     label(4, L"英文附加提示词 / English", 52);
     multiline(4, ENGLISH_PROMPT, 84, 350);
+    column_ = 0;
+    field(5, LIGHT_ACCENT, L"浅色主题色 / Light accent", 12, true, true);
+    column_ = 1;
+    field(5, DARK_ACCENT, L"深色主题色 / Dark accent", 12, true, true);
     column_ = -1;
     loadGlobal();
     reload();
@@ -613,6 +620,14 @@ class App {
     choices(control(LANGUAGE), languageValues, config_["languageShortcut"]);
     choices(control(SCRIPT), scriptValues, config_["scriptShortcut"]);
     choices(control(AI_SHORTCUT), aiShortcutValues, config_["aiShortcut"]);
+    const auto& colors = orangecell::accents(appDirectory() / L"data");
+    std::vector<std::string> names;
+    for (const auto& color : colors) names.push_back(color.label);
+    auto loadAccent = [&](int id, const char* setting) {
+      choices(control(id), names, orangecell::findAccent(colors, config_.value(setting, "tabby")).label);
+    };
+    loadAccent(LIGHT_ACCENT, "lightAccent");
+    loadAccent(DARK_ACCENT, "darkAccent");
     loading_ = false;
   }
   std::string policyLabel(const J& p) {
@@ -726,6 +741,13 @@ class App {
       next["languageShortcut"] = utf8(text(control(LANGUAGE)));
       next["scriptShortcut"] = utf8(text(control(SCRIPT)));
       next["aiShortcut"] = utf8(text(control(AI_SHORTCUT)));
+      const auto& colors = orangecell::accents(appDirectory() / L"data");
+      auto selectedAccent = [&](int id) -> std::string {
+        const auto index = SendMessageW(control(id), CB_GETCURSEL, 0, 0);
+        return index >= 0 && size_t(index) < colors.size() ? colors[size_t(index)].id : "tabby";
+      };
+      next["lightAccent"] = selectedAccent(LIGHT_ACCENT);
+      next["darkAccent"] = selectedAccent(DARK_ACCENT);
       validateConfiguration(next);
       captureKey();
       config_ = std::move(next);
@@ -1174,7 +1196,7 @@ class App {
       }
     }
     if ((id >= AI_MODE && id <= BUDGET) || (id >= NAME && id <= SPEED) ||
-        id == CHINESE_PROMPT || id == ENGLISH_PROMPT || id == AI_SHORTCUT) {
+        id == CHINESE_PROMPT || id == ENGLISH_PROMPT || (id >= AI_SHORTCUT && id <= DARK_ACCENT)) {
       if (notification == EN_CHANGE || notification == CBN_SELCHANGE ||
           notification == CBN_EDITCHANGE || notification == BN_CLICKED)
         modified(id);

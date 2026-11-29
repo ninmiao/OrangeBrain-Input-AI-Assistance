@@ -20,7 +20,7 @@ Input decodeWire(const std::string& text) {
     }
   require((fields.size() == 4 && fields[0] == "Z1") ||
               (fields.size() == 6 && (fields[0] == "Z2" || fields[0] == "Z4")) ||
-              (fields.size() == 7 && fields[0] == "Z4" && fields[6] == "assistant"),
+              (fields.size() == 7 && fields[0] == "Z4" && (fields[6] == "assistant" || fields[6] == "emoticon")),
           "Invalid pipe version");
   require((fields[1] == "zh" || fields[1] == "en") &&
               (fields[2] == "0" || fields[2] == "1"),
@@ -31,6 +31,7 @@ Input decodeWire(const std::string& text) {
     r.after = unhex(fields[5]);
   }
   r.manual = fields.size() == 7;
+  r.emoticon = r.manual && fields[6] == "emoticon";
   require(!r.input.empty() && wide(r.input).size() <= 600 &&
               std::none_of(r.input.begin(), r.input.end(),
                            [](unsigned char c) { return c < 32 || c == 127; }),
@@ -79,10 +80,15 @@ J requestPayload(const J& c, const J& p, const Input& raw, int budget) {
                                   {"beforeLimit", c.at("beforeLength")},
                                   {"afterLimit", c.at("afterLength")}});
   context["input"] = raw.input;
-  std::string prompt = core(
+  static constexpr char emoticonPrompt[] =
+      u8"i is input; b/a context. Return only a JSON array of 5 strings: emoticons for the mood or meaning of i "
+      u8"(use b/a if i is empty or unclear). Give each a different style, such as cute, smug, crying, excited or deadpan. "
+      u8"Exactly one item is a standard emoji (one or a short sequence); the other four are kaomoji, "
+      u8"e.g. (,,・ω・,,) or („ಡωಡ„). No words, no explanations.";
+  std::string prompt = raw.emoticon ? emoticonPrompt : core(
       "prompt", {{"chinese", raw.chinese}, {"traditional", raw.traditional}, {"assistantEnabled", assistant}});
   auto custom = p.value(raw.chinese ? "chinesePrompt" : "englishPrompt", "");
-  if (!custom.empty()) {
+  if (!raw.emoticon && !custom.empty()) {
     auto pos = prompt.find(u8"仅输出JSON字符串数组");
     prompt.insert(pos == std::string::npos ? prompt.size() : pos,
                   "\n" + custom + "\n");
@@ -123,7 +129,7 @@ J requestAi(const Store& store, const J& c, const J& p, const Input& raw,
   bool done = false;
   auto feed=[&](const std::string& bytes,bool finish) {
     auto r=core("stream",{{"endpoint",p.at("endpoint")},{"assistantEnabled",raw.manual || c.at("assistantEnabled").get<bool>()},
-                          {"state",state},{"chunkHex",hex(bytes)},{"finish",finish}});
+                          {"slots",raw.emoticon ? 5 : 0},{"state",state},{"chunkHex",hex(bytes)},{"finish",finish}});
     state=r.at("state");latest=r.at("result");
     done=r.value("done", false);
     if(latest.is_object() && latest.at("candidates")!=published) {

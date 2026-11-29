@@ -71,8 +71,9 @@ void WeaselTSF::_ProcessKeyEvent(WPARAM wParam, LPARAM lParam, BOOL* pfEaten) {
         ke.keycode = ibus::Up;
     }
     const bool aiShortcut = (ke.keycode == ibus::F8 || ke.keycode == ibus::F9 || ke.keycode == ibus::F10) &&
-        orangecell::shortcutChord(orangecell::currentKeyPreferences().value_or(orangecell::KeyPreferences{}).aiShortcut,
-                              ke.keycode, ke.mask);
+        (orangecell::shortcutChord("shift_f8", ke.keycode, ke.mask) ||
+         orangecell::shortcutChord(orangecell::currentKeyPreferences().value_or(orangecell::KeyPreferences{}).aiShortcut,
+                              ke.keycode, ke.mask));
     if (_status.composing && (lParam & (1LL << 30)) && aiShortcut)
       *pfEaten = TRUE;  // Holding the shortcut must not flood the AI service.
     else if (!keyCountToSimulate) {

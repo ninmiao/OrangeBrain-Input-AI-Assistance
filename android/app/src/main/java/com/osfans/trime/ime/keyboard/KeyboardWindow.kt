@@ -68,6 +68,7 @@ class KeyboardWindow(
     val currentKeyboardHeight = _currentKeyboardHeight.asSharedFlow()
 
     private lateinit var keyboardView: FrameLayout
+    private var modeBeforeForcedAscii: Boolean? = null
 
     companion object : ResidentWindow.Key
 
@@ -209,9 +210,12 @@ class KeyboardWindow(
             cachedKeyboards.clear()
             attachKeyboard(currentKeyboardId.ifEmpty { evalKeyboard(".default") })
         }
+        // Browsers can mark the address/search bar URI and also request ASCII.
+        val addressBar = (info.inputType and InputType.TYPE_MASK_CLASS) == InputType.TYPE_CLASS_TEXT &&
+            (info.inputType and InputType.TYPE_MASK_VARIATION) == InputType.TYPE_TEXT_VARIATION_URI
         var tempAsciiMode = false
         val targetKeyboard =
-            when (info.imeOptions and EditorInfo.IME_FLAG_FORCE_ASCII) {
+            when (if (addressBar) 0 else info.imeOptions and EditorInfo.IME_FLAG_FORCE_ASCII) {
                 EditorInfo.IME_FLAG_FORCE_ASCII -> {
                     tempAsciiMode = true
                     ".ascii"
@@ -244,13 +248,20 @@ class KeyboardWindow(
                 }
             }
         switchKeyboard(targetKeyboard)
+        currentKeyboardView?.invalidateAllKeys()
         currentKeyboard?.let {
             val isAsciiMode = rime.run { statusCached }.isAsciiMode
             if (tempAsciiMode) {
+                if (modeBeforeForcedAscii == null) modeBeforeForcedAscii = isAsciiMode
                 if (!isAsciiMode) {
                     service.postRimeJob { setRuntimeOption("ascii_mode", true) }
                 }
-            } else if (theme.generalStyle.resetASCIIMode) {
+            } else if (modeBeforeForcedAscii != null && (addressBar || !theme.generalStyle.resetASCIIMode)) {
+                val saved = modeBeforeForcedAscii == true
+                modeBeforeForcedAscii = null
+                service.postRimeJob { setRuntimeOption("ascii_mode", saved) }
+            } else if (!addressBar && theme.generalStyle.resetASCIIMode) {
+                modeBeforeForcedAscii = null
                 if (it.resetAsciiMode) {
                     if (isAsciiMode != it.asciiMode) {
                         service.postRimeJob { setRuntimeOption("ascii_mode", it.asciiMode) }

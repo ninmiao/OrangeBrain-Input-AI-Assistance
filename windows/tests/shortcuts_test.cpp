@@ -7,6 +7,9 @@ int main() {
   int checks=0;auto check=[&](bool ok){++checks;if(!ok)throw std::runtime_error("shortcut regression");};
   constexpr int S=ibus::SHIFT_MASK,C=ibus::CONTROL_MASK,U=ibus::RELEASE_MASK;
   using A=ShortcutAction;
+  check(shortcutChord("shift_f8",ibus::F8,S));
+  check(!shortcutChord("shift_f8",ibus::F8,0));
+  check(!shortcutChord("shift_f8",ibus::F8,S|U));
   for(int shift:{ibus::Shift_L,ibus::Shift_R}) {
     ShortcutState s;
     check(s.process(shift,S,0,"shift","ctrl_shift_t")==A::None);
