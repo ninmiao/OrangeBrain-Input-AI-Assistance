@@ -33,6 +33,13 @@ public final class KeyboardView: UIView {
     private var cursorOrigin: CGFloat = 0
     private var cursorSteps = 0
 
+    private var lightAccent = AccentPalette.tabby.light, darkAccent = AccentPalette.tabby.dark
+    public func setAccents(light: String, dark: String) {
+        lightAccent = AccentPalette.color(light).light
+        darkAccent = AccentPalette.color(dark).dark
+        for key in keyButtons where key.spec.action == .enter { key.setAccent(light: lightAccent, dark: darkAccent) }
+    }
+
     public var soundEnabled = false
     public var popupEnabled = true
     public var heightOffset: CGFloat = 0 {
@@ -276,6 +283,7 @@ public final class KeyboardView: UIView {
             for item in row {
                 guard case .key(let spec) = item else { continue }
                 let button = KeyButton(spec: spec)
+                if spec.action == .enter { button.setAccent(light: lightAccent, dark: darkAccent) }
                 wire(button)
                 addSubview(button)
                 keyButtons.append(button)
@@ -300,12 +308,29 @@ public final class KeyboardView: UIView {
             hold.allowableMovement = 14
             button.addGestureRecognizer(hold)
             button.onTap = { [weak self] _ in self?.controller.handle(.space) }
+        case .enter:
+            let hold = UILongPressGestureRecognizer(target: self, action: #selector(returnHeld(_:)))
+            hold.minimumPressDuration = 0.45
+            hold.cancelsTouchesInView = true
+            button.addGestureRecognizer(hold)
+            button.onTap = { [weak self] _ in self?.controller.handle(.enter) }
+            button.accessibilityHint = "长按连续删除"
         case .globe:
             if let target = globeTarget, let action = globeAction {
                 button.addTarget(target, action: action, for: .allTouchEvents)
             }
         default:
             button.onTap = { [weak self] key in self?.controller.handle(key.spec.action, timestamp: key.lastTouchTimestamp) }
+        }
+    }
+
+    @objc private func returnHeld(_ gesture: UILongPressGestureRecognizer) {
+        switch gesture.state {
+        case .began: stopDeleteRepeat(); repeatDelete()
+        case .changed:
+            if let key = gesture.view, !key.bounds.contains(gesture.location(in: key)) { stopDeleteRepeat() }
+        case .ended, .cancelled, .failed: stopDeleteRepeat()
+        default: break
         }
     }
 

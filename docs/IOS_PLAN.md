@@ -244,7 +244,7 @@ ios/
 
 ### 6.3 IPA 与 SideStore
 
-`ios-ci.yml` 在 `ios` 分支构建真机 IPA 并验证主程序、键盘扩展的 App Group 权限。测试通过后将安装包写入 `dist/OrangeCell-iOS.ipa`，同步 SHA-256 和 `ci-results` 分支的 SideStore 订阅。订阅地址指向生成安装包的提交，SideStore 在手机上重新签名。
+`ios-ci.yml` 在 `ios` 分支构建真机 IPA 并验证主程序、键盘扩展的 App Group 权限。测试通过后将安装包写入 `dist/OrangeCell-iOS-<版本号>.ipa`，同步 SHA-256 和 `ci-results` 分支的 SideStore 订阅。订阅地址指向生成安装包的提交，SideStore 在手机上重新签名。
 
 ### 6.4 原生依赖
 

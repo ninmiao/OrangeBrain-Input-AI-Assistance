@@ -110,6 +110,7 @@ open class OCKeyboardViewController: UIInputViewController {
         keyboardView.numberRowEnabled = settings.numberRow
         keyboardView.heightOffset = CGFloat(settings.heightOffset)
         keyboardView.hapticsEnabled = hasFullAccess && settings.vibration
+        keyboardView.setAccents(light: settings.lightAccent, dark: settings.darkAccent)
         keyboardView.soundEnabled = hasFullAccess && settings.sound
         keyboardView.popupEnabled = settings.popup
         keyboardView.swipeToDismiss = settings.swipeToDismiss

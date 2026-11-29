@@ -153,12 +153,11 @@ struct KeyboardLayout {
         } else {
             side = [.spacer(14)]
         }
-        let accent = returnKind != .standard && traits.returnEnabled
         return [
             [key("1"), key("2"), key("3"), deleteKeyWide],
             [key("4"), key("5"), key("6"), .key(KeySpec(id: "space", action: .space, title: "sf:space", weight: 14, style: .modifier))],
             [key("7"), key("8"), key("9"), .key(KeySpec(id: "return", action: .enter, title: returnKind.title ?? "sf:return.left", weight: 14,
-                                                       style: accent ? .accent : .modifier, enabled: traits.returnEnabled))],
+                                                       style: .accent, enabled: traits.returnEnabled))],
             corner + side,
         ]
     }
@@ -223,9 +222,8 @@ struct KeyboardLayout {
             spaceWeight -= 10
         }
         row.append(.key(KeySpec(id: "space", action: .space, title: chinese ? "空格" : "space", weight: spaceWeight, style: .normal)))
-        let accent = returnKind != .standard && traits.returnEnabled
         row.append(.key(KeySpec(id: "return", action: .enter, title: returnKind.title ?? "sf:return.left",
-                                weight: 22, style: accent ? .accent : .modifier, enabled: traits.returnEnabled)))
+                                weight: 22, style: .accent, enabled: traits.returnEnabled)))
         return row
     }
 }

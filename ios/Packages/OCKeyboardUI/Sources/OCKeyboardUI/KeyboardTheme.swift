@@ -27,8 +27,14 @@ enum KeyboardTheme {
     static let keyShadow = dynamic(light: 0xA6A9AF, dark: 0x000000)
     static let separator = dynamic(light: 0xC1C7CA, dark: 0x3A3A3C)
     static let candidateHighlight = dynamic(light: 0xFFFFFF, dark: 0x6A6A6C)
-    static let accent = dynamic(light: 0xF28C28, dark: 0xF59A3D)
-    static let accentText = UIColor.white
+    static func onAccent(_ color: UInt32) -> UInt32 {
+        func channel(_ byte: UInt32) -> Double {
+            let x = Double(byte & 255) / 255
+            return x <= 0.04045 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4)
+        }
+        let luminance = 0.2126 * channel(color >> 16) + 0.7152 * channel(color >> 8) + 0.0722 * channel(color)
+        return luminance > 0.179 ? 0x000000 : 0xFFFFFF
+    }
 
     static let keyCornerRadius: CGFloat = 6
     static let keyFont = UIFont.systemFont(ofSize: 24, weight: .regular)

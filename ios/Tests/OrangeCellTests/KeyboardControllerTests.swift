@@ -54,6 +54,26 @@ final class KeyboardControllerTests: XCTestCase {
                        compositionWhileWaiting: waiting, candidatesAfter: Array(candidates))
     }
 
+    func testAddressBarRetainsLanguageAndComposesPinyin() throws {
+        let output = ProxyFake()
+        let service = RimeService(configuration: RimeServiceConfiguration(
+            sharedDataDirectory: try sharedDirectory(), userDataDirectory: temporaryUserDirectory().path))
+        let controller = KeyboardController(service: service, output: output)
+        controller.prepare()
+        controller.setTraits(.init(layout: .url), contextBefore: "", contextAfter: "")
+        XCTAssertEqual(controller.state.mode, .chinese)
+        for letter in "nihao" { controller.handle(.character(String(letter))) }
+        XCTAssertTrue(spin { controller.state.candidates.first?.text == "你好" })
+        controller.selectCandidate(at: 0)
+        XCTAssertTrue(spin { output.inserted.contains("你好") })
+        controller.handle(.language)
+        controller.setTraits(.init(), contextBefore: "", contextAfter: "")
+        controller.setTraits(.init(layout: .url), contextBefore: "", contextAfter: "")
+        XCTAssertEqual(controller.state.mode, .english)
+        controller.handle(.language)
+        XCTAssertEqual(controller.state.mode, .chinese)
+    }
+
     /// A slow device: the engine needs a second after the keyboard appeared. Typing immediately must give the
     /// same result as the normal path, and no letter may land in the document as plain text.
     func testKeysTypedBeforeTheEngineIsReadyGiveTheNormalResult() throws {

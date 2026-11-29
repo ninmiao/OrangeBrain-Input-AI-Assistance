@@ -224,6 +224,19 @@ final class EmbeddedKeyboardUITests: XCTestCase {
         wait("the grid did not close") { !self.element("oc.grid.item.0").exists || !self.element("oc.grid.item.0").isHittable }
     }
 
+    func testReturnHoldDeletesAndReleaseDoesNotInsertNewline() {
+        launch()
+        key("language").tap(); type("abcdefgh")
+        key("return").press(forDuration: 0.85)
+        let remaining = fieldText
+        XCTAssertLessThan(remaining.count, 7)
+        XCTAssertFalse(remaining.contains("\n"))
+        Thread.sleep(forTimeInterval: 0.2)
+        XCTAssertEqual(fieldText, remaining)
+        key("return").tap()
+        XCTAssertEqual(fieldText, remaining + "\n")
+    }
+
     func testDeleteRepeatsWhenHeld() {
         launch()
         key("language").tap()

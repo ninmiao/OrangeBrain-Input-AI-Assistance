@@ -87,7 +87,7 @@ public final class KeyboardController {
     /// Tells changes made by the host from changes made by the keyboard (a composition is dropped when the
     /// person moves the caret).
     private var hostTracker = HostChangeTracker()
-    /// The language before a Latin-only field (email, URL, password, digits) switched the keyboard to EN.
+    /// The language before a Latin-only field (email, password, digits) switched the keyboard to EN.
     private var modeBeforeForcing: InputMode?
     private static func now() -> TimeInterval { ProcessInfo.processInfo.systemUptime }
     private var lastShiftTap: TimeInterval = -.infinity
@@ -191,7 +191,7 @@ public final class KeyboardController {
         state.englishPreview = ""
         state.traits = traits
         hostTracker.reset(before: contextBefore, after: contextAfter)
-        // Latin-only fields (email, URL, password, digits) switch to EN and the language comes back afterwards.
+        // Latin-only fields (email, password, digits) switch to EN and the language comes back afterwards.
         if traits.forcesEnglish {
             if !old.forcesEnglish { modeBeforeForcing = state.mode }
             if state.mode == .chinese, service != nil { setMode(.english) }

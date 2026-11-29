@@ -12,6 +12,13 @@ final class KeyButton: UIControl {
     /// Double taps are measured with it: it does not drift when the main thread is busy.
     private(set) var lastTouchTimestamp: TimeInterval = ProcessInfo.processInfo.systemUptime
 
+    private var accent = KeyboardTheme.dynamic(light: 0xE58B42, dark: 0xF5AC69)
+    private var onAccent = UIColor.black
+    func setAccent(light: UInt32, dark: UInt32) {
+        accent = KeyboardTheme.dynamic(light: light, dark: dark)
+        onAccent = KeyboardTheme.dynamic(light: KeyboardTheme.onAccent(light), dark: KeyboardTheme.onAccent(dark))
+        configureContent()
+    }
     private let label = UILabel()
     private let imageView = UIImageView()
 
@@ -21,7 +28,7 @@ final class KeyButton: UIControl {
         switch spec.style {
         case .normal: return KeyboardTheme.key
         case .modifier: return KeyboardTheme.modifier
-        case .accent: return KeyboardTheme.accent
+        case .accent: return accent
         }
     }
 
@@ -29,7 +36,7 @@ final class KeyButton: UIControl {
         switch spec.style {
         case .normal: return KeyboardTheme.keyPressed
         case .modifier: return KeyboardTheme.modifierPressed
-        case .accent: return KeyboardTheme.accent.withAlphaComponent(0.75)
+        case .accent: return accent.withAlphaComponent(0.75)
         }
     }
 
@@ -57,7 +64,7 @@ final class KeyButton: UIControl {
     required init?(coder: NSCoder) { fatalError("not used") }
 
     private func configureContent() {
-        let tint: UIColor = spec.style == .accent ? KeyboardTheme.accentText : KeyboardTheme.text
+        let tint: UIColor = spec.style == .accent ? onAccent : KeyboardTheme.text
         if label.superview == nil {
             label.textAlignment = .center
             label.adjustsFontSizeToFitWidth = true

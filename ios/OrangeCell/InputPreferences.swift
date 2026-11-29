@@ -11,6 +11,16 @@ struct KeyboardPreferencesView: View {
         Binding(get: { model.keyboard[keyPath: path] }, set: { model.setKeyboard(path, $0) })
     }
 
+    private func accentPicker(_ title: String, _ path: WritableKeyPath<KeyboardSettings, String>, dark: Bool) -> some View {
+        Picker(title, selection: setting(path)) {
+            ForEach(AccentPalette.colors) { item in
+                let rgb = dark ? item.dark : item.light
+                let color = Color(red: Double(rgb >> 16) / 255, green: Double((rgb >> 8) & 255) / 255, blue: Double(rgb & 255) / 255)
+                Label { Text(item.name) } icon: { Image(systemName: "circle.fill").foregroundStyle(color) }.tag(item.id)
+            }
+        }
+    }
+
     private func move(_ id: String, by distance: Int) {
         model.update { c in
             guard let i = c.functionKeys.firstIndex(of: id), c.functionKeys.indices.contains(i + distance) else { return }
@@ -30,6 +40,8 @@ struct KeyboardPreferencesView: View {
                     Text("浅色").tag("light")
                     Text("深色").tag("dark")
                 }
+                accentPicker("浅色主题色", \.lightAccent, dark: false)
+                accentPicker("深色主题色", \.darkAccent, dark: true)
                 LabeledContent("键盘高度调整", value: "\(model.keyboard.heightOffset) pt")
                 Slider(value: Binding(get: { Double(model.keyboard.heightOffset) },
                                       set: { model.setKeyboard(\.heightOffset, Int($0)) }), in: -40...60, step: 5)

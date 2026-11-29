@@ -51,8 +51,8 @@ public struct TextTraits: Equatable, Sendable {
     public var forcesEnglish: Bool {
         if isSecure { return true }
         switch layout {
-        case .numberPad, .phonePad, .decimalPad, .email, .url: return true
-        case .text, .numbersAndPunctuation: return false
+        case .numberPad, .phonePad, .decimalPad, .email: return true
+        case .text, .numbersAndPunctuation, .url: return false
         }
     }
 

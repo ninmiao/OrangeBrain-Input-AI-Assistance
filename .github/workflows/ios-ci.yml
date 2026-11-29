@@ -15,6 +15,7 @@ on:
       - 'android/app/src/main/assets/shared/**'
       - 'android/app/data/rime/prelude/**'
       - 'shared/ai-core/src/main/resources/rime/**'
+      - 'shared/ai-core/src/main/resources/ui/**'
       # The truncation corpus shared with Android and Windows (OCCore tests read it).
       - 'tests/corpus/**'
   workflow_dispatch:
@@ -658,7 +659,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cp "build/ipa/OrangeCell-iOS-$OC_VERSION.ipa" dist/OrangeCell-iOS.ipa
+          ipa="OrangeCell-iOS-$OC_VERSION.ipa"
+          test -s "build/ipa/$ipa"
+          for prior in dist/OrangeCell-iOS-*.ipa; do
+            [[ ! -f "$prior" || "$prior" == "dist/$ipa" ]] || git rm -- "$prior"
+          done
+          cp "build/ipa/$ipa" "dist/$ipa"
           (cd dist && sha256sum -- *.exe *.apk *.ipa > SHA256SUMS)
           python3 - <<'PY'
           from pathlib import Path
@@ -668,14 +674,22 @@ jobs:
           version = os.environ["OC_VERSION"]
           text, count = re.subn(r"(?m)^(\| iOS 预览包（分支 .+?） \| )\d+\.\d+\.\d+", lambda m: m[1] + version, text)
           assert count == 1
+          name = f"OrangeCell-iOS-{version}.ipa"
+          filename = r"OrangeCell-iOS-\d+\.\d+\.\d+\.ipa"
+          text = re.sub(r"(?m)^\| iOS 预览包.*$", lambda m: re.sub(filename, name, m[0]), text)
           log.write_text(text, encoding="utf-8")
+          for path in map(Path, ["README.md", "docs/IOS_SIDELOAD.md"]):
+              body, count = re.subn(filename, name, path.read_text(encoding="utf-8"))
+              assert count == 1, path
+              body = re.sub(r"\[iOS \d+\.\d+\.\d+ · IPA\]", f"[iOS {version} · IPA]", body)
+              path.write_text(body, encoding="utf-8")
           PY
-          git add -- dist/OrangeCell-iOS.ipa dist/SHA256SUMS UPDATE_LOG.md
+          git add -- "dist/$ipa" dist/SHA256SUMS UPDATE_LOG.md README.md docs/IOS_SIDELOAD.md
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git diff --cached --quiet || git commit -m "Publish iOS $OC_VERSION in dist"
           git push origin HEAD:refs/heads/ios
-          python3 ios/scripts/make-source.py --ipa dist/OrangeCell-iOS.ipa --version "$OC_VERSION" \
+          python3 ios/scripts/make-source.py --ipa "dist/$ipa" --version "$OC_VERSION" \
             --build "$GITHUB_RUN_NUMBER" --repo "$GITHUB_REPOSITORY" --commit "$(git rev-parse HEAD)" \
             --entitlements-json build/ipa/entitlements.json --out ci-out/dist/sidestore/source.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

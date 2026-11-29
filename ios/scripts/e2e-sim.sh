@@ -279,6 +279,7 @@ if [ "$MODE" = smoke ]; then
     OrangeCellUITests/KeyboardUITests/testInstalledKeyboardCommitsFirstCandidate \
     OrangeCellUITests/EmbeddedKeyboardUITests/testKeyboardCanBeDismissedFromEitherEdge \
     OrangeCellUITests/EmbeddedKeyboardUITests/testDigitsInsidePinyinDoNotSelectOrCommit \
+    OrangeCellUITests/EmbeddedKeyboardUITests/testReturnHoldDeletesAndReleaseDoesNotInsertNewline \
     OrangeCellUITests/EmbeddedKeyboardUITests/testNumbersAndSymbolsPanels
 fi
 

@@ -77,6 +77,8 @@ targets:
     platform: iOS
     sources:
       - path: OrangeCell
+      - path: ../shared/ai-core/src/main/resources/ui/accents.csv
+        buildPhase: resources
       - path: Resources/Assets.xcassets
       # Full license texts of everything that ships in the app (Acknowledgements page).
       - path: Resources/licenses
@@ -126,6 +128,8 @@ targets:
     platform: iOS
     sources:
       - path: OrangeCellKeyboard
+      - path: ../shared/ai-core/src/main/resources/ui/accents.csv
+        buildPhase: resources
     settings:
       groups: [rimeLink]
       base:
@@ -169,6 +173,8 @@ targets:
     platform: iOS
     sources:
       - path: OCTestHost
+      - path: ../shared/ai-core/src/main/resources/ui/accents.csv
+        buildPhase: resources
       - path: .rime-data/rime-shared
         type: folder
         buildPhase: resources
@@ -203,6 +209,8 @@ targets:
     platform: iOS
     sources:
       - path: OCTestHost
+      - path: ../shared/ai-core/src/main/resources/ui/accents.csv
+        buildPhase: resources
     settings:
       groups: [rimeLink]
       base:

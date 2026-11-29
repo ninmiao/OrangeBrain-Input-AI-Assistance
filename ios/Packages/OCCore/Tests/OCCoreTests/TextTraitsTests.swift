@@ -27,7 +27,8 @@ final class TextTraitsTests: XCTestCase {
     func testFieldsThatTakeOnlyLatinTextForceEnglishAndPadsTakeOverTheKeys() {
         XCTAssertFalse(TextTraits().forcesEnglish)
         XCTAssertFalse(TextTraits(layout: .numbersAndPunctuation).forcesEnglish)
-        for layout in [TextTraits.Layout.email, .url, .numberPad, .phonePad, .decimalPad] {
+        XCTAssertFalse(TextTraits(layout: .url).forcesEnglish)
+        for layout in [TextTraits.Layout.email, .numberPad, .phonePad, .decimalPad] {
             XCTAssertTrue(TextTraits(layout: layout).forcesEnglish, "\(layout)")
         }
         XCTAssertTrue(TextTraits(isSecure: true).forcesEnglish)

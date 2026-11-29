@@ -29,6 +29,8 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
     public var heightOffset = 0
     public var grammarEnabled = true
     public var schema = "orangecell_wanxiang"
+    public var lightAccent = "tabby"
+    public var darkAccent = "tabby"
     public var appearance = "system"
 
     public init(numberRow: Bool = true) {
@@ -45,6 +47,8 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
         heightOffset = max(-40, min(60, try c.decodeIfPresent(Int.self, forKey: .heightOffset) ?? 0))
         grammarEnabled = try c.decodeIfPresent(Bool.self, forKey: .grammarEnabled) ?? true
         schema = try c.decodeIfPresent(String.self, forKey: .schema) == "rime_ai_simp" ? "rime_ai_simp" : "orangecell_wanxiang"
+        lightAccent = try c.decodeIfPresent(String.self, forKey: .lightAccent) ?? "tabby"
+        darkAccent = try c.decodeIfPresent(String.self, forKey: .darkAccent) ?? "tabby"
         appearance = try c.decodeIfPresent(String.self, forKey: .appearance) ?? "system"
     }
 
