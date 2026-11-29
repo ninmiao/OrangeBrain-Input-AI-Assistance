@@ -349,6 +349,7 @@ final class KeyboardUITests: XCTestCase {
         warmUp(field)
         type("nihao")
         Thread.sleep(forTimeInterval: 0.5)
+        saveShot("system-keyboard-surface")
         candidate(0).tap()
         waitForField(field, "the installed keyboard should commit 你好") { $0 == "你好" }
     }
