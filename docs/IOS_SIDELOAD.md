@@ -59,7 +59,7 @@
 4. 安装后 App Group 会变成 `group.io.github.ninmiao.orangecell.<TEAMID>`，这是正常的，应用已经处理好，不用理会。
 
 如果源加载失败或装不上：
-1. 在手机 Safari 打开 [dist 中的 iPhone 安装包](https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/ios/dist/OrangeCell-iOS-0.3.36.ipa)，下载 IPA到「文件」App。
+1. 在手机 Safari 打开 [dist 中的 iPhone 安装包](https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/ios/dist/OrangeCell-iOS-0.3.41.ipa)，下载 IPA到「文件」App。
 2. 打开 SideStore，在「我的 App」页点左上角或右上角的「+」（位置按界面为准「待核实」），选择刚下载的 .ipa，SideStore 会重新签名并安装。
 3. 也可以在电脑上用 iloader 的 Import IPA 功能装（iloader 官方 README 列出了此功能），但手机端用「+」更简单。
 
