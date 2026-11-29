@@ -6,7 +6,7 @@
 
 *An input method simple enough for a cat with one orange braincell.*
 
-[Windows 1.14.4 · x86 / x64 / ARM64](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.4 ARM64](dist/OrangeCell-1.12.4-arm64-v8a-demo.apk) · [iOS 0.3.36 · IPA](https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/ios/dist/OrangeCell-iOS-0.3.36.ipa) · [SHA-256](dist/SHA256SUMS) · [GPL-3.0-or-later](LICENSE)
+[Windows 1.14.4 · Setup](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.4 ARM64](dist/OrangeCell-1.12.4-arm64-v8a-demo.apk) · [iOS 0.3.36 · IPA](https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/ios/dist/OrangeCell-iOS-0.3.36.ipa) · [Windows / Android SHA-256](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/main/dist/SHA256SUMS) · [iOS SHA-256](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/dist/SHA256SUMS) · [GPL-3.0-or-later](LICENSE)
 
 从 Windows 1.14.3 / Android 1.12.3 起，打开设置会自动检查这里的新版本，下载并校验后再问你是否安装（Windows 需要管理员授权，Android 需要允许安装）。 / From these versions on, the settings check for new releases here, download and verify them, then ask before installing.
 
@@ -40,9 +40,9 @@ Cloud assistance supports **OpenAI, OpenRouter, and Google Gemini**, with separa
 1. **Windows**：下载安装器，运行并允许 UAC。在输入法列表里选择 **橘脑一颗**，从开始菜单打开 **橘脑一颗 OrangeCell** 设置。
 2. **Android**：下载 ARM64 APK，先按引导授予存储权限，再启用键盘，等待首次词库部署。
 3. **iPhone（iOS 17+）**：测试请见 [iloader](https://iloader.app/)，暂不考虑上架 App Store。
-4. **在线 AI**：在 Policy 中填 API Key 并选模型，在 **AI 增强（自动）** 里选模式。Windows 点 **保存并生效**，Android 允许使用云端 AI。组字时按 **F8**（Windows）或点候选栏右端的 **星光**（Android）也可手动请求。
+4. **在线 AI**：在 Policy 中填 API Key 并选模型，在 **AI 增强（自动）** 里选模式。Windows 点 **保存并生效**。Android 和 iPhone 需在应用内允许云端 AI，iPhone 联网还需为键盘开启「允许完全访问」。手动请求用 Windows 的 **F8** 或手机键盘上的 **星光**。
 
-Run Setup and approve UAC on **Windows**, or install the ARM64 APK, grant storage access, and enable the keyboard on **Android**. For **iPhone testing (iOS 17+)**, see [iloader](https://iloader.app/). An App Store release is currently unplanned. For online AI, add a key and model to your policy and choose a mode under **Automatic AI**. Save on Windows and grant cloud permission on Android. While composing, press **F8** or tap the **sparkle** for help on demand.
+Run Setup and approve UAC on **Windows**, or install the ARM64 APK, grant storage access, and enable the keyboard on **Android**. For **iPhone testing (iOS 17+)**, see [iloader](https://iloader.app/). An App Store release is currently unplanned. For online AI, add a key and model to your policy and choose a mode under **Automatic AI**. Save on Windows. On Android and iPhone, enable cloud AI in the app. On iPhone, also grant the keyboard Full Access for network requests. While composing, press **F8** or tap the **sparkle** for help on demand.
 
 ## 词表、本地模型与在线 AI · Local data and online AI
 
@@ -80,11 +80,11 @@ Local Rime candidates on top; AI correction and assistant below, with the functi
 
 ### iPhone
 
-<img src="docs/images/ios-keyboard.png" alt="iPhone 模拟器输入 wo yao chi huo gou，本地首选为「我要吃活狗」，下方并列显示「纠错：我要吃火锅」和「助手：好啊，一起去吃…」" width="420">
+<img src="docs/images/ios-keyboard.png" alt="iPhone 模拟器中，键盘的 AI 表情栏给出四个颜文字和一个笑脸 emoji，右侧表情按钮亮起" width="420">
 
-输入 `woyaochihuogou`，Rime 首选是「我要吃活狗」。下一行可以直接选 **纠错「我要吃火锅」**，也可以点 **助手「好啊，一起去吃火锅吧」** 来回复。截图来自 iPhone 模拟器，演示使用固定的 AI 测试回复。
+「我要吃火锅」已经上屏。点键盘上的笑脸，AI 给出五个表情候选，挑一个接在句末就行。图中截取了同一张模拟器截图的输入框和键盘，表情来自固定测试回复。
 
-The local candidate reads “I want to eat a live dog.” The AI row offers two taps: correct it to **“I want hotpot”** or reply **“Sure, let’s go get hotpot together.”** This iPhone simulator capture uses a fixed AI response.
+After typing “I want hotpot,” tap the smiley to get four kaomoji and an emoji. Tap one to append it to the message. The field and keyboard are cropped from the same simulator capture, using a fixed response.
 
 ## 输入示例 · Examples
 
@@ -101,17 +101,11 @@ The local candidate reads “I want to eat a live dog.” The AI row offers two 
 
 ### AI 助手 · Assistant
 
-候选栏显示 AI 当前状态，关闭、等待、请求、生成及断线可区分；Windows 设置页可查看后台与最近请求，并一键重启服务（保留配置和 Key，取消未上屏文字）。Windows 候选窗顶部用图标显示中 / EN、简 / 繁和 AI 状态（等待时星光转圈，完成时打勾）。Android 点击 AI 小圆点查看状态，设置页可重置请求。
+**自动模式**有三档：无、仅纠错、AI 助手＋纠错。助手模式用一次流式请求，先显示修正，再补上助手回复。关闭自动请求后，仍可手动调用已获授权的云端服务。
 
-The candidate area shows AI request status. Windows settings show background services and the last request, with a restart button that preserves settings and keys but cancels uncommitted text. The Windows candidate window shows Chinese/English, simplified/traditional and AI state as animated badges. On Android, tap the AI dot for details or reset requests in settings.
+**Windows** 默认按 **F8** 请求助手，按 **Shift+F8** 请求五个表情候选。候选窗显示请求状态，输入设置可以改助手快捷键。**Android 和 iPhone** 点星光请求助手，点笑脸请求表情。手机上的候选栏功能键可以在各自的键盘设置里调整。
 
-组字时，Windows 按 **F8**，Android 点候选栏右端的星光图标，即可请求助手；请求进行中再点不会重复发送，长按星光可取消。Windows 可换成 F9、F10、Ctrl+Shift+F8 或关闭快捷键。Android 首次使用请在设置里允许云端 AI。
-
-Android 候选栏右端是功能键区，可放 0–5 个：**剪贴板**、**简繁**、**AI 表情**、**AI 助手**、**AI 设置**、**收起键盘**，在 **AI 辅助 → 候选栏功能键** 里勾选并调整顺序。默认是剪贴板、简繁、表情、助手，助手在最右端。不放在候选栏的功能也都在键盘左上角 **⋯** 菜单里。**AI 表情** 按当前输入生成 5 个不同风格的表情（4 个颜表情和 1 个 emoji）；组字时点选会替换拼音，已上屏的文字则把表情插在后面。纠错或助手请求进行中按表情键，会取消原请求并丢弃它之后的回复，候选栏只显示表情结果。
-
-在 **AI 增强（自动）** 中选择 **无**、**仅纠错** 或 **AI 助手＋纠错**。选 **无** 时只响应手动触发。**仅纠错** 返回一个修正候选。**AI 助手＋纠错** 通过一次流式请求先显示纠错，再显示助手。Windows 修改后点击 **保存并生效**。
-
-While composing, press **F8** on Windows or tap the sparkle at the right end of the Android bar to request the assistant; a running request is not sent twice, and a long press cancels it. The right end of the Android bar holds 0–5 function keys (clipboard, simplified/traditional, AI emoticons, AI assistant, AI settings, hide keyboard), chosen and ordered under **AI assistance → Function keys**; every function is also in the **⋯** menu. **AI emoticons** suggests five emoticons in different styles for the current input: four kaomoji and one emoji. **Automatic AI** offers **None**, **Correction only**, and **Assistant + correction**. **None** keeps manual requests available. In assistant mode, a single streaming request shows correction first and the assistant suggestion second. Windows also offers F9, F10, Ctrl+Shift+F8, and a disabled shortcut option.
+**Automatic AI** has three modes: off, correction only, and assistant with correction. In assistant mode one streamed request returns the correction first. For help on demand, press **F8** on Windows or tap the sparkle on mobile. For five emoticon suggestions, press **Shift+F8** or tap the smiley.
 
 | 当前输入 / Input | 前文 / Context | 助手候选示例 / Assistant example |
 | --- | --- | --- |
@@ -125,32 +119,23 @@ Examples illustrate the feature; answers and length depend on the model. Kaomoji
 
 ## 安装与更新 · Installation and updates
 
-Windows 支持 Windows 10/11 x64，含 32 位应用使用的 TSF 组件；本机验证使用 Windows 11。安装到 `C:\Program Files\OrangeCell`，输入法列表里显示为 **橘脑一颗**。运行新版 Setup 覆盖更新，卸载从系统“已安装的应用”进入，用户设置、Key 和学习词库保留。Android 当前提供 ARM64 APK，安装后在系统输入法设置启用；首次部署词库需稍等。
-
-Windows targets Windows 10/11 x64 and includes x86 TSF support for 32-bit apps; testing used Windows 11. Setup installs to Program Files. Run a newer Setup to update, or uninstall through Windows Settings; user settings, keys and learned words are retained. Android provides an ARM64 APK; enable it in system keyboard settings and allow the initial dictionary deployment to finish.
+| 平台 / Platform | 要求与更新 / Requirements and updates |
+| --- | --- |
+| Windows | Windows 10/11 x64。Setup 安装到 Program Files，可覆盖升级；通过系统设置卸载。Windows on ARM 为实验支持：随包提供 ARM64 输入法模块，后台服务使用 x64 仿真。 / Windows 10/11 x64. Run Setup to upgrade. Windows on ARM is experimental: the TSF module is native and the service runs under x64 emulation. |
+| Android | Android 6.0+（API 23），本页提供 ARM64 APK。安装后启用键盘，等待首次词库部署。 / Android 6.0+ on ARM64. Enable the keyboard and let the initial dictionary deployment finish. |
+| iPhone | iOS 17+，IPA 位于 `ios` 分支的 `dist/`。侧载试用见上方 Quickstart。 / iOS 17+. The sideloadable IPA is in the iOS branch’s dist folder. |
 
 ## 更新词表和本地模型 · Updating local data
 
-Windows：**词库 / Dictionary**；Android：**设置 → 词库与语法模型**。
+入口分别是 Windows **词库 / Dictionary**、Android **词库与语法模型**、iPhone 主应用 **词库与输入方案**。选择万象或雾凇即可离线输入。要更新词表，点对应词表的更新按钮；要改善万象长句排序，另外下载并启用万象语法模型。切换到雾凇后使用雾凇自己的方案。Windows 修改选择后保存，iPhone 更改后重新打开键盘。
 
-1. **切换词表：**万象和雾凇均已内置，新安装默认万象，升级保留已有选择。Windows 选择后点击保存；Android 自动应用。
-2. **更新词表：**点击各自的 **更新万象词表 / 更新雾凇词表**，从官方 GitHub 下载、校验并部署；保留当前词表选择，不顺带下载语法模型。
-3. **下载或更新模型：**选择万象，点击 **下载 / 更新语法模型**。约 407 MB，安装包不内置；开关默认开启，下载完成后才生效，未下载时仍能正常输入。
-4. **开关与适配：**万象语法模型只在万象模式生效。切到雾凇会停用模型，保留下载文件及偏好；切回万象恢复。Windows 修改开关后保存。
-
-三个更新按钮可反复使用，无需重装输入法。摘要识别内容更新，`LTS` / `nightly` 标签不变也能更新；支持暂停续传，Android 有进度通知。首次部署可能需几分钟，建议预留约 1.5 GB 空间。学习词库保留，Windows 更新本地数据无需 UAC。
-
-Open **Dictionary** on Windows or **设置 → 词库与语法模型** on Android. Select either bundled dictionary (Wanxiang is the new-install default); click **Save** on Windows, while Android applies it automatically. Use each dictionary's update button to download, verify and deploy its official GitHub data without changing your selection or downloading the grammar model.
-
-For Wanxiang, **Download / update grammar model** fetches the separate ~407 MB file. Its switch defaults to on and takes effect after download; dictionary-only typing works beforehand. Rime Ice deactivates the model while retaining its file and preference; returning to Wanxiang restores them. Save switch changes on Windows.
-
-Updates use file digests, including when release tags stay unchanged, and support pause/resume. Android shows download progress. Initial deployment may take minutes; allow ~1.5 GB free space. Learned words are retained; Windows data updates need no UAC. [来源与许可 / Sources and licenses](docs/rime/wanxiang-updates.md).
+Open **Dictionary** on Windows, **词库与语法模型** on Android, or **词库与输入方案** in the iPhone app. Each dictionary has its own GitHub update. The optional grammar download improves Wanxiang phrase ranking; both dictionaries work offline without it. Save the selection on Windows or reopen the keyboard on iPhone. [词表与模型来源 / Data sources](docs/rime/wanxiang-updates.md)
 
 ## 配置在线 AI · Online AI setup
 
-一个 **方案 / Policy** 保存接口、Key、模型、参数和附加提示词；可复制（含 Key）或删除。三家服务各用自己的 Key。**更新模型列表只刷新远程模型 ID，不下载模型权重，也不更新本地词表。**
+一个 **方案 / Policy** 保存接口、Key、模型、参数和附加提示词；可复制（含 Key）或删除。三家服务各用自己的 Key。**更新模型列表会刷新可选型号及客户端能识别的模型参数。**
 
-A **policy** holds an endpoint, key, model, parameters and extra instructions; it can be copied with its key or deleted. Each service needs its own key. **Update models refreshes remote model IDs, not local model weights or dictionaries.**
+A **policy** holds an endpoint, key, model, parameters and extra instructions; it can be copied with its key or deleted. Each service needs its own key. **Refresh models to update the available IDs and supported parameters the client can identify.**
 
 | 配置 / Setting | OpenAI | OpenRouter | Google Gemini |
 | --- | --- | --- | --- |
@@ -161,9 +146,9 @@ A **policy** holds an endpoint, key, model, parameters and extra instructions; i
 | 速度 / Speed | `priority`（快速 / Fast） | `default` | `default` |
 | 供应商 / Provider | — | `wafer/us`，留空自动 / blank for Auto | — |
 
-以上为客户端初始值。更新模型列表时，OpenRouter 同步服务端提供的思考档位。OpenAI 和 Gemini 的具体档位按已核实型号显示。Gemini 明确标记不支持思考时隐藏档位。`omit` 使用服务端默认，`none` 请求关闭思考。`low` 仍可能消耗思考 token。OpenRouter 的供应商可在模型参数中选择或手填。
+表中列的是内置方案的初始值。可在模型设置中换成自己的 Key 有权使用的型号；能选的思考档位随模型而变。OpenRouter 可指定供应商或留空自动路由。
 
-These are app defaults. Refreshing the model list reads OpenRouter's reported reasoning levels. OpenAI and Gemini levels follow known model rules. Gemini hides thinking levels when the service reports that a model does not support thinking. Choose `omit` for the server default or `none` to request no reasoning. On OpenRouter you can also choose or enter a model's provider.
+These are the built-in policy defaults. Choose a model available to your key; reasoning options depend on the selected model. On OpenRouter, choose a provider or leave it blank for automatic routing.
 
 ### Windows
 
@@ -176,6 +161,12 @@ Under **Policy**, enter the endpoint and key, choose the model and parameters, t
 在 **AI 辅助 → 编辑 Policy → 验证身份并配置连接 / 密钥** 保存接口和 Key，在 **模型与参数** 选择或填写模型并设置参数。回到列表选中方案，允许使用云端 AI，并在 **AI 增强（自动）** 里选模式。Android 选择后立即保存。
 
 Open **AI assistance → Edit policy**, authenticate, and save the endpoint and key. Choose a model and its parameters under **Model and parameters**. Select the policy, allow cloud AI, and choose an **Automatic AI** mode. Android saves the selection immediately.
+
+### iPhone
+
+打开主应用的 **AI 云端候选**，选择 Policy，保存服务对应的 Key 和模型，然后选择自动模式并允许云端 AI。离线拼音可直接使用；键盘发出联网请求需要 iOS 的「允许完全访问」。
+
+Open **AI 云端候选** in the iPhone app, select a policy, save its key and model, and choose an automatic mode. Enable cloud AI in the app and Full Access for the keyboard to make network requests. Offline pinyin works without Full Access.
 
 ### LLM 提示词 · Prompts
 
@@ -215,24 +206,27 @@ Windows 单按 **Shift** 切中英，**Ctrl+Shift+T** 切繁简，数字选词�
 
 On Windows, tap **Shift** for Chinese/English, **Ctrl+Shift+T** for script, numbers for candidates, and **Enter** to commit raw input by default. Selecting a Rime prefix keeps the remaining pinyin for continued selection. Android shows uncommitted Chinese and English input in a small line above the keyboard that updates as you edit and clears after commit.
 
+iPhone 中文模式下按 **123 → #+= → ASCII** 可输入半角标点。长按空格左右拖动，有未上屏的拼音时移动拼音光标，否则移动正文光标。
+
+On iPhone, open **123 → #+= → ASCII** for English punctuation in Chinese mode. Hold Space and drag to move within the current pinyin or, when nothing is being composed, within the document.
+
 ## 技术与开发 · Architecture and development
 
-**Windows 全部使用原生 C++17。** 基于 Weasel 的 TSF 组件接入系统输入法，Rime 处理本地输入；设置窗口使用 Win32 标准控件，独立 AI Broker 通过命名管道通信、WinHTTP 发起 HTTPS、DPAPI 加密 Key，词库下载更新也在 C++ 中完成。静态链接 C++ 运行库，安装包不带 JVM、Kotlin、Qt 或 WebView，不需要 Java、.NET 桌面运行时或额外 VC++ Redistributable。
+三端都用 librime 生成本地候选，也都调用 `shared/native-core` 中的 C++17 代码生成提示词、构造请求和解析流式回复。系统键盘、网络和凭据存储分别使用各平台的接口。
 
-Android 基于 Trime，保留 Kotlin 界面和系统、网络适配，通过 JNI 调用共享 C++ AI 核心。两端共用提示词生成、请求构造、模型参数与响应解析。
+All three clients use librime for offline candidates and the same C++17 AI protocol core for prompts, requests and streamed replies. Each platform supplies its own keyboard UI, network transport and credential storage.
 
-**Windows is native C++17 throughout:** Weasel TSF integration and Rime local input, Win32 settings, a separate AI broker over named pipes, WinHTTP HTTPS, DPAPI keys and a C++ dictionary updater. Its statically linked runtime needs no JVM, Kotlin, Qt, WebView, Java, .NET desktop runtime or separate VC++ Redistributable. Android builds on Trime with Kotlin platform adapters and JNI; both clients share C++ AI payloads, prompts, model parameters and response parsing.
-
-| 目录 / Directory | 内容 / Contents |
+| 平台 / Platform | 实现 / Implementation |
 | --- | --- |
-| `android/` | Android 应用、引擎与测试 / App, engine and tests |
-| `windows/` | 原生 TSF、设置、Broker 和安装器 / Native TSF, settings, broker and installer |
-| `shared/native-core/` | 共享 C++ AI 核心及 JNI / Shared C++ AI core and JNI |
-| `shared/ai-core/` | Android 适配和共享资源 / Android adapters and shared resources |
-| `tests/corpus/` | 中英错输语料与生成器 / Typo corpus and generator |
-| `dist/` | 最新两端安装包及校验值 / Current installers and checksums |
+| [Windows](windows/) | Weasel TSF 输入法、Win32 设置窗口；独立 C++ Broker 通过命名管道接收请求，用 WinHTTP 联网、DPAPI 保护 Key。 / Weasel TSF, native Win32 settings and a C++ broker using named pipes, WinHTTP and DPAPI. |
+| [Android](android/) | 基于 Trime，Kotlin 负责键盘、设置与系统适配，经 JNI 调用共享核心。 / Trime-based keyboard and settings in Kotlin, connected to the core through JNI. |
+| [iOS](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/tree/ios/ios) | SwiftUI 主应用、UIKit 键盘扩展；OCKeyboardUI 管键盘，OCRime 封装 librime，OCCore 连接共享 C++ 核心及 URLSession。 / SwiftUI host app and UIKit keyboard extension, with Swift packages for keyboard UI, librime and the AI client. |
 
-[开发环境与构建 / Build instructions](docs/DEVELOPMENT.md)
+**从哪里开始 / Where to start**
+
+- Windows 和 Android 在 [main 分支](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/tree/main)，开发环境见 [构建说明](docs/DEVELOPMENT.md)。 / Build Windows and Android from main.
+- iPhone 源码在 [ios 分支](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/tree/ios/ios)。XcodeGen 根据 [project.yml](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/ios/project.yml) 生成工程，macOS runner 编译键盘扩展和主应用。 / The [iOS workflow](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/.github/workflows/ios-ci.yml) builds the XcodeGen project and packages the IPA.
+- [共享 AI 核心](shared/native-core/) · [Android 适配和共享资源](shared/ai-core/) · [中英文纠错语料](tests/corpus/) · [Windows / Android 安装包](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/tree/main/dist) · [iOS IPA 和校验值](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/tree/ios/dist)
 
 ## 开源致谢 · Acknowledgements
 
@@ -242,7 +236,7 @@ Thanks to the authors and maintainers of Rime, Trime, Weasel, and the dictionari
 
 | 项目 / Project | 在橘脑一颗中的作用 / Role | 许可证及本地说明 / License & local notices |
 | --- | --- | --- |
-| [Rime / librime](https://github.com/rime/librime) | 两端离线输入引擎 / Offline input engine | BSD-3-Clause · [LICENSE](android/app/src/main/jni/librime/LICENSE) |
+| [Rime / librime](https://github.com/rime/librime) | 三端离线输入引擎 / Offline engine on all three platforms | BSD-3-Clause · [LICENSE](android/app/src/main/jni/librime/LICENSE) |
 | [同文 / Trime](https://github.com/osfans/trime) | Android 输入法前端与项目基础 / Android IME foundation | GPL-3.0-or-later · 保留原始源码署名 / Original source headers retained · [LICENSE](LICENSE) |
 | [小狼毫 / Weasel](https://github.com/rime/weasel) | Windows TSF 前端与输入服务 / Windows TSF frontend and service | GPL-3.0-or-later · [LICENSE](windows/native/LICENSE.txt) · 上游快照 / Snapshot: `f96ed24a8a535961b6ffc7160d98851a69cee4f8` |
 | [万象拼音 / Wanxiang](https://github.com/amzxyz/rime-wanxiang) · [语法模型 / Grammar](https://github.com/amzxyz/rime-wanxiang-data) | 内置字词表与全拼规则，可下载的本地语法模型 / Bundled dictionaries and pinyin rules; downloadable local grammar | CC BY 4.0 · [完整许可 / License](shared/ai-core/src/main/resources/rime/wanxiang-CC-BY-4.0.txt) · [接入说明 / Integration](docs/rime/wanxiang-updates.md) |
@@ -254,9 +248,9 @@ Thanks to the authors and maintainers of Rime, Trime, Weasel, and the dictionari
 | [OkHttp](https://github.com/square/okhttp) / [Okio](https://github.com/square/okio) | Android HTTPS 与 I/O / Android HTTPS and I/O | Apache-2.0 · [组件说明 / Component notes](windows/THIRD-PARTY.md) |
 | [miniz 3.0.2](https://github.com/richgel999/miniz/tree/3.0.2) | Windows 词库 ZIP 解压 / Native Windows dictionary ZIP decompression | MIT · [License](windows/app/third_party/miniz/LICENSE) |
 
-雾凇内置词表来自官方 `nightly` 的 `cn_dicts.zip`（SHA-256 `2e682bf965577b113eebf69ab6f5a936d16e8b4a9ca2117e212ad34361cbc453`），词表来源署名保留在各文件头中。接入范围和修改见 [NOTICE](android/app/src/main/assets/shared/licenses/rime-ice/NOTICE.txt)。其他组件及依赖详见 [Windows 组件说明](windows/THIRD-PARTY.md)、[Android 依赖](gradle/libs.versions.toml) 和各组件的 LICENSE 文件。
+雾凇内置词表来自官方 `nightly` 的 `cn_dicts.zip`（SHA-256 `2e682bf965577b113eebf69ab6f5a936d16e8b4a9ca2117e212ad34361cbc453`），词表来源署名保留在各文件头中。接入范围和修改见 [NOTICE](android/app/src/main/assets/shared/licenses/rime-ice/NOTICE.txt)。其他组件及依赖详见 [Windows 组件说明](windows/THIRD-PARTY.md)、[Android 依赖](gradle/libs.versions.toml)、[iOS 第三方声明](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/ios/ThirdPartyNotices.md) 和各组件的 LICENSE 文件。
 
-The bundled Rime Ice tables come from the official `nightly` release’s `cn_dicts.zip` (SHA-256 `2e682bf965577b113eebf69ab6f5a936d16e8b4a9ca2117e212ad34361cbc453`); dictionary headers retain their original source credits. See the [integration notice](android/app/src/main/assets/shared/licenses/rime-ice/NOTICE.txt), [Windows component notes](windows/THIRD-PARTY.md), and [Android dependencies](gradle/libs.versions.toml) for details.
+The bundled Rime Ice tables come from the official `nightly` release’s `cn_dicts.zip` (SHA-256 `2e682bf965577b113eebf69ab6f5a936d16e8b4a9ca2117e212ad34361cbc453`); dictionary headers retain their original source credits. See the [integration notice](android/app/src/main/assets/shared/licenses/rime-ice/NOTICE.txt), [Windows component notes](windows/THIRD-PARTY.md), [Android dependencies](gradle/libs.versions.toml), and [iOS notices](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/ios/ThirdPartyNotices.md) for details.
 
 ## 许可证 · License
 
@@ -268,10 +262,10 @@ OrangeCell's original code and documentation use **GPL-3.0-or-later**, permittin
 
 ## Windows 安全提示 · SmartScreen
 
-Windows 安装包暂未做代码签名，首次运行时 SmartScreen 可能提示“Windows 已保护你的电脑”。点击“更多信息”，再点“仍要运行”即可继续安装，安装、更新和卸载不受影响。可对照发布附件中的 `SHA256SUMS` 核对文件。
+Windows 安装包暂未做代码签名，首次运行时 SmartScreen 可能提示“Windows 已保护你的电脑”。点击“更多信息”，再点“仍要运行”即可继续安装，安装、更新和卸载不受影响。可对照 main 分支 dist/SHA256SUMS 核对安装包。
 
-The Windows installer is not code-signed, so SmartScreen may show "Windows protected your PC" on first run. Choose "More info", then "Run anyway". Installing, updating, and uninstalling work normally. Compare the file with `SHA256SUMS` in the release assets.
+The Windows installer is not code-signed, so SmartScreen may show "Windows protected your PC" on first run. Choose "More info", then "Run anyway". Installing, updating, and uninstalling work normally. Compare the file with `SHA256SUMS` in the main branch’s dist directory.
 
 ## 声明 · Notice
 
-本项目原名 Zephyr Input（微风输入法），现更名为橘脑一颗 OrangeCell，直接安装新版即可升级，词库和设置自动迁移。 *Formerly Zephyr Input; install the new version to upgrade, and learned words and settings move over automatically.*
+本项目原名 Zephyr Input（微风输入法）。 / OrangeCell was previously called Zephyr Input.
