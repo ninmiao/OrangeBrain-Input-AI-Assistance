@@ -80,11 +80,11 @@ Local Rime candidates on top; AI correction and assistant below, with the functi
 
 ### iPhone
 
-<img src="docs/images/ios-keyboard.png" alt="iPhone 中文输入键盘，候选栏右侧有剪贴板、简繁切换、表情和 AI 助手，底部是橘色回车键" width="360">
+<img src="docs/images/ios-keyboard.png" alt="iPhone 模拟器输入 wo yao chi huo gou，本地首选为「我要吃活狗」，下方并列显示「纠错：我要吃火锅」和「助手：好啊，一起去吃…」" width="420">
 
-实机截图。点「123 → #+= → ASCII」可在中文模式输入半角标点。长按空格后左右滑动，有拼音时调整拼音光标，其余时候移动正文光标。
+输入 `woyaochihuogou`，Rime 首选是「我要吃活狗」。下一行可以直接选 **纠错「我要吃火锅」**，也可以点 **助手「好啊，一起去吃火锅吧」** 来回复。截图来自 iPhone 模拟器，演示使用固定的 AI 测试回复。
 
-On iPhone, the toolbar puts paste, script switching, emoticons and the AI assistant above the keys. In 0.3.36, open **123 → #+= → ASCII** for English punctuation in Chinese mode, or hold Space and drag to move the cursor.
+The local candidate reads “I want to eat a live dog.” The AI row offers two taps: correct it to **“I want hotpot”** or reply **“Sure, let’s go get hotpot together.”** This iPhone simulator capture uses a fixed AI response.
 
 ## 输入示例 · Examples
 
