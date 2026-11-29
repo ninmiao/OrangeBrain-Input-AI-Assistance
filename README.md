@@ -177,20 +177,6 @@ Under **Policy**, enter the endpoint and key, choose the model and parameters, t
 
 Open **AI assistance → Edit policy**, authenticate, and save the endpoint and key. Choose a model and its parameters under **Model and parameters**. Select the policy, allow cloud AI, and choose an **Automatic AI** mode. Android saves the selection immediately.
 
-### Gemini 与测速 · Gemini and benchmarks
-
-Gemini 使用原生 **Interactions** 接口，选择内置 Gemini 方案并保存 AI Studio Key 即可；它没有供应商路由。Key 所属项目决定权限、配额和计费。
-
-Gemini uses the native **Interactions** API: choose its built-in policy and save an AI Studio key. There is no provider routing; the key's project supplies permissions, quota and billing.
-
-每个方案可单独测试延迟；**一键测速**勾选 1–5 个已有方案，一次运行逐项追加全部结果（含失败），使用各自保存的模型、参数和 Key。样例为含前后文的长句，显示耗时、候选及可用的 token 统计，测试会产生 API 用量。Windows 先保存修改再测试。
-
-Test one policy or check **1–5 existing policies** and run them together. Each uses its saved configuration; results, including failures, are appended separately. Long samples include context and show latency, candidates and available token counts. Tests consume API usage; save Windows edits first.
-
-连接失败时先检查 Key、额度、模型 ID 和参数。固定供应商失败时可刷新列表或改用自动路由。Windows 会区分后台忙、连接或发送超时、等待响应头超时、读取输出超时及模型截断。GPT‑6.2 Sol 支持 `low` 至 `max` 的五个档位，`omit` 使用服务端默认。
-
-For failures, check the key, quota, model ID, and parameters. Refresh a failed provider route or try Auto. Windows distinguishes a busy broker, connection or send timeouts, header timeouts, output timeouts, and truncated responses. GPT‑6.2 Sol exposes five reasoning levels from `low` through `max`, plus `omit` for the server default.
-
 ### LLM 提示词 · Prompts
 
 每次请求发送当前提示词与输入；`i` 是输入，`b` / `a` 是前后文，空字段省略。例如：
