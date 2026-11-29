@@ -1256,6 +1256,15 @@ class App {
         require(saved["enabled"] == (mode != NoAi) &&
                 saved["assistantEnabled"] == (mode == AssistantAndCorrection), "Wrong saved AI mode");
       }
+      for (int id : {LIGHT_ACCENT, DARK_ACCENT}) {
+        require(SendMessageW(control(id), CB_GETCOUNT, 0, 0) == 20 &&
+                (GetWindowLongPtrW(control(id), GWL_STYLE) & CBS_OWNERDRAWFIXED),
+                "Accent list must draw twenty swatches");
+      }
+      SendMessageW(control(DARK_ACCENT), CB_SETCURSEL, 1, 0);
+      modified(DARK_ACCENT);
+      require(save(false) && store_.load()["darkAccent"] == "indigo" &&
+              store_.load()["lightAccent"] == "tabby", "Dark accent must save independently");
       require(text(control(AI_SHORTCUT))==L"f8","Default AI shortcut missing");
       choices(control(AI_SHORTCUT),aiShortcutValues,"f9");modified(AI_SHORTCUT);
       require(save(false) && store_.load()["aiShortcut"]=="f9","AI shortcut not persisted");
