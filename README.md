@@ -6,7 +6,7 @@
 
 *An input method simple enough for a cat with one orange braincell.*
 
-[Windows 1.14.4 · x86 / x64 / ARM64](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.4 ARM64](dist/OrangeCell-1.12.4-arm64-v8a-demo.apk) · [iOS 0.3.36 · IPA](https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/ios/dist/OrangeCell-iOS-0.3.36.ipa) · [iPhone 安装指南](docs/IOS_SIDELOAD.md) · [SHA-256](dist/SHA256SUMS) · [GPL-3.0-or-later](LICENSE)
+[Windows 1.14.4 · x86 / x64 / ARM64](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.4 ARM64](dist/OrangeCell-1.12.4-arm64-v8a-demo.apk) · [iOS 0.3.36 · IPA](https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/ios/dist/OrangeCell-iOS-0.3.36.ipa) · [SHA-256](dist/SHA256SUMS) · [GPL-3.0-or-later](LICENSE)
 
 从 Windows 1.14.3 / Android 1.12.3 起，打开设置会自动检查这里的新版本，下载并校验后再问你是否安装（Windows 需要管理员授权，Android 需要允许安装）。 / From these versions on, the settings check for new releases here, download and verify them, then ask before installing.
 
@@ -39,10 +39,10 @@ Cloud assistance supports **OpenAI, OpenRouter, and Google Gemini**, with separa
 
 1. **Windows**：下载安装器，运行并允许 UAC。在输入法列表里选择 **橘脑一颗**，从开始菜单打开 **橘脑一颗 OrangeCell** 设置。
 2. **Android**：下载 ARM64 APK，先按引导授予存储权限，再启用键盘，等待首次词库部署。
-3. **iPhone（iOS 17+）**：推荐在电脑上用 iloader 安装 SideStore，再在 iPhone 的 SideStore 中导入 IPA。打开「设置 → 通用 → 键盘 → 键盘 → 添加新键盘」，选择「橘脑一颗」。iOS 版目前通过侧载供大家试用，暂不考虑上架 App Store。[安装步骤](docs/IOS_SIDELOAD.md) · [SideStore 官方指南](https://docs.sidestore.io/docs/installation/install)
+3. **iPhone（iOS 17+）**：测试请见 [iloader](https://iloader.app/)，暂不考虑上架 App Store。
 4. **在线 AI**：在 Policy 中填 API Key 并选模型，在 **AI 增强（自动）** 里选模式。Windows 点 **保存并生效**，Android 允许使用云端 AI。组字时按 **F8**（Windows）或点候选栏右端的 **星光**（Android）也可手动请求。
 
-Run Setup and approve UAC on **Windows**, or install the ARM64 APK, grant storage access, and enable the keyboard on **Android**. On **iPhone (iOS 17+)**, use iloader on your computer to install SideStore, import the IPA in SideStore, then add OrangeCell under **Settings → General → Keyboard → Keyboards**. The iOS build is available for sideload testing. We have no current plans for an App Store release. For online AI, add a key and model to your policy and choose a mode under **Automatic AI**. Save on Windows and grant cloud permission on Android. While composing, press **F8** or tap the **sparkle** for help on demand.
+Run Setup and approve UAC on **Windows**, or install the ARM64 APK, grant storage access, and enable the keyboard on **Android**. For **iPhone testing (iOS 17+)**, see [iloader](https://iloader.app/). An App Store release is currently unplanned. For online AI, add a key and model to your policy and choose a mode under **Automatic AI**. Save on Windows and grant cloud permission on Android. While composing, press **F8** or tap the **sparkle** for help on demand.
 
 ## 词表、本地模型与在线 AI · Local data and online AI
 

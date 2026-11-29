@@ -26,7 +26,7 @@
 
 ### 2026-11-29 · iPhone 试用与截图（文档更新）
 
-README 加入 iPhone 键盘实拍、0.3.36 IPA 下载和 iloader / SideStore 安装入口。0.3.36 已编译，本轮未运行 iOS 测试。
+README 加入 iPhone 键盘实拍、0.3.36 IPA 下载和 iloader 测试链接。0.3.36 已编译，本轮未运行 iOS 测试。
 
 
 ### 2026-11-29 · iOS 符号、光标与输入稳定性
