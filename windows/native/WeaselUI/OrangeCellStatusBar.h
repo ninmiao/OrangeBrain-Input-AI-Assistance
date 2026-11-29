@@ -76,7 +76,7 @@ inline std::wstring StripMarkers(std::wstring text) {
 }
 
 // Colours are 0xAABBGGRR, as everywhere in Weasel.
-constexpr uint32_t kIndigo = 0xFFC65C56, kSlate = 0xFF665952, kAmber = 0xFF0079B8, kGreen = 0xFF487326,
+constexpr uint32_t kSlate = 0xFF665952, kAmber = 0xFF0079B8, kGreen = 0xFF487326,
                    kRed = 0xFF1E26B3, kMuted = 0xFF988F8A, kWhite = 0xFFFFFFFF;
 
 inline uint32_t WithAlpha(uint32_t c, uint8_t a) { return (c & 0x00FFFFFF) | (uint32_t(a) << 24); }
@@ -223,7 +223,7 @@ inline void Draw(weasel::D2D& d2d, const StatusLine& s, const RECT& rc, weasel::
   const uint32_t back = d2d.m_style.back_color;
   const float luminance = 0.299f * (back & 0xFF) + 0.587f * ((back >> 8) & 0xFF) + 0.114f * ((back >> 16) & 0xFF);
   const bool dark = luminance < 110;
-  const uint32_t indigo = dark ? 0xFFE0807B : kIndigo, slate = dark ? 0xFFD9D2CC : kSlate,
+  const uint32_t accent = d2d.m_style.hilited_candidate_back_color, slate = dark ? 0xFFD9D2CC : kSlate,
                  muted = dark ? 0xFFA8A09A : kMuted;
   const ULONGLONG now = GetTickCount64();
   const float seconds = float(now - anim.start) / 1000.0f;
@@ -236,9 +236,9 @@ inline void Draw(weasel::D2D& d2d, const StatusLine& s, const RECT& rc, weasel::
 
   // Language: 中 filled, EN outlined.
   if (s.chinese) {
-    d2d.SetBrushColor(indigo);
+    d2d.SetBrushColor(accent);
     d2d.dc->FillRoundedRectangle(rounded(x, y, m.chip, h, r), d2d.m_pBrush.Get());
-    DrawLabel(d2d, L"中", format, x, y, m.chip, h, kWhite, 0.72f, true, true);
+    DrawLabel(d2d, L"中", format, x, y, m.chip, h, d2d.m_style.hilited_candidate_text_color, 0.72f, true, true);
   } else {
     d2d.SetBrushColor(slate);
     d2d.dc->DrawRoundedRectangle(rounded(x + stroke / 2, y + stroke / 2, m.chip - stroke, h - stroke, r),
@@ -258,14 +258,14 @@ inline void Draw(weasel::D2D& d2d, const StatusLine& s, const RECT& rc, weasel::
     d2d.dc->GetTransform(&old);
     d2d.dc->SetTransform(D2D1::Matrix3x2F::Scale(sx, 1, D2D1::Point2F(x + m.chip / 2, y + h / 2)) * old);
     if (trad) {
-      d2d.SetBrushColor(indigo);
+      d2d.SetBrushColor(accent);
       d2d.dc->FillRoundedRectangle(rounded(x, y, m.chip, h, r), d2d.m_pBrush.Get());
-      DrawLabel(d2d, L"繁", format, x, y, m.chip, h, kWhite, 0.72f, true, true);
+      DrawLabel(d2d, L"繁", format, x, y, m.chip, h, d2d.m_style.hilited_candidate_text_color, 0.72f, true, true);
     } else {
-      d2d.SetBrushColor(indigo);
+      d2d.SetBrushColor(accent);
       d2d.dc->DrawRoundedRectangle(rounded(x + stroke / 2, y + stroke / 2, m.chip - stroke, h - stroke, r),
                                    d2d.m_pBrush.Get(), stroke);
-      DrawLabel(d2d, L"简", format, x, y, m.chip, h, indigo, 0.72f, true, true);
+      DrawLabel(d2d, L"简", format, x, y, m.chip, h, accent, 0.72f, true, true);
     }
     d2d.dc->SetTransform(old);
   }
@@ -275,7 +275,7 @@ inline void Draw(weasel::D2D& d2d, const StatusLine& s, const RECT& rc, weasel::
   const uint32_t tone = s.phase == AiPhase::Waiting  ? kAmber
                         : s.phase == AiPhase::Done   ? kGreen
                         : s.phase == AiPhase::Failed ? kRed
-                                                     : indigo;
+                                                     : accent;
   const float pillW = m.pillPad * 2 + m.icon + m.gap * 0.5f + m.labelW;
   d2d.SetBrushColor(WithAlpha(tone, 0x22));
   d2d.dc->FillRoundedRectangle(rounded(x, y, pillW, h, h / 2), d2d.m_pBrush.Get());
@@ -305,9 +305,9 @@ inline void Draw(weasel::D2D& d2d, const StatusLine& s, const RECT& rc, weasel::
         d2d.dc->DrawGeometry(check.Get(), d2d.m_pBrush.Get(), stroke * 1.4f);
       }
     }
-    if (fade < 1.0f) Sparkle(d2d, ix, iy, m.icon, 1.0f, WithAlpha(indigo, uint8_t(255 * (1 - fade))));
+    if (fade < 1.0f) Sparkle(d2d, ix, iy, m.icon, 1.0f, WithAlpha(accent, uint8_t(255 * (1 - fade))));
   } else {
-    Sparkle(d2d, ix, iy, m.icon, 1.0f, s.phase == AiPhase::Failed ? kRed : indigo);
+    Sparkle(d2d, ix, iy, m.icon, 1.0f, s.phase == AiPhase::Failed ? kRed : accent);
     if (s.phase == AiPhase::Failed) {
       const float br = m.icon * 0.22f, bx = ix + m.icon - br, by = iy + m.icon - br;
       d2d.SetBrushColor(kWhite);

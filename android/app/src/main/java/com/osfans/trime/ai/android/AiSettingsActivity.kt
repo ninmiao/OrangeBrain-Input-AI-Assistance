@@ -151,6 +151,17 @@ class AiSettingsActivity : AppCompatActivity() {
         button("候选栏功能键（${keys.size}/${FunctionKey.MAX}）：${keys.joinToString("、") { it.title }.ifEmpty { "无" }}") { editFunctionKeys() }
         label("功能键显示在 AI 候选栏最右端，最多 ${FunctionKey.MAX} 个，可以不放。所有功能也都在键盘左上角 ⋯ 菜单里。")
         val prefs = AppPrefs.defaultInstance().keyboard
+        val colors = com.osfans.trime.ime.keyboard.KeyboardAccent.colors
+        for ((title, pref) in listOf("浅色主题色" to prefs.lightAccent, "深色主题色" to prefs.darkAccent)) {
+            val index = colors.indexOfFirst { it.id == pref.getValue() }.coerceAtLeast(0)
+            button("$title · ${colors[index].label}") {
+                AlertDialog.Builder(this).setTitle(title).setSingleChoiceItems(colors.map { it.label }.toTypedArray(), index) { dialog, selected ->
+                    pref.setValue(colors[selected].id)
+                    dialog.dismiss()
+                    render()
+                }.show()
+            }
+        }
         toggle("字母键盘顶部数字行", prefs.numberRowEnabled.getValue()) { prefs.numberRowEnabled.setValue(it); report("数字行设置已保存，下次打开键盘生效") }
         toggle("按键震动", prefs.vibrateOnKeyPress.getValue()) { enabled ->
             prefs.vibrateOnKeyPress.setValue(enabled)

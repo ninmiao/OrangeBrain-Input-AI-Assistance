@@ -9,6 +9,7 @@ for p in source.iterdir():
     if p.is_dir():shutil.copytree(p,target/p.name,dirs_exist_ok=True)
     else:shutil.copy2(p,target/p.name)
 for p in (ROOT/'windows/data').glob('*.yaml'):shutil.copy2(p,target/p.name)
+shutil.copy2(ROOT/'shared/ai-core/src/main/resources/ui/accents.csv',target/'accents.csv')
 cc=ROOT/'android/app/src/main/jni/OpenCC/data';out=target/'opencc';out.mkdir(exist_ok=True)
 for p in (cc/'dictionary').glob('*.txt'):shutil.copy2(p,out/p.name)
 subprocess.run([sys.executable,str(cc/'scripts/merge.py'),*[str(cc/'dictionary'/f'{n}.txt') for n in ('TWPhrasesIT','TWPhrasesName','TWPhrasesOther')],str(out/'TWPhrases.txt')],check=True)

@@ -1,4 +1,5 @@
 #include "OrangeCellKeySettings.h"
+#include "OrangeCellAccent.h"
 // Included in RimeWithWeasel.cpp; all entry points already serialized by upstream IPC.
 void RimeWithWeaselHandler::_OrangeCellRefresh(WeaselSessionId id) {
   auto& z=m_orangecell[id];z.candidates.clear();z.comments.clear();z.rimeIndices.clear();z.preedit.clear();
@@ -47,7 +48,7 @@ std::wstring RimeWithWeaselHandler::_OrangeCellStatusLine(const orangecell::Comp
   const std::wstring& st=z.aiStatus;
   const wchar_t* phase=
     st==L"请求中…"?L"waiting":
-    st==L"助手生成中…"?L"streaming":
+    (st==L"助手生成中…"||st==L"表情生成中…")?L"streaming":
     st.rfind(L"✓",0)==0?L"done":
     (st==L"请求失败"||st==L"部分返回"||st==L"连接中断"||st==L"后台未连接")?L"failed":L"idle";
   std::wstring label=st.rfind(L"✓ ",0)==0?st.substr(2):st;
@@ -56,6 +57,7 @@ std::wstring RimeWithWeaselHandler::_OrangeCellStatusLine(const orangecell::Comp
   if(!language.empty())hint=language+(z.chinese?L" → EN":L" → 中");
   const auto ai=orangecell::shortcutLabel(prefs.aiShortcut);
   if(!ai.empty())hint+=(hint.empty()?L"":L" · ")+ai+L" 助手";
+  hint+=(hint.empty()?L"":L" · ")+std::wstring(L"Shift+F8 表情");
   const std::wstring sep(1,wchar_t(0xE001));
   return std::wstring(1,wchar_t(0xE000))+(z.chinese?L"zh":L"en")+sep+(z.traditional?L"trad":L"simp")+sep+phase+sep+
          label+sep+hint+sep+z.aiError;
@@ -81,6 +83,12 @@ bool RimeWithWeaselHandler::_OrangeCellRespond(WeaselSessionId id,EatLine eat) {
     std::to_wstring(display.size())+L","+std::to_wstring(cursor)+L"\nctx.aux="+escape_string(_OrangeCellStatusLine(z,prefs))+
     L"\nctx.cand="+cs.str()+L"\nconfig.inline_preedit=0\n";
   auto style=session.style;style.inline_preedit=false;
+  const auto& colors = orangecell::accents(WeaselSharedDataPath().wstring());
+  const auto& accent = orangecell::findAccent(colors, m_current_dark_mode ? prefs.darkAccent : prefs.lightAccent);
+  const auto rgb = m_current_dark_mode ? accent.dark : accent.light;
+  style.hilited_candidate_back_color = style.prevpage_color = style.nextpage_color = orangecell::weaselColor(rgb);
+  style.hilited_candidate_text_color = style.hilited_label_text_color =
+      style.hilited_comment_text_color = orangecell::accentText(rgb);
   std::wstringstream ss;boost::archive::text_woarchive sa(ss);sa<<style;body+=L"style="+ss.str()+L"\n";
   if(!z.commit.empty()){body+=L"commit="+escape_string(z.commit)+L"\n";z.commit.clear();}
   body+=L".\n";return eat(header)&&eat(body);
@@ -108,12 +116,13 @@ BOOL RimeWithWeaselHandler::_OrangeCellKey(weasel::KeyEvent key,WeaselSessionId 
     }
     z.aiError=result->error;z.segmentation=result->segmentation;z.enterOriginal=result->enterOriginal;z.spaceOriginal=result->spaceOriginal;z.adopt(result->revision,result->candidates,result->assistantEnabled);_OrangeCellRespond(id,eat);return TRUE;
   }
-  if(orangecell::shortcutChord(prefs?prefs->aiShortcut:"f8",code,key.mask)) {
+  const bool emoticons=orangecell::shortcutChord("shift_f8",code,key.mask);
+  if(emoticons||orangecell::shortcutChord(prefs?prefs->aiShortcut:"f8",code,key.mask)) {
     z.shortcuts.reset();
     if(z.input.empty())return FALSE;
-    z.retryAi();
+    z.retryAi(emoticons);
     m_orangecell_ai.submit({id,z.revision,z.partialSelection&&!z.preedit.empty()?wtou8(z.preedit):z.input,
-                        z.chinese,z.traditional,z.before,z.after,true});
+                        z.chinese,z.traditional,z.before,z.after,true,emoticons});
     _OrangeCellRespond(id,eat);
     return TRUE;
   }

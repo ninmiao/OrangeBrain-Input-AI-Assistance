@@ -481,6 +481,15 @@ class KeyboardView(
         invalidateAllKeys = false
     }
 
+    private fun returnColor(pressed: Boolean): Int {
+        val prefs = AppPrefs.defaultInstance().keyboard
+        val night = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        val color = if (night) KeyboardAccent.named(prefs.darkAccent.getValue()).dark
+                    else KeyboardAccent.named(prefs.lightAccent.getValue()).light
+        return if (pressed) androidx.core.graphics.ColorUtils.blendARGB(color, Color.BLACK, 0.16f) else color
+    }
+
     private fun onDrawKey(
         key: Key,
         canvas: Canvas,
@@ -490,7 +499,10 @@ class KeyboardView(
         val keyDrawY = (key.y + paddingTop).toFloat()
         canvas.translate(keyDrawX, keyDrawY)
 
-        val keyBackground = key.getBackgroundDrawable()
+        val accent = if (key.code == KeyEvent.KEYCODE_ENTER) returnColor(key.isPressed) else null
+        val background = key.getBackgroundDrawable()
+        val keyBackground = if (accent == null) background else
+            (background?.constantState?.newDrawable(resources)?.mutate() ?: GradientDrawable()).apply { setTint(accent) }
         if (keyBackground != null) {
             if (keyBackground is GradientDrawable) {
                 floatArrayOf(key.roundCorner, keyboard.roundCorner)
@@ -528,7 +540,11 @@ class KeyboardView(
             val labelX = centerX + sp(key.keyTextOffsetX)
             val labelBaseline = centerY + sp(key.keyTextOffsetY)
 
-            paint.color = key.getTextColor()
+            paint.color = when {
+                accent == null -> key.getTextColor()
+                androidx.core.graphics.ColorUtils.calculateLuminance(accent) > 0.179 -> Color.BLACK
+                else -> Color.WHITE
+            }
 
             // Draw a drop shadow for the text
             if (mShadowRadius > 0f) {
@@ -785,10 +801,27 @@ class KeyboardView(
      * @return true if the long press is handled, false otherwise. Subclasses should call the method
      * on the base class if the subclass doesn't wish to handle the call.
      */
+    private var heldReturn: Key? = null
     private var spaceCursorMode = false
     private var spaceCursorX = 0f
 
     private fun onLongPress(popupKey: Key): Boolean {
+        if (popupKey.code == KeyEvent.KEYCODE_ENTER && popupKey.click?.modifier == 0 &&
+            mDownKey == mCurrentKey && !mComboMode && mLastX in popupKey.x until popupKey.x + popupKey.width &&
+            mLastY in popupKey.y until popupKey.y + popupKey.height) {
+            heldReturn = popupKey
+            mRepeatKeyIndex = NOT_A_KEY
+            val backspace = com.osfans.trime.data.theme.KeyActionManager.getAction("BackSpace")
+            repeatJob?.cancel()
+            repeatJob = lifecycleScope.launch {
+                while (isActive && isEnabled && heldReturn === popupKey) {
+                    keyboardActionListener?.onAction(backspace)
+                    releaseKey(backspace.code)
+                    delay(repeatInterval.toLong().coerceAtLeast(35L))
+                }
+            }
+            return true
+        }
         if (popupKey.code == KeyEvent.KEYCODE_SPACE && mDownKey == mCurrentKey) {
             cancelAllJobs()
             spaceCursorMode = true
@@ -816,6 +849,26 @@ class KeyboardView(
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(me: MotionEvent): Boolean {
+        heldReturn?.let { key ->
+            when (me.actionMasked) {
+                MotionEvent.ACTION_MOVE -> {
+                    val x = me.x - paddingLeft
+                    val y = me.y - paddingTop
+                    if (x < key.x || x >= key.x + key.width || y < key.y || y >= key.y + key.height) {
+                        repeatJob?.cancel()
+                    }
+                }
+                MotionEvent.ACTION_POINTER_DOWN -> repeatJob?.cancel()
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    heldReturn = null
+                    cancelAllJobs()
+                    mOldPointerCount = 1
+                    showPreview(NOT_A_KEY)
+                    releaseKey(KeyEvent.KEYCODE_ENTER)
+                }
+            }
+            return true
+        }
         if (spaceCursorMode) {
             when (me.actionMasked) {
                 MotionEvent.ACTION_MOVE -> if (me.pointerCount == 1) {
@@ -1068,6 +1121,7 @@ class KeyboardView(
                     }
                 }
                 if (!mComboMode && !continueLongPress) {
+                    longPressJob?.cancel()
                     // Start new long press if key has changed
                     if (keyIndex != NOT_A_KEY) {
                         handleLongPressJob()
@@ -1114,13 +1168,14 @@ class KeyboardView(
 
     fun onDetach() {
         spaceCursorMode = false
+        heldReturn = null
         cancelAllJobs()
         freeDrawingBuffer()
     }
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
-        freeDrawingBuffer()
+        onDetach()
     }
 
     private fun resetMultiTap() {

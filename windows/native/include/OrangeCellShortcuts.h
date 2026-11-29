@@ -18,6 +18,7 @@ inline bool shortcutChord(const std::string& name, int key, int mask) {
   if(mask&ibus::RELEASE_MASK)return false;
   if(name=="ctrl_space")return key==' '&&mods==ibus::CONTROL_MASK;
   if(name=="ctrl_shift_space")return key==' '&&mods==(ibus::CONTROL_MASK|ibus::SHIFT_MASK);
+  if(name=="shift_f8")return key==ibus::F8&&mods==ibus::SHIFT_MASK;
   if(name=="f8")return key==ibus::F8&&mods==0;
   if(name=="f9")return key==ibus::F9&&mods==0;
   if(name=="f10")return key==ibus::F10&&mods==0;

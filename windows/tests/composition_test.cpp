@@ -116,6 +116,27 @@ int main() {
     stream.chooseDigit(1);check(stream.commit==L"corrected","digit one selects the displayed correction");
   }
   {
+    orangecell::Composition faces;
+    faces.insert('x');
+    faces.add(L"local",L"Rime",0);
+    auto oldRevision = faces.revision;
+    faces.retryAi(true);
+    const std::vector<std::wstring> five = {L":)", L":D", L"^_^", L"-_-", L":P"};
+    check(!faces.adopt(oldRevision,{L"stale"},true), "old request cannot replace emoticons");
+    faces.adopt(faces.revision,{five[0],five[1]},true);
+    faces.adopt(faces.revision,five,true);
+    check(faces.page == 0 && faces.candidates.size() == 6 && faces.rimeIndices[5] == 0,
+          "five streamed emoticons occupy the first page and preserve the Rime selection");
+    for (int digit=1; digit<=5; ++digit) {
+      auto copy = faces;
+      check(copy.comments[digit-1] == L"AI 表情" && copy.chooseDigit(digit) && copy.commit == five[digit-1],
+            "each numbered emoticon commits its own text");
+    }
+    faces.retryAi();
+    check(!faces.emoticons && faces.candidates == std::vector<std::wstring>{L"local"},
+          "switching back to assistant clears the emoticons");
+  }
+  {
     orangecell::Composition context;
     context.insert('a');
     context.before = "first field";

@@ -7,6 +7,7 @@ struct Input {
   bool chinese = true, traditional = false;
   std::string input, before, after;
   bool manual = false;
+  bool emoticon = false;
 };
 Input decodeWire(const std::string& text);
 std::string responseWire(const J& config, const J& result = J(),

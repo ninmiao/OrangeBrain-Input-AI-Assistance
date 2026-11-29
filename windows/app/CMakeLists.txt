@@ -23,6 +23,11 @@ foreach(target OrangeCellSettings OrangeCellBroker)
   target_link_libraries(${target} PRIVATE orangecell_windows comctl32 gdi32)
   target_link_options(${target} PRIVATE /MANIFEST:EMBED "/MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/app.manifest")
 endforeach()
+# The settings executable also offers every colour when launched directly from the build tree.
+add_custom_command(TARGET OrangeCellSettings POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:OrangeCellSettings>/data"
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different "${ROOT}/shared/ai-core/src/main/resources/ui/accents.csv"
+          "$<TARGET_FILE_DIR:OrangeCellSettings>/data/accents.csv")
 include(CTest)
 if(BUILD_TESTING)
   add_executable(orangecell_windows_test tests.cpp)

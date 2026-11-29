@@ -20,13 +20,13 @@ struct Composition {
   std::vector<int> rimeIndices;
   bool partialSelection = false;
   bool refreshPending = false;
-  bool manualAi = false;
+  bool manualAi = false, emoticons = false;
   std::wstring preedit;
   size_t preeditCaret = 0;
   std::wstring commit;
   std::wstring aiError,aiStatus=L"待请求";
-  void changed() { manualAi=false; aiError.clear(); ++revision; selected = page = 0; candidates.clear(); comments.clear(); rimeIndices.clear(); }
-  void retryAi() { manualAi=true; ++revision; aiError.clear(); adopt(revision,{}); }
+  void changed() { manualAi=false; emoticons=false; aiError.clear(); ++revision; selected = page = 0; candidates.clear(); comments.clear(); rimeIndices.clear(); }
+  void retryAi(bool requestEmoticons = false) { manualAi=true; emoticons=requestEmoticons; ++revision; aiError.clear(); adopt(revision,{}); if (emoticons) selected = page = 0; }
   bool insert(char ch) {
     if (ch < 32 || ch > 126 || input.size() >= 300) return false;
     input.insert(caret++, 1, ch); changed(); return true;
@@ -80,16 +80,16 @@ struct Composition {
       if (slot++ < published) continue;
       const auto position = published + inserted++;
       candidates.insert(candidates.begin() + position, text);
-      comments.insert(comments.begin() + position, assistant ? (i == 0 ? L"AI 纠错" : L"AI 助手") : L"AI");
+      comments.insert(comments.begin() + position, emoticons ? L"AI 表情" : assistant ? (i == 0 ? L"AI 纠错" : L"AI 助手") : L"AI");
       rimeIndices.insert(rimeIndices.begin() + position, -1);
     }
-    if (localSelected) selected += inserted;
+    if (localSelected && !emoticons) selected += inserted;
     page = selected / 5;
     return true;
   }
   bool applyConfiguration(uint64_t value) {
     if(value==configurationRevision)return false;
-    configurationRevision=value;manualAi=false;++revision;adopt(revision,{});aiError.clear();refreshPending=true;return true;
+    configurationRevision=value;manualAi=false;emoticons=false;++revision;adopt(revision,{});aiError.clear();refreshPending=true;return true;
   }
   bool chooseDigit(int digit) {
     if (input.empty() || digit < 1 || digit > 5) return false;
