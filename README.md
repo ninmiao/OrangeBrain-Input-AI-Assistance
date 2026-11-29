@@ -6,7 +6,7 @@
 
 *An input method simple enough for a cat with one orange braincell.*
 
-[Windows 1.14.4 · x86 / x64 / ARM64](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.4 ARM64](dist/OrangeCell-1.12.4-arm64-v8a-demo.apk) · [SHA-256](dist/SHA256SUMS) · [GPL-3.0-or-later](LICENSE)
+[Windows 1.14.4 · x86 / x64 / ARM64](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.4 ARM64](dist/OrangeCell-1.12.4-arm64-v8a-demo.apk) · [iOS 0.3.36 · IPA](https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/ios/dist/OrangeCell-iOS-0.3.36.ipa) · [iPhone 安装指南](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/docs/IOS_SIDELOAD.md) · [SHA-256](dist/SHA256SUMS) · [GPL-3.0-or-later](LICENSE)
 
 从 Windows 1.14.3 / Android 1.12.3 起，打开设置会自动检查这里的新版本，下载并校验后再问你是否安装（Windows 需要管理员授权，Android 需要允许安装）。 / From these versions on, the settings check for new releases here, download and verify them, then ask before installing.
 
@@ -14,7 +14,7 @@
 
 **目前还是原型，请谨慎使用。** 虽然我已经在日常使用，但还有不少地方要打磨。已精简提示词和候选输出，但长输入和模型思考的 token 消耗仍可能比较大，建议先用小型模型试试。我用 Luna 和 Qwen3.8 27B 测下来效果还不错。
 
-橘脑一颗是基于 **Rime** 的中文拼音输入法，目前有 **Windows 和 Android** 两个版本。自带万象和雾凇两套离线词表，默认使用万象，支持从 GitHub 一键更新及单独下载万象语法模型；联网后调用 **在线 LLM API**，通过提示词补足词库匹配：修正漏输、重复、错序和邻键误触，处理长拼音和中英文混输，还能在候选栏里给出简短答案、建议、续写、术语和颜表情。
+橘脑一颗是基于 **Rime** 的中文拼音输入法，支持 **Windows、Android 和 iOS**。自带万象和雾凇两套离线词表，默认使用万象，支持从 GitHub 一键更新及单独下载万象语法模型；联网后调用 **在线 LLM API**，通过提示词补足词库匹配：修正漏输、重复、错序和邻键误触，处理长拼音和中英文混输，还能在候选栏里给出简短答案、建议、续写、术语和颜表情。
 
 在线 AI 的中文模式将拼音转为汉字，英语保留并纠错；英文模式优先纠正英语，把中文、拼音或混输转成英文。自动纠错给出一个候选，助手模式还会给出第二个候选。你也可以只在需要时手动召唤助手。
 
@@ -28,7 +28,7 @@ I built OrangeCell for my own daily typing: fast pinyin input, clear privacy con
 
 **This is still a prototype; please use it with care.** I use it daily, but there is plenty left to improve. Prompts and output are now shorter, but long input and model reasoning can still use plenty of tokens. Start with a smaller model; Luna and Qwen3.8 27B have worked fairly well in my own testing.
 
-**OrangeCell** is a **Rime-based pinyin keyboard for Windows and Android**. It bundles Wanxiang (the default) and Rime Ice dictionaries for offline typing, updates them from GitHub, offers a separate grammar-model download, and calls **online LLM APIs** for missing letters, repeated characters, swapped letters, nearby-key mistakes, long pinyin, and mixed Chinese–English input. Its assistant can also suggest a brief answer, advice, a continuation, a term, or a kaomoji directly in the candidate bar.
+**OrangeCell** is a **Rime-based pinyin keyboard for Windows, Android and iOS**. It bundles Wanxiang (the default) and Rime Ice dictionaries for offline typing, updates them from GitHub, offers a separate grammar-model download, and calls **online LLM APIs** for missing letters, repeated characters, swapped letters, nearby-key mistakes, long pinyin, and mixed Chinese–English input. Its assistant can also suggest a brief answer, advice, a continuation, a term, or a kaomoji directly in the candidate bar.
 
 For online AI, Chinese mode converts pinyin to Chinese while keeping and correcting English. English mode corrects English and translates Chinese, pinyin, or mixed input into English. Auto correction offers one candidate. Assistant mode adds a second candidate, and you can also invoke it on demand.
 
@@ -39,9 +39,10 @@ Cloud assistance supports **OpenAI, OpenRouter, and Google Gemini**, with separa
 
 1. **Windows**：下载安装器，运行并允许 UAC。在输入法列表里选择 **橘脑一颗**，从开始菜单打开 **橘脑一颗 OrangeCell** 设置。
 2. **Android**：下载 ARM64 APK，先按引导授予存储权限，再启用键盘，等待首次词库部署。
-3. **在线 AI**：在 Policy 中填 API Key 并选模型，在 **AI 增强（自动）** 里选模式。Windows 点 **保存并生效**，Android 允许使用云端 AI。组字时按 **F8**（Windows）或点候选栏右端的 **星光**（Android）也可手动请求。
+3. **iPhone（iOS 17+）**：推荐在电脑上用 iloader 安装 SideStore，再在 iPhone 的 SideStore 中导入 IPA。打开「设置 → 通用 → 键盘 → 键盘 → 添加新键盘」，选择「橘脑一颗」。iOS 版目前通过侧载供大家试用，暂不考虑上架 App Store。[安装步骤](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/docs/IOS_SIDELOAD.md) · [SideStore 官方指南](https://docs.sidestore.io/docs/installation/install)
+4. **在线 AI**：在 Policy 中填 API Key 并选模型，在 **AI 增强（自动）** 里选模式。Windows 点 **保存并生效**，Android 允许使用云端 AI。组字时按 **F8**（Windows）或点候选栏右端的 **星光**（Android）也可手动请求。
 
-Run Setup and approve UAC on **Windows**, or install the ARM64 APK, grant storage access, and enable the keyboard on **Android**. For online AI, add a key and model to your policy and choose a mode under **Automatic AI**. Save on Windows and grant cloud permission on Android. While composing, press **F8** or tap the **sparkle** for help on demand.
+Run Setup and approve UAC on **Windows**, or install the ARM64 APK, grant storage access, and enable the keyboard on **Android**. On **iPhone (iOS 17+)**, use iloader on your computer to install SideStore, import the IPA in SideStore, then add OrangeCell under **Settings → General → Keyboard → Keyboards**. The iOS build is available for sideload testing. We have no current plans for an App Store release. For online AI, add a key and model to your policy and choose a mode under **Automatic AI**. Save on Windows and grant cloud permission on Android. While composing, press **F8** or tap the **sparkle** for help on demand.
 
 ## 词表、本地模型与在线 AI · Local data and online AI
 
@@ -59,7 +60,7 @@ Run Setup and approve UAC on **Windows**, or install the ARM64 APK, grant storag
 
 ## 输入预览 · Typing preview
 
-两张都是当前版本的实图，同一句输入 `woyaochihuogu`（我要吃火锅），本地 Rime 词库给不出正确整句，在线 AI 同时给出 **纠错** 和 **助手** 两个候选。 / Both are real captures of the current builds: for `woyaochihuogu` (“I want hotpot”), local Rime misses the sentence while the online AI returns a correction and an assistant reply.
+Windows 和 Android 的截图使用同一句输入 `woyaochihuogu`（我要吃火锅），本地 Rime 词库给不出正确整句，在线 AI 同时给出 **纠错** 和 **助手** 两个候选。 / The Windows and Android screenshots show the same input. For `woyaochihuogu` (“I want hotpot”), local Rime misses the sentence while the online AI returns a correction and an assistant reply.
 
 ### Windows
 
@@ -76,6 +77,14 @@ Badges show language, script and AI state; each candidate is labelled AI correct
 上排是 Rime 本地候选，下排是 AI 的 **纠错 / 助手** 候选，右端是功能键区（剪贴板、简繁、AI 表情、AI 助手）。点击候选上屏。
 
 Local Rime candidates on top; AI correction and assistant below, with the function keys (clipboard, script, AI emoji, AI assistant) on the right. Tap to commit.
+
+### iPhone
+
+<img src="docs/images/ios-keyboard.png" alt="iPhone 中文输入键盘，候选栏右侧有剪贴板、简繁切换、表情和 AI 助手，底部是橘色回车键" width="360">
+
+实机截图。点「123 → #+= → ASCII」可在中文模式输入半角标点。长按空格后左右滑动，有拼音时调整拼音光标，其余时候移动正文光标。
+
+On iPhone, the toolbar puts paste, script switching, emoticons and the AI assistant above the keys. In 0.3.36, open **123 → #+= → ASCII** for English punctuation in Chinese mode, or hold Space and drag to move the cursor.
 
 ## 输入示例 · Examples
 
