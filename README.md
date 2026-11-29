@@ -6,7 +6,7 @@
 
 *An input method simple enough for a cat with one orange braincell.*
 
-[Windows 1.14.4 · Setup](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.5 ARM64](dist/OrangeCell-1.12.5-arm64-v8a-demo.apk) · [iOS 0.3.41 · IPA](https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/ios/dist/OrangeCell-iOS-0.3.41.ipa) · [Windows / Android SHA-256](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/main/dist/SHA256SUMS) · [iOS SHA-256](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/blob/ios/dist/SHA256SUMS) · [GPL-3.0-or-later](LICENSE)
+[Windows 1.14.4 · Setup](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.5 ARM64](dist/OrangeCell-1.12.5-arm64-v8a-demo.apk) · [iOS 0.3.41 · IPA](dist/OrangeCell-iOS-0.3.41.ipa) · [SHA-256](dist/SHA256SUMS) · [GPL-3.0-or-later](LICENSE)
 
 从 Windows 1.14.3 / Android 1.12.3 起，打开设置会自动检查这里的新版本，下载并校验后再问你是否安装（Windows 需要管理员授权，Android 需要允许安装）。 / From these versions on, the settings check for new releases here, download and verify them, then ask before installing.
 
@@ -123,7 +123,7 @@ Examples illustrate the feature; answers and length depend on the model. Kaomoji
 | --- | --- |
 | Windows | Windows 10/11 x64。Setup 安装到 Program Files，可覆盖升级；通过系统设置卸载。Windows on ARM 为实验支持：随包提供 ARM64 输入法模块，后台服务使用 x64 仿真。 / Windows 10/11 x64. Run Setup to upgrade. Windows on ARM is experimental: the TSF module is native and the service runs under x64 emulation. |
 | Android | Android 6.0+（API 23），本页提供 ARM64 APK。安装后启用键盘，等待首次词库部署。 / Android 6.0+ on ARM64. Enable the keyboard and let the initial dictionary deployment finish. |
-| iPhone | iOS 17+，IPA 位于 `ios` 分支的 `dist/`。侧载试用见上方 Quickstart。 / iOS 17+. The sideloadable IPA is in the iOS branch’s dist folder. |
+| iPhone | iOS 17+，IPA 可从上方下载。侧载试用见 Quickstart。 / iOS 17+. Download the IPA from the link above. |
 
 ## 更新词表和本地模型 · Updating local data
 
