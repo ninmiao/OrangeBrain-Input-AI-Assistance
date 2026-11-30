@@ -164,7 +164,7 @@ jobs:
     if: "!contains(github.event.head_commit.message, '[ios-ipa-only]') && inputs.full != true && !contains(github.event.head_commit.message, '[ios-full]')"
     needs: rime-data
     runs-on: macos-26
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -209,6 +209,7 @@ jobs:
           name: keyboard-smoke-screenshots
           path: |
             ci-out/quick/screenshots/smoke-*.png
+            ci-out/quick/ui-smoke/*.png
             ci-out/quick/logs/ui-smoke*.txt
           if-no-files-found: ignore
           retention-days: 3
