@@ -55,6 +55,22 @@ final class KeyboardControllerTests: XCTestCase {
                        compositionWhileWaiting: waiting, candidatesAfter: Array(candidates))
     }
 
+    /// Like WeChat's keyboard: capital letters on the keys in Chinese mode, lowercase pinyin typed.
+    func testChineseModeShowsCapitalLettersButTypesLowercase() {
+        func letterQ(_ mode: InputMode, _ shift: ShiftState) -> KeySpec? {
+            KeyboardLayout(panel: .letters, mode: mode, shift: shift, returnKind: .standard,
+                           showGlobe: false, numberRow: false, traits: .init()).rows.joined().compactMap { item -> KeySpec? in
+                guard case .key(let spec) = item, spec.id == "q" else { return nil }
+                return spec
+            }.first
+        }
+        XCTAssertEqual(letterQ(.chinese, .off)?.title, "Q")
+        XCTAssertEqual(letterQ(.chinese, .off)?.action, .character("q"))
+        XCTAssertEqual(letterQ(.english, .off)?.title, "q")
+        XCTAssertEqual(letterQ(.english, .once)?.title, "Q")
+        XCTAssertEqual(letterQ(.english, .once)?.action, .character("Q"))
+    }
+
     func testChineseSymbolPagesKeepGeometryAndEnglishSymbolsLiteral() {
         for numberRow in [false, true] {
             func layout(_ panel: Panel) -> KeyboardLayout {

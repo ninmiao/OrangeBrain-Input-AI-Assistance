@@ -6,7 +6,7 @@
 
 *An input method simple enough for a cat with one orange braincell.*
 
-[Windows 1.14.4 · Setup](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.6 · ARM64 APK](dist/OrangeCell-1.12.6-arm64-v8a-demo.apk) · [iOS 0.3.41 · IPA](dist/OrangeCell-iOS-0.3.41.ipa) · [SHA-256](dist/SHA256SUMS) · [隐私说明 / Privacy](PRIVACY.md) · [GPL-3.0-or-later](LICENSE)
+[Windows 1.14.4 · Setup](dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe) · [Android 1.12.7 · ARM64 APK](dist/OrangeCell-1.12.7-arm64-v8a-demo.apk) · [iOS 0.3.41 · IPA](dist/OrangeCell-iOS-0.3.41.ipa) · [SHA-256](dist/SHA256SUMS) · [隐私说明 / Privacy](PRIVACY.md) · [GPL-3.0-or-later](LICENSE)
 
 ---
 

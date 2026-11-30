@@ -85,10 +85,12 @@ struct KeyboardLayout {
 
     private var letterRows: [[RowItem]] {
         let uppercase = mode == .english && shift != .off
+        // Chinese mode labels the letters in capitals (like WeChat's keyboard); pinyin is still typed lowercase.
+        let capitalTitles = uppercase || mode == .chinese
         func letter(_ c: Character) -> RowItem {
             let text = String(c)
             return .key(KeySpec(id: text, action: .character(uppercase ? text.uppercased() : text),
-                                title: uppercase ? text.uppercased() : text, weight: 10, style: .normal))
+                                title: capitalTitles ? text.uppercased() : text, weight: 10, style: .normal))
         }
         let top = "qwertyuiop".map(letter)
         let middle = [RowItem.spacer(5)] + "asdfghjkl".map(letter) + [.spacer(5)]

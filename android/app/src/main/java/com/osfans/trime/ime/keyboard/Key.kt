@@ -253,16 +253,26 @@ class Key(
 
     fun getCode(behavior: KeyBehavior): Int = getAction(behavior)!!.code
 
-    fun getLabel(): String = when {
-        label.isNotEmpty() &&
-            keyAction == click &&
-            !keyActions.containsKey(KeyBehavior.ASCII) &&
-            !rime.run { statusCached }.let { it.isAsciiMode || it.isAsciiPunch } -> label
-        else -> keyAction!!.getLabel(parent) // 中文狀態顯示標籤
-    }
+    fun getLabel(): String = capitalInChinese(
+        when {
+            label.isNotEmpty() &&
+                keyAction == click &&
+                !keyActions.containsKey(KeyBehavior.ASCII) &&
+                !rime.run { statusCached }.let { it.isAsciiMode || it.isAsciiPunch } -> label
+            else -> keyAction!!.getLabel(parent) // 中文狀態顯示標籤
+        },
+    )
+
+    /** Chinese mode labels the letter keys in capitals (like WeChat's keyboard, same as iOS); pinyin is still typed lowercase. */
+    private fun capitalInChinese(text: String): String =
+        if (code in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z && text.length == 1 && !rime.run { statusCached }.isAsciiMode) {
+            text.uppercase()
+        } else {
+            text
+        }
 
     fun getPreviewText(behavior: KeyBehavior): String = when (behavior) {
-        KeyBehavior.CLICK -> keyAction!!.getPreview(parent)
+        KeyBehavior.CLICK -> capitalInChinese(keyAction!!.getPreview(parent))
         else -> getAction(behavior)!!.getPreview(parent)
     }
 

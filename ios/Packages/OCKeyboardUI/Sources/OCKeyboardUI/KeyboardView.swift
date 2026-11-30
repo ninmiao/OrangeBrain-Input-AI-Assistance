@@ -511,7 +511,7 @@ public final class KeyboardView: UIView {
         case .globe:
             cancelPendingLetters()
         case .character(let text) where popupEnabled && controller.state.panel == .letters && text.count == 1:
-            showPopup(for: key, text: text)
+            showPopup(for: key, text: key.spec.title)   // what the key shows (capitals in Chinese mode)
         default:
             break
         }
