@@ -62,16 +62,11 @@ open class OCKeyboardViewController: UIInputViewController {
 
     open override func viewDidLoad() {
         super.viewDidLoad()
-        // The iOS 26 input host draws a single rounded system surface around the extension. A clear fill
-        // blended with it, but after switching from the system keyboard its last frame could stay visible
-        // through the extension (two keyboards drawn on top of each other). The fill is opaque again, with
-        // the top corners rounded like the surface so no straight edge crosses its curve.
+        // The iOS 26 input host draws a single system surface around the extension.
+        // An opaque fill here makes a straight edge across that rounded surface.
         if #available(iOS 26, *) {
             view.isOpaque = false
-            view.backgroundColor = KeyboardTheme.background
-            view.layer.cornerRadius = 26
-            view.layer.cornerCurve = .continuous
-            view.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+            view.backgroundColor = .clear
         } else {
             view.backgroundColor = KeyboardTheme.background
         }
