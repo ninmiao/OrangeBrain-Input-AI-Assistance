@@ -52,6 +52,10 @@ open class OCKeyboardViewController: UIInputViewController {
     private var lastMigration: String?
     private var lastUserBuild: String?
     private var backgroundObserver: NSObjectProtocol?
+    /// Exits while on screen, memory per stage, grammar pause (KeyboardHealth): why the keyboard "cannot load".
+    private var health = KeyboardHealth()
+    private var healthSavedAt = Date.distantPast
+    private var grammarLoaded = false
 
     deinit {
         if let backgroundObserver { NotificationCenter.default.removeObserver(backgroundObserver) }
@@ -70,9 +74,14 @@ open class OCKeyboardViewController: UIInputViewController {
         } else {
             view.backgroundColor = KeyboardTheme.background
         }
+        // A session the previous process left open means it died on screen: record it before anything heavy loads.
+        health = KeyboardHealthStore.load(in: groupContext)
+        health.processStarted(now: Date(), processID: getpid())
+        KeyboardHealthStore.save(health, in: groupContext)
         proxyOutput = ProxyOutput(owner: self)
         controller = KeyboardController(service: nil, output: proxyOutput)
         controller.onActivity = { [weak self] in
+            self?.noteHealth()
             self?.recheckFieldPrivacy()
             self?.scheduleDiagnostics()
         }
@@ -87,7 +96,11 @@ open class OCKeyboardViewController: UIInputViewController {
         keyboardView = KeyboardView(controller: controller)
         if #available(iOS 26, *) {
             keyboardView.isOpaque = false
-            keyboardView.backgroundColor = .clear
+            // Not .clear: the system does not deliver touches on fully transparent pixels of a keyboard
+            // extension, so every seam between keys (worst at the cross between four keys) was dead on the
+            // phone even though hitTest routes it to the nearest key. 1.5 % black cannot be seen on the
+            // system surface and keeps the transparent look.
+            keyboardView.backgroundColor = KeyboardView.touchableClear
         }
         keyboardView.onDismiss = { [weak self] in self?.hideKeyboard() }
         keyboardView.aiBar.onTool = { [weak self] tool in self?.perform(tool) }
@@ -118,7 +131,14 @@ open class OCKeyboardViewController: UIInputViewController {
             heightConstraint = constraint
         }
         let settings = hasFullAccess ? KeyboardSettings.load(in: groupContext) : KeyboardSettings()
+        // Open the session before the engine loads, so a kill during loading is recorded too.
+        health.appeared(now: Date(), processID: getpid(),
+                        appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?",
+                        grammar: hasFullAccess && settings.grammarEnabled && !health.grammarPaused(now: Date()),
+                        memoryMB: MemoryProbe.physFootprintMB())
+        saveHealth(force: true)
         configureEngine(settings: settings)
+        if health.visible?.grammar != grammarLoaded { health.visible?.grammar = grammarLoaded; saveHealth(force: true) }
         toolsConfig = hasFullAccess ? AiConfigFile.read(in: groupContext) ?? AiConfig() : AiConfig()
         if !hasFullAccess { toolsConfig.traditional = localTraditional }
         applyTools()
@@ -139,6 +159,23 @@ open class OCKeyboardViewController: UIInputViewController {
         restoreDraft()
     }
 
+    /// Samples memory for the visible session; the stage follows the start-up timings.
+    private func noteHealth(stage explicit: String? = nil, force: Bool = false) {
+        guard controller != nil else { return }
+        let timings = controller.timings
+        let stage = explicit ?? (timings.firstCandidatesMs != nil ? "candidates" : timings.engineReadyMs != nil ? "engine" : nil)
+        health.record(stage: stage, memoryMB: MemoryProbe.physFootprintMB(), now: Date())
+        saveHealth(force: force || explicit != nil)
+    }
+
+    /// Small atomic write; at most every 2 s while typing so the record is fresh if the process is killed.
+    private func saveHealth(force: Bool) {
+        let now = Date()
+        guard force || now.timeIntervalSince(healthSavedAt) > 2 else { return }
+        healthSavedAt = now
+        KeyboardHealthStore.save(health, in: groupContext)
+    }
+
     open override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         heightConstraint?.constant = currentHeight()
@@ -151,6 +188,7 @@ open class OCKeyboardViewController: UIInputViewController {
         // In viewWillAppear the proxy can still describe the previous field (a password or code field elsewhere);
         // by now it describes this one. Hosts that never call textDidChange would otherwise keep the old verdict.
         recheckFieldPrivacy()
+        noteHealth(stage: "appeared")
         scheduleDiagnostics()
     }
 
@@ -197,10 +235,13 @@ open class OCKeyboardViewController: UIInputViewController {
         // lives in the keyboard, never in the host text, so it is discarded (docs/IOS_PLAN.md section 15).
         ai?.finish()
         controller?.deactivate()
+        health.disappeared()
+        saveHealth(force: true)
     }
 
     open override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
+        noteHealth(stage: "memoryWarning")
         controller.handleMemoryWarning()
     }
 
@@ -375,7 +416,8 @@ open class OCKeyboardViewController: UIInputViewController {
             if let build = DictionaryReceipt.read(kind, in: root)?.installed(kind, in: root, compiler: compiler) {
                 staging = build
             }
-            if kind == .wanxiang, settings.grammarEnabled,
+            // After the keyboard died on screen with the model loaded, it starts without it for a while.
+            if kind == .wanxiang, settings.grammarEnabled, !health.grammarPaused(now: Date()),
                let receipt = DictionaryReceipt.read(.grammar, in: root),
                let model = receipt.installed(.grammar, in: root, compiler: compiler) {
                 // Octagram resolves .gram in the user or shared data directory, outside build/.
@@ -392,6 +434,7 @@ open class OCKeyboardViewController: UIInputViewController {
                 }
             }
         }
+        grammarLoaded = grammarRevision != nil
         let configuration = RimeServiceConfiguration(
             sharedDataDirectory: shared.path, userDataDirectory: directories.user.path,
             modules: grammarRevision == nil ? RimeEngine.minimalModules : ["default", "octagram"],
@@ -419,6 +462,7 @@ open class OCKeyboardViewController: UIInputViewController {
         let userBuild = lastUserBuild
         let item = DispatchWorkItem { [weak self] in
             guard let self else { return }
+            self.noteHealth()
             let service = self.controller.rimeService
             let unhandled = self.controller.unhandledLetters
             let timings = self.controller.timings

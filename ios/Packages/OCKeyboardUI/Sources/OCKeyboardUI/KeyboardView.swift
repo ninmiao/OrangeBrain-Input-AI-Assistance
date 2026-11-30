@@ -129,6 +129,9 @@ public final class KeyboardView: UIView {
 
     private var isLandscape: Bool { traitCollection.verticalSizeClass == .compact }
 
+    /// The lightest fill that still receives touches in a keyboard extension (fully clear pixels pass them on).
+    static let touchableClear = UIColor(white: 0, alpha: 0.015)
+
     // MARK: setup
 
     public init(controller: KeyboardController) {
@@ -297,13 +300,18 @@ public final class KeyboardView: UIView {
         stopDeleteRepeat()
         stopSpaceCursor()
         bringSubviewToFront(panel)
+        // The page has no fill of its own (an opaque one would draw a hard rectangle over the iOS 26 rounded
+        // keyboard surface): everything underneath fades out instead and comes back on close.
+        for view in subviews where view !== panel { view.alpha = 0 }
         panel.isHidden = false
         setNeedsLayout()
         layoutIfNeeded()
     }
 
     public func closeToolsPage() {
-        toolsPanel?.isHidden = true
+        guard let panel = toolsPanel, !panel.isHidden else { return }
+        panel.isHidden = true
+        for view in subviews where view !== panel { view.alpha = 1 }
     }
 
     private func presentTextPanel() -> AiTextPanel {

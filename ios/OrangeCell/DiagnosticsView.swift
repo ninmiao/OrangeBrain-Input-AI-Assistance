@@ -189,6 +189,20 @@ struct DiagnosticsView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+            // Read from the App Group by the app itself: present even when the keyboard died before reporting.
+            if let health = model.app?.keyboardHealth ?? model.keyboard?.keyboardHealth {
+                row("键盘内存峰值", health.peakMB.map { String(format: "%.1f MB", $0) } ?? "—")
+                row("正常收起次数", "\(health.cleanSessions)")
+                row("显示中被系统结束", health.abnormalExits.isEmpty ? "没有记录" : "\(health.abnormalExits.count) 次")
+                ForEach(health.exitSummaries, id: \.self) { line in
+                    Text(line).font(.footnote.monospaced()).foregroundStyle(.secondary)
+                }
+                if health.grammarPaused(now: Date()), let until = health.grammarPausedUntil {
+                    Text("上次被结束时开着语法模型，键盘暂时不加载它，到 \(until.formatted(date: .omitted, time: .shortened)) 后恢复。")
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
+                }
+            }
         }
     }
 

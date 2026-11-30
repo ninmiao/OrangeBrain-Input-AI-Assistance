@@ -22,7 +22,8 @@ final class ToolsPanelView: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        backgroundColor = KeyboardTheme.background
+        // Clear: the keyboard view's own background shows through (transparent on iOS 26, as the keys).
+        backgroundColor = .clear
         accessibilityIdentifier = "oc.tools.panel"
 
         logo.image = Self.mark
