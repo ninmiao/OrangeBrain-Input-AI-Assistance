@@ -195,6 +195,10 @@ final class KeyboardUITests: XCTestCase {
     }
 
     private var keyboardTopCache: CGFloat?
+    /// The AI row is there only while AI correction or the assistant is on (the AI-mode tests seed that);
+    /// otherwise the keyboard has no AI row and everything above the keys sits 30 pt lower.
+    private var aiBarShown = false
+    private var aiBarHeight: CGFloat { aiBarShown ? Metrics.aiBar : 0 }
     private var bottomRowCache: [CGFloat] = []
 
     /// Top of the keyboard area, from the screenshot (the element tree is the fallback).
@@ -221,12 +225,13 @@ final class KeyboardUITests: XCTestCase {
         }
         note("keyboardTop pixels=\(fromPixels.map { String(describing: $0) } ?? "n/a") tree=\(fromTree) width=\(screenWidth)")
         if fromPixels == nil { saveShot("system-keyboard-not-found") }
-        let value = fromPixels ?? fromTree
+        // The pixel search measures from the key rows assuming an AI row above them.
+        let value = fromPixels.map { $0 + Metrics.aiBar - aiBarHeight } ?? fromTree
         keyboardTopCache = value
         return value
     }
 
-    private var keysTop: CGFloat { keyboardTop + Metrics.top + Metrics.composition + Metrics.candidates + Metrics.aiBar + Metrics.keysGap }
+    private var keysTop: CGFloat { keyboardTop + Metrics.top + Metrics.composition + Metrics.candidates + aiBarHeight + Metrics.keysGap }
 
     private func rowCenterY(_ row: Int) -> CGFloat {
         keysTop + CGFloat(row) * (Metrics.keyHeight + Metrics.rowGap) + Metrics.keyHeight / 2
@@ -592,6 +597,7 @@ final class KeyboardUITests: XCTestCase {
     private var aiEmojiKey: XCUICoordinate { point(x: screenWidth - 59, y: aiBarCenterY) }
 
     func testAiRowCorrectsAssistsAndPrefersTheEmojiKey() throws {
+        aiBarShown = true
         let field = openHostAndFocus()
         warmUp(field)
         saveShot("ai-0-idle")
@@ -626,6 +632,7 @@ final class KeyboardUITests: XCTestCase {
 
     /// A password field: the keyboard switches to English, the row says nothing is sent, the keys do nothing.
     func testAiNeverSendsFromASecureField() throws {
+        aiBarShown = true
         let field = openHostAndFocus(secure: true)
         _ = keyboardTop
         saveShot("ai-secure-0")
@@ -642,18 +649,14 @@ final class KeyboardUITests: XCTestCase {
         requestHelper("footprint-ai-secure")
     }
 
-    /// Without Full Access the AI row says so in one line and the keys do nothing.
+    /// Without Full Access the keyboard cannot read the AI settings, so AI counts as off: no AI row,
+    /// typing still works and nothing is inserted on its own.
     func testAiNeedsFullAccess() throws {
         let field = openHostAndFocus()
         warmUp(field)
         type("nihao")
         Thread.sleep(forTimeInterval: 2)
-        saveShot("ai-nofullaccess-1-hint")
-        aiAssistantKey.tap()
-        Thread.sleep(forTimeInterval: 1.5)
-        aiEmojiKey.tap()
-        Thread.sleep(forTimeInterval: 1.5)
-        saveShot("ai-nofullaccess-2-keys-pressed")
-        XCTAssertEqual(fieldText(field), "", "pressing the AI keys inserts nothing")
+        saveShot("ai-nofullaccess-1-no-ai-row")
+        XCTAssertEqual(fieldText(field), "", "nothing is inserted without a candidate tap")
     }
 }

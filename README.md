@@ -41,7 +41,7 @@ In short, it's an **offline Rime keyboard + an optional online LLM boost**:
 
 ## 长什么样？ · Preview
 
-下面三张图都拿同一句手滑输入 `woyaochihuogu`（少打了一个 `o`，想打“我要吃火锅”）做例子：本地 Rime 词库拼不出整句，在线 AI 在候选栏里直接给出**纠错**和**助手接话**。
+下面的图都拿同一句手滑输入 `woyaochihuogu`（少打了一个 `o`，想打“我要吃火锅”）做例子：本地 Rime 词库拼不出整句，在线 AI 在候选栏里直接给出**纠错**和**助手接话**。
 
 All three previews use the same typo `woyaochihuogu` (missing the final `o` for “我要吃火锅” / “I want hotpot”). Local Rime misses the sentence, while online AI gives both a **correction** and an **assistant follow-up** right in the candidate bar.
 
@@ -66,11 +66,11 @@ The settings window fits every input option on one page. **AI candidate position
 Left: local Rime candidates on top, AI correction and assistant on the row below—tap to commit; the keys on the right are clipboard, script toggle, AI emoji and AI assistant. Chinese mode labels the letters in capitals (drawn a bit smaller, like WeChat's keyboard). Right: the ⋯ key opens the function page, every function as an icon button. *(Captured offline on the emulator, hence the red failure mark on the assistant key.)*
 
 ### iPhone
-<img src="docs/images/ios-keyboard.png" alt="iPhone 键盘：已输入“我要吃火锅”，点击笑脸后 AI 给出四个颜文字和一个表情候选" width="420">
+<img src="docs/images/ios-keyboard.png" alt="左：iPhone 键盘输入 woyaochihuogu，上排 Rime 候选，AI 栏右侧为剪贴板、简繁、AI 表情、AI 助手按键，大小一致；右：深色模式下点 ⋯ 打开的功能页，顶部是橘脑一颗 Logo 和返回键盘，下面是六个带图标的功能按钮" width="720">
 
-打完「我要吃火锅」后点一下键盘上的笑脸，AI 会根据语境给出 5 个颜文字/表情候选，点一个直接接在句尾。（图中为模拟器截取的输入框与键盘，表情为固定测试回复。）
+左图：打字时上排是 Rime 候选，AI 栏右侧的剪贴板、简繁、AI 表情、AI 助手用同一套图标，和 Android 一致。右图（深色模式）：点左上角 ⋯ 打开功能页，所有功能都是带图标的按钮，「AI 设置」里可切换 AI 增强和 Policy。（模拟器测试宿主截图，未配置 AI，所以表情和助手键是灰色。）
 
-After typing “我要吃火锅”, tap the smiley key to get five context-aware kaomoji/emoji picks and append one with a tap. *(Cropped from the same simulator capture using a fixed test response.)*
+Left: Rime candidates on top; the clipboard, script, AI emoji and AI assistant keys share one icon set with Android. Right (dark mode): the ⋯ key opens the function page with icon buttons; **AI 设置** switches the AI mode and policy. *(Simulator test host without AI configured, hence the greyed emoji and assistant keys.)*
 
 ---
 
