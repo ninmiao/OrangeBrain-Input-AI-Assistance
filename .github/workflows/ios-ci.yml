@@ -57,7 +57,8 @@ jobs:
       - name: Install build tools
         shell: bash
         run: |
-          bash ios/scripts/ci_step.sh apt -- bash -c 'sed -i "s|http://|https://|g" /etc/apt/sources.list.d/ubuntu.sources && apt-get -o Acquire::Retries=2 update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cmake g++ make default-jdk-headless python3 && swift --version && cmake --version | head -n 1'
+          # The Ubuntu mirrors sometimes time out for a while: try the whole install up to four times.
+          bash ios/scripts/ci_step.sh apt -- bash -c 'sed -i "s|http://|https://|g" /etc/apt/sources.list.d/ubuntu.sources; for attempt in 1 2 3 4; do apt-get -o Acquire::Retries=5 -o Acquire::http::Timeout=30 update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq -o Acquire::Retries=5 cmake g++ make default-jdk-headless python3 && break; echo "apt attempt $attempt failed"; sleep $((attempt * 30)); done; swift --version && cmake --version | head -n 1'
       - name: native-core C++ test (CMake, includes the C API cases)
         shell: bash
         run: |
