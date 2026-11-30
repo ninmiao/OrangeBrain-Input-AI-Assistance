@@ -36,7 +36,7 @@ int main() {
     }
     orangecell::Composition z;z.insert('x');z.add(L"x",L"Original");z.adopt(z.revision,{L"one",L"one",L"two"});
     check(z.candidates==std::vector<std::wstring>({L"one",L"two",L"x"}),"AI is first and deduplicates within its own results");
-    orangecell::Composition mapped;mapped.insert('x');mapped.add(L"现在",L"Rime",2);
+    orangecell::Composition mapped;mapped.placement=orangecell::AiPlacement::Shift;mapped.insert('x');mapped.add(L"现在",L"Rime",2);
     auto previous=mapped.revision;mapped.adopt(previous,{L"现在"},true);
     check(mapped.rimeIndices==std::vector<int>({-1,2}),"same-text AI keeps the native partial choice and its index");
     mapped.partialSelection=true;mapped.changed();
@@ -80,7 +80,7 @@ int main() {
     check(pending.applyConfiguration(124),"second configuration applies");check(pending.input=="a","configuration preserves pending input");
   }
   {
-    orangecell::Composition roles;roles.insert('x');roles.add(L"local",L"Rime",0);
+    orangecell::Composition roles;roles.placement=orangecell::AiPlacement::Shift;roles.insert('x');roles.add(L"local",L"Rime",0);
     check(roles.adopt(roles.revision,{L"same",L"same"},true),"dual response adopted");
     check(roles.candidates.size()==3&&roles.comments[0]!=roles.comments[1],"identical role candidates retained");
     roles.applyConfiguration(1);
@@ -89,7 +89,7 @@ int main() {
     check(roles.commit==L"answer","assistant selection inserts only content");
   }
   {
-    orangecell::Composition stream;stream.insert('x');
+    orangecell::Composition stream;stream.placement=orangecell::AiPlacement::Shift;stream.insert('x');
     for(int i=0;i<7;++i) stream.add(L"local "+std::to_wstring(i),L"Rime",i);
     stream.add(L"x",L"Original");
     check(stream.candidates[0]==L"local 0"&&stream.candidates[1]==L"local 1",
@@ -114,6 +114,39 @@ int main() {
     check(stream.selected==0&&stream.page==0&&stream.candidates[0]==L"corrected",
           "later frames keep the displayed correction and its highlight");
     stream.chooseDigit(1);check(stream.commit==L"corrected","digit one selects the displayed correction");
+  }
+  {
+    // Default: AI replaces the top Rime candidates; the rest keep their places.
+    orangecell::Composition replace;replace.insert('x');
+    for(int i=0;i<12;++i) replace.add(L"local "+std::to_wstring(i),L"Rime",i);
+    replace.add(L"x",L"Original");
+    check(replace.placement==orangecell::AiPlacement::Replace&&replace.candidates.size()==13,"replace is the default and locals go past two pages");
+    replace.adopt(replace.revision,{L"corrected"},true);
+    check(replace.candidates.size()==13&&replace.candidates[0]==L"corrected"&&replace.candidates[1]==L"local 1"&&replace.rimeIndices[1]==1,
+          "AI takes the top local slot and the others stay put");
+    check(replace.selected==0,"the replaced top slot stays highlighted");
+    replace.adopt(replace.revision,{L"corrected",L"answer"},true);
+    check(replace.candidates[1]==L"answer"&&replace.candidates[2]==L"local 2"&&replace.candidates.size()==13,"assistant replaces the second local");
+    replace.retryAi();
+    check(replace.candidates[0]==L"local 0"&&replace.candidates.size()==13,"withdrawing AI restores the replaced locals");
+    orangecell::Composition originalOnly;originalOnly.insert('x');originalOnly.add(L"x",L"Original");
+    originalOnly.adopt(originalOnly.revision,{L"X"});
+    check(originalOnly.candidates==std::vector<std::wstring>({L"X",L"x"}),"the original text is never replaced");
+
+    // Reserve: empty AI slots on top while waiting, locals after them.
+    orangecell::Composition reserve;reserve.placement=orangecell::AiPlacement::Reserve;reserve.insert('x');
+    for(int i=0;i<3;++i) reserve.add(L"local "+std::to_wstring(i),L"Rime",i);
+    reserve.reserveAiSlots(2);
+    check(reserve.candidates.size()==5&&reserve.rimeIndices[0]==orangecell::kReservedSlot&&reserve.candidates[2]==L"local 0",
+          "two reserved slots precede the locals");
+    check(reserve.selected==2,"the first local candidate is highlighted while AI waits");
+    check(!reserve.chooseDigit(1)&&reserve.commit.empty()&&reserve.input=="x","a reserved slot cannot be committed");
+    reserve.adopt(reserve.revision,{L"corrected"},true);
+    check(reserve.candidates[0]==L"corrected"&&reserve.rimeIndices[1]==orangecell::kReservedSlot&&reserve.selected==2,
+          "AI fills its reserved slot without moving the locals");
+    reserve.reserved=0;reserve.adopt(reserve.revision,{L"corrected"},true);
+    check(reserve.candidates.size()==4&&reserve.candidates[1]==L"local 0"&&reserve.selected==1,
+          "a finished request releases the unused slot and keeps the highlight");
   }
   {
     orangecell::Composition faces;

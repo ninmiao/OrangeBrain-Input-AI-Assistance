@@ -41,6 +41,7 @@ enum Id {
   AI_SHORTCUT,
   LIGHT_ACCENT,
   DARK_ACCENT,
+  AI_PLACEMENT,
   NAME = 300,
   ENDPOINT,
   MODEL,
@@ -93,6 +94,10 @@ const std::vector<std::string> languageValues = {"shift",
                                aiModeValues = {u8"无 / None", u8"仅纠错 / Correction only",
                                                u8"AI 助手＋纠错 / Assistant + correction"};
 enum AiMode { NoAi, Correction, AssistantAndCorrection };
+const std::vector<std::string> aiPlacementValues = {"shift", "replace", "reserve"},
+                               aiPlacementLabels = {u8"顶在最前，本地顺延 / AI first, locals move back",
+                                                    u8"替换本地首选（默认）/ Replace top local",
+                                                    u8"首位预留给 AI / Reserve top slot"};
 std::wstring text(HWND h) {
   int n = GetWindowTextLengthW(h);
   std::wstring s(n + 1, 0);
@@ -472,11 +477,12 @@ class App {
     button(0,SERVICE_RESTART,L"重启服务（取消未上屏文字）",356);
     label(0,L"",396,48);controls_[SERVICE_STATUS]=pages_[0].items.back().window;
     column_ = 1;
-    item(0, L"STATIC", L"", SS_LEFT | SS_ENDELLIPSIS, VERSION_INFO, 396, 24);
+    field(0, AI_PLACEMENT, L"AI 候选位置 / AI candidate position", 396, true, true);
+    item(0, L"STATIC", L"", SS_LEFT | SS_ENDELLIPSIS, VERSION_INFO, 466, 24);
     part_ = 1;
-    button(0, GITHUB_LINK, L"GitHub 主页", 424);
+    button(0, GITHUB_LINK, L"GitHub 主页", 494);
     part_ = 2;
-    button(0, APP_UPDATE, L"检查更新 / Update", 424);
+    button(0, APP_UPDATE, L"检查更新 / Update", 494);
     part_ = 0;
     column_ = -1;
     column_ = 0;
@@ -654,6 +660,11 @@ class App {
     choices(control(LANGUAGE), languageValues, config_["languageShortcut"]);
     choices(control(SCRIPT), scriptValues, config_["scriptShortcut"]);
     choices(control(AI_SHORTCUT), aiShortcutValues, config_["aiShortcut"]);
+    {
+      const auto at = std::find(aiPlacementValues.begin(), aiPlacementValues.end(), config_.value("aiPlacement", "replace"));
+      choices(control(AI_PLACEMENT), aiPlacementLabels,
+              aiPlacementLabels[at == aiPlacementValues.end() ? 1 : size_t(at - aiPlacementValues.begin())]);
+    }
     const auto& colors = orangecell::accents(appDirectory() / L"data");
     std::vector<std::string> names;
     for (const auto& color : colors) names.push_back(color.label);
@@ -775,6 +786,10 @@ class App {
       next["languageShortcut"] = utf8(text(control(LANGUAGE)));
       next["scriptShortcut"] = utf8(text(control(SCRIPT)));
       next["aiShortcut"] = utf8(text(control(AI_SHORTCUT)));
+      {
+        const auto index = SendMessageW(control(AI_PLACEMENT), CB_GETCURSEL, 0, 0);
+        next["aiPlacement"] = index >= 0 && size_t(index) < aiPlacementValues.size() ? aiPlacementValues[size_t(index)] : "replace";
+      }
       const auto& colors = orangecell::accents(appDirectory() / L"data");
       auto selectedAccent = [&](int id) -> std::string {
         const auto index = SendMessageW(control(id), CB_GETCURSEL, 0, 0);
@@ -1230,7 +1245,7 @@ class App {
       }
     }
     if ((id >= AI_MODE && id <= BUDGET) || (id >= NAME && id <= SPEED) ||
-        id == CHINESE_PROMPT || id == ENGLISH_PROMPT || (id >= AI_SHORTCUT && id <= DARK_ACCENT)) {
+        id == CHINESE_PROMPT || id == ENGLISH_PROMPT || (id >= AI_SHORTCUT && id <= AI_PLACEMENT)) {
       if (notification == EN_CHANGE || notification == CBN_SELCHANGE ||
           notification == CBN_EDITCHANGE || notification == BN_CLICKED)
         modified(id);
@@ -1268,6 +1283,9 @@ class App {
       require(text(control(AI_SHORTCUT))==L"f8","Default AI shortcut missing");
       choices(control(AI_SHORTCUT),aiShortcutValues,"f9");modified(AI_SHORTCUT);
       require(save(false) && store_.load()["aiShortcut"]=="f9","AI shortcut not persisted");
+      require(SendMessageW(control(AI_PLACEMENT),CB_GETCURSEL,0,0)==1,"AI candidate position must default to replace");
+      SendMessageW(control(AI_PLACEMENT),CB_SETCURSEL,2,0);modified(AI_PLACEMENT);
+      require(save(false) && store_.load()["aiPlacement"]=="reserve","AI candidate position not persisted");
       config_=saved_=original;store_.save(original);reload();dirty_=false;
       require(GetClassLongPtrW(window_,GCLP_HICON)!=0,"Window logo missing");
       require(utf8(text(control(VERSION_INFO))).find(appVersion())!=std::string::npos &&

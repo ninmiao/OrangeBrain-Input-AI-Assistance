@@ -70,6 +70,17 @@ final class KeyboardControllerTests: XCTestCase {
         XCTAssertTrue(KeyboardView.nearestKey(to: CGPoint(x: 200, y: 92), in: keys) === space) // above the far end of space
     }
 
+    /// With AI correction and the assistant both off the AI row is gone and the keyboard is shorter by its height.
+    func testAiRowDisappearsWhenAiIsOff() {
+        let full = KeyboardView.preferredHeight(landscape: false)
+        XCTAssertEqual(full - KeyboardView.preferredHeight(landscape: false, aiBar: false), 30)
+        let view = KeyboardView(controller: KeyboardController(service: nil, output: nil))
+        view.showsAiBar = false
+        XCTAssertTrue(view.aiBar.isHidden)
+        XCTAssertEqual(view.intrinsicContentSize.height,
+                       KeyboardView.preferredHeight(landscape: false, numberRow: view.numberRowEnabled, aiBar: false) + view.heightOffset)
+    }
+
     /// Like WeChat's keyboard: capital letters on the keys in Chinese mode, lowercase pinyin typed.
     func testChineseModeShowsCapitalLettersButTypesLowercase() {
         func letterQ(_ mode: InputMode, _ shift: ShiftState) -> KeySpec? {

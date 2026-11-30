@@ -96,16 +96,27 @@ public final class KeyboardView: UIView {
         var expandWidth: CGFloat { 34 }
     }
 
-    static func metrics(landscape: Bool) -> Metrics {
+    /// `aiBar: false` drops the AI row entirely (both AI correction and the assistant are off).
+    static func metrics(landscape: Bool, aiBar: Bool = true) -> Metrics {
         landscape
-            ? Metrics(top: 3, composition: 12, candidates: 28, aiBar: 24, keysGap: 3, keyHeight: 30, rowGap: 4, keyGap: 5, side: 4, bottom: 3)
-            : Metrics(top: 4, composition: 18, candidates: 40, aiBar: 30, keysGap: 6, keyHeight: 40, rowGap: 8, keyGap: 6, side: 3, bottom: 8)
+            ? Metrics(top: 3, composition: 12, candidates: 28, aiBar: aiBar ? 24 : 0, keysGap: 3, keyHeight: 30, rowGap: 4, keyGap: 5, side: 4, bottom: 3)
+            : Metrics(top: 4, composition: 18, candidates: 40, aiBar: aiBar ? 30 : 0, keysGap: 6, keyHeight: 40, rowGap: 8, keyGap: 6, side: 3, bottom: 8)
     }
 
     /// The keyboard has one height in every panel: the one with the number row (when it is on) or
     /// without it; panels with fewer rows get taller keys.
-    public static func preferredHeight(landscape: Bool, numberRow: Bool = true) -> CGFloat {
-        metrics(landscape: landscape).height(rows: numberRow ? 5 : 4)
+    public static func preferredHeight(landscape: Bool, numberRow: Bool = true, aiBar: Bool = true) -> CGFloat {
+        metrics(landscape: landscape, aiBar: aiBar).height(rows: numberRow ? 5 : 4)
+    }
+
+    /// Whether the AI row (suggestions and its tool buttons) is shown. The tools stay reachable from the tools menu.
+    public var showsAiBar = true {
+        didSet {
+            guard showsAiBar != oldValue else { return }
+            aiBar.isHidden = !showsAiBar
+            invalidateIntrinsicContentSize()
+            setNeedsLayout()
+        }
     }
 
     private var isLandscape: Bool { traitCollection.verticalSizeClass == .compact }
@@ -578,12 +589,12 @@ public final class KeyboardView: UIView {
     // MARK: layout
 
     public override var intrinsicContentSize: CGSize {
-        CGSize(width: UIView.noIntrinsicMetric, height: Self.preferredHeight(landscape: isLandscape, numberRow: numberRowEnabled) + heightOffset)
+        CGSize(width: UIView.noIntrinsicMetric, height: Self.preferredHeight(landscape: isLandscape, numberRow: numberRowEnabled, aiBar: showsAiBar) + heightOffset)
     }
 
     public override func layoutSubviews() {
         super.layoutSubviews()
-        let m = Self.metrics(landscape: isLandscape)
+        let m = Self.metrics(landscape: isLandscape, aiBar: showsAiBar)
         let width = bounds.width
         // In landscape the notch and the home indicator reserve the sides: nothing is laid out under them.
         let left = safeAreaInsets.left
@@ -655,7 +666,7 @@ public final class KeyboardView: UIView {
         // belongs to the key whose rectangle is nearest. Toolbars and key faces
         // keep their UIKit hit-test result. With function-key protection a touch
         // whose nearest key is not a letter is dropped.
-        let m = Self.metrics(landscape: isLandscape)
+        let m = Self.metrics(landscape: isLandscape, aiBar: showsAiBar)
         guard point.y >= m.keysTop - m.rowGap,
               let nearest = Self.nearestKey(to: point, in: keyButtons.filter { $0.isEnabled && !$0.isHidden }) else { return hit }
         return !protectsFunctionKeys || isPlainLetter(nearest) ? nearest : hit

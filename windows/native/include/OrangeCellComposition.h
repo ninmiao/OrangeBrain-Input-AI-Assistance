@@ -7,8 +7,44 @@
 #include "OrangeCellShortcuts.h"
 
 namespace orangecell {
+// Where completed AI suggestions go relative to the local (Rime/original) list.
+//  Shift   - AI goes first, every local candidate moves back.
+//  Replace - AI takes the place of the top local Rime candidates; the rest stay put (default).
+//  Reserve - the top slots are kept empty for AI while it works; locals follow them.
+enum class AiPlacement { Shift, Replace, Reserve };
+inline AiPlacement aiPlacement(const std::string& value) {
+  return value == "shift" ? AiPlacement::Shift : value == "reserve" ? AiPlacement::Reserve : AiPlacement::Replace;
+}
+constexpr int kReservedSlot = -2;
 // Both language modes share this buffer. Space is a boundary, not a commit.
 struct Composition {
+  struct Entry { std::wstring text, comment; int rimeIndex = -1; };
+  static constexpr size_t npos = size_t(-1);
+  AiPlacement placement = AiPlacement::Replace;
+  size_t reserved = 0;
+  std::vector<Entry> local, ai;
+  size_t head = 0, skipped = 0;
+  // Compose the visible list from the AI and local parts.
+  void rebuild() {
+    candidates.clear(); comments.clear(); rimeIndices.clear();
+    auto push = [&](const Entry& e) { candidates.push_back(e.text); comments.push_back(e.comment); rimeIndices.push_back(e.rimeIndex); };
+    for (const auto& e : ai) push(e);
+    skipped = 0;
+    if (!emoticons && placement == AiPlacement::Reserve)
+      for (size_t i = ai.size(); i < reserved; ++i) push({L"⋯", L"AI 预留", kReservedSlot});
+    if (!emoticons && placement == AiPlacement::Replace)
+      while (skipped < ai.size() && skipped < local.size() && local[skipped].rimeIndex >= 0) ++skipped;
+    head = candidates.size();
+    for (size_t i = skipped; i < local.size(); ++i) push(local[i]);
+  }
+  size_t localOf(size_t index) const { return index < candidates.size() && index >= head ? skipped + index - head : npos; }
+  size_t displayOf(size_t localIndex) const { return localIndex != npos && localIndex >= skipped && localIndex < local.size() ? head + localIndex - skipped : npos; }
+  // Reserve mode: keep `slots` empty places at the top and highlight the first local candidate.
+  void reserveAiSlots(size_t slots) {
+    reserved = placement == AiPlacement::Reserve ? slots : 0;
+    rebuild();
+    if (reserved && selected == 0) { selected = head < candidates.size() ? head : (candidates.empty() ? 0 : candidates.size() - 1); page = selected / 5; }
+  }
   std::string input,before,after;
   std::string languageShortcut="shift",scriptShortcut="ctrl_shift_t";
   ShortcutState shortcuts;
@@ -25,7 +61,7 @@ struct Composition {
   size_t preeditCaret = 0;
   std::wstring commit;
   std::wstring aiError,aiStatus=L"待请求";
-  void changed() { manualAi=false; emoticons=false; aiError.clear(); ++revision; selected = page = 0; candidates.clear(); comments.clear(); rimeIndices.clear(); }
+  void changed() { manualAi=false; emoticons=false; aiError.clear(); ++revision; selected = page = 0; reserved = 0; local.clear(); ai.clear(); rebuild(); }
   void retryAi(bool requestEmoticons = false) { manualAi=true; emoticons=requestEmoticons; ++revision; aiError.clear(); adopt(revision,{}); if (emoticons) selected = page = 0; }
   bool insert(char ch) {
     if (ch < 32 || ch > 126 || input.size() >= 300) return false;
@@ -50,40 +86,33 @@ struct Composition {
   }
   void language() { chinese=!chinese;changed(); }
   void add(const std::wstring& text,const std::wstring& source, int rimeIndex = -1) {
-    if(!text.empty() && std::find(candidates.begin(),candidates.end(),text)==candidates.end()) {
-      candidates.push_back(text);comments.push_back(source);rimeIndices.push_back(rimeIndex);
-    }
+    if(text.empty() || std::any_of(local.begin(),local.end(),[&](const Entry& e){return e.text==text;}))return;
+    local.push_back({text,source,rimeIndex});rebuild();
   }
   bool adopt(uint64_t expected, const std::vector<std::wstring>& values, bool assistant = false) {
     if (expected != revision || input.empty()) return false;
-    const auto firstLocal = std::find_if(comments.begin(), comments.end(), [](const auto& label) {
-      return label.rfind(L"AI", 0) != 0;
-    });
-    const size_t published = firstLocal - comments.begin();
-    if (values.empty()) {
-      candidates.erase(candidates.begin(), candidates.begin() + published);
-      comments.erase(comments.begin(), firstLocal);
-      rimeIndices.erase(rimeIndices.begin(), rimeIndices.begin() + published);
-      selected = selected >= published ? selected - published : 0;
-      page = selected / 5;
-      return true;
-    }
-    // Only completed AI suggestions precede the native choices. Preserve each
-    // choice's action, even if a Rime prefix and an AI result have the same text.
-    const bool localSelected = selected >= published && selected < candidates.size();
+    const size_t wasSelected = selected, wasLocal = localOf(selected);
+    if (values.empty()) ai.clear();
+    // Suggestions already on screen stay as shown; later frames only add new
+    // ones. Each choice keeps its own action, even when the text matches Rime.
+    const size_t published = ai.size();
     size_t slot = 0;
-    size_t inserted = 0;
     for (size_t i = 0; i < values.size(); ++i) {
       const auto& text = values[i];
       if (text.empty() || (!assistant && std::find(values.begin(), values.begin() + i, text) != values.begin() + i))
         continue;
       if (slot++ < published) continue;
-      const auto position = published + inserted++;
-      candidates.insert(candidates.begin() + position, text);
-      comments.insert(comments.begin() + position, emoticons ? L"AI 表情" : assistant ? (i == 0 ? L"AI 纠错" : L"AI 助手") : L"AI");
-      rimeIndices.insert(rimeIndices.begin() + position, -1);
+      ai.push_back({text, emoticons ? L"AI 表情" : assistant ? (i == 0 ? L"AI 纠错" : L"AI 助手") : L"AI", -1});
     }
-    if (localSelected && !emoticons) selected += inserted;
+    rebuild();
+    // A highlighted local candidate stays highlighted wherever it moved; one
+    // that AI replaced hands its slot to the AI suggestion.
+    const size_t moved = displayOf(wasLocal);
+    if (emoticons) selected = wasSelected;
+    else if (moved != npos) selected = moved;
+    else if (values.empty()) selected = 0;
+    else selected = wasSelected;
+    if (selected >= candidates.size()) selected = candidates.empty() ? 0 : candidates.size() - 1;
     page = selected / 5;
     return true;
   }
@@ -94,7 +123,7 @@ struct Composition {
   bool chooseDigit(int digit) {
     if (input.empty() || digit < 1 || digit > 5) return false;
     const size_t index = page * 5 + size_t(digit - 1);
-    if (index >= candidates.size()) return false;
+    if (index >= candidates.size() || rimeIndices[index] == kReservedSlot) return false;
     choose(index);
     return true;
   }
@@ -102,7 +131,7 @@ struct Composition {
     return !input.empty() && ((enter && enterOriginal) || (space && spaceOriginal));
   }
   void choose(size_t index) {
-    if(index>=candidates.size()) return;
+    if(index>=candidates.size() || rimeIndices[index]==kReservedSlot) return;
     commit=candidates[index];clear();
   }
 };

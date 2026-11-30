@@ -228,6 +228,8 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
     private fun requestBusy() = awaitingStart || state is AiState.Loading || ready?.result?.streaming == true
     private fun render() {
         val c = store.config
+        // Both AI correction and the assistant off: the AI row and its buttons go away (same as iOS).
+        panel?.visibility = if (c.enabled || c.assistantEnabled) View.VISIBLE else View.GONE
         buildFunctionBar()
         (functionViews[FunctionKey.SCRIPT] as? ScriptToggleButton)?.setTraditional(c.traditional)
         val indicator = when {

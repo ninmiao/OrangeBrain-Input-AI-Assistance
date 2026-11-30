@@ -1,8 +1,11 @@
 #include "OrangeCellKeySettings.h"
 #include "OrangeCellAccent.h"
 // Included in RimeWithWeasel.cpp; all entry points already serialized by upstream IPC.
+constexpr size_t kOrangeCellLocalCandidates=60;
 void RimeWithWeaselHandler::_OrangeCellRefresh(WeaselSessionId id) {
-  auto& z=m_orangecell[id];z.candidates.clear();z.comments.clear();z.rimeIndices.clear();z.preedit.clear();
+  auto& z=m_orangecell[id];z.local.clear();z.ai.clear();z.reserved=0;z.rebuild();z.preedit.clear();
+  const auto prefs=orangecell::currentKeyPreferences();
+  if(prefs)z.placement=orangecell::aiPlacement(prefs->aiPlacement);
   auto session=to_session_id(id);
   if(z.input.empty() || !z.chinese)rime_api->clear_composition(session);
   if(z.chinese&&!z.input.empty()) {
@@ -12,7 +15,14 @@ void RimeWithWeaselHandler::_OrangeCellRefresh(WeaselSessionId id) {
     if(RIME_API_AVAILABLE(rime_api,set_input))rime_api->set_input(session,pinyin.c_str());
     RIME_STRUCT(RimeContext,ctx);
     if(rime_api->get_context(session,&ctx)) {
-      for(int i=0;i<ctx.menu.num_candidates&&i<7;i++)z.add(u8tow(ctx.menu.candidates[i].text),L"Rime",i);
+      // The whole Rime list, not only its first page (that cut the menu to about
+      // two pages). Capped so a very long menu cannot slow a keystroke.
+      RimeCandidateListIterator iterator{};
+      if(rime_api->candidate_list_begin(session,&iterator)) {
+        while(z.local.size()<kOrangeCellLocalCandidates&&rime_api->candidate_list_next(&iterator))
+          if(iterator.candidate.text)z.add(u8tow(iterator.candidate.text),L"Rime",iterator.index);
+        rime_api->candidate_list_end(&iterator);
+      } else for(int i=0;i<ctx.menu.num_candidates;i++)z.add(u8tow(ctx.menu.candidates[i].text),L"Rime",i);
       if(z.partialSelection && ctx.composition.preedit) {
         z.preedit=u8tow(ctx.composition.preedit);
         z.preeditCaret=u8tow(std::string(ctx.composition.preedit).substr(0,ctx.composition.cursor_pos)).size();
@@ -22,7 +32,8 @@ void RimeWithWeaselHandler::_OrangeCellRefresh(WeaselSessionId id) {
   }
   if(!z.input.empty()) {
     z.add(u8tow(z.input),z.chinese?L"原文":L"Original");
-    if(auto prefs=orangecell::currentKeyPreferences();prefs&&prefs->aiEnabled)
+    if(prefs&&prefs->aiEnabled)z.reserveAiSlots(prefs->assistantEnabled?2:1);
+    if(prefs&&prefs->aiEnabled)
       m_orangecell_ai.submit({id,z.revision,z.partialSelection&&!z.preedit.empty()?wtou8(z.preedit):z.input,z.chinese,z.traditional,z.before,z.after});
   } else m_orangecell_ai.cancel(id);
 }
@@ -30,6 +41,7 @@ bool RimeWithWeaselHandler::_OrangeCellChoose(WeaselSessionId id,size_t index) {
   auto& z=m_orangecell[id];
   if(index>=z.candidates.size())return false;
   const int nativeIndex=z.rimeIndices[index];
+  if(nativeIndex==orangecell::kReservedSlot)return false;
   if(nativeIndex<0) {z.choose(index);return true;}
   const auto session=to_session_id(id);
   if(!rime_api->select_candidate(session,size_t(nativeIndex)))return false;
@@ -115,6 +127,8 @@ BOOL RimeWithWeaselHandler::_OrangeCellKey(weasel::KeyEvent key,WeaselSessionId 
       if(!z.input.empty()&&current!=z.aiStatus){z.aiStatus=current;_OrangeCellRespond(id,eat);return TRUE;}
       return FALSE;
     }
+    // A finished request releases reserved slots it did not fill.
+    if(!result->streaming)z.reserved=0;
     z.aiError=result->error;z.segmentation=result->segmentation;z.enterOriginal=result->enterOriginal;z.spaceOriginal=result->spaceOriginal;z.adopt(result->revision,result->candidates,result->assistantEnabled);_OrangeCellRespond(id,eat);return TRUE;
   }
   const bool emoticons=orangecell::shortcutChord("shift_f8",code,key.mask);

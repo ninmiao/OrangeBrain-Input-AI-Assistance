@@ -47,6 +47,7 @@ J defaultConfiguration() {
            {"languageShortcut", "shift"},
            {"scriptShortcut", "ctrl_shift_t"},
            {"aiShortcut", "f8"},
+           {"aiPlacement", "replace"},
            {"lightAccent", "tabby"},
            {"darkAccent", "tabby"},
            {"enterOriginal", true},
@@ -186,6 +187,8 @@ void validateConfiguration(const J& c) {
           "Invalid keyboard shortcut");
   const std::set<std::string> ai = {"f8", "f9", "f10", "ctrl_shift_f8", "disabled"};
   require(ai.count(c.at("aiShortcut")), "Invalid AI shortcut");
+  const std::set<std::string> placement = {"shift", "replace", "reserve"};
+  require(placement.count(c.at("aiPlacement")), "Invalid AI candidate position");
   require(c.at("policies").is_array() && !c["policies"].empty() &&
               c["policies"].size() <= 32,
           "Keep 1 to 32 policies");

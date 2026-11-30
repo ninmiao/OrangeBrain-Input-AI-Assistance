@@ -248,7 +248,8 @@ open class OCKeyboardViewController: UIInputViewController {
     }
 
     private func currentHeight() -> CGFloat {
-        KeyboardView.preferredHeight(landscape: traitCollection.verticalSizeClass == .compact, numberRow: keyboardView?.numberRowEnabled ?? true) + (keyboardView?.heightOffset ?? 0)
+        KeyboardView.preferredHeight(landscape: traitCollection.verticalSizeClass == .compact, numberRow: keyboardView?.numberRowEnabled ?? true,
+                                     aiBar: keyboardView?.showsAiBar ?? true) + (keyboardView?.heightOffset ?? 0)
     }
 
     private func applyTools() {
@@ -256,6 +257,12 @@ open class OCKeyboardViewController: UIInputViewController {
         controller.wordSegmentation = config.wordSegmentation
         controller.setTraditional(config.traditional)
         keyboardView.aiBar.configureTools(config.functionKeys, traditional: config.traditional)
+        // Both AI correction and the assistant off: the AI row and its buttons go away.
+        let showsAi = config.enabled || config.assistantEnabled
+        if keyboardView.showsAiBar != showsAi {
+            keyboardView.showsAiBar = showsAi
+            heightConstraint?.constant = currentHeight()
+        }
         let modes = AiMode.allCases.map { mode in
             UIAction(title: mode.title, attributes: hasFullAccess && (mode == .none || config.consent) ? [] : .disabled,
                      state: AiMode.of(config) == mode ? .on : .off) { [weak self] _ in
