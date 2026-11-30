@@ -72,7 +72,10 @@ open class OCKeyboardViewController: UIInputViewController {
         }
         proxyOutput = ProxyOutput(owner: self)
         controller = KeyboardController(service: nil, output: proxyOutput)
-        controller.onActivity = { [weak self] in self?.scheduleDiagnostics() }
+        controller.onActivity = { [weak self] in
+            self?.recheckFieldPrivacy()
+            self?.scheduleDiagnostics()
+        }
         // The AI row (Android AiKeyboardController): configuration and key from the App Group, read-only.
         let ai = AiKeyboardController(
             keyboard: controller, output: { [weak self] in self?.proxyOutput },
@@ -144,7 +147,20 @@ open class OCKeyboardViewController: UIInputViewController {
     open override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         undelaySystemEdgeTouches()
+        // In viewWillAppear the proxy can still describe the previous field (a password or code field elsewhere);
+        // by now it describes this one. Hosts that never call textDidChange would otherwise keep the old verdict.
+        recheckFieldPrivacy()
         scheduleDiagnostics()
+    }
+
+    /// The AI row follows whether the field is private. Read again after the keyboard's own edits too, because
+    /// silent hosts (WeChat) never report trait changes; a stale "private" verdict hid the AI until a restart.
+    private func recheckFieldPrivacy() {
+        guard controller != nil, let current = fieldTraits else { return }
+        let traits = TextTraits(textDocumentProxy, hasText: Self.fieldHasText(textDocumentProxy))
+        guard traits.isPrivate != current.isPrivate else { return }
+        fieldTraits = traits
+        ai?.start(traits: traits)
     }
 
     /// The system gesture gates on the keyboard window hold back touches near the screen edges (to see whether
