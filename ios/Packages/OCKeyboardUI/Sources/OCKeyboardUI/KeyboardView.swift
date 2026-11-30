@@ -650,27 +650,26 @@ public final class KeyboardView: UIView {
         guard hit === self, !gridOpen, textPanel?.isHidden != false,
               !protectsFunctionKeys || controller.state.panel == .letters else { return hit }
 
-        // Fill only enclosed seams. Inset/outer whitespace, the toolbars and
-        // the face of an existing key keep their UIKit hit-test behavior.
-        // With function-key protection only seams between two letters are filled;
-        // without it every seam goes to the nearer of its two keys.
+        // No dead zones in the key area (same rule as AOSP LatinIME hit boxes):
+        // a seam, a corner between four keys, a row indent or the side margin
+        // belongs to the key whose rectangle is nearest. Toolbars and key faces
+        // keep their UIKit hit-test result. With function-key protection a touch
+        // whose nearest key is not a letter is dropped.
         let m = Self.metrics(landscape: isLandscape)
-        let letters = keyButtons.filter { $0.isEnabled && (!protectsFunctionKeys || isPlainLetter($0)) }
-        let left = letters.last { $0.frame.minY <= point.y && point.y < $0.frame.maxY &&
-            point.x >= $0.frame.maxX && point.x - $0.frame.maxX <= m.keyGap }
-        let right = letters.first { $0.frame.minY <= point.y && point.y < $0.frame.maxY &&
-            point.x <= $0.frame.minX && $0.frame.minX - point.x <= m.keyGap }
-        if let left, let right, right.frame.minX - left.frame.maxX <= m.keyGap + 1 {
-            return point.x - left.frame.maxX <= right.frame.minX - point.x ? left : right
-        }
-        let above = letters.last { $0.frame.minX <= point.x && point.x < $0.frame.maxX &&
-            point.y >= $0.frame.maxY && point.y - $0.frame.maxY <= m.rowGap }
-        let below = letters.first { $0.frame.minX <= point.x && point.x < $0.frame.maxX &&
-            point.y <= $0.frame.minY && $0.frame.minY - point.y <= m.rowGap }
-        if let above, let below, below.frame.minY - above.frame.maxY <= m.rowGap + 1 {
-            return point.y - above.frame.maxY <= below.frame.minY - point.y ? above : below
-        }
-        return hit
+        guard point.y >= m.keysTop - m.rowGap,
+              let nearest = Self.nearestKey(to: point, in: keyButtons.filter { $0.isEnabled && !$0.isHidden }) else { return hit }
+        return !protectsFunctionKeys || isPlainLetter(nearest) ? nearest : hit
+    }
+
+    /// The view whose frame is closest to `point` by edge distance (so wide keys such as space are not penalised).
+    static func nearestKey<V: UIView>(to point: CGPoint, in views: [V]) -> V? {
+        views.min { distance(point, $0.frame) < distance(point, $1.frame) }
+    }
+
+    static func distance(_ point: CGPoint, _ rect: CGRect) -> CGFloat {
+        let dx = max(rect.minX - point.x, 0, point.x - rect.maxX)
+        let dy = max(rect.minY - point.y, 0, point.y - rect.maxY)
+        return dx * dx + dy * dy
     }
 
     public override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {

@@ -672,61 +672,37 @@ class KeyboardView(
             }
         }
         if (primaryIndex == NOT_A_KEY) {
+            // No dead zones (same rule as AOSP LatinIME hit boxes): a touch in a
+            // seam, a corner between four keys, a row indent or the outer margin
+            // belongs to the key whose rectangle is nearest. With function-key
+            // protection a touch whose nearest key is not a letter is dropped.
+            val nearest = nearestKeyByEdge(x, y)
             primaryIndex =
-                if (protectFunctionKeys) {
-                    // Only seams between two letters are filled; a touch that would land on a function key is dropped.
-                    val letterSeam = if (enableProximityCorrection) nearestKeyInSeam(x, y, nearestKeyIndices, lettersOnly = true) else null
-                    letterSeam ?: closestKey.takeIf { it != NOT_A_KEY && isLetter(mKeys[it]) } ?: NOT_A_KEY
-                } else {
-                    // Default (same as iOS): every seam goes to the nearer of its two keys.
-                    nearestKeyInSeam(x, y, nearestKeyIndices, lettersOnly = false) ?: closestKey
-                }
+                if (nearest == NOT_A_KEY || (protectFunctionKeys && !isLetter(mKeys[nearest]))) NOT_A_KEY else nearest
         }
         return primaryIndex
     }
 
     private fun isLetter(key: Key): Boolean = key.code in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z
 
-    private fun nearestKeyInSeam(
+    /** Index of the key whose rectangle is closest to the point (edge distance, not centre distance, so wide keys such as space are not penalised). */
+    private fun nearestKeyByEdge(
         x: Int,
         y: Int,
-        nearby: IntArray,
-        lettersOnly: Boolean,
-    ): Int? {
-        var left = NOT_A_KEY
-        var right = NOT_A_KEY
-        var above = NOT_A_KEY
-        var below = NOT_A_KEY
-        var leftDistance = Int.MAX_VALUE
-        var rightDistance = Int.MAX_VALUE
-        var aboveDistance = Int.MAX_VALUE
-        var belowDistance = Int.MAX_VALUE
-        for (index in nearby) {
-            val key = mKeys[index]
-            if (lettersOnly && !isLetter(key)) continue
-            if (y >= key.y && y < key.y + key.height) {
-                val dl = x - (key.x + key.width)
-                val dr = key.x - x
-                if (dl >= 0 && dl < leftDistance) { left = index; leftDistance = dl }
-                if (dr >= 0 && dr < rightDistance) { right = index; rightDistance = dr }
-            }
-            if (x >= key.x && x < key.x + key.width) {
-                val da = y - (key.y + key.height)
-                val db = key.y - y
-                if (da >= 0 && da < aboveDistance) { above = index; aboveDistance = da }
-                if (db >= 0 && db < belowDistance) { below = index; belowDistance = db }
+    ): Int {
+        var best = NOT_A_KEY
+        var bestDistance = Long.MAX_VALUE
+        for ((index, key) in mKeys.withIndex()) {
+            if (key.width <= 0 || key.height <= 0) continue
+            val dx = maxOf(key.x - x, 0, x - (key.x + key.width - 1)).toLong()
+            val dy = maxOf(key.y - y, 0, y - (key.y + key.height - 1)).toLong()
+            val distance = dx * dx + dy * dy
+            if (distance < bestDistance) {
+                bestDistance = distance
+                best = index
             }
         }
-        // Only fill narrow seams bounded on both sides. The existing nearest
-        // key fallback still handles intentional spacing and outside edges.
-        val maximumSeam = (14 * resources.displayMetrics.density).toInt()
-        return when {
-            left != NOT_A_KEY && right != NOT_A_KEY && leftDistance + rightDistance <= maximumSeam ->
-                if (leftDistance <= rightDistance) left else right
-            above != NOT_A_KEY && below != NOT_A_KEY && aboveDistance + belowDistance <= maximumSeam ->
-                if (aboveDistance <= belowDistance) above else below
-            else -> null
-        }
+        return best
     }
 
     private fun releaseKey(code: Int) {

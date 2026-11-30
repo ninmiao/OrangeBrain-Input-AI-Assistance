@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import OCCore
 import OCRime
+import UIKit
 import XCTest
 @testable import OCKeyboardUI
 
@@ -53,6 +54,20 @@ final class KeyboardControllerTests: XCTestCase {
         XCTAssertTrue(spin { !output.inserted.isEmpty }, "space committed nothing")
         return Outcome(inserted: output.inserted, unhandled: controller.unhandledLetters,
                        compositionWhileWaiting: waiting, candidatesAfter: Array(candidates))
+    }
+
+    /// Seams, four-key corners and row indents all resolve to the nearest key; wide keys are measured by edge.
+    func testGapTouchesGoToNearestKeyByEdge() {
+        let q = UIView(frame: CGRect(x: 3, y: 0, width: 30, height: 40))
+        let w = UIView(frame: CGRect(x: 39, y: 0, width: 30, height: 40))
+        let a = UIView(frame: CGRect(x: 21, y: 48, width: 30, height: 40))
+        let space = UIView(frame: CGRect(x: 60, y: 96, width: 200, height: 40))
+        let keys = [q, w, a, space]
+        XCTAssertTrue(KeyboardView.nearestKey(to: CGPoint(x: 35, y: 20), in: keys) === q)  // horizontal seam, nearer Q
+        XCTAssertTrue(KeyboardView.nearestKey(to: CGPoint(x: 37, y: 20), in: keys) === w)  // horizontal seam, nearer W
+        XCTAssertTrue(KeyboardView.nearestKey(to: CGPoint(x: 36, y: 46), in: keys) === a)  // corner between Q, W and A
+        XCTAssertTrue(KeyboardView.nearestKey(to: CGPoint(x: 5, y: 60), in: keys) === a)   // row indent left of A
+        XCTAssertTrue(KeyboardView.nearestKey(to: CGPoint(x: 200, y: 92), in: keys) === space) // above the far end of space
     }
 
     /// Like WeChat's keyboard: capital letters on the keys in Chinese mode, lowercase pinyin typed.
