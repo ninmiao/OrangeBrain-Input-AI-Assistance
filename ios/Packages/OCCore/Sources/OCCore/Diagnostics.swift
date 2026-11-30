@@ -166,9 +166,6 @@ public struct DiagnosticsReport: Codable, Equatable, Sendable {
     public var rimeRunning: Bool?
     /// Letters typed in 中 mode that Rime did not take (keyboard only; should be 0).
     public var unhandledLetters: Int?
-    /// Keyboard exits while on screen (memory, start-up watchdog, crash), peak memory and whether the grammar
-    /// model is paused because of them. Read from the App Group by both the app and the keyboard.
-    public var keyboardHealth: KeyboardHealth?
 }
 
 public enum DiagnosticsCollector {
@@ -268,8 +265,7 @@ public enum DiagnosticsCollector {
             userBuild: userBuild,
             deployStamp: DeployStamp.read(in: context),
             rimeRunning: rimeRunning,
-            unhandledLetters: unhandledLetters,
-            keyboardHealth: KeyboardHealthStore.url(in: context).flatMap { FileManager.default.fileExists(atPath: $0.path) ? KeyboardHealthStore.load(in: context) : nil }
+            unhandledLetters: unhandledLetters
         )
     }
 
