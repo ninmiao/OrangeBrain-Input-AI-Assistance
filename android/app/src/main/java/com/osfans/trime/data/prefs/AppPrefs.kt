@@ -154,6 +154,9 @@ class AppPrefs(
 
         val softCursorEnabled = bool(SOFT_CURSOR_ENABLED, true)
         val popupKeyPressEnabled = bool(POPUP_KEY_PRESS_ENABLED, true)
+
+        /** Seams next to function keys stay dead (same setting as iOS). Off: every seam goes to the nearest key. */
+        val protectFunctionKeys = bool("keyboard__protect_function_keys", false)
         val lightAccent = string("keyboard__light_accent", "tabby")
         val darkAccent = string("keyboard__dark_accent", "tabby")
         val numberRowEnabled = bool("keyboard__number_row", true)

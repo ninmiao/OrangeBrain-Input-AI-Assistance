@@ -75,6 +75,7 @@ class KeyboardView(
      * the depressed key. By default the preview is enabled.
      */
     private val showPreview by AppPrefs.defaultInstance().keyboard.popupKeyPressEnabled
+    private val protectFunctionKeys by AppPrefs.defaultInstance().keyboard.protectFunctionKeys
     private var mLastX = 0
     private var mLastY = 0
     private var mStartX = 0
@@ -671,14 +672,27 @@ class KeyboardView(
             }
         }
         if (primaryIndex == NOT_A_KEY) {
-            primaryIndex = if (enableProximityCorrection) nearestLetterInSeam(x, y, nearestKeyIndices) ?: closestKey else closestKey
+            primaryIndex =
+                if (protectFunctionKeys) {
+                    // Only seams between two letters are filled; a touch that would land on a function key is dropped.
+                    val letterSeam = if (enableProximityCorrection) nearestKeyInSeam(x, y, nearestKeyIndices, lettersOnly = true) else null
+                    letterSeam ?: closestKey.takeIf { it != NOT_A_KEY && isLetter(mKeys[it]) } ?: NOT_A_KEY
+                } else {
+                    // Default (same as iOS): every seam goes to the nearer of its two keys.
+                    nearestKeyInSeam(x, y, nearestKeyIndices, lettersOnly = false) ?: closestKey
+                }
         }
         return primaryIndex
     }
 
     private fun isLetter(key: Key): Boolean = key.code in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z
 
-    private fun nearestLetterInSeam(x: Int, y: Int, nearby: IntArray): Int? {
+    private fun nearestKeyInSeam(
+        x: Int,
+        y: Int,
+        nearby: IntArray,
+        lettersOnly: Boolean,
+    ): Int? {
         var left = NOT_A_KEY
         var right = NOT_A_KEY
         var above = NOT_A_KEY
@@ -689,7 +703,7 @@ class KeyboardView(
         var belowDistance = Int.MAX_VALUE
         for (index in nearby) {
             val key = mKeys[index]
-            if (!isLetter(key)) continue
+            if (lettersOnly && !isLetter(key)) continue
             if (y >= key.y && y < key.y + key.height) {
                 val dl = x - (key.x + key.width)
                 val dr = key.x - x

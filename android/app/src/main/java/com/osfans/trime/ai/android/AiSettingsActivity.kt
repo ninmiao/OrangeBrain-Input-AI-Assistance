@@ -185,6 +185,8 @@ class AiSettingsActivity : AppCompatActivity() {
             report(if (enabled) "按键音已开启，已触发试听" else "按键音已关闭")
         }
         toggle("按键放大弹出动画", prefs.popupKeyPressEnabled.getValue()) { prefs.popupKeyPressEnabled.setValue(it) }
+        toggle("功能键防误触", prefs.protectFunctionKeys.getValue()) { prefs.protectFunctionKeys.setValue(it) }
+        label("打开后，Shift、删除、123、中/EN、空格和回车旁边的缝隙点了不出字，减少误触功能键。关闭时缝隙算作离得最近的键。")
         val heightLabel = label("键盘高度：${prefs.keyboardHeightDp.getValue()} dp")
         page.addView(SeekBar(this).apply {
             contentDescription = "键盘高度"; max = 160; progress = prefs.keyboardHeightDp.getValue() - 180
