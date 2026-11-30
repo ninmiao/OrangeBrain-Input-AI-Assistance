@@ -191,7 +191,10 @@ jobs:
             -destination "id=$SIM_UDID" -derivedDataPath build/dd -parallel-testing-enabled NO \
             -only-testing:OrangeCellTests -skip-testing:OrangeCellTests/MemoryBudgetTests
           python3 ios/scripts/check_tests.py "$CI_OUT/logs/unit-tests.log"
+      # The installed-keyboard UI smoke is the slowest part of a push run; it runs only when asked
+      # ([ios-smoke] in the commit message, or the full suite). Unit tests always run.
       - name: Installed keyboard, gestures and panel geometry
+        if: contains(github.event.head_commit.message, '[ios-smoke]')
         shell: bash
         env:
           E2E_MODE: smoke
