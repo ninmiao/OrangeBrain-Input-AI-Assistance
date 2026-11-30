@@ -97,7 +97,8 @@ final class KeyButton: UIControl {
             accessibilityLabel = spec.title
         }
         backgroundColor = isHighlighted ? pressedColor : baseColor
-        isEnabled = spec.enabled
+        // A disabled return key is only drawn dimmed: it still takes taps (KeyboardController.tapReturn).
+        isEnabled = spec.enabled || spec.action == .enter
         alpha = spec.enabled ? 1 : 0.4
     }
 
@@ -187,7 +188,7 @@ final class KeyButton: UIControl {
 
     /// For XCUITest: an accessibility activation taps the key.
     override func accessibilityActivate() -> Bool {
-        guard spec.enabled, onTouchDown?(self, nil) != false else { return false }
+        guard isEnabled, onTouchDown?(self, nil) != false else { return false }
         onTouchUp?(self)
         lastTouchTimestamp = ProcessInfo.processInfo.systemUptime
         onTap?(self)

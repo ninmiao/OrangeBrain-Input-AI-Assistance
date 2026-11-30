@@ -20,7 +20,7 @@ private final class ProxyOutput: KeyboardTextOutput {
     var selectedText: String? { owner?.textDocumentProxy.selectedText }
     var textTraits: TextTraits {
         guard let proxy = owner?.textDocumentProxy else { return TextTraits() }
-        return TextTraits(proxy, hasText: proxy.hasText)
+        return TextTraits(proxy, hasText: OCKeyboardViewController.fieldHasText(proxy))
     }
     var documentIdentifier: UUID? { owner?.textDocumentProxy.documentIdentifier }
 }
@@ -126,6 +126,7 @@ open class OCKeyboardViewController: UIInputViewController {
         keyboardView.soundEnabled = hasFullAccess && settings.sound
         keyboardView.popupEnabled = settings.popup
         keyboardView.swipeToDismiss = settings.swipeToDismiss
+        keyboardView.protectsFunctionKeys = settings.protectFunctionKeys
         view.overrideUserInterfaceStyle = settings.appearance == "light" ? .light : settings.appearance == "dark" ? .dark : .unspecified
         keyboardView.returnKind = ReturnKeyKind(textDocumentProxy.returnKeyType ?? .default)
         // Whatever field is focused now: its traits decide the panel, the language, the capitals and the AI row.
@@ -142,7 +143,26 @@ open class OCKeyboardViewController: UIInputViewController {
 
     open override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        undelaySystemEdgeTouches()
         scheduleDiagnostics()
+    }
+
+    /// The system gesture gates on the keyboard window hold back touches near the screen edges (to see whether
+    /// they become a system swipe). A quick tap on q, a, p or l then arrives as touch-down and touch-up at once,
+    /// so the key never shows its pressed state or popup. Touches are delivered at once instead.
+    private func undelaySystemEdgeTouches() {
+        var window: UIView? = view.window
+        var views: [UIView] = []
+        while let current = window { views.append(current); window = current.superview }
+        for recognizer in views.flatMap({ $0.gestureRecognizers ?? [] }) {
+            recognizer.delaysTouchesBegan = false
+        }
+    }
+
+    /// `hasText` from the proxy is late or always false in hosts that never report the keyboard's own inserts
+    /// (WeChat, browser address bars); any context around the caret also counts as text.
+    static func fieldHasText(_ proxy: UITextDocumentProxy) -> Bool {
+        proxy.hasText || !(proxy.documentContextBeforeInput ?? "").isEmpty || !(proxy.documentContextAfterInput ?? "").isEmpty
     }
 
     open override func viewWillDisappear(_ animated: Bool) {
@@ -185,7 +205,7 @@ open class OCKeyboardViewController: UIInputViewController {
         let proxy = textDocumentProxy
         let before = proxy.documentContextBeforeInput
         let after = proxy.documentContextAfterInput
-        let traits = TextTraits(proxy, hasText: proxy.hasText)
+        let traits = TextTraits(proxy, hasText: Self.fieldHasText(proxy))
         let identifier = proxy.documentIdentifier
         if newField || identifier != documentID || fieldTraits == nil {
             if let previous = documentID, previous != identifier {

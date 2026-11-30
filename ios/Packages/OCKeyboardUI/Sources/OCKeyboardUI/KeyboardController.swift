@@ -187,8 +187,15 @@ public final class KeyboardController {
     public func insertForAi(_ text: String) {
         state.englishPreview = ""
         output?.insertText(text)
+        noteInserted(text)
         hostTracker.ownChange(now: Self.now())
         onActivity?()
+    }
+
+    /// Many hosts (WeChat, browser address bars) never report the keyboard's own inserts, so the field would
+    /// stay "empty" and an automatic return key ("发送", "前往") grey. The keyboard knows it just typed something.
+    private func noteInserted(_ text: String) {
+        if !text.isEmpty, !state.traits.hasText { state.traits.hasText = true }
     }
 
     public func deleteForAi(_ count: Int) {
@@ -388,8 +395,9 @@ public final class KeyboardController {
         }
     }
 
+    /// Return always reaches the host, even while drawn as disabled: the "has text" state can be wrong in hosts
+    /// that do not report changes, and the host itself ignores a return it does not want (an empty message).
     func tapReturn() {
-        guard state.traits.returnEnabled || composingNow else { return }
         if composingNow, service != nil {
             // Return confirms the typed letters as they are (Rime commits the raw input).
             send(.enter, outstanding: .other, rawFallback: nil)
@@ -678,6 +686,7 @@ public final class KeyboardController {
             state.englishPreview = String((state.englishPreview + text).suffix(64))
         } else { state.englishPreview = "" }
         output?.insertText(text)
+        noteInserted(text)
         hostTracker.ownChange(now: Self.now())
         onActivity?()
         aiEvents?.keyboardCommitted(text)

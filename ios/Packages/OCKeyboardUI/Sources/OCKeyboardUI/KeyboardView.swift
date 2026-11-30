@@ -29,6 +29,8 @@ public final class KeyboardView: UIView {
 
     public var onDismiss: (() -> Void)?
     public var swipeToDismiss = true
+    /// Seams next to function keys stay dead (setting in the app, off by default).
+    public var protectsFunctionKeys = false
     private let dismissButton = UIButton(type: .system)
     private enum SpaceTouch {
         case pending(origin: CGPoint, location: CGPoint)
@@ -645,12 +647,15 @@ public final class KeyboardView: UIView {
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let hit = super.hitTest(point, with: event)
         if isMovingCursor { return hit == nil ? nil : self }
-        guard hit === self, !gridOpen, textPanel?.isHidden != false, controller.state.panel == .letters else { return hit }
+        guard hit === self, !gridOpen, textPanel?.isHidden != false,
+              !protectsFunctionKeys || controller.state.panel == .letters else { return hit }
 
         // Fill only enclosed seams. Inset/outer whitespace, the toolbars and
         // the face of an existing key keep their UIKit hit-test behavior.
+        // With function-key protection only seams between two letters are filled;
+        // without it every seam goes to the nearer of its two keys.
         let m = Self.metrics(landscape: isLandscape)
-        let letters = keyButtons.filter { $0.isEnabled && isPlainLetter($0) }
+        let letters = keyButtons.filter { $0.isEnabled && (!protectsFunctionKeys || isPlainLetter($0)) }
         let left = letters.last { $0.frame.minY <= point.y && point.y < $0.frame.maxY &&
             point.x >= $0.frame.maxX && point.x - $0.frame.maxX <= m.keyGap }
         let right = letters.first { $0.frame.minY <= point.y && point.y < $0.frame.maxY &&

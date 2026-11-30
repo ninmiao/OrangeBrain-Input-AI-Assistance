@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import OCCore
 import OCRime
 import XCTest
 @testable import OCKeyboardUI
@@ -93,6 +94,32 @@ final class KeyboardControllerTests: XCTestCase {
                 XCTAssertEqual(asciiKeys["sym.\(mark)"]?.action, .literal(mark))
             }
         }
+    }
+
+    /// WeChat and browser address bars never report the keyboard's own inserts: the automatic return key
+    /// ("发送", "前往") must light up after typing and must reach the host even while drawn disabled.
+    func testAutomaticReturnKeyFollowsOwnInsertsInSilentHosts() {
+        let output = ProxyFake()   // lags: no textDidChange ever arrives
+        let controller = KeyboardController(service: nil, output: output)
+        controller.setTraits(.init(layout: .url, enablesReturnKeyAutomatically: true, hasText: false),
+                             contextBefore: nil, contextAfter: nil)
+        XCTAssertFalse(controller.state.traits.returnEnabled)
+        controller.handle(.enter)
+        XCTAssertEqual(output.inserted, ["\n"], "a dimmed return key still goes to the host")
+        for letter in "gta" { controller.handle(.character(String(letter))) }
+        XCTAssertTrue(controller.state.traits.returnEnabled, "typing must enable the return key")
+        controller.handle(.enter)
+        XCTAssertEqual(output.inserted.last, "\n")
+    }
+
+    func testFunctionKeyProtectionIsOffByDefaultAndSurvivesDecoding() throws {
+        XCTAssertFalse(KeyboardSettings().protectFunctionKeys)
+        let old = try JSONDecoder().decode(KeyboardSettings.self, from: Data("{\"popup\":true}".utf8))
+        XCTAssertFalse(old.protectFunctionKeys)
+        var on = KeyboardSettings()
+        on.protectFunctionKeys = true
+        let copy = try JSONDecoder().decode(KeyboardSettings.self, from: JSONEncoder().encode(on))
+        XCTAssertTrue(copy.protectFunctionKeys)
     }
 
     func testAddressBarRetainsLanguageAndComposesPinyin() throws {
