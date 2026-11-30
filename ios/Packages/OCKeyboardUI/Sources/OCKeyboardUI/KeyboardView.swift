@@ -61,6 +61,14 @@ public final class KeyboardView: UIView {
     private let separator = UIView()
     let aiBar = AiBarView()
     let toolsButton = UIButton(type: .system)
+    /// Runs a function from the ⋯ page (set by the view controller).
+    public var onTool: ((KeyboardTool) -> Void)?
+    /// The AI 设置 tile's native menu (AI mode, Policy, reset).
+    var toolsSettingsMenu: UIMenu? { didSet { toolsPanel?.settingsMenu = toolsSettingsMenu } }
+    public var toolsTraditional = false { didSet { toolsPanel?.setTraditional(toolsTraditional) } }
+    /// The ⋯ function page, created on first use.
+    private var toolsPanel: ToolsPanelView?
+    var isToolsPageOpen: Bool { toolsPanel.map { !$0.isHidden } ?? false }
     private let expandButton = UIButton(type: .system)
     /// Created when first needed: a hidden collection view and text view still cost memory in the keyboard process.
     private var gridView: CandidateGridView?
@@ -138,7 +146,7 @@ public final class KeyboardView: UIView {
         toolsButton.setImage(FunctionIcon.image("ellipsis.circle"), for: .normal)
         toolsButton.accessibilityIdentifier = "oc.tools"
         toolsButton.accessibilityLabel = "输入法功能与设置"
-        toolsButton.showsMenuAsPrimaryAction = true
+        toolsButton.addAction(UIAction { [weak self] _ in self?.openToolsPage() }, for: .touchUpInside)
         toolsButton.tintColor = KeyboardTheme.secondaryText
         addSubview(toolsButton)
         dismissButton.setImage(FunctionIcon.image("keyboard.chevron.compact.down"), for: .normal)
@@ -266,6 +274,36 @@ public final class KeyboardView: UIView {
         addSubview(grid)
         gridView = grid
         return grid
+    }
+
+    /// Shows the ⋯ function page over the whole keyboard (Android: the switch window).
+    public func openToolsPage() {
+        feedback()
+        if gridOpen { closeGrid() }
+        let panel: ToolsPanelView
+        if let toolsPanel { panel = toolsPanel } else {
+            panel = ToolsPanelView()
+            panel.onClose = { [weak self] in self?.closeToolsPage() }
+            panel.onTool = { [weak self] tool in
+                self?.closeToolsPage()
+                self?.onTool?(tool)
+            }
+            panel.settingsMenu = toolsSettingsMenu
+            addSubview(panel)
+            toolsPanel = panel
+        }
+        panel.setTraditional(toolsTraditional)
+        cancelPendingLetters()
+        stopDeleteRepeat()
+        stopSpaceCursor()
+        bringSubviewToFront(panel)
+        panel.isHidden = false
+        setNeedsLayout()
+        layoutIfNeeded()
+    }
+
+    public func closeToolsPage() {
+        toolsPanel?.isHidden = true
     }
 
     private func presentTextPanel() -> AiTextPanel {
@@ -642,6 +680,7 @@ public final class KeyboardView: UIView {
         let cover = CGRect(x: left, y: coverTop, width: usable, height: max(bounds.height - coverTop, 0))
         gridView?.frame = cover
         textPanel?.frame = cover
+        toolsPanel?.frame = CGRect(x: left, y: 0, width: usable, height: bounds.height)
     }
 
     public override func safeAreaInsetsDidChange() {
@@ -652,13 +691,13 @@ public final class KeyboardView: UIView {
 
     public override func didMoveToWindow() {
         super.didMoveToWindow()
-        if window == nil { stopSpaceCursor() }
+        if window == nil { stopSpaceCursor(); closeToolsPage() }
     }
 
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let hit = super.hitTest(point, with: event)
         if isMovingCursor { return hit == nil ? nil : self }
-        guard hit === self, !gridOpen, textPanel?.isHidden != false,
+        guard hit === self, !gridOpen, textPanel?.isHidden != false, !isToolsPageOpen,
               !protectsFunctionKeys || controller.state.panel == .letters else { return hit }
 
         // No dead zones in the key area (same rule as AOSP LatinIME hit boxes):

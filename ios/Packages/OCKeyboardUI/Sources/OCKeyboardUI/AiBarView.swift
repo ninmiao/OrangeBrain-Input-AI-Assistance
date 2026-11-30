@@ -17,7 +17,7 @@ final class AiBarView: UIView {
         var seen = Set<KeyboardTool>()
         tools = Array(list.compactMap(KeyboardTool.init(rawValue:)).filter { seen.insert($0).inserted }.prefix(5))
         for (key, button) in buttons { button.isHidden = !tools.contains(key) }
-        buttons[.script]?.setImage(FunctionIcon.image(traditional ? "繁" : "简", character: true), for: .normal)
+        buttons[.script]?.setImage(FunctionGlyph.image(.script, traditional: traditional), for: .normal)
         buttons[.script]?.accessibilityValue = traditional ? "繁体" : "简体"
         setNeedsLayout()
     }
@@ -56,8 +56,8 @@ final class AiBarView: UIView {
         hintLabel.accessibilityIdentifier = "oc.ai.hint"
         addSubview(hintLabel)
 
-        configure(emojiButton, symbol: "face.smiling", id: "oc.ai.emoji", label: "AI 表情")
-        configure(assistantButton, symbol: "sparkles", id: "oc.ai.assistant", label: "AI 助手")
+        configure(emojiButton, tool: .emoji, id: "oc.ai.emoji")
+        configure(assistantButton, tool: .assistant, id: "oc.ai.assistant")
         emojiButton.addTarget(self, action: #selector(emojiTapped), for: .touchUpInside)
         assistantButton.addTarget(self, action: #selector(assistantTapped), for: .touchUpInside)
         for button in [emojiButton, assistantButton] {
@@ -67,9 +67,7 @@ final class AiBarView: UIView {
         buttons = [.emoji: emojiButton, .assistant: assistantButton]
         for key in [KeyboardTool.clipboard, .script, .settings, .hide] {
             let button = UIButton(type: .system)
-            let symbol = key == .clipboard ? "doc.on.clipboard" : key == .hide ? "keyboard.chevron.compact.down" : "slider.horizontal.3"
-            configure(button, symbol: symbol, id: "oc.ai." + key.rawValue, label: key.title)
-            if key == .script { button.setImage(nil, for: .normal) }
+            configure(button, tool: key, id: "oc.ai." + key.rawValue)
             if key == .settings { button.showsMenuAsPrimaryAction = true }
             else { button.addAction(UIAction { [weak self] _ in self?.onTool?(key) }, for: .touchUpInside) }
             buttons[key] = button
@@ -81,12 +79,19 @@ final class AiBarView: UIView {
 
     required init?(coder: NSCoder) { fatalError("not used") }
 
-    private func configure(_ button: UIButton, symbol: String, id: String, label: String) {
-        button.setImage(FunctionIcon.image(symbol), for: .normal)
+    /// Every tool key: the same 38-point cell, the same 22-point glyph box, its own colour.
+    private func configure(_ button: UIButton, tool: KeyboardTool, id: String) {
+        button.setImage(FunctionGlyph.image(tool), for: .normal)
         button.imageView?.contentMode = .center
         button.accessibilityIdentifier = id
-        button.accessibilityLabel = label
-        button.tintColor = KeyboardTheme.secondaryText
+        button.accessibilityLabel = tool.title
+        button.tintColor = FunctionGlyph.tint(tool)
+        button.addAction(UIAction { [weak button] _ in
+            guard let button else { return }
+            UIView.animate(withDuration: 0.08, animations: { button.transform = CGAffineTransform(scaleX: 0.82, y: 0.82) }) { _ in
+                UIView.animate(withDuration: 0.24, delay: 0, usingSpringWithDamping: 0.45, initialSpringVelocity: 4) { button.transform = .identity }
+            }
+        }, for: .touchUpInside)
     }
 
     @objc private func emojiTapped() { onEmoji?() }
@@ -107,14 +112,15 @@ final class AiBarView: UIView {
         }
     }
 
-    private func tint(for phase: AiBarState.Phase, active: Bool, enabled: Bool) -> UIColor {
+    /// Idle keys keep their own colour (as on Android); the active one shows the request state.
+    private func tint(for phase: AiBarState.Phase, active: Bool, enabled: Bool, base: UIColor) -> UIColor {
         guard enabled else { return KeyboardTheme.secondaryText.withAlphaComponent(0.4) }
-        guard active else { return KeyboardTheme.secondaryText }
+        guard active else { return base }
         switch phase {
-        case .failed: return UIColor(red: 0.70, green: 0.15, blue: 0.12, alpha: 1)
-        case .waiting, .streaming: return UIColor(red: 0.86, green: 0.5, blue: 0.1, alpha: 1)
-        case .done: return UIColor(red: 0.15, green: 0.45, blue: 0.28, alpha: 1)
-        case .idle: return KeyboardTheme.secondaryText
+        case .failed: return FunctionGlyph.red
+        case .waiting, .streaming: return FunctionGlyph.amber
+        case .done: return FunctionGlyph.green
+        case .idle: return base
         }
     }
 
@@ -126,8 +132,8 @@ final class AiBarView: UIView {
         hintLabel.text = newState.hint
         hintLabel.isHidden = newState.hint == nil
         scroll.isHidden = newState.hint != nil
-        for (button, active) in [(emojiButton, newState.emojiShown), (assistantButton, !newState.emojiShown)] {
-            button.tintColor = tint(for: newState.phase, active: active, enabled: newState.enabled)
+        for (button, active, base) in [(emojiButton, newState.emojiShown, FunctionGlyph.orange), (assistantButton, !newState.emojiShown, FunctionGlyph.indigo)] {
+            button.tintColor = tint(for: newState.phase, active: active, enabled: newState.enabled, base: base)
             button.alpha = newState.enabled ? 1 : 0.6
             let running = active && (newState.phase == .waiting || newState.phase == .streaming)
             if running { startPulse(button) } else { stopPulse(button) }

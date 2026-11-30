@@ -123,6 +123,17 @@ final class EmbeddedHostViewController: UIViewController, UITextViewDelegate {
         keyboardController.setTraits(TextTraits(capitalization: .none), contextBefore: nil, contextAfter: nil)
         let keyboard = KeyboardView(controller: keyboardController)
         keyboard.onDismiss = { [weak textView] in textView?.resignFirstResponder() }
+        // The ⋯ function page: the tools that need no App Group work here too.
+        keyboard.onTool = { [weak self, weak keyboard] tool in
+            guard let self, let keyboard else { return }
+            switch tool {
+            case .hide: self.textView.resignFirstResponder()
+            case .script:
+                keyboard.toolsTraditional.toggle()
+                self.keyboardController.setTraditional(keyboard.toolsTraditional)
+            default: break
+            }
+        }
         keyboard.translatesAutoresizingMaskIntoConstraints = false
         let container = UIInputView(frame: CGRect(x: 0, y: 0, width: 0, height: KeyboardView.preferredHeight(landscape: false)),
                                     inputViewStyle: .keyboard)

@@ -79,7 +79,7 @@ final class EmbeddedKeyboardUITests: XCTestCase {
 
     func testSpaceMarksBoundaryUntilCandidateSelected() {
         launch()
-        type("woyaochihuoguo")
+        type("woyaochihuogu")
         wait("candidates never showed") { self.element("oc.candidate.0").exists }
         saveShot("embedded-sentence-light")
         key("space").tap()
@@ -330,6 +330,34 @@ final class EmbeddedKeyboardUITests: XCTestCase {
         type("hello")
         saveShot("embedded-landscape-2-en")
         XCUIDevice.shared.orientation = .portrait
+    }
+
+    /// The ⋯ function page (tiles with icons, as on Android) opens, toggles 简繁, and goes back to the keys.
+    /// Leaves the README screenshots (typing with the AI row, and the function page) in light and dark.
+    func testFunctionPageAndReadmeShots() {
+        for dark in [false, true] {
+            let name = dark ? "dark" : "light"
+            launch(dark: dark)
+            type("woyaochihuogu")
+            wait("candidates never showed") { self.element("oc.candidate.1").exists }
+            XCTAssertTrue(element("oc.ai.script").exists, "the 简繁 key is on the AI row")
+            saveShot("readme-\(name)-typing")
+            element("oc.tools").tap()
+            let script = element("oc.tools.script")
+            XCTAssertTrue(script.waitForExistence(timeout: 5), "the function page did not open")
+            for tool in ["clipboard", "emoji", "assistant", "settings", "hide"] {
+                XCTAssertTrue(element("oc.tools." + tool).exists, "tile \(tool) missing")
+            }
+            saveShot("readme-\(name)-tools")
+            script.tap()
+            wait("the page did not close after a tool") { !self.element("oc.tools.script").exists || !self.element("oc.tools.script").isHittable }
+            element("oc.tools").tap()
+            XCTAssertTrue(element("oc.tools.back").waitForExistence(timeout: 5))
+            XCTAssertEqual(element("oc.tools.script").value as? String, "繁体", "简繁 did not toggle")
+            element("oc.tools.back").tap()
+            wait("back did not return to the keys") { self.key("space").isHittable }
+            app.terminate()
+        }
     }
 
     func testScreenshotsLight() { screenshots(dark: false) }

@@ -4,7 +4,9 @@ package com.osfans.trime.ai.android
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.view.View
@@ -144,13 +146,36 @@ class ScriptToggleButton(context: Context) : FunctionGlyphView(context) {
             canvas.drawRoundRect(RectF(3.9f, 3.9f, 20.1f, 20.1f), 4.5f, 4.5f, line)
             text.color = INDIGO
         }
-        text.textSize = 12.5f
-        val baseline = 12f - (text.descent() + text.ascent()) / 2f
-        canvas.drawText(if (shownTraditional) "繁" else "简", 12f, baseline, text)
+        fill.style = Paint.Style.FILL; fill.color = text.color; fill.alpha = 255
+        canvas.drawPath(glyph(if (shownTraditional) "繁" else "简"), fill)
         canvas.restore()
     }
 
     init { contentDescription = "简体输出，点击切换繁体" }
+
+    /**
+     * The character as an outline, centred on its own ink bounds and 11 units tall. Text drawn at
+     * 12.5 px and then scaled up gets hinted and placed by font metrics, which left 简 / 繁 off-centre
+     * and slanted on some fonts; an outline made at 100 px has neither problem.
+     */
+    private fun glyph(character: String): Path = glyphs.getOrPut(character) {
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = Typeface.DEFAULT_BOLD; textSize = 100f; textSkewX = 0f }
+        val path = Path()
+        paint.getTextPath(character, 0, character.length, 0f, 0f, path)
+        val bounds = RectF()
+        path.computeBounds(bounds, true)
+        if (bounds.width() > 0f && bounds.height() > 0f) {
+            val scale = 11f / maxOf(bounds.width(), bounds.height())
+            path.transform(Matrix().apply {
+                setTranslate(-bounds.centerX(), -bounds.centerY()); postScale(scale, scale); postTranslate(12f, 12f)
+            })
+        }
+        path
+    }
+
+    private companion object {
+        val glyphs = HashMap<String, Path>()
+    }
 }
 
 /** Clipboard board with a clip that hops when tapped. */

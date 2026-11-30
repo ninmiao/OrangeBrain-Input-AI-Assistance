@@ -278,7 +278,7 @@ if [ "$MODE" = smoke ]; then
   exec bash "$SCRIPTS/ui-test.sh" smoke \
     OrangeCellUITests/KeyboardUITests/testInstalledKeyboardCommitsFirstCandidate \
     OrangeCellUITests/EmbeddedKeyboardUITests/testReturnHoldDeletesAndReleaseDoesNotInsertNewline \
-    OrangeCellUITests/EmbeddedKeyboardUITests/testLetterGapRoutesToTheNearestKey
+    OrangeCellUITests/EmbeddedKeyboardUITests/testLetterGapRoutesToTheNearestKey     OrangeCellUITests/EmbeddedKeyboardUITests/testFunctionPageAndReadmeShots
 fi
 
 # ------------------------------------------------------------ hosts mode: two host apps, kills

@@ -208,7 +208,7 @@ jobs:
         with:
           name: keyboard-smoke-screenshots
           path: |
-            ci-out/quick/screenshots/smoke-system-*.png
+            ci-out/quick/screenshots/smoke-*.png
             ci-out/quick/logs/ui-smoke*.txt
           if-no-files-found: ignore
           retention-days: 3

@@ -549,6 +549,9 @@ class KeyboardView(
                 }
 
             paint.textSize *= key.labelScale
+            // Capitals fill the whole cap height, so at the lowercase size they look heavy:
+            // Chinese-mode letter labels are drawn at 80 % (WeChat's keyboard does the same).
+            if (keyLabel.length == 1 && keyLabel[0].isUpperCase() && key.isChineseCapital) paint.textSize *= CHINESE_CAPITAL_SCALE
             val labelX = centerX + sp(key.keyTextOffsetX)
             val labelBaseline = centerY + sp(key.keyTextOffsetY)
 
@@ -1409,6 +1412,7 @@ class KeyboardView(
 
     companion object {
         private const val NOT_A_KEY = -1
+        private const val CHINESE_CAPITAL_SCALE = 0.8f
         private const val DELAY_AFTER_PREVIEW = 100L
         private const val DEBOUNCE_TIME = 70
         private const val MAX_NEARBY_KEYS = 12

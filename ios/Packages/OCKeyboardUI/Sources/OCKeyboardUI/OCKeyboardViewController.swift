@@ -91,6 +91,7 @@ open class OCKeyboardViewController: UIInputViewController {
         }
         keyboardView.onDismiss = { [weak self] in self?.hideKeyboard() }
         keyboardView.aiBar.onTool = { [weak self] tool in self?.perform(tool) }
+        keyboardView.onTool = { [weak self] tool in self?.perform(tool) }
         keyboardView.translatesAutoresizingMaskIntoConstraints = false
         keyboardView.globeTarget = self   // weak in the view: the controller owns the view, not the other way round
         keyboardView.globeAction = #selector(handleInputModeList(from:with:))
@@ -279,11 +280,9 @@ open class OCKeyboardViewController: UIInputViewController {
             UIAction(title: "重置 AI 请求", attributes: hasFullAccess ? [] : .disabled) { [weak self] _ in self?.changeTools { _ in } },
         ])
         keyboardView.aiBar.settingsMenu = settings
-        var actions: [UIMenuElement] = KeyboardTool.allCases.filter { $0 != .settings }.map { key in
-            UIAction(title: key.title) { [weak self] _ in self?.perform(key) }
-        }
-        actions.append(settings)
-        keyboardView.toolsButton.menu = UIMenu(children: actions)
+        // The ⋯ key opens the function page (tiles with icons, as on Android); its AI 设置 tile keeps this menu.
+        keyboardView.toolsSettingsMenu = settings
+        keyboardView.toolsTraditional = config.traditional
     }
 
     private func changeTools(_ change: (inout AiConfig) -> Void) {

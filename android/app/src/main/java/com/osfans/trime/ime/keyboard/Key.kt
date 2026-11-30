@@ -271,6 +271,10 @@ class Key(
             text
         }
 
+    /** True for a letter key shown as a capital in Chinese mode (drawn smaller, like WeChat's keyboard). */
+    val isChineseCapital: Boolean
+        get() = code in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z && !rime.run { statusCached }.isAsciiMode
+
     fun getPreviewText(behavior: KeyBehavior): String = when (behavior) {
         KeyBehavior.CLICK -> capitalInChinese(keyAction!!.getPreview(parent))
         else -> getAction(behavior)!!.getPreview(parent)

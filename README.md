@@ -6,7 +6,7 @@
 
 *An input method simple enough for a cat with one orange braincell.*
 
-[Windows 1.14.5 · Setup](dist/OrangeCell-Windows-1.14.5-Setup-x86-arm64.exe) · [Android 1.12.9 · ARM64 APK](dist/OrangeCell-1.12.9-arm64-v8a-demo.apk) · [iOS 0.3.49 · IPA](dist/OrangeCell-iOS-0.3.49.ipa) · [SHA-256](dist/SHA256SUMS) · [隐私说明 / Privacy](PRIVACY.md) · [GPL-3.0-or-later](LICENSE)
+[Windows 1.14.6 · Setup](dist/OrangeCell-Windows-1.14.6-Setup-x86-arm64.exe) · [Android 1.12.10 · ARM64 APK](dist/OrangeCell-1.12.10-arm64-v8a-demo.apk) · [iOS 0.3.49 · IPA](dist/OrangeCell-iOS-0.3.49.ipa) · [SHA-256](dist/SHA256SUMS) · [隐私说明 / Privacy](PRIVACY.md) · [GPL-3.0-or-later](LICENSE)
 
 ---
 
@@ -52,12 +52,18 @@ All three previews use the same typo `woyaochihuogu` (missing the final `o` for 
 
 Badges show language, script, and AI status at a glance; every candidate is clearly tagged as **AI correction**, **AI assistant**, or local **Rime**.
 
+<img src="docs/images/windows-settings.png" alt="Windows 设置窗口的「输入」页：AI 增强、回车/空格提交原文、快捷键、停顿与超时、前后文长度、AI 候选位置，默认窗口大小下无需滚动" width="645">
+
+设置窗口一页放下所有输入选项，不用滚动。「AI 候选位置」决定 AI 结果放哪儿：替换本地首选（默认）、顶在最前、或首位预留给 AI。
+
+The settings window fits every input option on one page. **AI candidate position** picks where AI results go: replace the top local candidate (default), push ahead of local ones, or keep the first slot reserved for AI.
+
 ### Android
-<img src="docs/images/android-keyboard.png" alt="Android 输入 woyaochihuogu：上排 Rime 本地候选，下排 AI 纠错与助手候选，右侧为剪贴板、简繁、AI 表情、AI 助手按键" width="360">
+<img src="docs/images/android-keyboard.png" alt="左：Android 输入 woyaochihuogu，上排 Rime 本地候选，AI 栏右侧为剪贴板、简繁、AI 表情、AI 助手按键，中文模式字母键显示为大写；右：点左上角 ⋯ 打开的功能页，剪贴板、简繁、AI 表情、AI 助手、AI 设置、收起键盘和 Rime 开关都是带图标的按钮" width="720">
 
-上排是 Rime 本地候选，下排是 AI 纠错和助手候选，点一下就上屏。右侧一排是常用工具键：剪贴板、简繁切换、AI 表情、AI 助手。
+左图：上排是 Rime 本地候选，AI 纠错和助手候选出现在下面一排，点一下就上屏；右侧是常用工具键：剪贴板、简繁切换、AI 表情、AI 助手。中文模式下字母键显示大写（比小写略小，跟微信输入法一样），打出来的拼音仍是小写。右图：点左上角 ⋯ 打开功能页，所有功能都是带图标的按钮。（模拟器离线截图，所以 AI 助手键上是红色失败标记。）
 
-Local Rime candidates sit on top, AI correction and assistant sit below—tap to commit. On the right are quick action keys: clipboard, script toggle, AI emoji, and AI assistant.
+Left: local Rime candidates on top, AI correction and assistant on the row below—tap to commit; the keys on the right are clipboard, script toggle, AI emoji and AI assistant. Chinese mode labels the letters in capitals (drawn a bit smaller, like WeChat's keyboard). Right: the ⋯ key opens the function page, every function as an icon button. *(Captured offline on the emulator, hence the red failure mark on the assistant key.)*
 
 ### iPhone
 <img src="docs/images/ios-keyboard.png" alt="iPhone 键盘：已输入“我要吃火锅”，点击笑脸后 AI 给出四个颜文字和一个表情候选" width="420">

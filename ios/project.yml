@@ -130,6 +130,8 @@ targets:
       - path: OrangeCellKeyboard
       - path: ../shared/ai-core/src/main/resources/ui/accents.csv
         buildPhase: resources
+      # The OrangeCell mark in the header of the ⋯ function page.
+      - path: Resources/KeyboardAssets.xcassets
     settings:
       groups: [rimeLink]
       base:
@@ -175,6 +177,7 @@ targets:
       - path: OCTestHost
       - path: ../shared/ai-core/src/main/resources/ui/accents.csv
         buildPhase: resources
+      - path: Resources/KeyboardAssets.xcassets
       - path: .rime-data/rime-shared
         type: folder
         buildPhase: resources
