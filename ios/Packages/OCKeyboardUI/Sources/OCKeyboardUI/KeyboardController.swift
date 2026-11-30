@@ -503,7 +503,7 @@ public final class KeyboardController {
         tapLiteral(text)
     }
 
-    func setTraditional(_ enabled: Bool) {
+    public func setTraditional(_ enabled: Bool) {
         let myEpoch = epoch
         service?.setTraditional(enabled) { [weak self] update in
             guard let self, self.epoch == myEpoch, self.completed == self.issued else { return }
