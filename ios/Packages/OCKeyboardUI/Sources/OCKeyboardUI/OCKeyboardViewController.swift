@@ -56,6 +56,9 @@ open class OCKeyboardViewController: UIInputViewController {
     private var health = KeyboardHealth()
     private var healthSavedAt = Date.distantPast
     private var grammarLoaded = false
+    /// Process start to viewDidLoad, given to the first session of the process; and when viewWillAppear began.
+    private var launchMs: Double?
+    private var willAppearAt: Date?
 
     deinit {
         if let backgroundObserver { NotificationCenter.default.removeObserver(backgroundObserver) }
@@ -75,8 +78,16 @@ open class OCKeyboardViewController: UIInputViewController {
             view.backgroundColor = KeyboardTheme.background
         }
         // A session the previous process left open means it died on screen: record it before anything heavy loads.
+        launchMs = Self.processStart().map { Date().timeIntervalSince($0) * 1000 }
         health = KeyboardHealthStore.load(in: groupContext)
         health.processStarted(now: Date(), processID: getpid())
+        // A session from here on: a process that stalls or dies before viewWillAppear still leaves a record
+        // (stage "loaded"). viewWillAppear continues the same session.
+        health.appeared(now: Date(), processID: getpid(),
+                        appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?",
+                        grammar: false, memoryMB: MemoryProbe.physFootprintMB())
+        health.record(stage: "loaded", memoryMB: nil, now: Date())
+        health.visible?.launchMs = launchMs
         KeyboardHealthStore.save(health, in: groupContext)
         proxyOutput = ProxyOutput(owner: self)
         controller = KeyboardController(service: nil, output: proxyOutput)
@@ -130,12 +141,15 @@ open class OCKeyboardViewController: UIInputViewController {
             constraint.isActive = true
             heightConstraint = constraint
         }
+        willAppearAt = Date()
         let settings = hasFullAccess ? KeyboardSettings.load(in: groupContext) : KeyboardSettings()
         // Open the session before the engine loads, so a kill during loading is recorded too.
         health.appeared(now: Date(), processID: getpid(),
                         appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?",
                         grammar: hasFullAccess && settings.grammarEnabled && !health.grammarPaused(now: Date()),
                         memoryMB: MemoryProbe.physFootprintMB())
+        if let launchMs { health.visible?.launchMs = launchMs }
+        launchMs = nil
         saveHealth(force: true)
         configureEngine(settings: settings)
         if health.visible?.grammar != grammarLoaded { health.visible?.grammar = grammarLoaded; saveHealth(force: true) }
@@ -157,6 +171,19 @@ open class OCKeyboardViewController: UIInputViewController {
         fieldTraits = nil
         fieldChanged(newField: true)
         restoreDraft()
+        if let willAppearAt { health.visible?.willAppearMs = Date().timeIntervalSince(willAppearAt) * 1000 }
+        saveHealth(force: true)
+    }
+
+    /// When the kernel started this process (for the launch time in KeyboardHealth).
+    private static func processStart() -> Date? {
+        var info = kinfo_proc()
+        var size = MemoryLayout<kinfo_proc>.stride
+        var mib: [Int32] = [CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()]
+        guard sysctl(&mib, 4, &info, &size, nil, 0) == 0 else { return nil }
+        let start = info.kp_proc.p_un.__p_starttime
+        guard start.tv_sec > 0 else { return nil }
+        return Date(timeIntervalSince1970: TimeInterval(start.tv_sec) + TimeInterval(start.tv_usec) / 1_000_000)
     }
 
     /// Samples memory for the visible session; the stage follows the start-up timings.
@@ -188,6 +215,7 @@ open class OCKeyboardViewController: UIInputViewController {
         // In viewWillAppear the proxy can still describe the previous field (a password or code field elsewhere);
         // by now it describes this one. Hosts that never call textDidChange would otherwise keep the old verdict.
         recheckFieldPrivacy()
+        if let willAppearAt { health.visible?.shownMs = Date().timeIntervalSince(willAppearAt) * 1000 }
         noteHealth(stage: "appeared")
         scheduleDiagnostics()
     }

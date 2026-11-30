@@ -197,6 +197,12 @@ struct DiagnosticsView: View {
                 ForEach(health.exitSummaries, id: \.self) { line in
                     Text(line).font(.footnote.monospaced()).foregroundStyle(.secondary)
                 }
+                row("最慢启动 / 显示", [health.slowestLaunchMs, health.slowestShownMs]
+                    .map { $0.map { String(format: "%.0f ms", $0) } ?? "—" }.joined(separator: " / "))
+                row("出现前就被换掉", (health.incompleteAppears ?? []).isEmpty ? "没有记录" : "\((health.incompleteAppears ?? []).count) 次")
+                ForEach(health.incompleteSummaries, id: \.self) { line in
+                    Text(line).font(.footnote.monospaced()).foregroundStyle(.secondary)
+                }
                 if health.grammarPaused(now: Date()), let until = health.grammarPausedUntil {
                     Text("上次被结束时开着语法模型，键盘暂时不加载它，到 \(until.formatted(date: .omitted, time: .shortened)) 后恢复。")
                         .font(.footnote)

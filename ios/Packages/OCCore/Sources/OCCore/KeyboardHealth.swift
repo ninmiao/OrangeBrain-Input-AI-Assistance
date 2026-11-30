@@ -25,6 +25,12 @@ public struct KeyboardHealth: Codable, Equatable, Sendable {
         public var stageMB: [String: Double]
         public var peakMB: Double?
         public var lastSampleAt: Date
+        /// Process start to viewDidLoad (first appearance of a process only), time spent inside
+        /// viewWillAppear, and viewWillAppear to viewDidAppear. iOS falls back to the system keyboard when
+        /// the extension takes too long to show; these say whether that is launch or appearing.
+        public var launchMs: Double?
+        public var willAppearMs: Double?
+        public var shownMs: Double?
 
         public init(startedAt: Date, processID: Int32, appVersion: String, grammar: Bool, stage: String) {
             self.startedAt = startedAt
@@ -47,6 +53,12 @@ public struct KeyboardHealth: Codable, Equatable, Sendable {
     public var abnormalExits: [AbnormalExit] = []
     public var cleanSessions = 0
     public var grammarPausedUntil: Date?
+    /// Sessions that ended normally but never reached viewDidAppear: the system gave up on showing the
+    /// keyboard (and switched to another one) while this process stayed alive. Newest last.
+    public var incompleteAppears: [Session]?
+    /// The slowest launch and appearance seen (ms), to compare with the ones that failed.
+    public var slowestLaunchMs: Double?
+    public var slowestShownMs: Double?
     /// The highest memory any recorded session reached.
     public var peakMB: Double?
 
@@ -94,9 +106,17 @@ public struct KeyboardHealth: Codable, Equatable, Sendable {
 
     /// The keyboard went away normally (hidden, host in the background).
     public mutating func disappeared() {
-        guard visible != nil else { return }
+        guard let session = visible else { return }
         visible = nil
         cleanSessions += 1
+        if let value = session.launchMs { slowestLaunchMs = max(slowestLaunchMs ?? 0, value.rounded()) }
+        if let value = session.shownMs { slowestShownMs = max(slowestShownMs ?? 0, value.rounded()) }
+        if session.stageMB["appeared"] == nil {
+            var list = incompleteAppears ?? []
+            list.append(session)
+            if list.count > Self.maxExits { list.removeFirst(list.count - Self.maxExits) }
+            incompleteAppears = list
+        }
     }
 
     /// One line per exit for the diagnostics page.
@@ -106,6 +126,15 @@ public struct KeyboardHealth: Codable, Equatable, Sendable {
             let s = exit.session
             let memory = s.peakMB.map { String(format: "%.1f MB", $0) } ?? "?"
             return "\(format.string(from: s.startedAt)) · \(s.appVersion) · 停在 \(s.stage) · 峰值 \(memory)" + (s.grammar ? " · 语法模型开" : "")
+        }
+    }
+
+    /// One line per session that was never shown.
+    public var incompleteSummaries: [String] {
+        let format = ISO8601DateFormatter()
+        func ms(_ value: Double?) -> String { value.map { String(format: "%.0f ms", $0) } ?? "?" }
+        return (incompleteAppears ?? []).reversed().map { s in
+            "\(format.string(from: s.startedAt)) · 启动 \(ms(s.launchMs)) · viewWillAppear \(ms(s.willAppearMs)) · 停在 \(s.stage)"
         }
     }
 }

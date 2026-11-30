@@ -59,6 +59,28 @@ final class KeyboardHealthTests: XCTestCase {
         XCTAssertEqual(health.abnormalExits.count, KeyboardHealth.maxExits)
     }
 
+    func testASessionHiddenBeforeItWasShownIsRecorded() {
+        var health = KeyboardHealth()
+        health.appeared(now: t0, processID: 10, appVersion: "x", grammar: false, memoryMB: 10)
+        health.visible?.launchMs = 2400
+        health.disappeared()   // the system gave up and switched keyboards; this process lived on
+        XCTAssertTrue(health.abnormalExits.isEmpty)
+        XCTAssertEqual(health.incompleteAppears?.count, 1)
+        XCTAssertTrue(health.incompleteSummaries[0].contains("2400 ms"))
+        XCTAssertEqual(health.slowestLaunchMs, 2400)
+        health.appeared(now: t0, processID: 10, appVersion: "x", grammar: false, memoryMB: 10)
+        health.record(stage: "appeared", memoryMB: 12, now: t0)
+        health.disappeared()
+        XCTAssertEqual(health.incompleteAppears?.count, 1, "a shown session is not incomplete")
+    }
+
+    func testAnOlderRecordWithoutTheNewFieldsStillLoads() throws {
+        let old = #"{"abnormalExits":[],"cleanSessions":2,"peakMB":13.8}"#
+        let health = try DiagnosticsFiles.decoder().decode(KeyboardHealth.self, from: Data(old.utf8))
+        XCTAssertEqual(health.cleanSessions, 2)
+        XCTAssertNil(health.incompleteAppears)
+    }
+
     func testRoundTripsThroughJSON() throws {
         var health = KeyboardHealth()
         health.appeared(now: t0, processID: 10, appVersion: "x", grammar: true, memoryMB: 12.3)
