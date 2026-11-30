@@ -22,7 +22,7 @@ private final class ProxyOutput: KeyboardTextOutput {
         guard let proxy = owner?.textDocumentProxy else { return TextTraits() }
         return TextTraits(proxy, hasText: OCKeyboardViewController.fieldHasText(proxy))
     }
-    var documentIdentifier: UUID? { owner?.textDocumentProxy.documentIdentifier }
+    var documentIdentifier: UUID? { owner.flatMap { OCKeyboardViewController.documentIdentifier(of: $0.textDocumentProxy) } }
 }
 
 /// The keyboard extension's view controller. The extension target only subclasses it
@@ -175,6 +175,17 @@ open class OCKeyboardViewController: UIInputViewController {
         saveHealth(force: true)
     }
 
+    /// `documentIdentifier` without the crash: Swift declares it as a non-optional UUID, but while the system
+    /// resets the document state (a new field, Chrome at keyboard launch) it is nil, and reading it through the
+    /// Swift property traps in UUID bridging. The process died 0.4 s after launch and iOS showed the default
+    /// keyboard (crash log 2026-11-30, iOS 27.2.1). Asked through Objective-C, nil stays nil.
+    static func documentIdentifier(of proxy: UITextDocumentProxy) -> UUID? {
+        guard let object = proxy as? NSObject else { return nil }
+        let selector = NSSelectorFromString("documentIdentifier")
+        guard object.responds(to: selector) else { return nil }
+        return (object.perform(selector)?.takeUnretainedValue() as? NSUUID) as UUID?
+    }
+
     /// When the kernel started this process (for the launch time in KeyboardHealth).
     private static func processStart() -> Date? {
         var info = kinfo_proc()
@@ -292,7 +303,7 @@ open class OCKeyboardViewController: UIInputViewController {
         let before = proxy.documentContextBeforeInput
         let after = proxy.documentContextAfterInput
         let traits = TextTraits(proxy, hasText: Self.fieldHasText(proxy))
-        let identifier = proxy.documentIdentifier
+        let identifier = Self.documentIdentifier(of: proxy)
         if newField || identifier != documentID || fieldTraits == nil {
             if let previous = documentID, previous != identifier {
                 keyboardView?.cancelPendingLetters()
@@ -370,8 +381,9 @@ open class OCKeyboardViewController: UIInputViewController {
 
     private func hideKeyboard() {
         Self.draft = nil
-        if !controller.state.traits.isPrivate, let raw = controller.draftInput, !raw.isEmpty {
-            Self.draft = Draft(document: textDocumentProxy.documentIdentifier, before: textDocumentProxy.documentContextBeforeInput?.suffix(64).hashValue,
+        if !controller.state.traits.isPrivate, let raw = controller.draftInput, !raw.isEmpty,
+           let document = Self.documentIdentifier(of: textDocumentProxy) {
+            Self.draft = Draft(document: document, before: textDocumentProxy.documentContextBeforeInput?.suffix(64).hashValue,
                                after: textDocumentProxy.documentContextAfterInput?.prefix(64).hashValue, raw: raw, date: Date())
             let token = Self.draft?.token
             DispatchQueue.main.asyncAfter(deadline: .now() + 120) {
@@ -388,7 +400,7 @@ open class OCKeyboardViewController: UIInputViewController {
         guard let draft = Self.draft else { return }
         Self.draft = nil
         guard Date().timeIntervalSince(draft.date) < 120, !controller.state.traits.isPrivate,
-              textDocumentProxy.documentIdentifier == draft.document, textDocumentProxy.documentContextBeforeInput?.suffix(64).hashValue == draft.before,
+              Self.documentIdentifier(of: textDocumentProxy) == draft.document, textDocumentProxy.documentContextBeforeInput?.suffix(64).hashValue == draft.before,
               textDocumentProxy.documentContextAfterInput?.prefix(64).hashValue == draft.after, controller.isChineseMode else { return }
         for character in draft.raw { controller.tapCharacter(String(character)) }
     }
