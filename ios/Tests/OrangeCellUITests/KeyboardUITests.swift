@@ -402,7 +402,8 @@ final class KeyboardUITests: XCTestCase {
     // MARK: user dictionary: one live place, whatever the Full Access switch says
 
     /// Which candidate to tap to teach the keyboard 拟好 for nihao. The phrase starts third and is first
-    /// after one choice; RimeSessionTests asserts that (`learning.tapIndices` starts 2, 0).
+    /// after one choice; RimeSessionTests asserts that (`learning.tapIndices` starts 2, 0). These positions
+    /// hold with near-key correction off, which e2e-sim.sh sets for the full and hosts runs.
     private let learnIndex = 2
 
     /// Phase A (no Full Access): teach the keyboard.

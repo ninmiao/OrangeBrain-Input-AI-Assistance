@@ -264,6 +264,30 @@ if [ "$MODE" != smoke ]; then
   xcrun simctl terminate "$UDID" "$APP_ID" >/dev/null 2>&1 || true
 fi
 
+# The user-dictionary tests (full, hosts) tap fixed candidate positions written for exact matching: with
+# near-key correction on, nihao also offers corrected words (不好, 你是) and the phrase to learn moves.
+# They run with the setting off; smoke, typing and ai keep the default (on).
+if [ "$MODE" = full ] || [ "$MODE" = hosts ]; then
+  group="$(group_directory)"
+  if [ -n "$group" ]; then
+    mkdir -p "$group/config"
+    python3 - "$group/config/keyboard.json" <<'PY'
+import json, sys
+path = sys.argv[1]
+try:
+    settings = json.load(open(path, encoding="utf8"))
+except (OSError, ValueError):
+    settings = {}
+settings["nearKeyCorrection"] = False
+with open(path, "w", encoding="utf8") as out:
+    json.dump(settings, out)
+PY
+    row "near-key correction" "off for the user-dictionary tests"
+  else
+    row "near-key correction" "App Group not found, left at the default (on)"
+  fi
+fi
+
 # Make the system offer our keyboard (docs/IOS_PLAN.md section 8, method 1): the entry is the
 # extension's bundle id. Two more keyboards are listed, so the system asks for a globe key.
 seed_keyboards() {
