@@ -1,0 +1,40 @@
+I20261204 10:52:13.489467 0x1f9ae2240 deployment_tasks.cc:362] preparing dictionary 'rime_ice'.
+I20261204 10:52:13.489542 0x1f9ae2240 dict_compiler.cc:81] compiling dictionary for /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared/build/rime_ai_simp_exact.schema.yaml
+I20261204 10:52:13.684215 0x1f9ae2240 table.cc:270] loading table file: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared/build/rime_ice.table.bin
+I20261204 10:52:13.684373 0x1f9ae2240 prism.cc:86] loading prism file: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared/build/rime_ice.prism.bin
+I20261204 10:52:13.684413 0x1f9ae2240 prism.cc:124] found double array image of size 1280.
+I20261204 10:52:13.684423 0x1f9ae2240 dict_compiler.cc:126] /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/work/src/rime_ice.dict.yaml[6 file(s)] (3011346271)
+I20261204 10:52:13.684425 0x1f9ae2240 dict_compiler.cc:128] /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared/build/rime_ai_simp_exact.schema.yaml (2743610492)
+I20261204 10:52:13.684440 0x1f9ae2240 reverse_lookup_dictionary.cc:33] loading reversedb: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared/build/rime_ice.reverse.bin
+I20261204 10:52:13.684485 0x1f9ae2240 dict_compiler.cc:299] building prism...
+I20261204 10:52:13.684496 0x1f9ae2240 table.cc:270] loading table file: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared/build/rime_ice.table.bin
+I20261204 10:52:13.684671 0x1f9ae2240 config_data.cc:73] loading config file '/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared/build/rime_ai_simp_exact.schema.yaml'.
+I20261204 10:52:13.687250 0x1f9ae2240 mapped_file.cc:59] creating file '/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared/build/rime_ice.prism.bin'.
+I20261204 10:52:13.687473 0x1f9ae2240 mapped_file.cc:70] opening file for read/write access.
+I20261204 10:52:13.687687 0x1f9ae2240 prism.cc:135] saving prism file: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared/build/rime_ice.prism.bin
+I20261204 10:52:13.687693 0x1f9ae2240 mapped_file.cc:118] shrinking file to fit data size. capacity: 41580
+I20261204 10:52:13.687695 0x1f9ae2240 mapped_file.cc:129] resize file to: 24124
+I20261204 10:52:13.688266 0x1f9ae2240 deployment_tasks.cc:379] dictionary 'rime_ice' is ready.
+I20261204 10:52:13.688373 0x1f9ae2240 config_data.cc:73] loading config file '/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared/build/rime_ai_simp_exact.schema.yaml'.
+I20261204 10:52:13.689182 0x1f9ae2240 deployment_tasks.cc:247] finished updating schemas: 6 success, 0 failure.
+W20261204 10:52:13.689217 0x1f9ae2240 config_data.cc:70] nonexistent config file '/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/work/user/user.yaml'.
+I20261204 10:52:13.689223 0x1f9ae2240 config_data.cc:202] write: var/last_build_time
+I20261204 10:52:13.689228 0x1f9ae2240 config_data.cc:92] saving config file '/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/work/user/user.yaml'.
+I20261204 10:52:13.689589 0x1f9ae2240 deployment_tasks.cc:584] clean up trash.
+oc_deployer: librime 1.17.0
+oc_deployer: deploy succeeded
+deploy took 20 s
+build output: 13 files, 114.4 MiB
+     57.85 MiB  build/rime_ice.table.bin
+     55.99 MiB  build/orangecell_wanxiang_d_2a94c48aa51e.table.bin
+      0.26 MiB  build/orangecell_wanxiang_d_2a94c48aa51e.reverse.bin
+      0.17 MiB  build/orangecell_wanxiang_d_2a94c48aa51e.prism.bin
+      0.05 MiB  build/rime_ice.reverse.bin
+      0.02 MiB  build/rime_ice.prism.bin
+      0.01 MiB  build/orangecell_wanxiang_lts_exact.schema.yaml
+      0.01 MiB  build/orangecell_wanxiang_lts.schema.yaml
+      0.01 MiB  build/orangecell_wanxiang_exact.schema.yaml
+      0.01 MiB  build/orangecell_wanxiang.schema.yaml
+      0.01 MiB  build/rime_ai_simp_exact.schema.yaml
+      0.01 MiB  build/rime_ai_simp.schema.yaml
+ 71M	/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/.rime-data/rime-shared

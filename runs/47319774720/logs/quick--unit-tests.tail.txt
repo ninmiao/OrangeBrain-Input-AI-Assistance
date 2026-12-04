@@ -1,0 +1,179 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/OrangeCell.xcodeproj -scheme OCUITests -configuration Debug -destination id=9A9925D0-3D9B-437D-B4D8-26A2469B658B -derivedDataPath build/dd -parallel-testing-enabled NO "-only-testing:OrangeCellTests" "-skip-testing:OrangeCellTests/MemoryBudgetTests"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  OCCore: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCCore
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ e7048f0
+  OCKeyboardUI: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCKeyboardUI
+  OCRime: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCRime
+
+Test Suite 'Selected tests' started at 2026-12-04 10:55:46.744.
+Test Suite 'OrangeCellTests.xctest' started at 2026-12-04 10:55:46.745.
+Test Suite 'DictionaryInstallTests' started at 2026-12-04 10:55:46.745.
+Test Case '-[OrangeCellTests.DictionaryInstallTests testOfflineUpdateActivatesCompiledIceAndRejectsDamagedReplacement]' started.
+E20261204 10:55:46.836690 0x105069e00 entry_collector.cc:139] Encode failure: '3D打印'.
+Test Case '-[OrangeCellTests.DictionaryInstallTests testOfflineUpdateActivatesCompiledIceAndRejectsDamagedReplacement]' passed (0.162 seconds).
+Test Suite 'DictionaryInstallTests' passed at 2026-12-04 10:55:46.910.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.162 (0.165) seconds
+Test Suite 'KeyboardControllerTests' started at 2026-12-04 10:55:46.910.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testAddressBarRetainsLanguageAndComposesPinyin]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testAddressBarRetainsLanguageAndComposesPinyin]' passed (0.266 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testAiRowDisappearsWhenAiIsOff]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testAiRowDisappearsWhenAiIsOff]' passed (0.569 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testAutomaticReturnKeyFollowsOwnInsertsInSilentHosts]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testAutomaticReturnKeyFollowsOwnInsertsInSilentHosts]' passed (0.001 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testBackspaceEditsTheBufferedLettersWhileTheEngineStarts]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testBackspaceEditsTheBufferedLettersWhileTheEngineStarts]' passed (1.070 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testChineseModeShowsCapitalLettersButTypesLowercase]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testChineseModeShowsCapitalLettersButTypesLowercase]' passed (0.001 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testChineseSymbolPagesKeepGeometryAndEnglishSymbolsLiteral]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testChineseSymbolPagesKeepGeometryAndEnglishSymbolsLiteral]' passed (0.001 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testCollapsedCandidateGridDiscardsItsPendingRefresh]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testCollapsedCandidateGridDiscardsItsPendingRefresh]' passed (0.114 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testGapTouchesGoToNearestKeyByEdge]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testGapTouchesGoToNearestKeyByEdge]' passed (0.001 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testKeysTypedBeforeTheEngineIsReadyGiveTheNormalResult]' started.
+OCINFO f1.slowStart.inserted=你好 unhandled=0
+Test Case '-[OrangeCellTests.KeyboardControllerTests testKeysTypedBeforeTheEngineIsReadyGiveTheNormalResult]' passed (1.285 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testLanguageChangeKeepsPendingReturnAheadOfNewEnglishText]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testLanguageChangeKeepsPendingReturnAheadOfNewEnglishText]' passed (0.059 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testNearKeyCorrectionIsOnByDefaultAndSurvivesDecoding]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testNearKeyCorrectionIsOnByDefaultAndSurvivesDecoding]' passed (0.002 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testPasteConfirmsTheNewestCompositionBeforeInserting]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testPasteConfirmsTheNewestCompositionBeforeInserting]' passed (0.110 seconds).
+Test Case '-[OrangeCellTests.KeyboardControllerTests testPendingURLCommitDoesNotEnterAnotherDocument]' started.
+Test Case '-[OrangeCellTests.KeyboardControllerTests testPendingURLCommitDoesNotEnterAnotherDocument]' passed (0.056 seconds).
+Test Suite 'KeyboardControllerTests' passed at 2026-12-04 10:55:50.449.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 3.533 (3.539) seconds
+Test Suite 'LetterTapOrderTests' started at 2026-12-04 10:55:50.450.
+Test Case '-[OrangeCellTests.LetterTapOrderTests testCancelAndTimeoutDoNotInventOrDuplicateTaps]' started.
+Test Case '-[OrangeCellTests.LetterTapOrderTests testCancelAndTimeoutDoNotInventOrDuplicateTaps]' passed (0.003 seconds).
+Test Case '-[OrangeCellTests.LetterTapOrderTests testReverseReleaseKeepsContactOrder]' started.
+Test Case '-[OrangeCellTests.LetterTapOrderTests testReverseReleaseKeepsContactOrder]' passed (0.001 seconds).
+Test Case '-[OrangeCellTests.LetterTapOrderTests testTextControlDrainsCompletedLettersAndCancelsUnfinishedOnes]' started.
+Test Case '-[OrangeCellTests.LetterTapOrderTests testTextControlDrainsCompletedLettersAndCancelsUnfinishedOnes]' passed (0.001 seconds).
+Test Suite 'LetterTapOrderTests' passed at 2026-12-04 10:55:50.456.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+Test Suite 'PolicyDiscoveryTests' started at 2026-12-04 10:55:50.458.
+Test Case '-[OrangeCellTests.PolicyDiscoveryTests testGeminiDropsEmbeddingModelsAndOpenAIUsesLocalCapabilities]' started.
+Test Case '-[OrangeCellTests.PolicyDiscoveryTests testGeminiDropsEmbeddingModelsAndOpenAIUsesLocalCapabilities]' passed (0.010 seconds).
+Test Case '-[OrangeCellTests.PolicyDiscoveryTests testRouterRefreshRespectsMandatoryAndPerModelEfforts]' started.
+Test Case '-[OrangeCellTests.PolicyDiscoveryTests testRouterRefreshRespectsMandatoryAndPerModelEfforts]' passed (0.004 seconds).
+Test Suite 'PolicyDiscoveryTests' passed at 2026-12-04 10:55:50.472.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.013 (0.015) seconds
+Test Suite 'RimeLifecycleTests' started at 2026-12-04 10:55:50.472.
+Test Case '-[OrangeCellTests.RimeLifecycleTests testAnOldServiceGoingAwayDoesNotTouchTheEngineOfANewOne]' started.
+Test Case '-[OrangeCellTests.RimeLifecycleTests testAnOldServiceGoingAwayDoesNotTouchTheEngineOfANewOne]' passed (2.506 seconds).
+Test Case '-[OrangeCellTests.RimeLifecycleTests testIdleSessionReopenedAfterMemoryWarningKeepsItsInputMode]' started.
+Test Case '-[OrangeCellTests.RimeLifecycleTests testIdleSessionReopenedAfterMemoryWarningKeepsItsInputMode]' passed (0.045 seconds).
+Test Case '-[OrangeCellTests.RimeLifecycleTests testObserveCandidatesForTheEndToEndPhrases]' started.
+OCINFO candidates.shijie=世界|时节|师姐|视界|食街|石阶
+OCINFO candidates.zhongguo=中国|种过|重过|种果|中过|中果
+OCINFO candidates.mingtian=明天|农田|名媛|名团|明远|命题
+OCINFO candidates.xiexie=谢谢|写写|歇歇|写些|斜斜|泄泻
+OCINFO candidates.women=我们|气门|气闷|祁门|奇门|我
+OCINFO learned.woyaochihuoguo.round1.picked=? order=火锅我要吃火锅|会过期|回归期|回火器
+OCINFO learned.woyaochihuoguo.round2.picked=? order=火锅我要吃火锅|会过期|回归期|回火器
+OCINFO learned.shijie.round1.picked=时节 order=时节|世界|师姐|视界
+OCINFO learned.shijie.round2.picked=世界 order=世界|时节|师姐|视界
+OCINFO learned.zhongguo.round1.picked=种过 order=种过|中国|重过|种果
+OCINFO learned.zhongguo.round2.picked=中国 order=中国|种过|重过|种果
+Test Case '-[OrangeCellTests.RimeLifecycleTests testObserveCandidatesForTheEndToEndPhrases]' passed (1.100 seconds).
+Test Case '-[OrangeCellTests.RimeLifecycleTests testTheUserDictionaryIsClosedWhenTheKeyboardIsHidden]' started.
+OCINFO r1.openUserdbFiles.visible=4
+OCINFO r1.openUserdbFiles.hidden=0
+/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeLifecycleTests.swift:84: error: -[OrangeCellTests.RimeLifecycleTests testTheUserDictionaryIsClosedWhenTheKeyboardIsHidden] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optional("拟好")")
+Test Case '-[OrangeCellTests.RimeLifecycleTests testTheUserDictionaryIsClosedWhenTheKeyboardIsHidden]' failed (1.142 seconds).
+Test Case '-[OrangeCellTests.RimeLifecycleTests testWhatWasLearnedIsOnDiskRightAfterTheCommit]' started.
+/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeLifecycleTests.swift:179: error: -[OrangeCellTests.RimeLifecycleTests testWhatWasLearnedIsOnDiskRightAfterTheCommit] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optional("拟好")") - the phrase learned just before the kill is missing from the copy
+Test Case '-[OrangeCellTests.RimeLifecycleTests testWhatWasLearnedIsOnDiskRightAfterTheCommit]' failed (0.063 seconds).
+Test Case '-[OrangeCellTests.RimeLifecycleTests testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary]' started.
+OCINFO r1.contended.startSeconds=0.32
+/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeLifecycleTests.swift:128: error: -[OrangeCellTests.RimeLifecycleTests testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optional("拟好")")
+Test Case '-[OrangeCellTests.RimeLifecycleTests testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary]' failed (0.384 seconds).
+Test Suite 'RimeLifecycleTests' failed at 2026-12-04 10:55:55.717.
+	 Executed 6 tests, with 3 failures (0 unexpected) in 5.240 (5.244) seconds
+Test Suite 'RimeLinkTests' started at 2026-12-04 10:55:55.717.
+Test Case '-[OrangeCellTests.RimeLinkTests testAppGroupLocatorWithoutProfileUsesNominalName]' started.
+OCINFO appgroup.source=nominalNoProfile container=/Users/runner/Library/Developer/CoreSimulator/Devices/9A9925D0-3D9B-437D-B4D8-26A2469B658B/data/Containers/Shared/AppGroup/BA8DE160-55CF-42B6-9587-7102FE07C2AE
+Test Case '-[OrangeCellTests.RimeLinkTests testAppGroupLocatorWithoutProfileUsesNominalName]' passed (0.007 seconds).
+Test Case '-[OrangeCellTests.RimeLinkTests testMemoryProbeIsAvailable]' started.
+OCINFO test.footprintMB=29.5
+Test Case '-[OrangeCellTests.RimeLinkTests testMemoryProbeIsAvailable]' passed (0.001 seconds).
+Test Case '-[OrangeCellTests.RimeLinkTests testNativeCoreRoundTripInTheSameProcess]' started.
+OCINFO oc_core.encode=["i": "nihao", "b": "previous"]
+Test Case '-[OrangeCellTests.RimeLinkTests testNativeCoreRoundTripInTheSameProcess]' passed (0.003 seconds).
+Test Case '-[OrangeCellTests.RimeLinkTests testRequiredPluginModulesSurviveLinking]' started.
+Test Case '-[OrangeCellTests.RimeLinkTests testRequiredPluginModulesSurviveLinking]' passed (0.015 seconds).
+Test Case '-[OrangeCellTests.RimeLinkTests testSetupInitializeFinalizeRan]' started.
+Test Case '-[OrangeCellTests.RimeLinkTests testSetupInitializeFinalizeRan]' passed (0.003 seconds).
+Test Case '-[OrangeCellTests.RimeLinkTests testVersionMatchesTheLockedBuild]' started.
+OCINFO librime.version=1.17.0
+OCINFO librime.modules.beforeStart=default,core,dict,gears,levers,deployer,lua,octagram,grammar,predict,qjs
+OCINFO librime.modules.afterStart=default,core,dict,gears,levers,deployer,lua,octagram,grammar,predict,qjs
+OCINFO librime.started=true
+OCINFO librime.missingRequired=
+Test Case '-[OrangeCellTests.RimeLinkTests testVersionMatchesTheLockedBuild]' passed (0.003 seconds).
+Test Suite 'RimeLinkTests' passed at 2026-12-04 10:55:55.757.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.031 (0.039) seconds
+Test Suite 'RimeSessionTests' started at 2026-12-04 10:55:55.757.
+Test Case '-[OrangeCellTests.RimeSessionTests testAsciiModeIsAnOptionOfTheSession]' started.
+Test Case '-[OrangeCellTests.RimeSessionTests testAsciiModeIsAnOptionOfTheSession]' passed (0.028 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testBackspaceEditsTheCompositionAndEnterCommitsRawInput]' started.
+Test Case '-[OrangeCellTests.RimeSessionTests testBackspaceEditsTheCompositionAndEnterCommitsRawInput]' passed (0.037 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testChinesePunctuationAndCommitDoNotComposeWithoutInput]' started.
+OCINFO comma.handled=true commit=， composing=false
+Test Case '-[OrangeCellTests.RimeSessionTests testChinesePunctuationAndCommitDoNotComposeWithoutInput]' passed (0.022 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testDataBundleMatchesTheLinkedLibrime]' started.
+OCINFO data.builtWithLibrime=1.17.0 linked=1.17.0
+Test Case '-[OrangeCellTests.RimeSessionTests testDataBundleMatchesTheLinkedLibrime]' passed (0.051 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testLuaPluginRunsATranslatorFromASchema]' started.
+OCINFO lua.deployed=true
+OCINFO lua.candidates=LUA-OK composing=true
+Test Case '-[OrangeCellTests.RimeSessionTests testLuaPluginRunsATranslatorFromASchema]' passed (0.031 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testNihaoGivesNiHaoAndCommitsIt]' started.
+OCINFO nihao.candidates=你好|不好|你是|你号|拟好|你家|你还|你
+OCINFO nihao.preedit=ni hao
+Test Case '-[OrangeCellTests.RimeSessionTests testNihaoGivesNiHaoAndCommitsIt]' passed (0.024 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testPagingMovesTheHighlight]' started.
+Test Case '-[OrangeCellTests.RimeSessionTests testPagingMovesTheHighlight]' passed (0.023 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart]' started.
+OCINFO learning.before=你好|不好|你是|你号|拟好 learn=你是
+OCINFO learning.orderAfterEachRound=你好,你是,不好 | 你好,你是,不好 | 你好,你是,不好 | 你好,你是,不好 | 你好,你是,不好 | 你好,你是,不好
+OCINFO learning.tapIndices=2,1,1,1,1,1
+/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeSessionTests.swift:142: error: -[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart] : XCTAssertEqual failed: ("[2, 1]") is not equal to ("[2, 0]") - the end-to-end learning schedule no longer matches the dictionary
+OCINFO learning.roundsToTop=never
+OCINFO learning.after=你好|你是|不好|你号|拟好
+/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeSessionTests.swift:146: error: -[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optional("你是")") - the learned candidate did not move to the top
+/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeSessionTests.swift:154: error: -[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optional("你是")") - learning was lost across a restart
+Test Case '-[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart]' failed (0.216 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testSentenceCommitsWithSpace]' started.
+OCINFO woyaochihuoguo.candidates=我要吃火锅|我要吃|我要出|我掏出|我逃出
+Test Case '-[OrangeCellTests.RimeSessionTests testSentenceCommitsWithSpace]' passed (0.188 seconds).
+Test Suite 'RimeSessionTests' failed at 2026-12-04 10:55:56.516.
+	 Executed 9 tests, with 3 failures (0 unexpected) in 0.621 (0.759) seconds
+Test Suite 'OrangeCellTests.xctest' failed at 2026-12-04 10:55:56.517.
+	 Executed 40 tests, with 6 failures (0 unexpected) in 9.605 (9.772) seconds
+Test Suite 'Selected tests' failed at 2026-12-04 10:55:56.517.
+	 Executed 40 tests, with 6 failures (0 unexpected) in 9.605 (9.773) seconds
+2026-12-04 11:00:31.090 xcodebuild[3714:14649] [MT] IDETestOperationsObserverDebug: 347.078 elapsed -- Testing started completed.
+2026-12-04 11:00:31.091 xcodebuild[3714:14649] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-04 11:00:31.091 xcodebuild[3714:14649] [MT] IDETestOperationsObserverDebug: 347.078 sec, +347.078 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Logs/Test/Test-OCUITests-2026.12.04_10-54-41-+0000.xcresult
+
+Failing tests:
+	RimeLifecycleTests.testTheUserDictionaryIsClosedWhenTheKeyboardIsHidden()
+	RimeLifecycleTests.testWhatWasLearnedIsOnDiskRightAfterTheCommit()
+	RimeLifecycleTests.testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary()
+	RimeSessionTests.testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart()
+	RimeSessionTests.testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart()
+	RimeSessionTests.testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart()
+
+** TEST EXECUTE FAILED **
+
+Testing started

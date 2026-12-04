@@ -1,0 +1,400 @@
+2026-11-30T13:17:07.1782932Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git.path
+2026-11-30T13:17:07.1813808Z /__w/_temp/git-credentials-4e57059c-9878-40a5-9140-11d89cfdddf5.config
+2026-11-30T13:17:07.1815352Z [command]/usr/bin/git config --local --unset includeif.gitdir:/__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git.path /__w/_temp/git-credentials-4e57059c-9878-40a5-9140-11d89cfdddf5.config
+2026-11-30T13:17:07.1852845Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git/worktrees/*.path
+2026-11-30T13:17:07.1878387Z /__w/_temp/git-credentials-4e57059c-9878-40a5-9140-11d89cfdddf5.config
+2026-11-30T13:17:07.1885543Z [command]/usr/bin/git config --local --unset includeif.gitdir:/__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git/worktrees/*.path /__w/_temp/git-credentials-4e57059c-9878-40a5-9140-11d89cfdddf5.config
+2026-11-30T13:17:07.1924829Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T13:17:07.1946923Z /github/runner_temp/git-credentials-4e57059c-9878-40a5-9140-11d89cfdddf5.config
+2026-11-30T13:17:07.1956357Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4e57059c-9878-40a5-9140-11d89cfdddf5.config
+2026-11-30T13:17:07.1991759Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T13:17:07.2017698Z /github/runner_temp/git-credentials-4e57059c-9878-40a5-9140-11d89cfdddf5.config
+2026-11-30T13:17:07.2023178Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4e57059c-9878-40a5-9140-11d89cfdddf5.config
+2026-11-30T13:17:07.2058169Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T13:17:07.2276410Z Removing credentials config '/__w/_temp/git-credentials-4e57059c-9878-40a5-9140-11d89cfdddf5.config'
+2026-11-30T13:17:07.2284818Z ##[endgroup]
+2026-11-30T13:17:07.2752518Z ##[group]Run echo "CI_OUT=$GITHUB_WORKSPACE/ci-out/core-linux" >> "$GITHUB_ENV"
+2026-11-30T13:17:07.2753029Z [36;1mecho "CI_OUT=$GITHUB_WORKSPACE/ci-out/core-linux" >> "$GITHUB_ENV"[0m
+2026-11-30T13:17:07.2753425Z [36;1mmkdir -p "$GITHUB_WORKSPACE/ci-out/core-linux/logs"[0m
+2026-11-30T13:17:07.2756748Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T13:17:07.2757008Z env:
+2026-11-30T13:17:07.2757167Z   OC_VERSION: 0.3.58
+2026-11-30T13:17:07.2757360Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-11-30T13:17:07.2757581Z ##[endgroup]
+2026-11-30T13:17:07.4734434Z ##[group]Run bash ios/scripts/ci_step.sh apt -- bash -c 'sed -i "s|http://|https://|g" /etc/apt/sources.list.d/ubuntu.sources && apt-get -o Acquire::Retries=2 update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cmake g++ make default-jdk-headless python3 && swift --version && cmake --version | head -n 1'
+2026-11-30T13:17:07.4736078Z [36;1mbash ios/scripts/ci_step.sh apt -- bash -c 'sed -i "s|http://|https://|g" /etc/apt/sources.list.d/ubuntu.sources && apt-get -o Acquire::Retries=2 update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cmake g++ make default-jdk-headless python3 && swift --version && cmake --version | head -n 1'[0m
+2026-11-30T13:17:07.4737224Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T13:17:07.4737460Z env:
+2026-11-30T13:17:07.4737632Z   OC_VERSION: 0.3.58
+2026-11-30T13:17:07.4737839Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-11-30T13:17:07.4738237Z   CI_OUT: /__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/core-linux
+2026-11-30T13:17:07.4738599Z ##[endgroup]
+2026-11-30T13:17:07.5227960Z ##[group]apt
+2026-11-30T13:21:39.2434215Z W: Failed to fetch https://archive.ubuntu.com/ubuntu/dists/noble/InRelease  Could not wait for server fd - select (11: Resource temporarily unavailable) [IP: 91.189.92.24 443]
+2026-11-30T13:21:39.2435311Z W: Failed to fetch https://archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease  Could not wait for server fd - select (11: Resource temporarily unavailable) [IP: 91.189.92.24 443]
+2026-11-30T13:21:39.2436281Z W: Failed to fetch https://archive.ubuntu.com/ubuntu/dists/noble-backports/InRelease  Could not wait for server fd - select (11: Resource temporarily unavailable) [IP: 91.189.91.82 443]
+2026-11-30T13:21:39.2437167Z W: Failed to fetch https://security.ubuntu.com/ubuntu/dists/noble-security/InRelease  Could not wait for server fd - select (11: Resource temporarily unavailable) [IP: 91.189.91.82 443]
+2026-11-30T13:21:39.2437861Z W: Some index files failed to download. They have been ignored, or old ones used instead.
+2026-11-30T13:21:39.2729521Z E: Unable to locate package cmake
+2026-11-30T13:21:39.2729934Z E: Package 'make' has no installation candidate
+2026-11-30T13:21:39.2730318Z E: Unable to locate package default-jdk-headless
+2026-11-30T13:21:39.2730678Z E: Unable to locate package python3
+2026-11-30T13:21:39.2751506Z ##[endgroup]
+2026-11-30T13:21:39.2839639Z ##[error]step 'apt' failed with exit code 100
+2026-11-30T13:21:39.2874981Z ##[error]Process completed with exit code 100.
+2026-11-30T13:21:39.2921234Z ##[group]Run bash ios/scripts/ci_step.sh swift-test-linux -- bash -c 'cd ios/Packages/OCCore && swift test'
+2026-11-30T13:21:39.2921810Z [36;1mbash ios/scripts/ci_step.sh swift-test-linux -- bash -c 'cd ios/Packages/OCCore && swift test'[0m
+2026-11-30T13:21:39.2922293Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T13:21:39.2922529Z env:
+2026-11-30T13:21:39.2922689Z   OC_VERSION: 0.3.58
+2026-11-30T13:21:39.2922892Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-11-30T13:21:39.2923267Z   CI_OUT: /__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/core-linux
+2026-11-30T13:21:39.2924113Z ##[endgroup]
+2026-11-30T13:21:39.3399122Z ##[group]swift-test-linux
+2026-11-30T13:21:39.9244292Z Building for debugging...
+2026-11-30T13:21:39.9314789Z [0/16] Write sources
+2026-11-30T13:21:44.3349388Z [2/16] Write swift-version-24593BA9C3E375BF.txt
+2026-11-30T13:21:44.3355491Z [3/16] Compiling CNativeCore shim.cpp
+2026-11-30T13:21:45.8376312Z [5/31] Emitting module OCCore
+2026-11-30T13:21:49.1997166Z [6/35] Compiling OCCore AccentPalette.swift
+2026-11-30T13:21:49.2005004Z [7/35] Compiling OCCore AiBarState.swift
+2026-11-30T13:21:49.2005709Z [8/35] Compiling OCCore AiCall.swift
+2026-11-30T13:21:49.2030220Z [9/35] Compiling OCCore AiChatClient.swift
+2026-11-30T13:21:49.2033371Z [10/35] Compiling OCCore AiController.swift
+2026-11-30T13:21:49.2122963Z [11/35] Compiling OCCore Diagnostics.swift
+2026-11-30T13:21:49.2123771Z [12/35] Compiling OCCore DictionaryAssets.swift
+2026-11-30T13:21:49.2124925Z [13/35] Compiling OCCore KeyStorage.swift
+2026-11-30T13:21:49.2127144Z [14/35] Compiling OCCore KeyboardSettings.swift
+2026-11-30T13:21:49.2334434Z [15/35] Compiling OCCore AiModes.swift
+2026-11-30T13:21:49.2334849Z [16/35] Compiling OCCore AiRequestCoordinator.swift
+2026-11-30T13:21:49.2335193Z [17/35] Compiling OCCore AiStore.swift
+2026-11-30T13:21:49.2335470Z [18/35] Compiling OCCore AiTypes.swift
+2026-11-30T13:21:49.2335801Z [19/35] Compiling OCCore AppGroupLocator.swift
+2026-11-30T13:21:49.2386954Z [20/35] Compiling OCCore NativeCore.swift
+2026-11-30T13:21:49.2387455Z [21/35] Compiling OCCore ProvisioningProfile.swift
+2026-11-30T13:21:49.2387724Z [22/35] Compiling OCCore RimeData.swift
+2026-11-30T13:21:49.2387961Z [23/35] Compiling OCCore TextTraits.swift
+2026-11-30T13:21:49.3227194Z [24/36] Wrapping AST for OCCore for debugging
+2026-11-30T13:21:49.3229288Z [25/36] Write Objects.LinkFileList
+2026-11-30T13:21:49.3489213Z [26/44] Archiving libOCCore.a
+2026-11-30T13:21:49.4475199Z [28/44] Emitting module OCCoreTests
+2026-11-30T13:21:49.7209169Z [29/46] Compiling OCCoreTests TextTraitsTests.swift
+2026-11-30T13:21:49.7209705Z [30/46] Compiling OCCoreTests UserDictionaryTests.swift
+2026-11-30T13:21:49.7975230Z [31/46] Compiling OCCoreTests NativeCoreTests.swift
+2026-11-30T13:21:49.7975800Z [32/46] Compiling OCCoreTests ProvisioningProfileTests.swift
+2026-11-30T13:21:49.7976291Z [33/46] Compiling OCCoreTests AiTransportTests.swift
+2026-11-30T13:21:49.7976752Z [34/46] Compiling OCCoreTests KeyStorageTests.swift
+2026-11-30T13:21:50.6188395Z [35/46] Compiling OCCoreTests AiControllerTests.swift
+2026-11-30T13:21:50.6188857Z [36/46] Compiling OCCoreTests AiCoordinatorTests.swift
+2026-11-30T13:21:50.6189137Z [37/46] Compiling OCCoreTests AiStoreTests.swift
+2026-11-30T13:21:50.6568874Z [38/47] /__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCCore/.build/x86_64-unknown-linux-gnu/debug/OCCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+2026-11-30T13:21:50.6570141Z [39/47] Write sources
+2026-11-30T13:21:50.6838751Z [40/47] Wrapping AST for OCCoreTests for debugging
+2026-11-30T13:21:50.9797442Z [42/50] Compiling OCCorePackageDiscoveredTests OCCoreTests.swift
+2026-11-30T13:21:50.9798024Z [43/50] Compiling OCCorePackageDiscoveredTests all-discovered-tests.swift
+2026-11-30T13:21:50.9798395Z [44/50] Emitting module OCCorePackageDiscoveredTests
+2026-11-30T13:21:51.0126045Z [45/51] /__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCCore/.build/x86_64-unknown-linux-gnu/debug/OCCorePackageTests.derived/runner.swift
+2026-11-30T13:21:51.0128487Z [46/51] Write sources
+2026-11-30T13:21:51.0403804Z [47/51] Wrapping AST for OCCorePackageDiscoveredTests for debugging
+2026-11-30T13:21:53.3975187Z [49/53] Compiling OCCorePackageTests runner.swift
+2026-11-30T13:21:53.3975620Z [50/53] Emitting module OCCorePackageTests
+2026-11-30T13:21:53.4621814Z [51/54] Wrapping AST for OCCorePackageTests for debugging
+2026-11-30T13:21:53.4623140Z [52/54] Write Objects.LinkFileList
+2026-11-30T13:21:53.9745593Z [53/54] Linking OCCorePackageTests.xctest
+2026-11-30T13:21:53.9774149Z Build complete! (14.09s)
+2026-11-30T13:21:56.8155606Z Test Suite 'All tests' started at 2026-11-30 13:21:53.985
+2026-11-30T13:21:56.8156093Z Test Suite 'debug.xctest' started at 2026-11-30 13:21:53.986
+2026-11-30T13:21:56.8156514Z Test Suite 'AiControllerTests' started at 2026-11-30 13:21:53.986
+2026-11-30T13:21:56.8157157Z Test Case 'AiControllerTests.testACaretMoveFromOutsideClearsTheHold' started at 2026-11-30 13:21:53.986
+2026-11-30T13:21:56.8157842Z Test Case 'AiControllerTests.testACaretMoveFromOutsideClearsTheHold' passed (0.021 seconds)
+2026-11-30T13:21:56.8158734Z Test Case 'AiControllerTests.testACompositionStartsAnAutomaticCorrectionAfterTheDebounce' started at 2026-11-30 13:21:54.007
+2026-11-30T13:21:56.8159445Z Test Case 'AiControllerTests.testACompositionStartsAnAutomaticCorrectionAfterTheDebounce' passed (0.061 seconds)
+2026-11-30T13:21:56.8160149Z Test Case 'AiControllerTests.testAKeyPressAndACandidateTapEndTheManualHoldAndDropTheRequest' started at 2026-11-30 13:21:54.069
+2026-11-30T13:21:56.8161023Z Test Case 'AiControllerTests.testAKeyPressAndACandidateTapEndTheManualHoldAndDropTheRequest' passed (0.112 seconds)
+2026-11-30T13:21:56.8161933Z Test Case 'AiControllerTests.testALongCandidateOpensTheFullTextBeforeItIsAdopted' started at 2026-11-30 13:21:54.180
+2026-11-30T13:21:56.8162593Z Test Case 'AiControllerTests.testALongCandidateOpensTheFullTextBeforeItIsAdopted' passed (0.021 seconds)
+2026-11-30T13:21:56.8163468Z Test Case 'AiControllerTests.testALongPressCancelsTheRequest' started at 2026-11-30 13:21:54.201
+2026-11-30T13:21:56.8164359Z Test Case 'AiControllerTests.testALongPressCancelsTheRequest' passed (0.01 seconds)
+2026-11-30T13:21:56.8165465Z Test Case 'AiControllerTests.testAManualAssistantKeyTakesOverTheRunningAutomaticRequestAndItsLateDataIsDropped' started at 2026-11-30 13:21:54.212
+2026-11-30T13:21:56.8166477Z Test Case 'AiControllerTests.testAManualAssistantKeyTakesOverTheRunningAutomaticRequestAndItsLateDataIsDropped' passed (0.171 seconds)
+2026-11-30T13:21:56.8167238Z Test Case 'AiControllerTests.testAResultOfAnOlderRevisionIsNeverAdopted' started at 2026-11-30 13:21:54.383
+2026-11-30T13:21:56.8167804Z Test Case 'AiControllerTests.testAResultOfAnOlderRevisionIsNeverAdopted' passed (0.021 seconds)
+2026-11-30T13:21:56.8168458Z Test Case 'AiControllerTests.testAdoptingCommittedTextReplacesTheSentenceAfterCheckingTheProxy' started at 2026-11-30 13:21:54.404
+2026-11-30T13:21:56.8169204Z Test Case 'AiControllerTests.testAdoptingCommittedTextReplacesTheSentenceAfterCheckingTheProxy' passed (0.021 seconds)
+2026-11-30T13:21:56.8169901Z Test Case 'AiControllerTests.testAdoptingWhileComposingClearsTheCompositionThenInserts' started at 2026-11-30 13:21:54.425
+2026-11-30T13:21:56.8170574Z Test Case 'AiControllerTests.testAdoptingWhileComposingClearsTheCompositionThenInserts' passed (0.061 seconds)
+2026-11-30T13:21:56.8171295Z Test Case 'AiControllerTests.testAdoptionAbortsWhenTheTextBeforeTheCaretNoLongerEndsWithTheOriginal' started at 2026-11-30 13:21:54.486
+2026-11-30T13:21:56.8172064Z Test Case 'AiControllerTests.testAdoptionAbortsWhenTheTextBeforeTheCaretNoLongerEndsWithTheOriginal' passed (0.121 seconds)
+2026-11-30T13:21:56.8172795Z Test Case 'AiControllerTests.testAnAutomaticRequestAfterACommitWaitsForTheProxyToCatchUp' started at 2026-11-30 13:21:54.607
+2026-11-30T13:21:56.8173846Z Test Case 'AiControllerTests.testAnAutomaticRequestAfterACommitWaitsForTheProxyToCatchUp' passed (0.261 seconds)
+2026-11-30T13:21:56.8174507Z Test Case 'AiControllerTests.testBackgroundEventsNeverReplaceAManualRequest' started at 2026-11-30 13:21:54.868
+2026-11-30T13:21:56.8175098Z Test Case 'AiControllerTests.testBackgroundEventsNeverReplaceAManualRequest' passed (0.311 seconds)
+2026-11-30T13:21:56.8175785Z Test Case 'AiControllerTests.testDisablingAutomaticAIDropsItsLateResultsAndStillAllowsManualRequests' started at 2026-11-30 13:21:55.179
+2026-11-30T13:21:56.8176561Z Test Case 'AiControllerTests.testDisablingAutomaticAIDropsItsLateResultsAndStillAllowsManualRequests' passed (0.211 seconds)
+2026-11-30T13:21:56.8177286Z Test Case 'AiControllerTests.testEmoticonsGoAfterTheCommittedTextInsteadOfReplacingIt' started at 2026-11-30 13:21:55.391
+2026-11-30T13:21:56.8177952Z Test Case 'AiControllerTests.testEmoticonsGoAfterTheCommittedTextInsteadOfReplacingIt' passed (0.121 seconds)
+2026-11-30T13:21:56.8178677Z Test Case 'AiControllerTests.testNothingIsSentWithoutConsentFromASensitiveFieldOrWithoutFullAccess' started at 2026-11-30 13:21:55.512
+2026-11-30T13:21:56.8179447Z Test Case 'AiControllerTests.testNothingIsSentWithoutConsentFromASensitiveFieldOrWithoutFullAccess' passed (0.901 seconds)
+2026-11-30T13:21:56.8180154Z Test Case 'AiControllerTests.testPressingTheSameKeyAgainKeepsTheRunningRequest' started at 2026-11-30 13:21:56.413
+2026-11-30T13:21:56.8180764Z Test Case 'AiControllerTests.testPressingTheSameKeyAgainKeepsTheRunningRequest' passed (0.161 seconds)
+2026-11-30T13:21:56.8181500Z Test Case 'AiControllerTests.testTheEmojiKeyTakesOverARunningAssistantRequestAndTheLateAssistantDataIsDropped' started at 2026-11-30 13:21:56.574
+2026-11-30T13:21:58.1742168Z Test Case 'AiControllerTests.testTheEmojiKeyTakesOverARunningAssistantRequestAndTheLateAssistantDataIsDropped' passed (0.241 seconds)
+2026-11-30T13:21:58.1742904Z Test Case 'AiControllerTests.testTrailingSentence' started at 2026-11-30 13:21:56.815
+2026-11-30T13:21:58.1743363Z Test Case 'AiControllerTests.testTrailingSentence' passed (0.001 seconds)
+2026-11-30T13:21:58.1744324Z Test Case 'AiControllerTests.testTypingBeforeAManualCaptureClearsItsBusyState' started at 2026-11-30 13:21:56.816
+2026-11-30T13:21:58.1744948Z Test Case 'AiControllerTests.testTypingBeforeAManualCaptureClearsItsBusyState' passed (0.111 seconds)
+2026-11-30T13:21:58.1745407Z Test Suite 'AiControllerTests' passed at 2026-11-30 13:21:56.926
+2026-11-30T13:21:58.1745783Z 	 Executed 19 tests, with 0 failures (0 unexpected) in 2.94 (2.94) seconds
+2026-11-30T13:21:58.1746155Z Test Suite 'AiRequestCoordinatorTests' started at 2026-11-30 13:21:56.926
+2026-11-30T13:21:58.1746659Z Test Case 'AiRequestCoordinatorTests.testACancelledRequestPublishesNoFailure' started at 2026-11-30 13:21:56.926
+2026-11-30T13:21:58.1747280Z Test Case 'AiRequestCoordinatorTests.testACancelledRequestPublishesNoFailure' passed (0.111 seconds)
+2026-11-30T13:21:58.1747881Z Test Case 'AiRequestCoordinatorTests.testASubmittedRequestIsLoadingThenReady' started at 2026-11-30 13:21:57.037
+2026-11-30T13:21:58.1748485Z Test Case 'AiRequestCoordinatorTests.testASubmittedRequestIsLoadingThenReady' passed (0.021 seconds)
+2026-11-30T13:21:58.1749189Z Test Case 'AiRequestCoordinatorTests.testAnewSubmitCancelsTheRunningRequestAndItsLateResultIsDropped' started at 2026-11-30 13:21:57.058
+2026-11-30T13:21:58.1749980Z Test Case 'AiRequestCoordinatorTests.testAnewSubmitCancelsTheRunningRequestAndItsLateResultIsDropped' passed (0.131 seconds)
+2026-11-30T13:21:58.1750719Z Test Case 'AiRequestCoordinatorTests.testFailuresAreCategorisedAndATimeoutNamesItsPhase' started at 2026-11-30 13:21:57.189
+2026-11-30T13:21:58.1751397Z Test Case 'AiRequestCoordinatorTests.testFailuresAreCategorisedAndATimeoutNamesItsPhase' passed (0.061 seconds)
+2026-11-30T13:21:58.1752053Z Test Case 'AiRequestCoordinatorTests.testInvalidatePublishesIdleAndDropsLateData' started at 2026-11-30 13:21:57.250
+2026-11-30T13:21:58.1752681Z Test Case 'AiRequestCoordinatorTests.testInvalidatePublishesIdleAndDropsLateData' passed (0.111 seconds)
+2026-11-30T13:21:58.1753429Z Test Case 'AiRequestCoordinatorTests.testNothingIsSentWhenDisabledSensitiveOrBlank' started at 2026-11-30 13:21:57.361
+2026-11-30T13:21:58.1754342Z Test Case 'AiRequestCoordinatorTests.testNothingIsSentWhenDisabledSensitiveOrBlank' passed (0.151 seconds)
+2026-11-30T13:21:58.1755089Z Test Case 'AiRequestCoordinatorTests.testPartialResultsStreamIntoReadyUntilTheFinalOneAndLaterOnesAreDropped' started at 2026-11-30 13:21:57.511
+2026-11-30T13:21:58.1755940Z Test Case 'AiRequestCoordinatorTests.testPartialResultsStreamIntoReadyUntilTheFinalOneAndLaterOnesAreDropped' passed (0.131 seconds)
+2026-11-30T13:21:58.1756747Z Test Case 'AiRequestCoordinatorTests.testTheDebounceDelaysTheSendAndInvalidateWithinItSendsNothing' started at 2026-11-30 13:21:57.642
+2026-11-30T13:21:58.1757512Z Test Case 'AiRequestCoordinatorTests.testTheDebounceDelaysTheSendAndInvalidateWithinItSendsNothing' passed (0.452 seconds)
+2026-11-30T13:21:58.1758063Z Test Suite 'AiRequestCoordinatorTests' passed at 2026-11-30 13:21:58.094
+2026-11-30T13:21:58.1758433Z 	 Executed 8 tests, with 0 failures (0 unexpected) in 1.168 (1.168) seconds
+2026-11-30T13:21:58.1758767Z Test Suite 'AiStoreTests' started at 2026-11-30 13:21:58.094
+2026-11-30T13:21:58.1759283Z Test Case 'AiStoreTests.testAFreshStoreStartsWithTheThreeDefaultPoliciesAndNothingSwitchedOn' started at 2026-11-30 13:21:58.094
+2026-11-30T13:21:58.1759998Z Test Case 'AiStoreTests.testAFreshStoreStartsWithTheThreeDefaultPoliciesAndNothingSwitchedOn' passed (0.007 seconds)
+2026-11-30T13:21:58.1760625Z Test Case 'AiStoreTests.testAKeyBelongsToTheOriginItWasEnteredFor' started at 2026-11-30 13:21:58.101
+2026-11-30T13:21:58.1761143Z Test Case 'AiStoreTests.testAKeyBelongsToTheOriginItWasEnteredFor' passed (0.0 seconds)
+2026-11-30T13:21:58.1761739Z Test Case 'AiStoreTests.testAPolicyExportHasNoKeyAndImportsUnderAFreshIdWithAUniqueName' started at 2026-11-30 13:21:58.102
+2026-11-30T13:21:58.1762429Z Test Case 'AiStoreTests.testAPolicyExportHasNoKeyAndImportsUnderAFreshIdWithAUniqueName' passed (0.015 seconds)
+2026-11-30T13:21:58.1763183Z Test Case 'AiStoreTests.testAnAndroidConfigWithMissingAndUnknownKeysDecodes' started at 2026-11-30 13:21:58.116
+2026-11-30T13:21:58.1763994Z Test Case 'AiStoreTests.testAnAndroidConfigWithMissingAndUnknownKeysDecodes' passed (0.0 seconds)
+2026-11-30T13:21:58.1764763Z Test Case 'AiStoreTests.testAnUpdateIsValidatedAndRejectedWithoutChangingAnything' started at 2026-11-30 13:21:58.116
+2026-11-30T13:21:58.1765403Z Test Case 'AiStoreTests.testAnUpdateIsValidatedAndRejectedWithoutChangingAnything' passed (0.048 seconds)
+2026-11-30T13:21:58.1766019Z Test Case 'AiStoreTests.testChangingTheEndpointDropsTheCapabilitiesOfTheOldOne' started at 2026-11-30 13:21:58.165
+2026-11-30T13:21:58.6769682Z Test Case 'AiStoreTests.testChangingTheEndpointDropsTheCapabilitiesOfTheOldOne' passed (0.009 seconds)
+2026-11-30T13:21:58.6770631Z Test Case 'AiStoreTests.testCopyingAPolicyCopiesItsKey' started at 2026-11-30 13:21:58.174
+2026-11-30T13:21:58.6771292Z Test Case 'AiStoreTests.testCopyingAPolicyCopiesItsKey' passed (0.0 seconds)
+2026-11-30T13:21:58.6771971Z Test Case 'AiStoreTests.testImportRefusesPlainHttpOversizedAndBrokenFiles' started at 2026-11-30 13:21:58.174
+2026-11-30T13:21:58.6772775Z Test Case 'AiStoreTests.testImportRefusesPlainHttpOversizedAndBrokenFiles' passed (0.004 seconds)
+2026-11-30T13:21:58.6773457Z Test Case 'AiStoreTests.testKeysThatAreNotPlainSingleLineSecretsOrEndpointsThatAreNotHttpsAreRefused' started at 2026-11-30 13:21:58.178
+2026-11-30T13:21:58.6774451Z Test Case 'AiStoreTests.testKeysThatAreNotPlainSingleLineSecretsOrEndpointsThatAreNotHttpsAreRefused' passed (0.0 seconds)
+2026-11-30T13:21:58.6775127Z Test Case 'AiStoreTests.testPoliciesCanBeAddedSelectedRenamedAndDeleted' started at 2026-11-30 13:21:58.178
+2026-11-30T13:21:58.6775721Z Test Case 'AiStoreTests.testPoliciesCanBeAddedSelectedRenamedAndDeleted' passed (0.042 seconds)
+2026-11-30T13:21:58.6776706Z Test Case 'AiStoreTests.testSelectingOpenRouterBringsItsEndpointModelAndParameters' started at 2026-11-30 13:21:58.220
+2026-11-30T13:21:58.6777376Z Test Case 'AiStoreTests.testSelectingOpenRouterBringsItsEndpointModelAndParameters' passed (0.018 seconds)
+2026-11-30T13:21:58.6777976Z Test Case 'AiStoreTests.testTheChosenBackendIsRecordedOnceAndFollowed' started at 2026-11-30 13:21:58.238
+2026-11-30T13:21:58.6778523Z Test Case 'AiStoreTests.testTheChosenBackendIsRecordedOnceAndFollowed' passed (0.001 seconds)
+2026-11-30T13:21:58.6779101Z Test Case 'AiStoreTests.testTheLastPolicyCannotBeDeletedAndTheListIsCapped' started at 2026-11-30 13:21:58.239
+2026-11-30T13:21:58.6779678Z Test Case 'AiStoreTests.testTheLastPolicyCannotBeDeletedAndTheListIsCapped' passed (0.354 seconds)
+2026-11-30T13:21:58.6780308Z Test Case 'AiStoreTests.testTheModelListExportsAndImportsAndDropsValuesItNoLongerAllows' started at 2026-11-30 13:21:58.593
+2026-11-30T13:21:58.6781026Z Test Case 'AiStoreTests.testTheModelListExportsAndImportsAndDropsValuesItNoLongerAllows' passed (0.046 seconds)
+2026-11-30T13:21:58.6781656Z Test Case 'AiStoreTests.testThePromptPackageIsUpgradedAndTheLimitsHold' started at 2026-11-30 13:21:58.639
+2026-11-30T13:21:58.6782327Z Test Case 'AiStoreTests.testThePromptPackageIsUpgradedAndTheLimitsHold' passed (0.0 seconds)
+2026-11-30T13:21:58.6782957Z Test Case 'AiStoreTests.testTheStoreReadsBackWhatItWroteAndTheKeyboardSideReadsTheSameFile' started at 2026-11-30 13:21:58.640
+2026-11-30T13:21:58.6783831Z Test Case 'AiStoreTests.testTheStoreReadsBackWhatItWroteAndTheKeyboardSideReadsTheSameFile' passed (0.022 seconds)
+2026-11-30T13:21:58.6784533Z Test Case 'AiStoreTests.testTheSystemPromptComesFromTheSharedCore' started at 2026-11-30 13:21:58.662
+2026-11-30T13:21:58.6785364Z Test Case 'AiStoreTests.testTheSystemPromptComesFromTheSharedCore' passed (0.0 seconds)
+2026-11-30T13:21:58.6786319Z Test Case 'AiStoreTests.testTheVaultFallsBackToTheNextBackendWhenTheChosenOneHasNoKey' started at 2026-11-30 13:21:58.662
+2026-11-30T13:21:58.6787400Z Test Case 'AiStoreTests.testTheVaultFallsBackToTheNextBackendWhenTheChosenOneHasNoKey' passed (0.0 seconds)
+2026-11-30T13:21:58.6788510Z Test Case 'AiStoreTests.testTheWholeConfigurationSurvivesAJsonRoundTrip' started at 2026-11-30 13:21:58.662
+2026-11-30T13:21:58.6789286Z Test Case 'AiStoreTests.testTheWholeConfigurationSurvivesAJsonRoundTrip' passed (0.013 seconds)
+2026-11-30T13:21:58.6789950Z Test Suite 'AiStoreTests' passed at 2026-11-30 13:21:58.675
+2026-11-30T13:21:58.6790473Z 	 Executed 19 tests, with 0 failures (0 unexpected) in 0.581 (0.581) seconds
+2026-11-30T13:21:58.6791065Z Test Suite 'AppGroupLocatorTests' started at 2026-11-30 13:21:58.675
+2026-11-30T13:21:58.6791748Z Test Case 'AppGroupLocatorTests.testBareDotSuffixIsNotAMatch' started at 2026-11-30 13:21:58.675
+2026-11-30T13:21:58.6792550Z Test Case 'AppGroupLocatorTests.testBareDotSuffixIsNotAMatch' passed (0.001 seconds)
+2026-11-30T13:21:58.6793348Z Test Case 'AppGroupLocatorTests.testExactNameBeatsSuffixedNames' started at 2026-11-30 13:21:58.676
+2026-11-30T13:21:58.6794381Z Test Case 'AppGroupLocatorTests.testExactNameBeatsSuffixedNames' passed (0.0 seconds)
+2026-11-30T13:21:58.6795215Z Test Case 'AppGroupLocatorTests.testGroupWithTeamIdSuffix' started at 2026-11-30 13:21:58.676
+2026-11-30T13:21:58.6795989Z Test Case 'AppGroupLocatorTests.testGroupWithTeamIdSuffix' passed (0.0 seconds)
+2026-11-30T13:21:58.6796790Z Test Case 'AppGroupLocatorTests.testMissingGroupMeansNoSharing' started at 2026-11-30 13:21:58.676
+2026-11-30T13:21:58.6797632Z Test Case 'AppGroupLocatorTests.testMissingGroupMeansNoSharing' passed (0.0 seconds)
+2026-11-30T13:21:58.6798517Z Test Case 'AppGroupLocatorTests.testNoProfileFallsBackToNominalName' started at 2026-11-30 13:21:58.676
+2026-11-30T13:21:58.6799418Z Test Case 'AppGroupLocatorTests.testNoProfileFallsBackToNominalName' passed (0.0 seconds)
+2026-11-30T13:21:58.6800236Z Test Case 'AppGroupLocatorTests.testPlainGroupIsUsedAsIs' started at 2026-11-30 13:21:58.676
+2026-11-30T13:21:58.6855580Z Test Case 'AppGroupLocatorTests.testPlainGroupIsUsedAsIs' passed (0.0 seconds)
+2026-11-30T13:21:58.6856719Z Test Case 'AppGroupLocatorTests.testTeamSuffixIsPreferredAmongSeveral' started at 2026-11-30 13:21:58.677
+2026-11-30T13:21:58.6857670Z Test Case 'AppGroupLocatorTests.testTeamSuffixIsPreferredAmongSeveral' passed (0.0 seconds)
+2026-11-30T13:21:58.6858590Z Test Case 'AppGroupLocatorTests.testUnparsableProfileIsReportedAsSuch' started at 2026-11-30 13:21:58.677
+2026-11-30T13:21:58.6859515Z Test Case 'AppGroupLocatorTests.testUnparsableProfileIsReportedAsSuch' passed (0.0 seconds)
+2026-11-30T13:21:58.6860396Z Test Case 'AppGroupLocatorTests.testUnrelatedGroupsAreIgnored' started at 2026-11-30 13:21:58.677
+2026-11-30T13:21:58.6861218Z Test Case 'AppGroupLocatorTests.testUnrelatedGroupsAreIgnored' passed (0.0 seconds)
+2026-11-30T13:21:58.6861876Z Test Suite 'AppGroupLocatorTests' passed at 2026-11-30 13:21:58.677
+2026-11-30T13:21:58.6862440Z 	 Executed 9 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+2026-11-30T13:21:58.6862999Z Test Suite 'DiagnosticsTests' started at 2026-11-30 13:21:58.677
+2026-11-30T13:21:58.6864013Z Test Case 'DiagnosticsTests.testMemoryProbeReportsPlausibleValueOnApplePlatforms' started at 2026-11-30 13:21:58.677
+2026-11-30T13:21:58.6865102Z Test Case 'DiagnosticsTests.testMemoryProbeReportsPlausibleValueOnApplePlatforms' passed (0.0 seconds)
+2026-11-30T13:21:58.6866019Z Test Case 'DiagnosticsTests.testProbeWithoutContainerIsNil' started at 2026-11-30 13:21:58.677
+2026-11-30T13:21:58.6866810Z Test Case 'DiagnosticsTests.testProbeWithoutContainerIsNil' passed (0.0 seconds)
+2026-11-30T13:21:58.6867655Z Test Case 'DiagnosticsTests.testProbeWrittenByOneRoleIsReadByTheOther' started at 2026-11-30 13:21:58.677
+2026-11-30T13:21:58.6868571Z Test Case 'DiagnosticsTests.testProbeWrittenByOneRoleIsReadByTheOther' passed (0.002 seconds)
+2026-11-30T13:21:58.6869419Z Test Case 'DiagnosticsTests.testReportRoundTripsThroughJson' started at 2026-11-30 13:21:58.679
+2026-11-30T13:21:58.6870206Z Test Case 'DiagnosticsTests.testReportRoundTripsThroughJson' passed (0.002 seconds)
+2026-11-30T13:21:58.6870834Z Test Suite 'DiagnosticsTests' passed at 2026-11-30 13:21:58.681
+2026-11-30T13:21:58.6871696Z 	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+2026-11-30T13:21:58.6872243Z Test Suite 'KeyStorageTests' started at 2026-11-30 13:21:58.681
+2026-11-30T13:21:58.6872939Z Test Case 'KeyStorageTests.testChoosesBackendFromKeyboardProbes' started at 2026-11-30 13:21:58.681
+2026-11-30T13:21:58.6873971Z Test Case 'KeyStorageTests.testChoosesBackendFromKeyboardProbes' passed (0.0 seconds)
+2026-11-30T13:21:58.6874610Z Test Suite 'KeyStorageTests' passed at 2026-11-30 13:21:58.681
+2026-11-30T13:21:58.6875219Z 	 Executed 1 test, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+2026-11-30T13:21:58.6875732Z Test Suite 'NativeCoreTests' started at 2026-11-30 13:21:58.681
+2026-11-30T13:21:58.6876526Z Test Case 'NativeCoreTests.testDecodeKeepsCompleteCandidatesOfTruncatedOutput' started at 2026-11-30 13:21:58.681
+2026-11-30T13:21:58.6877566Z Test Case 'NativeCoreTests.testDecodeKeepsCompleteCandidatesOfTruncatedOutput' passed (0.0 seconds)
+2026-11-30T13:21:58.6878486Z Test Case 'NativeCoreTests.testEncodeRoundTripThroughCApi' started at 2026-11-30 13:21:58.682
+2026-11-30T13:21:58.6879260Z Test Case 'NativeCoreTests.testEncodeRoundTripThroughCApi' passed (0.0 seconds)
+2026-11-30T13:21:58.6880031Z Test Case 'NativeCoreTests.testErrorsComeBackAsNativeCoreError' started at 2026-11-30 13:21:58.682
+2026-11-30T13:21:58.6880715Z Test Case 'NativeCoreTests.testErrorsComeBackAsNativeCoreError' passed (0.0 seconds)
+2026-11-30T13:21:58.6881169Z Test Case 'NativeCoreTests.testLargeAndUnicodeInput' started at 2026-11-30 13:21:58.682
+2026-11-30T13:21:58.6881599Z Test Case 'NativeCoreTests.testLargeAndUnicodeInput' passed (0.0 seconds)
+2026-11-30T13:21:58.6882130Z Test Case 'NativeCoreTests.testMalformedAndNullInputAreRejectedWithoutCrashing' started at 2026-11-30 13:21:58.683
+2026-11-30T13:21:58.6882782Z Test Case 'NativeCoreTests.testMalformedAndNullInputAreRejectedWithoutCrashing' passed (0.0 seconds)
+2026-11-30T13:21:58.6883532Z Test Case 'NativeCoreTests.testRawInvokeMatchesTheDocumentedEnvelope' started at 2026-11-30 13:21:58.683
+2026-11-30T13:21:58.6884278Z Test Case 'NativeCoreTests.testRawInvokeMatchesTheDocumentedEnvelope' passed (0.0 seconds)
+2026-11-30T13:21:58.6884783Z Test Case 'NativeCoreTests.testReasoningTextIsNotAccepted' started at 2026-11-30 13:21:58.683
+2026-11-30T13:21:58.6885237Z Test Case 'NativeCoreTests.testReasoningTextIsNotAccepted' passed (0.0 seconds)
+2026-11-30T13:21:58.6885652Z Test Case 'NativeCoreTests.testSelfTestPasses' started at 2026-11-30 13:21:58.683
+2026-11-30T13:21:58.6886032Z Test Case 'NativeCoreTests.testSelfTestPasses' passed (0.0 seconds)
+2026-11-30T13:21:58.6886434Z Test Case 'NativeCoreTests.testSharedTruncationCorpus' started at 2026-11-30 13:21:58.683
+2026-11-30T13:21:58.6886885Z Test Case 'NativeCoreTests.testSharedTruncationCorpus' passed (0.002 seconds)
+2026-11-30T13:21:58.6887256Z Test Suite 'NativeCoreTests' passed at 2026-11-30 13:21:58.685
+2026-11-30T13:21:58.6887596Z 	 Executed 9 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+2026-11-30T13:21:58.6887968Z Test Suite 'ProvisioningProfileTests' started at 2026-11-30 13:21:58.685
+2026-11-30T13:21:58.7922514Z Test Case 'ProvisioningProfileTests.testExpiredProfile' started at 2026-11-30 13:21:58.685
+2026-11-30T13:21:58.7923196Z Test Case 'ProvisioningProfileTests.testExpiredProfile' passed (0.0 seconds)
+2026-11-30T13:21:58.7923867Z Test Case 'ProvisioningProfileTests.testExpiryParsing' started at 2026-11-30 13:21:58.686
+2026-11-30T13:21:58.7924421Z Test Case 'ProvisioningProfileTests.testExpiryParsing' passed (0.001 seconds)
+2026-11-30T13:21:58.7924931Z Test Case 'ProvisioningProfileTests.testExtractsPlistFromCmsEnvelope' started at 2026-11-30 13:21:58.687
+2026-11-30T13:21:58.7925495Z Test Case 'ProvisioningProfileTests.testExtractsPlistFromCmsEnvelope' passed (0.001 seconds)
+2026-11-30T13:21:58.7926083Z Test Case 'ProvisioningProfileTests.testPlainXmlPlistWithoutEnvelopeIsAccepted' started at 2026-11-30 13:21:58.687
+2026-11-30T13:21:58.7926975Z Test Case 'ProvisioningProfileTests.testPlainXmlPlistWithoutEnvelopeIsAccepted' passed (0.0 seconds)
+2026-11-30T13:21:58.7927540Z Test Case 'ProvisioningProfileTests.testRejectsBrokenPropertyList' started at 2026-11-30 13:21:58.688
+2026-11-30T13:21:58.7928072Z Test Case 'ProvisioningProfileTests.testRejectsBrokenPropertyList' passed (0.0 seconds)
+2026-11-30T13:21:58.7928617Z Test Case 'ProvisioningProfileTests.testRejectsDataWithoutPropertyList' started at 2026-11-30 13:21:58.688
+2026-11-30T13:21:58.7929177Z Test Case 'ProvisioningProfileTests.testRejectsDataWithoutPropertyList' passed (0.0 seconds)
+2026-11-30T13:21:58.7929754Z Test Case 'ProvisioningProfileTests.testUnknownExpiryIsNotReportedAsExpiring' started at 2026-11-30 13:21:58.688
+2026-11-30T13:21:58.7930351Z Test Case 'ProvisioningProfileTests.testUnknownExpiryIsNotReportedAsExpiring' passed (0.1 seconds)
+2026-11-30T13:21:58.7930811Z Test Suite 'ProvisioningProfileTests' passed at 2026-11-30 13:21:58.788
+2026-11-30T13:21:58.7931174Z 	 Executed 7 tests, with 0 failures (0 unexpected) in 0.103 (0.103) seconds
+2026-11-30T13:21:58.7931518Z Test Suite 'TextTraitsTests' started at 2026-11-30 13:21:58.788
+2026-11-30T13:21:58.7931977Z Test Case 'TextTraitsTests.testAChangeWithoutAnOwnChangeBeforeItIsTheHosts' started at 2026-11-30 13:21:58.788
+2026-11-30T13:21:58.7932557Z Test Case 'TextTraitsTests.testAChangeWithoutAnOwnChangeBeforeItIsTheHosts' passed (0.0 seconds)
+2026-11-30T13:21:58.7933211Z Test Case 'TextTraitsTests.testAnOwnChangeThatNeverGetsItsNotificationStopsMaskingAfterAWhile' started at 2026-11-30 13:21:58.788
+2026-11-30T13:21:58.7934106Z Test Case 'TextTraitsTests.testAnOwnChangeThatNeverGetsItsNotificationStopsMaskingAfterAWhile' passed (0.0 seconds)
+2026-11-30T13:21:58.7934820Z Test Case 'TextTraitsTests.testFieldsThatTakeOnlyLatinTextForceEnglishAndPadsTakeOverTheKeys' started at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.7935649Z Test Case 'TextTraitsTests.testFieldsThatTakeOnlyLatinTextForceEnglishAndPadsTakeOverTheKeys' passed (0.0 seconds)
+2026-11-30T13:21:58.7936273Z Test Case 'TextTraitsTests.testPlainTextEmailAndUrlFieldsMayUseAi' started at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.7936776Z Test Case 'TextTraitsTests.testPlainTextEmailAndUrlFieldsMayUseAi' passed (0.0 seconds)
+2026-11-30T13:21:58.7937290Z Test Case 'TextTraitsTests.testSecretAndNumericFieldsNeverGoToAi' started at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.7937783Z Test Case 'TextTraitsTests.testSecretAndNumericFieldsNeverGoToAi' passed (0.0 seconds)
+2026-11-30T13:21:58.7938385Z Test Case 'TextTraitsTests.testSentencesCapitaliseAtTheStartAfterATerminatorAndAfterANewline' started at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.7939086Z Test Case 'TextTraitsTests.testSentencesCapitaliseAtTheStartAfterATerminatorAndAfterANewline' passed (0.0 seconds)
+2026-11-30T13:21:58.7939813Z Test Case 'TextTraitsTests.testTheKeyboardsOwnChangeIsNotAHostChangeEvenWhenTheProxyReportsItLate' started at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.7940564Z Test Case 'TextTraitsTests.testTheKeyboardsOwnChangeIsNotAHostChangeEvenWhenTheProxyReportsItLate' passed (0.0 seconds)
+2026-11-30T13:21:58.7941248Z Test Case 'TextTraitsTests.testTheReturnKeyWaitsForTextOnlyWhenTheHostAsksForIt' started at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.7941884Z Test Case 'TextTraitsTests.testTheReturnKeyWaitsForTextOnlyWhenTheHostAsksForIt' passed (0.0 seconds)
+2026-11-30T13:21:58.7942424Z Test Case 'TextTraitsTests.testTwoQuickInsertsAreBothOurs' started at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.7942936Z Test Case 'TextTraitsTests.testTwoQuickInsertsAreBothOurs' passed (0.0 seconds)
+2026-11-30T13:21:58.7943497Z Test Case 'TextTraitsTests.testWordsCapitaliseAfterWhiteSpaceAndAllCharactersAlways' started at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.7944327Z Test Case 'TextTraitsTests.testWordsCapitaliseAfterWhiteSpaceAndAllCharactersAlways' passed (0.0 seconds)
+2026-11-30T13:21:58.7944793Z Test Suite 'TextTraitsTests' passed at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.7945143Z 	 Executed 10 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+2026-11-30T13:21:58.7945599Z Test Suite 'UserDictionaryTests' started at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.7946074Z Test Case 'UserDictionaryTests.testInstallationFileGetsTheSyncDirectoryOnce' started at 2026-11-30 13:21:58.789
+2026-11-30T13:21:58.8203824Z Test Case 'UserDictionaryTests.testInstallationFileGetsTheSyncDirectoryOnce' passed (0.003 seconds)
+2026-11-30T13:21:58.8204713Z Test Case 'UserDictionaryTests.testKeyboardDirectoriesDoNotDependOnFullAccess' started at 2026-11-30 13:21:58.792
+2026-11-30T13:21:58.8205370Z Test Case 'UserDictionaryTests.testKeyboardDirectoriesDoNotDependOnFullAccess' passed (0.0 seconds)
+2026-11-30T13:21:58.8206021Z Test Case 'UserDictionaryTests.testLegacyDictionaryMovesWhenThePrivateFolderHasNone' started at 2026-11-30 13:21:58.792
+2026-11-30T13:21:58.8206704Z Test Case 'UserDictionaryTests.testLegacyDictionaryMovesWhenThePrivateFolderHasNone' passed (0.004 seconds)
+2026-11-30T13:21:58.8207407Z Test Case 'UserDictionaryTests.testNothingMovesWhenThePrivateFolderAlreadyHasADictionary' started at 2026-11-30 13:21:58.797
+2026-11-30T13:21:58.8208107Z Test Case 'UserDictionaryTests.testNothingMovesWhenThePrivateFolderAlreadyHasADictionary' passed (0.003 seconds)
+2026-11-30T13:21:58.8208727Z Test Case 'UserDictionaryTests.testNothingToMoveWithoutALegacyDictionary' started at 2026-11-30 13:21:58.799
+2026-11-30T13:21:58.8209285Z Test Case 'UserDictionaryTests.testNothingToMoveWithoutALegacyDictionary' passed (0.0 seconds)
+2026-11-30T13:21:58.8209718Z Test Suite 'UserDictionaryTests' passed at 2026-11-30 13:21:58.800
+2026-11-30T13:21:58.8210063Z 	 Executed 5 tests, with 0 failures (0 unexpected) in 0.01 (0.01) seconds
+2026-11-30T13:21:58.8210402Z Test Suite 'debug.xctest' passed at 2026-11-30 13:21:58.800
+2026-11-30T13:21:58.8210726Z 	 Executed 91 tests, with 0 failures (0 unexpected) in 4.812 (4.812) seconds
+2026-11-30T13:21:58.8211045Z Test Suite 'All tests' passed at 2026-11-30 13:21:58.800
+2026-11-30T13:21:58.8211614Z 	 Executed 91 tests, with 0 failures (0 unexpected) in 4.812 (4.812) seconds
+2026-11-30T13:21:58.8212169Z ◇ Test run started.
+2026-11-30T13:21:58.8212467Z ↳ Testing Library Version: 6.2.4 (5ee435b15ad40ec)
+2026-11-30T13:21:58.8212773Z ↳ Target Platform: x86_64-unknown-linux-gnu
+2026-11-30T13:21:58.8213101Z ✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+2026-11-30T13:21:58.8260083Z ##[endgroup]
+2026-11-30T13:21:58.8332793Z ##[group]Run python3 ios/scripts/check_tests.py "$CI_OUT/logs/swift-test-linux.log"
+2026-11-30T13:21:58.8333261Z [36;1mpython3 ios/scripts/check_tests.py "$CI_OUT/logs/swift-test-linux.log"[0m
+2026-11-30T13:21:58.8333948Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T13:21:58.8334181Z env:
+2026-11-30T13:21:58.8334338Z   OC_VERSION: 0.3.58
+2026-11-30T13:21:58.8334526Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-11-30T13:21:58.8334909Z   CI_OUT: /__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/core-linux
+2026-11-30T13:21:58.8335280Z ##[endgroup]
+2026-11-30T13:21:58.8801244Z /__w/_temp/6f0bc431-d4be-4fe2-95de-bf1c14ae3a24.sh: line 1: python3: command not found
+2026-11-30T13:21:58.8831937Z ##[error]Process completed with exit code 127.
+2026-11-30T13:21:58.8861339Z ##[group]Run python3 ios/scripts/ci_summary.py core-linux --out "$CI_OUT"
+2026-11-30T13:21:58.8861759Z [36;1mpython3 ios/scripts/ci_summary.py core-linux --out "$CI_OUT"[0m
+2026-11-30T13:21:58.8862189Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T13:21:58.8862418Z env:
+2026-11-30T13:21:58.8862574Z   OC_VERSION: 0.3.58
+2026-11-30T13:21:58.8862766Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-11-30T13:21:58.8863148Z   CI_OUT: /__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/core-linux
+2026-11-30T13:21:58.8863514Z ##[endgroup]
+2026-11-30T13:21:58.9327611Z /__w/_temp/8b17c0c3-e9d3-4d24-9503-dcc6e11f09af.sh: line 1: python3: command not found
+2026-11-30T13:21:58.9360209Z ##[error]Process completed with exit code 127.
+2026-11-30T13:21:58.9412999Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-11-30T13:21:58.9413314Z with:
+2026-11-30T13:21:58.9413475Z   name: ci-core-linux
+2026-11-30T13:21:58.9413927Z   path: ci-out/core-linux
+!ci-out/core-linux/logs/*.log
+
+2026-11-30T13:21:58.9414181Z   if-no-files-found: ignore
+2026-11-30T13:21:58.9414369Z   retention-days: 7
+2026-11-30T13:21:58.9414548Z   compression-level: 6
+2026-11-30T13:21:58.9414723Z   overwrite: false
+2026-11-30T13:21:58.9414893Z   include-hidden-files: false
+2026-11-30T13:21:58.9415087Z   archive: true
+2026-11-30T13:21:58.9415240Z env:
+2026-11-30T13:21:58.9415394Z   OC_VERSION: 0.3.58
+2026-11-30T13:21:58.9415580Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-11-30T13:21:58.9415945Z   CI_OUT: /__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/core-linux
+2026-11-30T13:21:58.9416311Z ##[endgroup]
+2026-11-30T13:21:58.9419594Z ##[command]/usr/bin/docker exec  dc4a1e19739133db95b030ab971aa177bc6abd17b4d48250acba7f5cdaac6916 sh -c "cat /etc/*release | grep ^ID"
+2026-11-30T13:21:59.1915819Z With the provided path, there will be 4 files uploaded
+2026-11-30T13:21:59.1916399Z Artifact name is valid!
+2026-11-30T13:21:59.1916670Z Root directory input is valid!
+2026-11-30T13:21:59.5417714Z Uploading artifact: ci-core-linux.zip
+2026-11-30T13:21:59.5449034Z Beginning upload of artifact content to blob storage
+2026-11-30T13:21:59.7072946Z Uploaded bytes 1735
+2026-11-30T13:21:59.7178001Z Finished uploading artifact content to blob storage!
+2026-11-30T13:21:59.7178754Z SHA256 digest of uploaded artifact is 54ccbb32728526b493cea68dfb8786d930a7762f202e3100de5ffb13a01715f6
+2026-11-30T13:21:59.7179767Z Finalizing artifact upload
+2026-11-30T13:22:00.0935292Z Artifact ci-core-linux successfully finalized. Artifact ID 15383001016
+2026-11-30T13:22:00.0935984Z Artifact ci-core-linux has been successfully uploaded! Final size is 1735 bytes. Artifact ID is 15383001016
+2026-11-30T13:22:00.0940111Z Artifact download URL: https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/46426628252/artifacts/15383001016
+2026-11-30T13:22:00.1158290Z Post job cleanup.
+2026-11-30T13:22:00.1164671Z ##[command]/usr/bin/docker exec  dc4a1e19739133db95b030ab971aa177bc6abd17b4d48250acba7f5cdaac6916 sh -c "cat /etc/*release | grep ^ID"
+2026-11-30T13:22:00.2722924Z [command]/usr/bin/git version
+2026-11-30T13:22:00.2761764Z git version 2.43.0
+2026-11-30T13:22:00.2797387Z Temporarily overriding HOME='/__w/_temp/abae79f6-131c-410b-9360-b8065be7d1c8' before making global git config changes
+2026-11-30T13:22:00.2798390Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T13:22:00.2802541Z [command]/usr/bin/git config --global --add safe.directory /__w/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance
+2026-11-30T13:22:00.2830106Z Removing SSH command configuration
+2026-11-30T13:22:00.2832903Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T13:22:00.2864275Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T13:22:00.3099065Z Removing HTTP extra header
+2026-11-30T13:22:00.3099656Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T13:22:00.3131545Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T13:22:00.3353113Z Removing includeIf entries pointing to credentials config files
+2026-11-30T13:22:00.3358913Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T13:22:00.3391433Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T13:22:00.3768040Z Stop and remove container: b6975dfec3ce46e98a6c9d26cf45c565_swift62noblesha256576698469fd3cf95b2abdeb91a7571d3afcd91806c87283dd01d564803554c0f_1d688c
+2026-11-30T13:22:00.3771912Z ##[command]/usr/bin/docker rm --force dc4a1e19739133db95b030ab971aa177bc6abd17b4d48250acba7f5cdaac6916
+2026-11-30T13:22:00.9608269Z dc4a1e19739133db95b030ab971aa177bc6abd17b4d48250acba7f5cdaac6916
+2026-11-30T13:22:00.9638373Z Remove container network: github_network_3df2b91d015347e082370bc7ddbcb7f1
+2026-11-30T13:22:00.9641668Z ##[command]/usr/bin/docker network rm github_network_3df2b91d015347e082370bc7ddbcb7f1
+2026-11-30T13:22:01.0566048Z github_network_3df2b91d015347e082370bc7ddbcb7f1
+2026-11-30T13:22:01.0632145Z Cleaning up orphan processes
