@@ -18,8 +18,11 @@ final class RimeLifecycleTests: XCTestCase {
         }
     }
 
+    /// These tests are about the user dictionary (closing, locking, persistence), so they use the schema without
+    /// near-key correction: its candidate list for nihao does not change with the correction setting.
     private func makeConfiguration(userData: URL) throws -> RimeServiceConfiguration {
-        RimeServiceConfiguration(sharedDataDirectory: try sharedDirectory, userDataDirectory: userData.path)
+        RimeServiceConfiguration(sharedDataDirectory: try sharedDirectory, userDataDirectory: userData.path,
+                                 schemaID: "orangecell_wanxiang_exact", userDictionarySchema: "orangecell_wanxiang_exact")
     }
 
     private func temporaryUserDirectory() -> URL {

@@ -15,12 +15,14 @@ final class RimeSessionTests: XCTestCase {
         }
     }
 
-    private func makeService(userData: URL, modules: [String]? = RimeEngine.minimalModules) throws -> RimeService {
+    private func makeService(userData: URL, modules: [String]? = RimeEngine.minimalModules, schemaID: String? = nil) throws -> RimeService {
         let shared = try sharedDirectory
         return RimeService(configuration: RimeServiceConfiguration(
             sharedDataDirectory: shared,
             userDataDirectory: userData.path,
-            modules: modules
+            modules: modules,
+            schemaID: schemaID,
+            userDictionarySchema: schemaID ?? "orangecell_wanxiang"
         ))
     }
 
@@ -109,9 +111,11 @@ final class RimeSessionTests: XCTestCase {
         service.stopSync()
     }
 
+    /// Runs on the schema without near-key correction: with it, nihao also lists corrected guesses (不好, 你是),
+    /// and a guess learned this way stays behind 你好 for the typo, which is a different test.
     func testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart() throws {
         let userData = temporaryUserDirectory()
-        let service = try makeService(userData: userData)
+        let service = try makeService(userData: userData, schemaID: "orangecell_wanxiang_exact")
         let before = service.typeSync("nihao")
         XCTAssertGreaterThan(before.candidates.count, 3)
         let learned = before.candidates[2].text
@@ -149,7 +153,7 @@ final class RimeSessionTests: XCTestCase {
         // Stop = finalise = the user dictionary is closed and flushed. A new service
         // on the same directory must see what was learned.
         service.stopSync()
-        let restarted = try makeService(userData: userData)
+        let restarted = try makeService(userData: userData, schemaID: "orangecell_wanxiang_exact")
         let again = restarted.typeSync("nihao")
         XCTAssertEqual(again.candidates.first?.text, learned, "learning was lost across a restart")
         restarted.stopSync()
