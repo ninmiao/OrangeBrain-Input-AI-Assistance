@@ -29,8 +29,6 @@ public final class KeyboardView: UIView {
 
     public var onDismiss: (() -> Void)?
     public var swipeToDismiss = true
-    /// Seams next to function keys stay dead (setting in the app, off by default).
-    public var protectsFunctionKeys = false
     private let dismissButton = UIButton(type: .system)
     private enum SpaceTouch {
         case pending(origin: CGPoint, location: CGPoint)
@@ -705,18 +703,16 @@ public final class KeyboardView: UIView {
     public override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
         let hit = super.hitTest(point, with: event)
         if isMovingCursor { return hit == nil ? nil : self }
-        guard hit === self, !gridOpen, textPanel?.isHidden != false, !isToolsPageOpen,
-              !protectsFunctionKeys || controller.state.panel == .letters else { return hit }
+        guard hit === self, !gridOpen, textPanel?.isHidden != false, !isToolsPageOpen else { return hit }
 
         // No dead zones in the key area (same rule as AOSP LatinIME hit boxes):
         // a seam, a corner between four keys, a row indent or the side margin
         // belongs to the key whose rectangle is nearest. Toolbars and key faces
-        // keep their UIKit hit-test result. With function-key protection a touch
-        // whose nearest key is not a letter is dropped.
+        // keep their UIKit hit-test result.
         let m = Self.metrics(landscape: isLandscape, aiBar: showsAiBar)
         guard point.y >= m.keysTop - m.rowGap,
               let nearest = Self.nearestKey(to: point, in: keyButtons.filter { $0.isEnabled && !$0.isHidden }) else { return hit }
-        return !protectsFunctionKeys || isPlainLetter(nearest) ? nearest : hit
+        return nearest
     }
 
     /// The view whose frame is closest to `point` by edge distance (so wide keys such as space are not penalised).

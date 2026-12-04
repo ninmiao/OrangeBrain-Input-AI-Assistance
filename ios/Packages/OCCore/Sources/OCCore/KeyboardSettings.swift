@@ -25,9 +25,9 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
     public var sound = false
     public var popup = true
     public var swipeToDismiss = true
-    /// Leaves the seams next to function keys (shift, delete, 123, 中/EN, space, return) dead so a near miss
-    /// types nothing. Off by default: every seam goes to the nearest key.
-    public var protectFunctionKeys = false
+    /// librime near-key correction (translator/enable_correction): a letter typed on its left or right
+    /// neighbour in the same row still finds the word. On by default; off selects the `_exact` schemas.
+    public var nearKeyCorrection = true
     /// Height adjustment in points relative to the native portrait or landscape layout.
     public var heightOffset = 0
     public var grammarEnabled = true
@@ -47,7 +47,7 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
         sound = try c.decodeIfPresent(Bool.self, forKey: .sound) ?? false
         swipeToDismiss = try c.decodeIfPresent(Bool.self, forKey: .swipeToDismiss) ?? true
         popup = try c.decodeIfPresent(Bool.self, forKey: .popup) ?? true
-        protectFunctionKeys = try c.decodeIfPresent(Bool.self, forKey: .protectFunctionKeys) ?? false
+        nearKeyCorrection = try c.decodeIfPresent(Bool.self, forKey: .nearKeyCorrection) ?? true
         heightOffset = max(-40, min(60, try c.decodeIfPresent(Int.self, forKey: .heightOffset) ?? 0))
         grammarEnabled = try c.decodeIfPresent(Bool.self, forKey: .grammarEnabled) ?? true
         schema = try c.decodeIfPresent(String.self, forKey: .schema) == "rime_ai_simp" ? "rime_ai_simp" : "orangecell_wanxiang"

@@ -154,14 +154,15 @@ final class KeyboardControllerTests: XCTestCase {
         XCTAssertEqual(output.inserted.last, "\n")
     }
 
-    func testFunctionKeyProtectionIsOffByDefaultAndSurvivesDecoding() throws {
-        XCTAssertFalse(KeyboardSettings().protectFunctionKeys)
-        let old = try JSONDecoder().decode(KeyboardSettings.self, from: Data("{\"popup\":true}".utf8))
-        XCTAssertFalse(old.protectFunctionKeys)
-        var on = KeyboardSettings()
-        on.protectFunctionKeys = true
-        let copy = try JSONDecoder().decode(KeyboardSettings.self, from: JSONEncoder().encode(on))
-        XCTAssertTrue(copy.protectFunctionKeys)
+    func testNearKeyCorrectionIsOnByDefaultAndSurvivesDecoding() throws {
+        XCTAssertTrue(KeyboardSettings().nearKeyCorrection)
+        // Older settings (with the removed function-key protection) decode with correction on.
+        let old = try JSONDecoder().decode(KeyboardSettings.self, from: Data("{\"popup\":true,\"protectFunctionKeys\":true}".utf8))
+        XCTAssertTrue(old.nearKeyCorrection)
+        var off = KeyboardSettings()
+        off.nearKeyCorrection = false
+        let copy = try JSONDecoder().decode(KeyboardSettings.self, from: JSONEncoder().encode(off))
+        XCTAssertFalse(copy.nearKeyCorrection)
     }
 
     func testAddressBarRetainsLanguageAndComposesPinyin() throws {

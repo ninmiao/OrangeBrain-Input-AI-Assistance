@@ -75,7 +75,6 @@ class KeyboardView(
      * the depressed key. By default the preview is enabled.
      */
     private val showPreview by AppPrefs.defaultInstance().keyboard.popupKeyPressEnabled
-    private val protectFunctionKeys by AppPrefs.defaultInstance().keyboard.protectFunctionKeys
     private var mLastX = 0
     private var mLastY = 0
     private var mStartX = 0
@@ -677,11 +676,8 @@ class KeyboardView(
         if (primaryIndex == NOT_A_KEY) {
             // No dead zones (same rule as AOSP LatinIME hit boxes): a touch in a
             // seam, a corner between four keys, a row indent or the outer margin
-            // belongs to the key whose rectangle is nearest. With function-key
-            // protection a touch whose nearest key is not a letter is dropped.
-            val nearest = nearestKeyByEdge(x, y)
-            primaryIndex =
-                if (nearest == NOT_A_KEY || (protectFunctionKeys && !isLetter(mKeys[nearest]))) NOT_A_KEY else nearest
+            // belongs to the key whose rectangle is nearest.
+            primaryIndex = nearestKeyByEdge(x, y)
         }
         return primaryIndex
     }
@@ -1393,6 +1389,21 @@ class KeyboardView(
         onDetach()
     }
 
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        lastAttached = java.lang.ref.WeakReference(this)
+    }
+
+    /** One key of the visible panel in screen pixels (adb typing evaluation, eval/TypingEvalReceiver). */
+    data class KeyRect(val code: Int, val label: String, val x: Int, val y: Int, val w: Int, val h: Int)
+
+    fun keyRectsOnScreen(): List<KeyRect> {
+        val origin = IntArray(2).also { getLocationOnScreen(it) }
+        return keyboard.keys.filter { it.width > 0 && it.height > 0 }.map { key ->
+            KeyRect(key.code, key.getLabel(), origin[0] + paddingLeft + key.x, origin[1] + paddingTop + key.y, key.width, key.height)
+        }
+    }
+
     private fun resetMultiTap() {
         mLastSentIndex = -1
         // final int mTapCount = 0;
@@ -1416,5 +1427,10 @@ class KeyboardView(
         private const val DELAY_AFTER_PREVIEW = 100L
         private const val DEBOUNCE_TIME = 70
         private const val MAX_NEARBY_KEYS = 12
+
+        @Volatile private var lastAttached: java.lang.ref.WeakReference<KeyboardView>? = null
+
+        /** The keyboard view on screen now, if any (main thread). */
+        fun visible(): KeyboardView? = lastAttached?.get()?.takeIf { it.isAttachedToWindow && it.isShown }
     }
 }

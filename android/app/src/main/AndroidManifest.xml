@@ -63,6 +63,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 android:resource="@xml/provider_paths" />
         </provider>
 
+        <!-- Typing error-rate harness (tests/typing-eval): only adb shell holds DUMP, so no app can call it. -->
+        <receiver
+            android:name="com.osfans.trime.eval.TypingEvalReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
         <service android:name=".rime.android.WanxiangDownloadService" android:exported="false" android:foregroundServiceType="dataSync" />
         <activity android:name=".rime.android.WanxiangActivity" android:exported="false" android:label="万象词库" />
         <activity android:name=".ai.android.BenchmarkActivity" android:exported="false" android:label="一键测速" />

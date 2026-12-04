@@ -53,6 +53,7 @@ speller:
 
 translator:
   dictionary: rime_ice
+  enable_correction: true  # 邻键纠错：同一排左右相邻的键按错时也给出候选（设置里可关）
   enable_user_dict: true
   enable_word_completion: true
   spelling_hints: 8
@@ -77,3 +78,5 @@ recognizer:
 
 __patch:
   - rime_ai_simp.custom:/patch?
+  # Written by the app when 邻键纠错 is off (translator/enable_correction: false); absent otherwise.
+  - orangecell_options:/patch?

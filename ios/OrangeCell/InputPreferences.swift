@@ -91,9 +91,9 @@ struct KeyboardPreferencesView: View {
                 Toggle("按键音", isOn: setting(\.sound))
                     .onChange(of: model.keyboard.sound) { _, on in if on { AudioServicesPlaySystemSound(1104) } }
                 Toggle("按键放大弹出动画", isOn: setting(\.popup))
-                Toggle("功能键防误触", isOn: setting(\.protectFunctionKeys))
-                    .accessibilityIdentifier("oc.kb.protectfunctionkeys")
-                Text("打开后，Shift、删除、123、中/EN、空格和回车旁边的缝隙点了不出字，减少误触功能键。关闭时缝隙算作离得最近的键。").font(.footnote)
+                Toggle("邻键纠错", isOn: setting(\.nearKeyCorrection))
+                    .accessibilityIdentifier("oc.kb.nearkeycorrection")
+                Text("拼音按到同一排左右相邻的键时（比如 o 按成 i 或 p），候选里仍给出按对的词。默认开启，下次打开键盘生效。").font(.footnote)
             }
             Section("候选栏功能键") {
                 ForEach(KeyboardTool.allCases, id: \.self) { key in

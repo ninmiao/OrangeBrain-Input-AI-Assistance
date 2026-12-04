@@ -50,6 +50,14 @@ cp "$IOS_DIR/rime/default.custom.yaml" "$WORK/user/"
 sed 's/schema_id: orangecell_wanxiang$/schema_id: orangecell_wanxiang_lts/' "$WORK/src/orangecell_wanxiang.schema.yaml" > "$WORK/src/orangecell_wanxiang_lts.schema.yaml"
 cat "$IOS_DIR/rime/grammar.yaml" >> "$WORK/src/orangecell_wanxiang_lts.schema.yaml"
 echo '    - schema: orangecell_wanxiang_lts' >> "$WORK/user/default.custom.yaml"
+# 「邻键纠错」 off selects these: the same schemas with librime's near-key corrector disabled.
+for base in orangecell_wanxiang orangecell_wanxiang_lts rime_ai_simp; do
+  sed -e "s/schema_id: ${base}\$/schema_id: ${base}_exact/" -e 's/enable_correction: true/enable_correction: false/' \
+    "$WORK/src/${base}.schema.yaml" > "$WORK/src/${base}_exact.schema.yaml"
+  grep -q "schema_id: ${base}_exact$" "$WORK/src/${base}_exact.schema.yaml" && grep -q 'enable_correction: false' "$WORK/src/${base}_exact.schema.yaml" \
+    || { echo "ERROR: ${base}_exact was not derived" >&2; exit 1; }
+  echo "    - schema: ${base}_exact" >> "$WORK/user/default.custom.yaml"
+done
 echo "sources:"
 (cd "$WORK/src" && find . -type f | sort | sed -n '1,40p')
 
@@ -140,7 +148,8 @@ for item in sorted(files, key=lambda f: -f["size"])[:12]:
 PY
 
 # Compiled files must exist, otherwise the keyboard would fall back to deploying.
-for required in default.yaml orangecell_wanxiang_lts.schema.yaml orangecell_wanxiang.schema.yaml rime_ai_simp.schema.yaml rime_ice.table.bin rime_ice.prism.bin; do
+for required in default.yaml orangecell_wanxiang_lts.schema.yaml orangecell_wanxiang.schema.yaml rime_ai_simp.schema.yaml \
+    orangecell_wanxiang_exact.schema.yaml orangecell_wanxiang_lts_exact.schema.yaml rime_ai_simp_exact.schema.yaml rime_ice.table.bin rime_ice.prism.bin; do
   [ -f "$RESULT/build/$required" ] || { echo "ERROR: build/$required was not produced" >&2; exit 1; }
 done
 ls "$RESULT/build"/*.table.bin "$RESULT/build"/*.prism.bin >/dev/null

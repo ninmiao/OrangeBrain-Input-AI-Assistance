@@ -134,7 +134,6 @@ open class OCKeyboardViewController: UIInputViewController {
         keyboardView.soundEnabled = hasFullAccess && settings.sound
         keyboardView.popupEnabled = settings.popup
         keyboardView.swipeToDismiss = settings.swipeToDismiss
-        keyboardView.protectsFunctionKeys = settings.protectFunctionKeys
         view.overrideUserInterfaceStyle = settings.appearance == "light" ? .light : settings.appearance == "dark" ? .dark : .unspecified
         keyboardView.returnKind = ReturnKeyKind(textDocumentProxy.returnKeyType ?? .default)
         // Whatever field is focused now: its traits decide the panel, the language, the capitals and the AI row.
@@ -406,6 +405,15 @@ open class OCKeyboardViewController: UIInputViewController {
                 if (try? fm.destinationOfSymbolicLink(atPath: link.path)) == model.path {
                     schema = "orangecell_wanxiang_lts"; grammarRevision = receipt.sha256
                 }
+            }
+        }
+        // 「邻键纠错」 off: the same schema compiled with librime's corrector disabled (`_exact`), when the
+        // build in use has it (bundled data and dictionaries installed by this version do).
+        if !settings.nearKeyCorrection {
+            let exact = schema + "_exact.schema.yaml"
+            let builds = [staging, shared.appendingPathComponent("build")].compactMap { $0 }
+            if builds.contains(where: { FileManager.default.fileExists(atPath: $0.appendingPathComponent(exact).path) }) {
+                schema += "_exact"
             }
         }
         let configuration = RimeServiceConfiguration(

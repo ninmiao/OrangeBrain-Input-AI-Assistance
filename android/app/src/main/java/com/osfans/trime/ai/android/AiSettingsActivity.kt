@@ -185,8 +185,16 @@ class AiSettingsActivity : AppCompatActivity() {
             report(if (enabled) "按键音已开启，已触发试听" else "按键音已关闭")
         }
         toggle("按键放大弹出动画", prefs.popupKeyPressEnabled.getValue()) { prefs.popupKeyPressEnabled.setValue(it) }
-        toggle("功能键防误触", prefs.protectFunctionKeys.getValue()) { prefs.protectFunctionKeys.setValue(it) }
-        label("打开后，Shift、删除、123、中/EN、空格和回车旁边的缝隙点了不出字，减少误触功能键。关闭时缝隙算作离得最近的键。")
+        toggle("邻键纠错", prefs.nearKeyCorrection.getValue()) { enabled ->
+            prefs.nearKeyCorrection.setValue(enabled)
+            val word = if (enabled) "开启" else "关闭"
+            report("正在重新部署词库以${word}邻键纠错…")
+            lifecycleScope.launch {
+                val result = runCatching { NearKeyCorrection.apply(enabled) }
+                report(result.exceptionOrNull()?.let { "邻键纠错部署失败：${it.message}" } ?: "邻键纠错已$word")
+            }
+        }
+        label("拼音按到同一排左右相邻的键时（比如 o 按成 i 或 p），候选里仍给出按对的词。默认开启；切换后会重新部署一次词库。")
         val heightLabel = label("键盘高度：${prefs.keyboardHeightDp.getValue()} dp")
         page.addView(SeekBar(this).apply {
             contentDescription = "键盘高度"; max = 160; progress = prefs.keyboardHeightDp.getValue() - 180

@@ -128,6 +128,14 @@ enum DictionaryInstaller {
             try save(alternate + "\n" + (try template("grammar.yaml")), src, lts + ".schema.yaml")
             schemas.append(lts)
         }
+        // 「邻键纠错」 off selects these: the same schemas with librime's corrector disabled.
+        for base in Array(schemas) {
+            let text = try String(contentsOf: src.appendingPathComponent(base + ".schema.yaml"), encoding: .utf8)
+            let exact = text.replacingOccurrences(of: "schema_id: \(base)\n", with: "schema_id: \(base)_exact\n")
+                .replacingOccurrences(of: "enable_correction: true", with: "enable_correction: false")
+            try save(exact, src, base + "_exact.schema.yaml")
+            schemas.append(base + "_exact")
+        }
         try save("patch:\n  schema_list:\n" + schemas.map { "    - schema: \($0)\n" }.joined(), user, "default.custom.yaml")
         try Task.checkCancellation()
         guard RimeDeployer.compileVocabulary(sources: src, scratch: user, output: output) else { throw AiStoreError("librime 编译词表失败。") }

@@ -1,0 +1,3 @@
+# Windows keeps librime near-key correction off (the mobile keyboards turn it on by default).
+patch:
+  translator/enable_correction: false

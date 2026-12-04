@@ -36,6 +36,7 @@ speller:
       - @@DICT@@_algebra:/base/全拼
 translator:
   dictionary: @@DICT@@
+  enable_correction: true  # 邻键纠错：同一排左右相邻的键按错时也给出候选（设置里可关）
   prism: @@DICT@@
   user_dict: orangecell_wanxiang
   contextual_suggestions: false
@@ -61,3 +62,5 @@ recognizer:
   import_preset: default
 __patch:
   - orangecell_wanxiang.custom:/patch?
+  # Written by the app when 邻键纠错 is off (translator/enable_correction: false); absent otherwise.
+  - orangecell_options:/patch?
