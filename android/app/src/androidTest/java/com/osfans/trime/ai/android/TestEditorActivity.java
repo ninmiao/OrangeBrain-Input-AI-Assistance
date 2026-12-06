@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -28,6 +29,9 @@ public class TestEditorActivity extends Activity {
         input.setHint("AI test editor");
         input.setContentDescription("test-editor");
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        if (getIntent().getBooleanExtra("no-personalized-learning", false)) {
+            input.setImeOptions(input.getImeOptions() | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        }
         EditText password = new EditText(this);
         password.setHint("Password (AI disabled)");
         password.setContentDescription("test-password");
