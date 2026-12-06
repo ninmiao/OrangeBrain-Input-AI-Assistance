@@ -38,14 +38,20 @@ public final class AiKeyboardController {
         init(owner: AiKeyboardController) { self.owner = owner }
 
         var isChinese: Bool { owner.keyboard.isChineseMode }
-        var composition: AiComposition? { owner.keyboard.aiComposition }
+        var composition: AiComposition? { owner.output() == nil ? nil : owner.keyboard.aiComposition }
         var contextBefore: String { owner.output()?.contextBefore ?? "" }
         var contextAfter: String { owner.output()?.contextAfter ?? "" }
         var selectedText: String? { owner.output()?.selectedText }
         var hasFullAccess: Bool { owner.hasFullAccess() }
-        func clearComposition() { owner.keyboard.clearComposition() }
-        func insert(_ text: String) { owner.keyboard.insertForAi(text) }
-        func deleteBackward(_ count: Int) { owner.keyboard.deleteForAi(count) }
+        func clearComposition() {
+            if owner.output() != nil { owner.keyboard.clearComposition() }
+        }
+        func insert(_ text: String) {
+            if owner.output() != nil { owner.keyboard.insertForAi(text) }
+        }
+        func deleteBackward(_ count: Int) {
+            if owner.output() != nil { owner.keyboard.deleteForAi(count) }
+        }
     }
 
     private let keyboard: KeyboardController
@@ -81,11 +87,18 @@ public final class AiKeyboardController {
             credential: { [unowned self] c in self.key(for: c) },
             parameters: { c in AiStore.parameters(for: c) },
             send: { [weak self] call, onPartial in
-                guard let client = await self?.client else { throw AiError.invalidConfiguration }
+                try Task.checkCancellation()
+                guard let client = await self?.clientForCurrentField else { throw CancellationError() }
+                try Task.checkCancellation()
                 return try await client.send(call, onPartial: onPartial)
             },
             notice: { _ in },
             render: { [weak keyboard] state in keyboard?.setAi(state) })
+    }
+
+    private var clientForCurrentField: AiChatClient? {
+        guard started, hasFullAccess(), config.consent, output() != nil else { return nil }
+        return client
     }
 
     // MARK: lifecycle
@@ -105,6 +118,7 @@ public final class AiKeyboardController {
 
     /// The host reported a change in the document (`textDidChange`).
     public func hostContextChanged() {
+        guard started else { return }
         reloadConfigIfChanged()
         ai.contextChanged()
     }

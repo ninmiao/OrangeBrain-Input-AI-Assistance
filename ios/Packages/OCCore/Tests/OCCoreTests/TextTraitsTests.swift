@@ -22,6 +22,43 @@ final class TextTraitsTests: XCTestCase {
         XCTAssertTrue(TextTraits(layout: .email, isSecure: true).isPrivate, "a secure email field is still secure")
     }
 
+    func testEmptyTextFieldHasNoPrivacySignalAndReplacesAPreviousVerdict() {
+        var traits = TextTraits(layout: .numberPad, hasSensitiveContentType: true)
+        XCTAssertTrue(traits.isPrivate)
+        traits = TextTraits(capitalization: .none, enablesReturnKeyAutomatically: true, hasText: false)
+        XCTAssertFalse(traits.isPrivate)
+        XCTAssertFalse(traits.showsPrivacyKeyboard(forceDisabled: false))
+        XCTAssertFalse(traits.returnEnabled)
+    }
+
+    func testPrivacyOverrideAffectsOnlyOptionalPresentation() {
+        for layout in [TextTraits.Layout.numberPad, .phonePad, .decimalPad] {
+            let numeric = TextTraits(layout: layout, hasText: false)
+            XCTAssertTrue(numeric.showsPrivacyKeyboard(forceDisabled: false))
+            XCTAssertFalse(numeric.showsPrivacyKeyboard(forceDisabled: true))
+            XCTAssertTrue(numeric.isPrivate)
+            XCTAssertTrue(numeric.isNumericPad)
+        }
+        for protected in [TextTraits(isSecure: true, hasText: false),
+                          TextTraits(hasSensitiveContentType: true, hasText: false),
+                          TextTraits(layout: .numberPad, hasSensitiveContentType: true)] {
+            XCTAssertTrue(protected.showsPrivacyKeyboard(forceDisabled: false))
+            XCTAssertTrue(protected.showsPrivacyKeyboard(forceDisabled: true))
+            XCTAssertTrue(protected.isPrivate)
+        }
+    }
+
+    func testKeyboardPrivacyOverrideDefaultsOffAndRoundTrips() throws {
+        XCTAssertFalse(KeyboardSettings().forceDisablePrivacyKeyboard)
+        let previousSettings = try JSONDecoder().decode(KeyboardSettings.self, from: Data("{\"numberRow\":false}".utf8))
+        XCTAssertFalse(previousSettings.forceDisablePrivacyKeyboard)
+        XCTAssertFalse(previousSettings.numberRow)
+        var next = previousSettings
+        next.forceDisablePrivacyKeyboard = true
+        let saved = try JSONEncoder().encode(next)
+        XCTAssertEqual(try JSONDecoder().decode(KeyboardSettings.self, from: saved), next)
+    }
+
     // MARK: language and panels
 
     func testFieldsThatTakeOnlyLatinTextForceEnglishAndPadsTakeOverTheKeys() {

@@ -40,7 +40,7 @@ env:
 
 jobs:
   core-linux:
-    if: "!contains(github.event.head_commit.message, '[ios-ipa-only]')"
+    if: "!contains(github.event.head_commit.message, '[ios-ipa-only]') && !contains(github.event.head_commit.message, '[ios-quick]')"
     name: core-linux
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -94,6 +94,7 @@ jobs:
   # oc_deployer (pinned macOS librime). Cached on the inputs, so most runs only restore.
   rime-data:
     name: rime-data
+    if: "!contains(github.event.head_commit.message, '[ios-quick]')"
     runs-on: macos-26
     timeout-minutes: 45
     steps:
@@ -162,10 +163,15 @@ jobs:
 
   quick:
     name: Simulator smoke
-    if: "!contains(github.event.head_commit.message, '[ios-ipa-only]') && inputs.full != true && !contains(github.event.head_commit.message, '[ios-full]')"
+    if: >-
+      !cancelled() && !contains(github.event.head_commit.message, '[ios-ipa-only]') &&
+      inputs.full != true && !contains(github.event.head_commit.message, '[ios-full]') &&
+      (needs.rime-data.result == 'success' || contains(github.event.head_commit.message, '[ios-quick]'))
     needs: rime-data
     runs-on: macos-26
     timeout-minutes: 35
+    env:
+      IOS_QUICK: ${{ contains(github.event.head_commit.message, '[ios-quick]') }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -174,28 +180,40 @@ jobs:
         with:
           job: quick
           variants: sim-arm64
+          rime-data: ${{ env.IOS_QUICK == 'true' && 'false' || 'true' }}
       - name: Prepare the simulator and compile once
         shell: bash
         run: |
           bash ios/scripts/create-sim.sh
+          scheme=OCUITests
+          if [[ "$IOS_QUICK" == true ]]; then scheme=OrangeCell; fi
           bash ios/scripts/ci_step.sh build-sim -- xcodebuild build-for-testing \
-            -project ios/OrangeCell.xcodeproj -scheme OCUITests -configuration Debug \
+            -project ios/OrangeCell.xcodeproj -scheme "$scheme" -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
             MARKETING_VERSION="$OC_VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
-      - name: Rime, dictionary updates, model controls and keyboard logic
+      - name: Simulator unit tests
         shell: bash
         run: |
           export TEST_RUNNER_OC_RIME_SHARED="$GITHUB_WORKSPACE/ios/.rime-data/rime-shared"
+          scheme=OCUITests
+          tests=(-only-testing:OrangeCellTests -skip-testing:OrangeCellTests/MemoryBudgetTests)
+          if [[ "$IOS_QUICK" == true ]]; then
+            scheme=OrangeCell
+            tests=(
+              -only-testing:OrangeCellTests/KeyboardControllerTests/testUIKitChatComposerDoesNotInheritPrivateTraits
+              -only-testing:OrangeCellTests/KeyboardControllerTests/testRejectedEditorRequestReturnsToIdle
+            )
+          fi
           bash ios/scripts/ci_step.sh unit-tests -- xcodebuild test-without-building \
-            -project ios/OrangeCell.xcodeproj -scheme OCUITests -configuration Debug \
+            -project ios/OrangeCell.xcodeproj -scheme "$scheme" -configuration Debug \
             -destination "id=$SIM_UDID" -derivedDataPath build/dd -parallel-testing-enabled NO \
-            -only-testing:OrangeCellTests -skip-testing:OrangeCellTests/MemoryBudgetTests
+            "${tests[@]}"
           python3 ios/scripts/check_tests.py "$CI_OUT/logs/unit-tests.log"
       # The installed-keyboard UI smoke is the slowest part of a push run; it runs only when asked
       # ([ios-smoke] in the commit message, or the full suite). Unit tests always run.
       - name: Installed keyboard, gestures and panel geometry
-        if: contains(github.event.head_commit.message, '[ios-smoke]')
+        if: env.IOS_QUICK != 'true' && contains(github.event.head_commit.message, '[ios-smoke]')
         shell: bash
         env:
           E2E_MODE: smoke

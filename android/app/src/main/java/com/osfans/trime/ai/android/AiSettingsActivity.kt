@@ -146,6 +146,10 @@ class AiSettingsActivity : AppCompatActivity() {
                 targetLimit=target.text.toString().toInt(),beforeLength=before.text.toString().toInt(),afterLength=after.text.toString().toInt(),outputTokenBudget=budget.text.toString().toInt()) }
         }
         label("键盘", 20f)
+        toggle(getString(com.osfans.trime.R.string.force_disable_privacy_keyboard), c.forceDisablePrivacyKeyboard) { value ->
+            save { it.copy(forceDisablePrivacyKeyboard = value) }
+        }
+        label(getString(com.osfans.trime.R.string.force_disable_privacy_keyboard_summary))
         label("空格左侧的中/EN 切换中文与英文；简繁键同时控制本地和 AI 汉字。")
         val keys = FunctionKey.parse(c.functionKeys)
         button("候选栏功能键（${keys.size}/${FunctionKey.MAX}）：${keys.joinToString("、") { it.title }.ifEmpty { "无" }}") { editFunctionKeys() }

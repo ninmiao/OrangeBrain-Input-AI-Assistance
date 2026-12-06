@@ -40,11 +40,19 @@ public struct TextTraits: Equatable, Sendable {
     /// `autocorrectionType == .no` is too common (code editors, search boxes) to mean "private"; Android's check
     /// for its own package has no iOS equivalent (the app's key field is secure entry anyway).
     public var isPrivate: Bool {
-        if isSecure || hasSensitiveContentType { return true }
+        if requiresPrivacyKeyboard { return true }
         switch layout {
         case .numberPad, .phonePad, .decimalPad: return true
         case .text, .numbersAndPunctuation, .email, .url: return false
         }
+    }
+
+    /// Explicit secure entry and sensitive content types always keep their privacy UI.
+    public var requiresPrivacyKeyboard: Bool { isSecure || hasSensitiveContentType }
+
+    /// Presentation policy. AI and drafts always use `isPrivate`.
+    public func showsPrivacyKeyboard(forceDisabled: Bool) -> Bool {
+        requiresPrivacyKeyboard || (isPrivate && !forceDisabled)
     }
 
     /// Fields that only take Latin text or digits: the keyboard switches to EN there (and back afterwards).

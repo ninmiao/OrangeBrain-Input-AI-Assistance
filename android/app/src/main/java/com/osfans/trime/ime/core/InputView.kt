@@ -6,7 +6,6 @@ package com.osfans.trime.ime.core
 
 import android.annotation.SuppressLint
 import android.os.Build
-import android.text.InputType
 import android.view.View
 import android.view.WindowInsets
 import android.view.inputmethod.EditorInfo
@@ -17,6 +16,8 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
+import com.osfans.trime.ai.android.AiStore
+import com.osfans.trime.ai.android.EditorPrivacy
 import com.osfans.trime.core.RimeMessage
 import com.osfans.trime.core.RimeProto
 import com.osfans.trime.daemon.RimeSession
@@ -156,7 +157,7 @@ class InputView(
     private fun showRawInput(raw: String = "", chinese: Boolean = false) {
         val display = when {
             !rawInputAllowed || (chinese && theme.configId != "rime_ai_ios") -> ""
-            chinese && com.osfans.trime.ai.android.AiStore.get(context).config.wordSegmentation ->
+            chinese && AiStore.get(context).config.wordSegmentation ->
                 raw.replace('\'', ' ')
             else -> raw
         }
@@ -318,12 +319,8 @@ class InputView(
         info: EditorInfo,
         restarting: Boolean = false,
     ) {
-        val kind = info.inputType and InputType.TYPE_MASK_CLASS
-        val variation = info.inputType and InputType.TYPE_MASK_VARIATION
-        rawInputAllowed = kind == InputType.TYPE_CLASS_TEXT &&
-            info.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING == 0 &&
-            variation !in setOf(InputType.TYPE_TEXT_VARIATION_PASSWORD,
-                InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD)
+        val privacy = EditorPrivacy(info.inputType, info.imeOptions)
+        rawInputAllowed = privacy.showsRawInput(AiStore.get(context).config.forceDisablePrivacyKeyboard)
         showRawInput()
         broadcaster.onStartInput(info)
         enterKeyLabel.updateLabelOnEditorInfo(info)

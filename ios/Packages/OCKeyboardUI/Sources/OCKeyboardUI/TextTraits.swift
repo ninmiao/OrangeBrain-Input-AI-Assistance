@@ -21,10 +21,10 @@ extension TextTraits {
         case .allCharacters: capitalization = .allCharacters
         default: capitalization = .sentences
         }
-        isSecure = traits.isSecureTextEntry ?? false
-        if let type = traits.textContentType.flatMap({ $0 }) {
-            hasSensitiveContentType = Self.sensitiveContentTypes.contains(type)
-        }
+        // Each read is a fresh snapshot. An explicit secret signal takes precedence over layout;
+        // missing or unrecognized content types convey no affirmative privacy signal.
+        isSecure = traits.isSecureTextEntry == true
+        hasSensitiveContentType = traits.textContentType.flatMap { $0 }.map { Self.sensitiveContentTypes.contains($0) } ?? false
         enablesReturnKeyAutomatically = traits.enablesReturnKeyAutomatically ?? false
         self.hasText = hasText
     }

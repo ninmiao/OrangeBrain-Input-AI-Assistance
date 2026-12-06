@@ -1,6 +1,7 @@
 package com.osfans.trime.ai
 
 import kotlin.test.*
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -59,6 +60,22 @@ class CoreTest {
         coordinator.invalidate()
         advanceUntilIdle()
         assertEquals(0, calls)
+    }
+
+    @Test fun rejectedEditorRequestReturnsToIdleAndCanRetry() = runTest {
+        val states = mutableListOf<AiState>()
+        val coordinator = AiRequestCoordinator(this, { request ->
+            if (request.stamp.inputRevision == 1L) throw CancellationException("Editor changed")
+            AiResult(listOf("你好"))
+        }, states::add)
+        coordinator.submit(request(), true, false, debounceMs = 0)
+        runCurrent()
+        assertEquals(listOf(AiState.Idle, AiState.Loading, AiState.Idle), states)
+
+        val next = request(2)
+        coordinator.submit(next, true, false, debounceMs = 0)
+        runCurrent()
+        assertEquals(next, (states.last() as AiState.Ready).request)
     }
     @Test fun streamUpdatesAreRejectedAfterInputChanges() = runTest {
         val ready=mutableListOf<AiState.Ready>()

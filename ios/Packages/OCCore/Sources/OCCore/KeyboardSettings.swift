@@ -25,6 +25,7 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
     public var sound = false
     public var popup = true
     public var swipeToDismiss = true
+    public var forceDisablePrivacyKeyboard = false
     /// librime near-key correction (translator/enable_correction): a letter typed on its left or right
     /// neighbour in the same row still finds the word. On by default; off selects the `_exact` schemas.
     public var nearKeyCorrection = true
@@ -46,6 +47,7 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
         vibration = try c.decodeIfPresent(Bool.self, forKey: .vibration) ?? false
         sound = try c.decodeIfPresent(Bool.self, forKey: .sound) ?? false
         swipeToDismiss = try c.decodeIfPresent(Bool.self, forKey: .swipeToDismiss) ?? true
+        forceDisablePrivacyKeyboard = try c.decodeIfPresent(Bool.self, forKey: .forceDisablePrivacyKeyboard) ?? false
         popup = try c.decodeIfPresent(Bool.self, forKey: .popup) ?? true
         nearKeyCorrection = try c.decodeIfPresent(Bool.self, forKey: .nearKeyCorrection) ?? true
         heightOffset = max(-40, min(60, try c.decodeIfPresent(Int.self, forKey: .heightOffset) ?? 0))

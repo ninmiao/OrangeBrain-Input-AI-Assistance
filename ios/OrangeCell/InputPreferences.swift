@@ -6,6 +6,7 @@ import UIKit
 
 struct KeyboardPreferencesView: View {
     @EnvironmentObject private var model: AiSettingsModel
+    @Environment(\.locale) private var locale
     @State private var heightPreview: Int?
 
     private func setting<T>(_ path: WritableKeyPath<KeyboardSettings, T>) -> Binding<T> {
@@ -82,6 +83,15 @@ struct KeyboardPreferencesView: View {
                     }
                 })
                 .accessibilityLabel("键盘高度调整")
+            }
+            Section(locale.language.languageCode?.identifier == "zh" ? "隐私" : "Privacy") {
+                let chinese = locale.language.languageCode?.identifier == "zh"
+                Toggle(chinese ? "强制关闭隐私键盘" : "Force Disable Privacy Keyboard",
+                       isOn: setting(\.forceDisablePrivacyKeyboard))
+                    .accessibilityIdentifier("oc.kb.forceDisablePrivacyKeyboard")
+                Text(chinese ? "可隐藏部分输入框的隐私提示。安全输入和数字键盘保留原有布局，受保护的输入仍无法发送给 AI。"
+                     : "Hide the privacy row where the keyboard type alone restricts AI. Secure and numeric layouts stay in effect, and protected input stays off AI.")
+                    .font(.footnote)
             }
             Section("按键反馈") {
                 Toggle("按键震动", isOn: setting(\.vibration))

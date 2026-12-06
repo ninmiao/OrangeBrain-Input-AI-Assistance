@@ -79,7 +79,11 @@ public final class AiRequestCoordinator {
                 }
             } catch {
                 flag.value = true
-                guard token == self.generation, !(error is CancellationError), (error as? URLError)?.code != .cancelled else { return }
+                guard token == self.generation else { return }
+                if error is CancellationError || (error as? URLError)?.code == .cancelled {
+                    self.invalidate()
+                    return
+                }
                 self.task = nil
                 self.publish(.failed(AiFailure.from(error), AiFailure.detail(error)))
             }

@@ -24,6 +24,13 @@
 
 ## 待发布
 
+- 隐私键盘状态刷新（2026-12-06，iOS 与 Android）：
+  - 源码：iOS 在键盘出现及编辑器变化后重新读取输入框属性，避免安全输入框的状态留在普通聊天框。iOS 草稿会等待原输入框重新绑定，在 120 秒内核对输入位置后恢复。两端在发送前重新检查输入框，安全字段继续阻止 AI 读取；请求被拒绝后恢复空闲，可再次发起。受保护的输入框可继续使用手动剪贴板粘贴，粘贴前核对当前输入对象。
+  - 设置：两端新增「强制关闭隐私键盘」，只影响可隐藏的提示，新旧配置默认关闭。
+  - 验证：Windows 本地编译 x64、x86 和 ARM64，通过 2 组 CTest、6 组组件测试及 x64、x86 的 TSF 加载和 COM 接口检查。Android 本地编译与测试进行中。iOS 本轮通过 GitHub Actions 编译模拟器版本并仅运行输入框判定与取消请求两项测试，结果待确认。
+  - 安装包：Android 本地 Demo APK 构建中。Windows 本轮验证原生组件。iOS 精简流程只构建模拟器版本。
+  - 设备安装：本轮尚无。推送：待推送 `main`，版本号沿用当前源码配置。
+
 - 邻键纠错与移除功能键防误触（2026-12-04，iOS 与 Android 同步）：
   - 新增设置「邻键纠错」，默认开启（Android：AI 设置页按键反馈区；iOS：输入设置 → 按键反馈）。它打开的是 librime 自带的 `translator/enable_correction`：拼音里某个字母按成同一排左右相邻的键（如 o 按成 i 或 p、m 按成 n），候选里仍给出按对的词。librime 的这个纠错只做同排左右替换，不处理漏键、多键和上下排，本轮测试集给出了实际覆盖面（见下）。
   - 实现：万象、雾凇两套方案（含下载词库用的模板）加上 `enable_correction: true`，并引入可选补丁 `orangecell_options`。Android 关闭时在 Rime 用户目录写入 `orangecell_options.yaml`（`translator/enable_correction: false`）并重新部署一次，开启时删除；方案名不变。iOS 键盘不能自己部署，CI 和 App 安装词库时额外编译一份关闭纠错的方案（`orangecell_wanxiang_exact`、`orangecell_wanxiang_lts_exact`、`rime_ai_simp_exact`），关闭时键盘选用它，学过的词共用同一个用户词库；旧版安装的词库里没有这份方案时仍按开启处理。Windows 没有这个设置，打包数据里放一份关闭纠错的 `orangecell_options.yaml`，行为与之前相同。

@@ -7,6 +7,46 @@ import XCTest
 
 /// The keyboard logic against the real engine and the data CI compiles.
 final class KeyboardControllerTests: XCTestCase {
+
+    @MainActor
+    func testUIKitChatComposerDoesNotInheritPrivateTraits() {
+        let codeField = UITextField()
+        codeField.textContentType = .oneTimeCode
+        XCTAssertTrue(TextTraits(codeField, hasText: false).isPrivate)
+
+        let composer = UITextView()
+        composer.keyboardType = .default
+        composer.autocorrectionType = .no
+        let initial = TextTraits(composer, hasText: false)
+        XCTAssertFalse(initial.isPrivate)
+        XCTAssertFalse(initial.showsPrivacyKeyboard(forceDisabled: false))
+
+        composer.textContentType = UITextContentType(rawValue: "synthetic.unrecognized.content")
+        XCTAssertFalse(TextTraits(composer, hasText: false).isPrivate)
+
+        codeField.isSecureTextEntry = true
+        codeField.textContentType = nil
+        let secure = TextTraits(codeField, hasText: false)
+        XCTAssertTrue(secure.isPrivate)
+        XCTAssertTrue(secure.showsPrivacyKeyboard(forceDisabled: true))
+    }
+
+    @MainActor
+    func testRejectedEditorRequestReturnsToIdle() async {
+        let idle = expectation(description: "A rejected editor request clears loading")
+        var wasLoading = false
+        let coordinator = AiRequestCoordinator(transport: { _, _ in throw CancellationError() }) { state in
+            if state == .loading { wasLoading = true }
+            if state == .idle && wasLoading { idle.fulfill() }
+        }
+        let stamp = RequestStamp(editorSession: 1, inputRevision: 1, promptGeneration: 1,
+                                 keyboardGeneration: 1, apiGeneration: 1)
+        coordinator.submit(AiRequest(stamp: stamp, input: AiInput(input: "nihao"), systemPrompt: "p"),
+                           enabled: true, sensitive: false, debounceMs: 0)
+        await fulfillment(of: [idle], timeout: 2)
+        XCTAssertFalse(coordinator.isBusy)
+    }
+
     private func sharedDirectory() throws -> String {
         guard let path = ProcessInfo.processInfo.environment["OC_RIME_SHARED"], !path.isEmpty else {
             throw XCTSkip("OC_RIME_SHARED is not set")

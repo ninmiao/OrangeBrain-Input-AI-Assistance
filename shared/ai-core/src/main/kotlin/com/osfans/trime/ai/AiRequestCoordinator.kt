@@ -66,6 +66,7 @@ class AiRequestCoordinator(
                 finished=true
                 if (token == generation && current == request) publish(AiState.Ready(request, result))
             } catch (cancelled: CancellationException) {
+                if (token == generation) invalidate()
                 throw cancelled
             } catch (error: Exception) {
                 if (token == generation) publish(AiState.Failed(AiFailure.from(error), (error as? ApiTimeoutException)?.phase?.label ?: AiFailure.from(error).label))

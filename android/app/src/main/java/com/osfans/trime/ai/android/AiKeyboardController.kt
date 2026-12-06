@@ -26,7 +26,8 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
     private var keyboardGeneration = 0L
     private var chinese = true
     private var active = false
-    private var sensitive = true
+    private var privacy = EditorPrivacy(InputType.TYPE_NULL, 0)
+    private val sensitive get() = privacy.blocksEditorText
     private var directTarget: Target? = null
     private var observedSelection: Selection? = null
     private var suppress = false
@@ -56,9 +57,19 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
     private val clipboard = KeyboardClipboard(service,scope)
     private val client = ChatCompletionsClient()
     private val coordinator = AiRequestCoordinator(scope, { request ->
-        val config = store.config
-        require(config.generation == request.stamp.apiGeneration)
+        val (config, connection) = withContext(Dispatchers.Main.immediate) {
+            val current = store.config
+            val editor = service.currentInputConnection
+            if (editor == null || !isCurrentRequest(request, current)) throw CancellationException("Editor changed")
+            current to editor
+        }
         val key = withContext(Dispatchers.IO) { store.credentialsFor(config).read(config.endpoint) } ?: error("Missing credential")
+        withContext(Dispatchers.Main.immediate) {
+            if (connection !== service.currentInputConnection || !isCurrentRequest(request, store.config)) {
+                throw CancellationException("Editor changed")
+            }
+        }
+        currentCoroutineContext().ensureActive()
         client.request(config.endpoint, key, config.model, request, config.timeoutMs, store.parameters(config), config.provider)
     }, { update -> state = update; ready = update as? AiState.Ready; if (update !is AiState.Idle) awaitingStart = false; render() })
     private val configJob = scope.launch {
@@ -137,7 +148,7 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
 
     private fun requestAi(kind: RequestKind, button: AiStatusButton?) {
         when {
-            !active || sensitive -> notice("此输入框不允许发送到 AI")
+            !permitsEditorText() -> notice("此输入框不允许发送到 AI")
             !store.config.consent -> {
                 notice("请先在设置里允许使用云端 AI")
                 openSettings()
@@ -207,19 +218,29 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
     }
 
     private fun openClipboard() {
-        val expected=session;val connection=service.currentInputConnection ?: return
-        clipboard.open({active && session==expected && connection===service.currentInputConnection}) { text ->
+        val expected = session
+        val connection = service.currentInputConnection ?: return
+        fun canPaste() = active && session == expected && connection === service.currentInputConnection
+        if (!canPaste()) return
+        clipboard.open(::canPaste) { text ->
+            if (!canPaste()) return@open
             suppress = true; directTarget = null; captureJob?.cancel(); coordinator.invalidate(); revision++
-            applying=true
+            applying = true
             service.postRimeJob {
                 try {
-                    if(rawInputCached.isNotEmpty())commitComposition()
+                    if (!withContext(Dispatchers.Main.immediate) { canPaste() }) return@postRimeJob
+                    if (rawInputCached.isNotEmpty()) commitComposition()
                     withContext(Dispatchers.Main.immediate) {
-                        if(active && session==expected && connection===service.currentInputConnection) {
-                            connection.finishComposingText();connection.commitText(text,1)
+                        if (canPaste()) {
+                            connection.finishComposingText()
+                            connection.commitText(text, 1)
                         }
                     }
-                } finally {withContext(Dispatchers.Main.immediate) {applying=false;target=null;revision++}}
+                } finally {
+                    withContext(NonCancellable + Dispatchers.Main.immediate) {
+                        if (session == expected) { applying = false; target = null; revision++ }
+                    }
+                }
             }
         }
     }
@@ -232,8 +253,10 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
         panel?.visibility = if (c.enabled || c.assistantEnabled) View.VISIBLE else View.GONE
         buildFunctionBar()
         (functionViews[FunctionKey.SCRIPT] as? ScriptToggleButton)?.setTraditional(c.traditional)
+        val privacyStatus = privacy.showsPrivacyKeyboard(c.forceDisablePrivacyKeyboard)
         val indicator = when {
-            sensitive -> "隐私字段"
+            privacyStatus -> "隐私字段"
+            sensitive -> "AI 已停用"
             !c.consent -> "未授权"
             state is AiState.Loading -> "请求中…"
             state is AiState.Failed -> (state as AiState.Failed).detail
@@ -275,8 +298,8 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
             renderedCandidates = ready
         }
         candidateRow?.removeAllViews()
-        label?.visibility = View.VISIBLE
-        ready?.let { result ->
+        label?.visibility = if (sensitive && !privacyStatus) View.GONE else View.VISIBLE
+        ready?.takeUnless { sensitive }?.let { result ->
             val emoji = result.request.stamp == emojiStamp
             fun add(text: String, completion: Boolean, role: String = "") {
                 candidateRow?.addView(Button(panel!!.context).apply {
@@ -328,27 +351,43 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
 
     fun start(info: EditorInfo) {
         session++; revision++; active = true; suppress = false; applying = false; manualHold = false
+        privacy = privacyFor(info)
+        clipboard.close()
+        awaitingStart = false
         directTarget = null; target = null; captureJob?.cancel()
         observedSelection = Selection(info.initialSelStart, info.initialSelEnd).takeIf { it.start >= 0 && it.end >= 0 }
         chinese = !rime.run { statusCached.isAsciiMode }
         syncScript()
         keyboardGeneration++
-        val kind = info.inputType and InputType.TYPE_MASK_CLASS
-        val variation = info.inputType and InputType.TYPE_MASK_VARIATION
-        sensitive = kind != InputType.TYPE_CLASS_TEXT || variation in setOf(InputType.TYPE_TEXT_VARIATION_PASSWORD,
-            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD, InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD) ||
-            info.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING != 0 || info.packageName == service.packageName
+        emojiStamp = null
         coordinator.invalidate()
         render()
     }
 
     fun finish() {
         clipboard.close()
-        active = false; session++; revision++; manualHold = false
+        active = false; session++; revision++; manualHold = false; awaitingStart = false
         captureJob?.cancel(); coordinator.invalidate()
         target = null; directTarget = null; observedSelection = null
     }
     fun destroy() { finish(); configJob.cancel() }
+
+    private fun privacyFor(info: EditorInfo) = EditorPrivacy(
+        info.inputType, info.imeOptions, ownEditor = info.packageName == service.packageName,
+    )
+
+    private fun permitsEditorText(): Boolean {
+        if (!active || sensitive) return false
+        val current = service.currentInputEditorInfo ?: return false
+        return !privacyFor(current).blocksEditorText
+    }
+
+    private fun currentStamp(config: AiConfig) =
+        RequestStamp(session, revision, config.generation, keyboardGeneration, config.generation)
+
+    private fun isCurrentRequest(request: AiRequest, config: AiConfig): Boolean =
+        config.consent && permitsEditorText() && request.stamp == currentStamp(config)
+
     private fun syncScript() {
         val traditional = store.config.traditional
         service.postRimeJob {
@@ -364,7 +403,7 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
     fun textCommitted(connection: InputConnection, text: String) {
         directTarget = null
         val config = store.config
-        if (!active || sensitive || !config.consent || suppress || applying || manualHold || !config.automatic ||
+        if (!permitsEditorText() || !config.consent || suppress || applying || manualHold || !config.automatic ||
             (!config.enabled && !config.assistantEnabled) ||
             connection !== service.currentInputConnection || text.isEmpty()) return
         directTarget = captureDirect(readEditor(connection), connection, manual = false)
@@ -409,7 +448,7 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
 
     private fun capture(manual: Boolean, requireCurrentSelection: Boolean = false): Target? {
         val c = store.config
-        if (!active || sensitive || !c.consent ||
+        if (!permitsEditorText() || !c.consent ||
             (!manual && !c.enabled && !c.assistantEnabled)) return null
         val connection = service.currentInputConnection ?: return null
         val raw = rime.run { rawInputCached }
@@ -479,7 +518,7 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
             val assistant = manual || c.assistantEnabled
             if (!manual) lastKind = RequestKind.AUTO
             // An emoticon request reuses the assistant transport: its own prompt, up to five items, no roles.
-            val request = AiRequest(RequestStamp(session, revision, c.generation, keyboardGeneration, c.generation), snapshot.input,
+            val request = AiRequest(currentStamp(c), snapshot.input,
                 if (emoji) EMOJI_PROMPT else store.prompt(c, chinese, assistant), !emoji && c.completion,
                 if (emoji) 5 else c.candidateCount, c.outputTokenBudget, assistant, maxCandidates = if (emoji) 5 else 0)
             emojiStamp = if (emoji) request.stamp else null
@@ -487,9 +526,8 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
         }
     }
 
-    private fun valid(result: AiState.Ready, snapshot: Target): Boolean = active && !sensitive && store.config.consent &&
-        result.request.stamp == RequestStamp(session, revision, store.config.generation, keyboardGeneration, store.config.generation) &&
-        capture(snapshot.manual, requireCurrentSelection = true) == snapshot
+    private fun valid(result: AiState.Ready, snapshot: Target): Boolean =
+        isCurrentRequest(result.request, store.config) && capture(snapshot.manual, requireCurrentSelection = true) == snapshot
 
     private fun adopt(result: AiState.Ready, text: String) {
         val snapshot = target ?: return
