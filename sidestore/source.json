@@ -1,0 +1,41 @@
+{
+  "name": "橘脑一颗 OrangeCell（iOS 预览）",
+  "identifier": "io.github.ninmiao.orangecell.source",
+  "subtitle": "橘脑一颗 iOS 版的夜间预览包",
+  "description": "由 GitHub Actions 构建的未签名 IPA，用 SideStore 以免费 Apple ID 安装。",
+  "iconURL": "https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/main/docs/images/orangecell-logo.png",
+  "website": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance",
+  "tintColor": "#F28C28",
+  "apps": [
+    {
+      "name": "橘脑一颗",
+      "bundleIdentifier": "io.github.ninmiao.orangecell",
+      "developerName": "ninmiao",
+      "subtitle": "拼音输入法 + 在线 AI 候选",
+      "localizedDescription": "橘脑一颗 OrangeCell 的 iOS 版：Rime 拼音输入法键盘加在线 AI 纠错与助手候选。",
+      "iconURL": "https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/main/docs/images/orangecell-logo.png",
+      "tintColor": "#F28C28",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "0.3.64",
+          "buildVersion": "64",
+          "date": "2026-12-06T10:17:35Z",
+          "localizedDescription": "iOS 预览版 0.3.64，提交 e40d6c5c866c：离线拼音、在线纠错和 AI 助手。",
+          "downloadURL": "https://raw.githubusercontent.com/ninmiao/OrangeBrain-Input-AI-Assistance/e40d6c5c866c068bb5e88ebc2f66727012e48710/dist/OrangeCell-iOS-0.3.64.ipa",
+          "size": 59543930,
+          "sha256": "95d1cfe45bdf2938d24b77dcc9c3ce22bfbf4c06038d2c766fa9bbcf930d7bb2",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}

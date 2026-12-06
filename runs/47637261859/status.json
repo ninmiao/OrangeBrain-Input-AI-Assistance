@@ -1,0 +1,295 @@
+{
+  "run_id": 47637261859,
+  "run_number": "64",
+  "workflow": "iOS CI",
+  "event": "push",
+  "branch": "main",
+  "head_sha": "032487594c89dc63e3a647a56ecd66f27f4db53c",
+  "conclusion": "success",
+  "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859",
+  "published_at": "2026-12-06T10:17:52Z",
+  "jobs": [
+    {
+      "name": "rime-data",
+      "id": 146043215820,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T10:13:12Z",
+      "completed_at": "2026-12-06T10:13:33Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146043215820",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare result directory",
+          "conclusion": "success"
+        },
+        {
+          "name": "Cache the compiled data",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/ios-mac-setup",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Compile the Rime data",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Verify the data against the pinned librime files",
+          "conclusion": "success"
+        },
+        {
+          "name": "Record the size of what was built",
+          "conclusion": "success"
+        },
+        {
+          "name": "Publish the data for the other jobs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload job results",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Cache the compiled data",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "core-linux",
+      "id": 146043217374,
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-06T10:13:11Z",
+      "completed_at": "2026-12-06T10:13:10Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146043217374",
+      "steps": []
+    },
+    {
+      "name": "Simulator smoke",
+      "id": 146043325737,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T10:13:35Z",
+      "completed_at": "2026-12-06T10:16:24Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146043325737",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/ios-mac-setup",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare the simulator and compile once",
+          "conclusion": "success"
+        },
+        {
+          "name": "Simulator unit tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Installed keyboard, gestures and panel geometry",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run ./.github/actions/ios-mac-setup",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "ipa-device",
+      "id": 146043325798,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T10:13:36Z",
+      "completed_at": "2026-12-06T10:17:04Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146043325798",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ./.github/actions/ios-mac-setup",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build for device (unsigned)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Package the IPA (ad-hoc signature with entitlements)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload IPA",
+          "conclusion": "success"
+        },
+        {
+          "name": "Summary",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload job results",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run ./.github/actions/ios-mac-setup",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "e2e-debug",
+      "id": 146043326818,
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-06T10:13:34Z",
+      "completed_at": "2026-12-06T10:13:33Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146043326818",
+      "steps": []
+    },
+    {
+      "name": "e2e-ai",
+      "id": 146043326974,
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-06T10:13:34Z",
+      "completed_at": "2026-12-06T10:13:33Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146043326974",
+      "steps": []
+    },
+    {
+      "name": "build-test",
+      "id": 146043327034,
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-06T10:13:34Z",
+      "completed_at": "2026-12-06T10:13:33Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146043327034",
+      "steps": []
+    },
+    {
+      "name": "memory-release",
+      "id": 146043327150,
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-06T10:13:34Z",
+      "completed_at": "2026-12-06T10:13:33Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146043327150",
+      "steps": []
+    },
+    {
+      "name": "e2e-hosts",
+      "id": 146043327259,
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-06T10:13:34Z",
+      "completed_at": "2026-12-06T10:13:33Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146043327259",
+      "steps": []
+    },
+    {
+      "name": "e2e",
+      "id": 146043327277,
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-06T10:13:34Z",
+      "completed_at": "2026-12-06T10:13:33Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146043327277",
+      "steps": []
+    },
+    {
+      "name": "Publish tested IPA to dist",
+      "id": 146044323420,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-06T10:17:07Z",
+      "completed_at": "2026-12-06T10:17:39Z",
+      "url": "https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47637261859/job/146044323420",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "conclusion": "success"
+        },
+        {
+          "name": "Commit IPA and checksums",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}
