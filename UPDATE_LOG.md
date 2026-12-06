@@ -24,6 +24,10 @@
 
 ## 待发布
 
+- 安装包发布流程（2026-12-06，构建与发布配置）
+  - iOS 提交信息加 `[ios-release-quick]` 时，Actions 构建真机 IPA 并执行三项模拟器测试。构建与测试均成功后，自动更新 `dist/`、校验值、下载链接和发布记录，并推送 `main`。本轮 iOS 构建状态由发布记录补充，未安装到实体设备。
+  - Android 和 Windows 继续在本机编译及测试。两种架构的 Android Demo APK 和一个 Windows Setup 在验证后更新到 `dist/`，随校验值通过 Git CLI 推送。
+
 - Android 主题 JNI 测试（2026-12-06，测试更新）
   - 两项主题测试需要 Android 应用环境和 `librime_jni.so`，此前在 Windows JVM 中无法加载原生库。将原有用例和测试语料移到 Android 仪器测试，逐项验证 librime 部署主题文件及读取样式。将旧的自动大写字符串断言校正为布尔值断言。
   - 本地重新构建并安装 x86_64 Debug APK 和测试 APK，确认 APK 包含 `librime_jni.so`。模拟器上两项主题仪器测试通过，Windows 上 25 项 Demo JVM 测试全部通过。

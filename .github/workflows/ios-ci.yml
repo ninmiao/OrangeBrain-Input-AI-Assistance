@@ -40,7 +40,7 @@ env:
 
 jobs:
   core-linux:
-    if: "!contains(github.event.head_commit.message, '[ios-ipa-only]') && !contains(github.event.head_commit.message, '[ios-quick]')"
+    if: "!contains(github.event.head_commit.message, '[ios-ipa-only]') && !contains(github.event.head_commit.message, '[ios-quick]') && !contains(github.event.head_commit.message, '[ios-release-quick]')"
     name: core-linux
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -171,7 +171,8 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 35
     env:
-      IOS_QUICK: ${{ contains(github.event.head_commit.message, '[ios-quick]') }}
+      IOS_QUICK: ${{ contains(github.event.head_commit.message, '[ios-quick]') || contains(github.event.head_commit.message, '[ios-release-quick]') }}
+      IOS_RELEASE_QUICK: ${{ contains(github.event.head_commit.message, '[ios-release-quick]') }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -180,7 +181,7 @@ jobs:
         with:
           job: quick
           variants: sim-arm64
-          rime-data: ${{ env.IOS_QUICK == 'true' && 'false' || 'true' }}
+          rime-data: ${{ needs.rime-data.result == 'success' && 'true' || 'false' }}
       - name: Prepare the simulator and compile once
         shell: bash
         run: |
@@ -205,11 +206,17 @@ jobs:
               -only-testing:OrangeCellTests/KeyboardControllerTests/testRejectedEditorRequestReturnsToIdle
             )
           fi
+          if [[ "$IOS_RELEASE_QUICK" == true ]]; then
+            tests+=(-only-testing:OrangeCellTests/KeyboardControllerTests/testAddressBarRetainsLanguageAndComposesPinyin)
+          fi
           bash ios/scripts/ci_step.sh unit-tests -- xcodebuild test-without-building \
             -project ios/OrangeCell.xcodeproj -scheme "$scheme" -configuration Debug \
             -destination "id=$SIM_UDID" -derivedDataPath build/dd -parallel-testing-enabled NO \
             "${tests[@]}"
           python3 ios/scripts/check_tests.py "$CI_OUT/logs/unit-tests.log"
+          if [[ "$IOS_RELEASE_QUICK" == true ]]; then
+            grep -Eq 'Executed 3 tests?, with 0 failures' "$CI_OUT/logs/unit-tests.log"
+          fi
       # The installed-keyboard UI smoke is the slowest part of a push run; it runs only when asked
       # ([ios-smoke] in the commit message, or the full suite). Unit tests always run.
       - name: Installed keyboard, gestures and panel geometry
@@ -675,7 +682,9 @@ jobs:
     needs: [core-linux, quick, build-test, memory-release, e2e, e2e-hosts, e2e-ai, ipa-device]
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
-      needs.core-linux.result == 'success' && needs.ipa-device.result == 'success' &&
+      needs.ipa-device.result == 'success' &&
+      (needs.core-linux.result == 'success' ||
+       (contains(github.event.head_commit.message, '[ios-release-quick]') && needs.quick.result == 'success')) &&
       (needs.quick.result == 'success' ||
        (needs.build-test.result == 'success' && needs.memory-release.result == 'success' &&
         needs.e2e.result == 'success' && needs.e2e-hosts.result == 'success' && needs.e2e-ai.result == 'success'))
@@ -690,6 +699,8 @@ jobs:
           path: build/ipa
       - name: Commit IPA and checksums
         shell: bash
+        env:
+          IOS_RELEASE_QUICK: ${{ contains(github.event.head_commit.message, '[ios-release-quick]') }}
         run: |
           set -euo pipefail
           ipa="OrangeCell-iOS-$OC_VERSION.ipa"
@@ -700,16 +711,27 @@ jobs:
           cp "build/ipa/$ipa" "dist/$ipa"
           (cd dist && sha256sum -- *.exe *.apk *.ipa > SHA256SUMS)
           python3 - <<'PY'
+          from datetime import datetime
           from pathlib import Path
+          from zoneinfo import ZoneInfo
           import os, re
           log = Path("UPDATE_LOG.md")
           text = log.read_text(encoding="utf-8")
           version = os.environ["OC_VERSION"]
-          text, count = re.subn(r"(?m)^(\| iOS 安装包 \| )\d+\.\d+\.\d+", lambda m: m[1] + version, text)
+          text, count = re.subn(r"(?m)^\| iOS 安装包 \| .+ \|$",
+                                f"| iOS 安装包 | {version}，IPA 已发布到 dist/，模拟器测试通过 |", text)
           assert count == 1
           name = f"OrangeCell-iOS-{version}.ipa"
           filename = r"OrangeCell-iOS-\d+\.\d+\.\d+\.ipa"
-          text = re.sub(r"(?m)^\| iOS 安装包.*$", lambda m: re.sub(filename, name, m[0]), text)
+          date = datetime.now(ZoneInfo('America/Los_Angeles')).date()
+          heading = f"### {date} · iOS {version}"
+          if heading not in text:
+              run = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+              tests = '三项模拟器单测通过' if os.environ['IOS_RELEASE_QUICK'] == 'true' else '发布所需测试通过'
+              entry = f"{heading}\n\n- IPA 由 Actions 构建，{tests}。未安装到实体设备。安装包与校验值由 Actions 推送至 `main`。[构建记录]({run})"
+              section = "## 发布与更新记录\n"
+              assert text.count(section) == 1
+              text = text.replace(section, f"{section}\n{entry}\n", 1)
           log.write_text(text, encoding="utf-8")
           for path in map(Path, ["README.md", "docs/IOS_SIDELOAD.md"]):
               body, count = re.subn(filename, name, path.read_text(encoding="utf-8"))
