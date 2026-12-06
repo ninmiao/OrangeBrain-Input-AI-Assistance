@@ -182,6 +182,7 @@ secrets.properties
 !/docs/PUBLISHING.md
 !/docs/IOS_PLAN.md
 !/docs/IOS_SIDELOAD.md
+!/docs/IOS_KEYBOARD_REVIEW.md
 !/docs/ai/
 !/docs/windows/
 /docs/ai/*
@@ -218,6 +219,7 @@ secrets.properties
 !/docs/images/ios-keyboard.png
 !/docs/images/orangecell-logo.png
 !/docs/images/windows-input.png
+!/docs/images/windows-settings.png
 
 !/docs/ai/plain-text-gemini.md
 
@@ -246,8 +248,9 @@ secrets.properties
 
 
 
-!/dist/OrangeCell-Windows-1.14.4-Setup-x86-arm64.exe
-!/dist/OrangeCell-1.12.5-arm64-v8a-demo.apk
+!/dist/OrangeCell-Windows-1.14.6-Setup-x86-arm64.exe
+!/dist/OrangeCell-1.12.12-arm64-v8a-demo.apk
+!/dist/OrangeCell-1.12.12-x86_64-demo.apk
 !/dist/OrangeCell-iOS-*.ipa
 !/dist/SHA256SUMS
 
