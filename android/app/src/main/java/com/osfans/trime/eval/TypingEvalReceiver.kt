@@ -71,9 +71,11 @@ class TypingEvalReceiver : BroadcastReceiver() {
         try {
             tmp.bufferedWriter().use { writer ->
                 session.runOnReady {
+                    if (selectedSchemaId().isBlank()) deploy()
+                    val schema = selectedSchemaId()
+                    check(schema.isNotBlank() && schema != ".default") { "Rime schema is not ready" }
                     val ascii = getRuntimeOption("ascii_mode")
                     setRuntimeOption("ascii_mode", false)
-                    val schema = selectedSchemaId()
                     for (case in cases) {
                         clearComposition()
                         val keys = case.getString("input")

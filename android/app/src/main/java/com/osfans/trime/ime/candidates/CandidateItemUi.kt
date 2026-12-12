@@ -134,9 +134,10 @@ class CandidateItemUi(
         val cColor = if (isHighlighted) hlCommentColor else commentColor
         text.text = item.text
         text.setTextColor(tColor)
-        comment.text = if (hideReading) "" else item.comment
+        val showComment = !hideReading || item.comment.startsWith("→ ")
+        comment.text = if (showComment) item.comment else ""
         comment.setTextColor(cColor)
-        comment.isGone = hideReading || item.comment.isEmpty()
+        comment.isGone = !showComment || item.comment.isEmpty()
         root.background =
             if (isHighlighted) {
                 ColorDrawable(hlBackColor)

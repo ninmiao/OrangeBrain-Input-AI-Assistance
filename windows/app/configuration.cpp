@@ -47,7 +47,7 @@ J defaultConfiguration() {
            {"languageShortcut", "shift"},
            {"scriptShortcut", "ctrl_shift_t"},
            {"aiShortcut", "f8"},
-           {"aiPlacement", "replace"},
+           {"aiPlacement", "shift"},
            {"lightAccent", "tabby"},
            {"darkAccent", "tabby"},
            {"enterOriginal", true},

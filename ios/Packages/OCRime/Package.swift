@@ -25,5 +25,6 @@ let package = Package(
             path: "Sources/OCRime"
         ),
     ],
-    swiftLanguageModes: [.v5]
+    swiftLanguageModes: [.v5],
+    cxxLanguageStandard: .cxx17
 )

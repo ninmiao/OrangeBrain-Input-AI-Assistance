@@ -27,8 +27,8 @@ android {
         minSdk = 23
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 35
-        versionCode = 20261227
-        versionName = "1.12.12"
+        versionCode = 20261228
+        versionName = "1.12.13"
 
         multiDexEnabled = true
         setProperty("archivesBaseName", "OrangeCell-${versionName}")
@@ -202,6 +202,8 @@ configurations {
 
 // Resolve Git symlink placeholders on Windows without modifying tracked source files.
 val prepareRimeAssets by tasks.registering {
+    val typingIndex = rootProject.file("script/build-typing-index.py")
+    inputs.file(typingIndex)
     inputs.dir("src/main/assets")
     inputs.dir("data/rime")
     outputs.dir(layout.buildDirectory.dir("rimeAssets"))
@@ -220,6 +222,9 @@ val prepareRimeAssets by tasks.registering {
             } else asset
             actual.copyTo(destination.resolve(relative), overwrite = true)
         }
+        val python = System.getenv("PYTHON_EXECUTABLE") ?: "python"
+        val indexer = ProcessBuilder(python, typingIndex.absolutePath, destination.resolve("shared").absolutePath)
+        check(indexer.inheritIO().start().waitFor() == 0) { "Could not build spelling indexes" }
     }
 }
 android.sourceSets.getByName("main").assets.setSrcDirs(listOf(layout.buildDirectory.dir("rimeAssets")))

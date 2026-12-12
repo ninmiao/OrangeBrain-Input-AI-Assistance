@@ -515,6 +515,13 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
                 awaitingStart = false; render()
                 return@launch
             }
+            if (!manual && chinese && snapshot.composing && snapshot.input.before.isBlank() &&
+                snapshot.input.after.isBlank() && snapshot.input.input.all { it in 'a'..'z' } &&
+                rime.run { menuCached.candidates.count { it.text.length >= 2 } >= 2 }) {
+                awaitingStart = false
+                render()
+                return@launch
+            }
             val assistant = manual || c.assistantEnabled
             if (!manual) lastKind = RequestKind.AUTO
             // An emoticon request reuses the assistant transport: its own prompt, up to five items, no roles.

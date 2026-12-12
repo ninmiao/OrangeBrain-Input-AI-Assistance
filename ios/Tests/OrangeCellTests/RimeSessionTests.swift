@@ -44,6 +44,24 @@ final class RimeSessionTests: XCTestCase {
                        "the data was compiled by a different librime than the one linked into the app")
     }
 
+    func testLocalSpellingChoicesKeepRawAndCommitSelectedText() throws {
+        let service = try makeService(userData: temporaryUserDirectory(), schemaID: "orangecell_wanxiang")
+        defer { service.stopSync() }
+        XCTAssertNil(service.startSync())
+        for input in ["xiangyu", "xiagnyu", "xianhyu"] {
+            let update = service.typeSync(input)
+            XCTAssertNil(update.commit)
+            XCTAssertEqual(update.rawInput, input)
+            let words = update.candidates.prefix(10).map(\.text)
+            XCTAssertEqual(Set(words).count, 10)
+            for term in ["相遇", "项羽", "镶玉"] { XCTAssertTrue(words.contains(term), input) }
+            let index = try XCTUnwrap(words.firstIndex(of: input == "xiangyu" ? "项羽" : "镶玉"))
+            let choice = service.selectSync(candidateAt: index)
+            XCTAssertEqual(choice.commit, words[index])
+            XCTAssertFalse(choice.isComposing)
+        }
+    }
+
     func testNihaoGivesNiHaoAndCommitsIt() throws {
         let service = try makeService(userData: temporaryUserDirectory())
         XCTAssertNil(service.startSync(), "start failed")

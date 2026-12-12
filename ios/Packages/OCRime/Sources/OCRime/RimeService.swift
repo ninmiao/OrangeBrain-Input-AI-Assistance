@@ -297,6 +297,7 @@ public final class RimeService {
     /// (and the dictionary mapped by it) goes, the next key opens a new one.
     public func handleMemoryWarning() {
         runtime.queue.async { [self] in
+            oc_typing_release()
             guard let session, sessionGeneration == runtime.generation else { return }
             var probe = RimeUpdate()
             session.snapshot(limit: 0, into: &probe)
@@ -463,18 +464,40 @@ public final class RimeService {
         var update = RimeUpdate()
         update.handled = handled
         update.commit = session.takeCommit()
-        session.snapshot(limit: limit ?? configuration.maxCandidates, into: &update)
+        let count = limit ?? configuration.maxCandidates
+        session.snapshot(limit: count, into: &update)
+        session.supplement(&update, directory: configuration.sharedDataDirectory, limit: count)
         if update.commit != nil { session.flushLearning() }
         return update
     }
 
     private func processLocked(_ key: RimeKey, literalDigits: Bool = false) -> RimeUpdate {
         guard let session = activeSession() else { return Self.failedUpdate }
+        if key == .space, let first = session.typingChoices.first, first.nativeIndex != 0 {
+            return selectLocked(0, expecting: first.candidate.text)
+        }
         return finish(session, handled: literalDigits ? session.processKeyboardKey(key) : session.process(key))
     }
 
     private func selectLocked(_ index: Int, expecting: String?) -> RimeUpdate {
         guard let session = activeSession() else { return Self.failedUpdate }
+        if !session.typingChoices.isEmpty {
+            guard session.typingChoices.indices.contains(index), session.rawInput() == session.typingInput else {
+                return finish(session, handled: false)
+            }
+            let choice = session.typingChoices[index]
+            if let expecting, expecting != choice.candidate.text { return finish(session, handled: false) }
+            if let native = choice.nativeIndex {
+                guard session.candidateText(at: native) == choice.candidate.text else {
+                    return finish(session, handled: false)
+                }
+                return finish(session, handled: session.selectCandidate(at: native))
+            }
+            session.clearComposition()
+            var selected = finish(session, handled: true)
+            selected.commit = choice.candidate.text
+            return selected
+        }
         if let expecting, session.candidateText(at: index) != expecting {
             return finish(session, handled: false)
         }

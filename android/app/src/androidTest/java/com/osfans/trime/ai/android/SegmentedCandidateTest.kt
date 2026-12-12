@@ -7,6 +7,47 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class SegmentedCandidateTest {
+    @Test fun typoAlternativesKeepHomophonesAndSelectByActualIndex() = runBlocking {
+        val session = RimeDaemon.createSession("typing-choice-test")
+        val previous = session.runOnReady { selectedSchemaId() }
+        val ascii = session.runOnReady { getRuntimeOption("ascii_mode") }
+        try {
+            session.runOnReady {
+                clearComposition()
+                if (previous.isBlank()) deploy()
+                check(selectSchema("orangecell_wanxiang"))
+                setRuntimeOption("ascii_mode", false)
+                for (input in listOf("xiangyu", "xiagnyu", "xianhyu", "xiagyu", "xianggyu")) {
+                    clearComposition()
+                    for (letter in input) processKey(letter.code)
+                    val words = getCandidates(0, 10).map { it.text }
+                    assertEquals(input, rawInputCached)
+                    assertEquals(input, 10, words.distinct().size)
+                    assertTrue(input, words.containsAll(listOf("相遇", "项羽", "镶玉")))
+                    assertTrue(selectCandidate(if (input == "xiangyu") 9 else words.indexOf("镶玉")))
+                    assertTrue(rawInputCached.isEmpty())
+                }
+                for (letter in "ujede") processKey(letter.code)
+                val corrected = getCandidates(0, 10).map { it.text }
+                assertEquals(10, corrected.distinct().size)
+                assertEquals("觉得", corrected.first())
+                val prefix = corrected.indexOfFirst { it.length == 1 }
+                assertTrue(prefix >= 0 && selectCandidate(prefix))
+                assertTrue(rawInputCached.endsWith("de"))
+                clearComposition()
+                for (letter in "shi") processKey(letter.code)
+                assertTrue(getCandidates(48, 10).isNotEmpty())
+            }
+        } finally {
+            session.runOnReady {
+                clearComposition()
+                if (previous.isNotBlank()) selectSchema(previous)
+                setRuntimeOption("ascii_mode", ascii)
+            }
+            RimeDaemon.destroySession("typing-choice-test")
+        }
+    }
+
     @Test fun selectingPrefixPreservesTheRestOfTheComposition()=runBlocking {
         val store=AiStore.get(InstrumentationRegistry.getInstrumentation().targetContext)
         val old=store.config

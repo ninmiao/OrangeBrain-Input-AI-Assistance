@@ -6,7 +6,7 @@
 
 *An input method simple enough for a cat with one orange braincell.*
 
-[Windows 1.14.6 · Setup](dist/OrangeCell-Windows-1.14.6-Setup-x86-arm64.exe) · [Android 1.12.12 · ARM64 APK](dist/OrangeCell-1.12.12-arm64-v8a-demo.apk) · [x86_64 APK](dist/OrangeCell-1.12.12-x86_64-demo.apk) · [iOS 0.3.64 · IPA](dist/OrangeCell-iOS-0.3.64.ipa) · [SHA-256](dist/SHA256SUMS) · [隐私说明 / Privacy](PRIVACY.md) · [GPL-3.0-or-later](LICENSE)
+[Windows 1.14.7 · Setup](dist/OrangeCell-Windows-1.14.7-Setup-x86-arm64.exe) · [Android 1.12.13 · ARM64 APK](dist/OrangeCell-1.12.13-arm64-v8a-demo.apk) · [x86_64 APK](dist/OrangeCell-1.12.13-x86_64-demo.apk) · [iOS 0.3.64 · IPA](dist/OrangeCell-iOS-0.3.64.ipa) · [SHA-256](dist/SHA256SUMS) · [隐私说明 / Privacy](PRIVACY.md) · [GPL-3.0-or-later](LICENSE)
 
 ---
 
@@ -41,6 +41,10 @@ In short, it's an **offline Rime keyboard + an optional online LLM boost**:
 
 ## 长什么样？ · Preview
 
+拼音错位、邻键误触、多敲或漏敲一个字母时，键盘可以从内置词库补充候选。例如输入 `xiagnyu` 可以选“相遇”“项羽”或“镶玉”。纠错选项标出建议拼法，原拼音仍可编辑。此功能离线运行。
+
+Local suggestions cover swapped, nearby, extra and missing letters. The keyboard keeps your original spelling editable and shows possible corrections from the bundled dictionaries.
+
 下面的图都拿同一句手滑输入 `woyaochihuogu`（少打了一个 `o`，想打“我要吃火锅”）做例子：本地 Rime 词库拼不出整句，在线 AI 在候选栏里直接给出**纠错**和**助手接话**。
 
 All three previews use the same typo `woyaochihuogu` (missing the final `o` for “我要吃火锅” / “I want hotpot”). Local Rime misses the sentence, while online AI gives both a **correction** and an **assistant follow-up** right in the candidate bar.
@@ -54,9 +58,9 @@ Badges show language, script, and AI status at a glance; every candidate is clea
 
 <img src="docs/images/windows-settings.png" alt="Windows 设置窗口的「输入」页：AI 增强、回车/空格提交原文、快捷键、停顿与超时、前后文长度、AI 候选位置，默认窗口大小下无需滚动" width="645">
 
-设置窗口一页放下所有输入选项，不用滚动。「AI 候选位置」决定 AI 结果放哪儿：替换本地首选（默认）、顶在最前、或首位预留给 AI。
+「AI 候选位置」默认把 AI 结果放在最前，本地词顺延。已有设置保持原样。选择替换模式时，被替换的本地词仍可翻页选取。
 
-The settings window fits every input option on one page. **AI candidate position** picks where AI results go: replace the top local candidate (default), push ahead of local ones, or keep the first slot reserved for AI.
+**AI candidate position** defaults to placing AI results before local candidates. Existing preferences are preserved. In replacement mode, displaced local words remain available further down the list.
 
 ### Android
 <img src="docs/images/android-keyboard.png" alt="左：Android 输入 woyaochihuogu，上排 Rime 本地候选，AI 栏右侧为剪贴板、简繁、AI 表情、AI 助手按键，中文模式字母键显示为大写；右：点左上角 ⋯ 打开的功能页，剪贴板、简繁、AI 表情、AI 助手、AI 设置、收起键盘和 Rime 开关都是带图标的按钮" width="720">

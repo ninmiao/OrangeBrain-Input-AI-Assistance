@@ -25,11 +25,8 @@ class CandidatesPagingSource(
                 getCandidates(startIndex, pageSize)
             }
         val prevKey = if (startIndex >= pageSize) startIndex - pageSize else null
-        val nextKey = if (total > 0) {
-            if (startIndex + pageSize + 1 >= total) null else startIndex + pageSize
-        } else {
-            if (candidates.size < pageSize) null else startIndex + pageSize
-        }
+        val end = startIndex + candidates.size
+        val nextKey = end.takeIf { candidates.size == pageSize && (total < 0 || end < total) }
         return LoadResult.Page(candidates.toList(), prevKey, nextKey)
     }
 

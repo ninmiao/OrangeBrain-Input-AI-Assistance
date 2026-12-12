@@ -7,6 +7,7 @@
 // 2011-07-10 GONG Chen <chen.sst@gmail.com>
 //
 #include <stack>
+#include <functional>
 #include <cmath>
 #include <boost/algorithm/string/join.hpp>
 #include <boost/range/adaptor/reversed.hpp>
@@ -18,6 +19,8 @@
 #include <rime/engine.h>
 #include <rime/language.h>
 #include <rime/schema.h>
+#include <rime/service.h>
+#include "../../../../../../../../../shared/native-core/src/typing.h"
 #include <rime/translation.h>
 #include <rime/algo/syllabifier.h>
 #include <rime/dict/corrector.h>
@@ -166,6 +169,26 @@ class ScriptTranslation : public Translation {
   bool enable_correction_;
 };
 
+class TypingTranslation : public DistinctTranslation {
+ public:
+  TypingTranslation(an<Translation> native, std::function<an<Translation>()> expand)
+      : DistinctTranslation(native), expand_(std::move(expand)) {}
+
+  bool Next() override {
+    if (!DistinctTranslation::Next()) return false;
+    if (exhausted() && candidate_set_.size() < 10 && expand_) {
+      translation_ = expand_();
+      expand_ = nullptr;
+      set_exhausted(!translation_ || translation_->exhausted());
+      while (!exhausted() && AlreadyHas(Peek()->text())) CacheTranslation::Next();
+    }
+    return true;
+  }
+
+ private:
+  std::function<an<Translation>()> expand_;
+};
+
 // ScriptTranslator implementation
 
 ScriptTranslator::ScriptTranslator(const Ticket& ticket)
@@ -209,13 +232,81 @@ an<Translation> ScriptTranslator::Query(const string& input,
 
   size_t end_of_input = engine_->context()->input().length();
   // the translator should survive translations it creates
-  auto result = New<ScriptTranslation>(this, corrector_.get(), poet_.get(),
-                                       input, segment.start, end_of_input);
-  if (!result || !result->Evaluate(
-                     dict_.get(), enable_user_dict ? user_dict_.get() : NULL)) {
-    return nullptr;
+  orangecell::typing::Plan plan;
+  const auto& schema = engine_->schema()->schema_id();
+  const bool can_expand = enable_correction_ && segment.start == 0 && input.size() == end_of_input &&
+      input.size() >= 4 && input.size() <= 18 && input.find_first_not_of("abcdefghijklmnopqrstuvwxyz") == string::npos &&
+      (schema == "orangecell_wanxiang" || schema == "orangecell_wanxiang_lts" || schema == "rime_ai_simp");
+  if (can_expand) {
+    plan = orangecell::typing::suggest(Service::instance().deployer().shared_data_dir,
+                                      schema, input);
   }
-  auto deduped = New<DistinctTranslation>(result);
+  auto result = New<ScriptTranslation>(this, plan.exact ? nullptr : corrector_.get(), poet_.get(),
+                                       input, segment.start, end_of_input);
+  an<Translation> native;
+  if (result->Evaluate(dict_.get(), enable_user_dict ? user_dict_.get() : nullptr)) {
+    native = result;
+  }
+  if (!plan.alternatives.empty()) {
+    auto prefix = New<FifoTranslation>();
+    size_t keep = plan.keepFirst();
+    const auto first = native && !native->exhausted() ? native->Peek() : nullptr;
+    if (first && (first->type() == "user_phrase" ||
+                  first->text() == plan.alternatives.front().text))
+      keep = std::max(keep, size_t(1));
+    while (native && !native->exhausted() && prefix->size() < keep) {
+      prefix->Append(native->Peek());
+      native->Next();
+    }
+    for (const auto& word : plan.alternatives) {
+      prefix->Append(New<SimpleCandidate>("typing_correction", 0, end_of_input,
+                                          word.text, "→ " + word.spelling, input));
+    }
+    auto combined = New<UnionTranslation>();
+    *combined += prefix;
+    *combined += native;
+    native = combined;
+  }
+  if (!native) return nullptr;
+  an<Translation> deduped;
+  if (can_expand && !plan.exact) {
+    const auto reading = plan.alternatives.empty() ? string() : plan.alternatives.front().spelling;
+    deduped = New<TypingTranslation>(native, [this, input, reading]() -> an<Translation> {
+      vector<string> spellings;
+      if (!reading.empty()) {
+        spellings.push_back(reading);
+      } else {
+        auto swapped = input;
+        std::swap(swapped[0], swapped[1]);
+        if (swapped != input) spellings.push_back(swapped);
+        for (char key : orangecell::typing::Index::neighbors(input.front()))
+          spellings.push_back(key + input.substr(1));
+      }
+      for (const auto& spelling : spellings) {
+        auto extra = New<ScriptTranslation>(this, nullptr, poet_.get(), spelling, 0, spelling.size());
+        if (!extra->Evaluate(dict_.get(), nullptr)) continue;
+        if (reading.empty()) {
+          const auto first = extra->Peek();
+          if (!first || first->end() != spelling.size() || first->type() != "phrase") continue;
+        }
+        auto fallback = New<FifoTranslation>();
+        for (size_t count = 0; count < 24 && !extra->exhausted(); ++count, extra->Next()) {
+          const auto candidate = extra->Peek();
+          if (!candidate || candidate->end() > spelling.size()) continue;
+          const auto tail = spelling.substr(candidate->end());
+          if (tail.size() >= input.size()) continue;
+          const auto boundary = input.size() - tail.size();
+          if (input.compare(boundary, tail.size(), tail) != 0) continue;
+          fallback->Append(New<SimpleCandidate>("typing_correction", 0, boundary,
+              candidate->text(), "→ " + spelling.substr(0, candidate->end()), input.substr(0, boundary)));
+        }
+        if (fallback->size()) return fallback;
+      }
+      return nullptr;
+    });
+  } else {
+    deduped = New<DistinctTranslation>(native);
+  }
   if (contextual_suggestions_) {
     return poet_->ContextualWeighted(deduped, input, segment.start, this);
   }

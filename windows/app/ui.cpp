@@ -95,8 +95,8 @@ const std::vector<std::string> languageValues = {"shift",
                                                u8"AI 助手＋纠错 / Assistant + correction"};
 enum AiMode { NoAi, Correction, AssistantAndCorrection };
 const std::vector<std::string> aiPlacementValues = {"shift", "replace", "reserve"},
-                               aiPlacementLabels = {u8"顶在最前，本地顺延 / AI first, locals move back",
-                                                    u8"替换本地首选（默认）/ Replace top local",
+                               aiPlacementLabels = {u8"顶在最前，本地顺延（默认）/ AI first",
+                                                    u8"替换首选，原词移至下一页 / Replace top local",
                                                     u8"首位预留给 AI / Reserve top slot"};
 std::wstring text(HWND h) {
   int n = GetWindowTextLengthW(h);
@@ -663,9 +663,9 @@ class App {
     choices(control(SCRIPT), scriptValues, config_["scriptShortcut"]);
     choices(control(AI_SHORTCUT), aiShortcutValues, config_["aiShortcut"]);
     {
-      const auto at = std::find(aiPlacementValues.begin(), aiPlacementValues.end(), config_.value("aiPlacement", "replace"));
+      const auto at = std::find(aiPlacementValues.begin(), aiPlacementValues.end(), config_.value("aiPlacement", "shift"));
       choices(control(AI_PLACEMENT), aiPlacementLabels,
-              aiPlacementLabels[at == aiPlacementValues.end() ? 1 : size_t(at - aiPlacementValues.begin())]);
+              aiPlacementLabels[at == aiPlacementValues.end() ? 0 : size_t(at - aiPlacementValues.begin())]);
     }
     const auto& colors = orangecell::accents(appDirectory() / L"data");
     std::vector<std::string> names;
@@ -790,7 +790,7 @@ class App {
       next["aiShortcut"] = utf8(text(control(AI_SHORTCUT)));
       {
         const auto index = SendMessageW(control(AI_PLACEMENT), CB_GETCURSEL, 0, 0);
-        next["aiPlacement"] = index >= 0 && size_t(index) < aiPlacementValues.size() ? aiPlacementValues[size_t(index)] : "replace";
+        next["aiPlacement"] = index >= 0 && size_t(index) < aiPlacementValues.size() ? aiPlacementValues[size_t(index)] : "shift";
       }
       const auto& colors = orangecell::accents(appDirectory() / L"data");
       auto selectedAccent = [&](int id) -> std::string {
@@ -1285,7 +1285,7 @@ class App {
       require(text(control(AI_SHORTCUT))==L"f8","Default AI shortcut missing");
       choices(control(AI_SHORTCUT),aiShortcutValues,"f9");modified(AI_SHORTCUT);
       require(save(false) && store_.load()["aiShortcut"]=="f9","AI shortcut not persisted");
-      require(SendMessageW(control(AI_PLACEMENT),CB_GETCURSEL,0,0)==1,"AI candidate position must default to replace");
+      require(SendMessageW(control(AI_PLACEMENT),CB_GETCURSEL,0,0)==0,"AI candidate position must default to shift");
       SendMessageW(control(AI_PLACEMENT),CB_SETCURSEL,2,0);modified(AI_PLACEMENT);
       require(save(false) && store_.load()["aiPlacement"]=="reserve","AI candidate position not persisted");
       config_=saved_=original;store_.save(original);reload();dirty_=false;

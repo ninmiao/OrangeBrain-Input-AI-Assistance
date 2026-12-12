@@ -1,5 +1,6 @@
 #include "OrangeCellKeySettings.h"
 #include "OrangeCellAccent.h"
+#include "OrangeCellTyping.h"
 // Included in RimeWithWeasel.cpp; all entry points already serialized by upstream IPC.
 constexpr size_t kOrangeCellLocalCandidates=60;
 void RimeWithWeaselHandler::_OrangeCellRefresh(WeaselSessionId id) {
@@ -30,11 +31,19 @@ void RimeWithWeaselHandler::_OrangeCellRefresh(WeaselSessionId id) {
       rime_api->free_context(&ctx);
     }
   }
+  if (z.chinese && !z.partialSelection && !z.input.empty()) {
+    char schema[128]{};
+    if (rime_api->get_current_schema(session, schema, sizeof(schema))) {
+      const auto plan = orangecell::typing::suggest(WeaselSharedDataPath(), schema, z.input);
+      orangecell::mergeTyping(z, plan, [](const std::string& text) { return u8tow(text); });
+    }
+  }
   if(!z.input.empty()) {
     z.add(u8tow(z.input),z.chinese?L"原文":L"Original");
-    if(prefs&&prefs->aiEnabled)z.reserveAiSlots(prefs->assistantEnabled?2:1);
-    if(prefs&&prefs->aiEnabled)
+    if(prefs&&prefs->aiEnabled && z.allowAutomaticAi()) {
+      z.reserveAiSlots(prefs->assistantEnabled?2:1);
       m_orangecell_ai.submit({id,z.revision,z.partialSelection&&!z.preedit.empty()?wtou8(z.preedit):z.input,z.chinese,z.traditional,z.before,z.after});
+    } else m_orangecell_ai.cancel(id);
   } else m_orangecell_ai.cancel(id);
 }
 bool RimeWithWeaselHandler::_OrangeCellChoose(WeaselSessionId id,size_t index) {
@@ -115,7 +124,7 @@ BOOL RimeWithWeaselHandler::_OrangeCellKey(weasel::KeyEvent key,WeaselSessionId 
     // the poll so a selection key still refers to the list the user can see.
     if((code==0||z.input.empty())&&z.applyConfiguration(prefs->revision)) {
       m_orangecell_ai.cancel(id);
-      if(prefs->aiEnabled&&!z.input.empty())m_orangecell_ai.submit({id,z.revision,z.partialSelection&&!z.preedit.empty()?wtou8(z.preedit):z.input,z.chinese,z.traditional,z.before,z.after});
+      if(prefs->aiEnabled&&!z.input.empty()&&z.allowAutomaticAi())m_orangecell_ai.submit({id,z.revision,z.partialSelection&&!z.preedit.empty()?wtou8(z.preedit):z.input,z.chinese,z.traditional,z.before,z.after});
     }
   }
   if(code==0) {
@@ -153,6 +162,11 @@ BOOL RimeWithWeaselHandler::_OrangeCellKey(weasel::KeyEvent key,WeaselSessionId 
   // the actual chord arrives (Ctrl+Enter, Alt+digit, Ctrl+Shift+Space, etc.).
   if(code>=ibus::Shift_L && code<=ibus::Hyper_R) {_OrangeCellRespond(id,eat);return FALSE;}
   bool changed=false,handled=true;
+  if (!ctrl && !(key.mask & (ibus::SHIFT_MASK | ibus::SUPER_MASK)) &&
+      code >= '1' && code <= '5' && z.reservedDigit(code - '0')) {
+    _OrangeCellRespond(id, eat);
+    return TRUE;
+  }
   if(ctrl&&code==ibus::Return&&!z.input.empty()) {z.commit=u8tow(z.input);z.clear();changed=true;}
   else if(alt&&!ctrl&&!(key.mask&(ibus::SHIFT_MASK|ibus::SUPER_MASK))&&code>='1'&&code<='5'&&!z.input.empty()&&_OrangeCellChoose(id,z.page*5+size_t(code-'1'))) {changed=true;}
   else if(ctrl||alt||(key.mask&ibus::SUPER_MASK)) {if(!z.input.empty()){z.clear();changed=true;}handled=false;}

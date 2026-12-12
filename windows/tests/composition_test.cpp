@@ -116,17 +116,20 @@ int main() {
     stream.chooseDigit(1);check(stream.commit==L"corrected","digit one selects the displayed correction");
   }
   {
-    // Default: AI replaces the top Rime candidates; the rest keep their places.
     orangecell::Composition replace;replace.insert('x');
+    check(replace.placement==orangecell::AiPlacement::Shift,"preserve local candidates by default");
+    replace.placement=orangecell::AiPlacement::Replace;
     for(int i=0;i<12;++i) replace.add(L"local "+std::to_wstring(i),L"Rime",i);
     replace.add(L"x",L"Original");
-    check(replace.placement==orangecell::AiPlacement::Replace&&replace.candidates.size()==13,"replace is the default and locals go past two pages");
+    check(replace.candidates.size()==13,"locals go past two pages");
     replace.adopt(replace.revision,{L"corrected"},true);
-    check(replace.candidates.size()==13&&replace.candidates[0]==L"corrected"&&replace.candidates[1]==L"local 1"&&replace.rimeIndices[1]==1,
+    check(replace.candidates.size()==14&&replace.candidates[0]==L"corrected"&&replace.candidates[1]==L"local 1"&&replace.rimeIndices[1]==1,
           "AI takes the top local slot and the others stay put");
     check(replace.selected==0,"the replaced top slot stays highlighted");
     replace.adopt(replace.revision,{L"corrected",L"answer"},true);
-    check(replace.candidates[1]==L"answer"&&replace.candidates[2]==L"local 2"&&replace.candidates.size()==13,"assistant replaces the second local");
+    check(replace.candidates[1]==L"answer"&&replace.candidates[2]==L"local 2"&&replace.candidates.size()==15,"assistant replaces the second local");
+    check(replace.rimeIndices[5]==0 && replace.rimeIndices[6]==1 && replace.rimeIndices[7]==5,
+          "displaced words stay selectable at the start of page two with their original actions");
     replace.retryAi();
     check(replace.candidates[0]==L"local 0"&&replace.candidates.size()==13,"withdrawing AI restores the replaced locals");
     orangecell::Composition originalOnly;originalOnly.insert('x');originalOnly.add(L"x",L"Original");
@@ -137,6 +140,7 @@ int main() {
     orangecell::Composition reserve;reserve.placement=orangecell::AiPlacement::Reserve;reserve.insert('x');
     for(int i=0;i<3;++i) reserve.add(L"local "+std::to_wstring(i),L"Rime",i);
     reserve.reserveAiSlots(2);
+    check(reserve.reservedDigit(1) && !reserve.reservedDigit(3),"distinguish pending and selectable slots");
     check(reserve.candidates.size()==5&&reserve.rimeIndices[0]==orangecell::kReservedSlot&&reserve.candidates[2]==L"local 0",
           "two reserved slots precede the locals");
     check(reserve.selected==2,"the first local candidate is highlighted while AI waits");

@@ -103,7 +103,7 @@ struct KeyboardPreferencesView: View {
                 Toggle("按键放大弹出动画", isOn: setting(\.popup))
                 Toggle("邻键纠错", isOn: setting(\.nearKeyCorrection))
                     .accessibilityIdentifier("oc.kb.nearkeycorrection")
-                Text("拼音按到同一排左右相邻的键时（比如 o 按成 i 或 p），候选里仍给出按对的词。默认开启，下次打开键盘生效。").font(.footnote)
+                Text("输错邻键、颠倒两个字母、多敲或漏敲时，从本地词库补充候选，保留原拼音。默认开启，下次打开键盘生效。").font(.footnote)
             }
             Section("候选栏功能键") {
                 ForEach(KeyboardTool.allCases, id: \.self) { key in

@@ -250,9 +250,10 @@ class Rime :
         handleRimeMessage(6, arrayOf(context.menu))
         handleRimeMessage(7, arrayOf(getRimeStatus()))
         val candidates = getRimeCandidates(0, 16)
+        val knownTotal = if (candidates.size < 16) candidates.size else -1
         handleRimeMessage(
             8,
-            arrayOf(candidates.size, candidates),
+            arrayOf(knownTotal, candidates),
         )
     }
 

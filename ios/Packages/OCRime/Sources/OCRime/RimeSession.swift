@@ -5,6 +5,53 @@ import Foundation
 /// One librime session (one composition). Not thread-safe; `RimeService` owns it
 /// and calls it from its serial queue only.
 final class RimeSession {
+    struct Choice {
+        let candidate: RimeCandidate
+        let nativeIndex: Int?
+    }
+
+    private(set) var typingChoices: [Choice] = []
+    private(set) var typingInput = ""
+
+    func supplement(_ update: inout RimeUpdate, directory: String, limit: Int) {
+        typingChoices.removeAll(keepingCapacity: true)
+        typingInput = ""
+        let raw = update.rawInput
+        guard limit > 0, update.isComposing, !update.asciiMode, (4...18).contains(raw.utf8.count),
+              raw.utf8.allSatisfy({ (97...122).contains($0) }),
+              !update.preedit.unicodeScalars.contains(where: { (0x3400...0x9fff).contains($0.value) }),
+              !option("traditionalization"), let schema = currentSchema() else { return }
+        var buffer = [CChar](repeating: 0, count: 512)
+        let keep = oc_typing_plan(directory, schema, raw, &buffer, 512)
+        guard keep >= 0 else { return }
+        var seen = Set<String>()
+        for (index, candidate) in update.candidates.enumerated() where seen.insert(candidate.text).inserted {
+            typingChoices.append(Choice(candidate: candidate, nativeIndex: index))
+        }
+        var slot = min(Int(keep), typingChoices.count)
+        for row in String(cString: buffer).split(separator: "\n") {
+            let fields = row.split(separator: "\t")
+            guard fields.count == 2 else { continue }
+            let word = String(fields[0])
+            let choice: Choice
+            if let index = typingChoices.firstIndex(where: { $0.candidate.text == word }) {
+                guard index >= slot else { continue }
+                choice = typingChoices.remove(at: index)
+            } else {
+                choice = Choice(candidate: RimeCandidate(text: word, comment: "→ " + String(fields[1])), nativeIndex: nil)
+            }
+            typingChoices.insert(choice, at: slot)
+            slot += 1
+        }
+        typingInput = raw
+        if typingChoices.count > limit { typingChoices.removeLast(typingChoices.count - limit) }
+        update.candidates = typingChoices.map(\.candidate)
+        let highlighted = update.highlighted
+        if highlighted > 0 {
+            update.highlighted = typingChoices.firstIndex { $0.nativeIndex == highlighted } ?? 0
+        }
+    }
+
     private let api: UnsafeMutablePointer<RimeApi>
     private(set) var id: RimeSessionId = 0
     /// The engine generation this session was created in (see `RimeRuntime.currentGeneration`).

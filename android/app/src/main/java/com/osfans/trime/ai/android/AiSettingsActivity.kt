@@ -198,7 +198,7 @@ class AiSettingsActivity : AppCompatActivity() {
                 report(result.exceptionOrNull()?.let { "邻键纠错部署失败：${it.message}" } ?: "邻键纠错已$word")
             }
         }
-        label("拼音按到同一排左右相邻的键时（比如 o 按成 i 或 p），候选里仍给出按对的词。默认开启；切换后会重新部署一次词库。")
+        label("用本地词库补充邻键、字母颠倒、漏按和多按的候选。保留原拼音，点选后上屏。默认开启，切换后重新部署词库。")
         val heightLabel = label("键盘高度：${prefs.keyboardHeightDp.getValue()} dp")
         page.addView(SeekBar(this).apply {
             contentDescription = "键盘高度"; max = 160; progress = prefs.keyboardHeightDp.getValue() - 180

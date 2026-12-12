@@ -178,7 +178,8 @@ public final class KeyboardController {
     /// The composition for the AI logic: what was typed and what Rime shows for it.
     public var aiComposition: AiComposition? {
         guard state.isComposing, !lastApplied.rawInput.isEmpty else { return nil }
-        return AiComposition(raw: lastApplied.rawInput, preedit: state.composition)
+        let options = state.candidates.lazy.filter { $0.text.count >= 2 }.prefix(2)
+        return AiComposition(raw: lastApplied.rawInput, preedit: state.composition, hasAlternatives: options.count == 2)
     }
 
     public var isChineseMode: Bool { state.mode == .chinese }

@@ -90,6 +90,7 @@ cp "$IOS_DIR/rime/grammar.yaml" "$ANDROID_SHARED/orangecell-dictionaries.json" "
 mkdir -p "$RESULT/licenses/wanxiang"
 cp "$ANDROID_SHARED/licenses/wanxiang/"* "$RESULT/licenses/wanxiang/"
 cp -R "$ANDROID_SHARED/licenses/rime-ice" "$RESULT/licenses/rime-ice"
+python3 "$REPO/script/build-typing-index.py" "$RESULT"
 
 python3 - "$WORK" "$RESULT" "$ANDROID_SHARED" "$REPO" <<'PY'
 import datetime, hashlib, json, os, re, subprocess, sys

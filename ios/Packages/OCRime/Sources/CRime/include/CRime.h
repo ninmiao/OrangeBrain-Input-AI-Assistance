@@ -8,4 +8,14 @@
 
 #include "rime_api.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+int oc_typing_plan(const char* directory, const char* schema, const char* input,
+                   char* output, int capacity);
+void oc_typing_release(void);
+#ifdef __cplusplus
+}
+#endif
+
 #endif
