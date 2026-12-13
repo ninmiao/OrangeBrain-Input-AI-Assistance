@@ -12,9 +12,9 @@
 
 ## 项目简介 · About OrangeCell
 
-我一直想找一款打字顺手、偶尔按错键也能猜到我想打什么的拼音输入法。我也在意隐私，希望能清楚地知道哪些内容留在本机，哪些会发往云端。找了一圈，最后干脆自己写了一个，取名**橘脑一颗（OrangeCell）**。现在，Windows、Android 和 iPhone 上都能用。
+我一直想要一个**打字顺手、隐私透明、还能看懂我手滑拼音**的输入法，找了一圈干脆自己写了一个，名叫**橘脑一颗（OrangeCell）**，支持 **Windows、Android 和 iPhone**。
 
-I wanted a pinyin keyboard that felt natural to use, could handle the occasional typo, and made it clear what stayed on my device and what went to the cloud. After trying a few options, I decided to build my own. **OrangeCell** is available on **Windows, Android, and iPhone**.
+I wanted a keyboard that felt good to type on, was clear about privacy, and could make sense of my fat-fingered pinyin. After looking around, I decided to build my own. I call it **OrangeCell**, and it runs on **Windows, Android, and iPhone**.
 
 橘脑一颗用 **Rime** 在本地处理拼音输入。日常打字无需联网，需要润色、翻译或续写时，可以按需开启在线 AI。
 
@@ -31,10 +31,10 @@ OrangeCell uses **Rime** to process pinyin on your device. Everyday typing works
 
 > **使用说明 · Before you start**
 >
-> 我每天都在用橘脑一颗，也在根据实际使用体验不断改进这个原型。如果遇到问题，欢迎在 GitHub 上提交 Issue。
+> 橘脑一颗还是个原型，不过我已经每天都在用了。要说谁是第一只小白鼠，那就是我这只橘猫。遇到 Bug，欢迎在 GitHub 上提 Issue。
 > 在线 AI 会消耗你自己的 API 额度。较长的输入和深度思考模式都可能增加用量。建议先从**响应快、费用低的小模型**开始。我自己试过的模型里，Luna 和 Qwen3.8 27B 的表现都不错。
 >
-> I use OrangeCell every day and keep refining the prototype as I go. If you run into a problem, please open an issue on GitHub.
+> OrangeCell is still a prototype, but I use it every day. So yes, the first guinea pig was an orange cat. If you spot a bug, please open an issue on GitHub.
 > Cloud AI uses your own API quota. Longer inputs and extended reasoning can increase usage. I recommend starting with a **fast, inexpensive model**. Luna and Qwen3.8 27B have worked well for me.
 
 ---
@@ -58,9 +58,9 @@ If you type `xiagnyu` instead of `xiangyu`, you may still see 相遇, 项羽, an
 | `wo jintian you meeting` | 英文 / EN | I have a meeting today |
 | `hanbaowang haochi` | 中文 / CN | 汉堡王好吃 |
 
-同一句 `wo jintian you meeting`，在中文模式下可以保留英文单词，在英文模式下则会译成完整的英文句子。中文输出遵循你的简繁设置。实际结果和响应速度取决于所选模型。
+同一句 `wo jintian you meeting`，在中文模式下可以保留英文单词，在英文模式下则会译成完整的英文句子。中文输出遵循你的简繁设置。实际回复内容和速度取决于你选的模型，以及你的钱包（笑）。
 
-With `wo jintian you meeting`, Chinese mode can keep the English word “meeting”, while English mode translates the whole sentence. Chinese output follows your Simplified or Traditional Chinese setting. Results and response times vary by model.
+With `wo jintian you meeting`, Chinese mode can keep the English word “meeting”, while English mode translates the whole sentence. Chinese output follows your Simplified or Traditional Chinese setting. Quality and speed depend on your model—and your wallet.
 
 ### AI 助手 · AI assistant
 
