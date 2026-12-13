@@ -78,30 +78,25 @@ The assistant can complete a sentence using the preceding text. It can also sugg
 
 ## 界面预览 · Screenshots
 
-三组截图都以「我要吃火锅」为例。输入的拼音 `woyaochihuogu` 末尾少了一个 `o`。Windows 截图展示了 AI 的纠错建议和助手回复，手机截图展示了离线输入时的候选栏和功能菜单。
+手机上，第一排是本地候选，第二排是 AI 纠错和助手回复。点选即可输入。图中的 AI 内容采用固定示例，方便对照。
 
-All three platforms show `woyaochihuogu`, missing the final `o` in the pinyin for 我要吃火锅 (“I want hotpot”). The Windows example shows an AI correction and reply. The mobile examples show the offline candidate bar and keyboard menus.
+On mobile, tap a local suggestion in the first row or an AI correction or reply in the second. The screenshots use sample AI responses.
+
+<table>
+  <tr><th width="50%">iOS</th><th width="50%">Android</th></tr>
+  <tr>
+    <td valign="top"><img src="docs/images/ios-keyboard.png" width="100%" alt="iOS 键盘输入 nihoa，AI 纠错为「你好」，助手回复「嗨！」"></td>
+    <td valign="top"><img src="docs/images/android-keyboard.png" width="100%" alt="Android 键盘输入 nihaoma，AI 纠错为「你好吗？」，助手回复「挺好！」"></td>
+  </tr>
+</table>
 
 ### Windows
-<img src="docs/images/windows-input.png" alt="Windows 输入 woyaochihuogu：状态栏显示中/简/AI状态，候选 1 为 AI 纠错“我要吃火锅”，候选 2 为 AI 助手回复，下方为 Rime 本地候选" width="645">
 
-状态栏显示当前输入语言、简繁设置和 AI 请求状态。每条候选右侧都会注明来源，方便区分 **AI 纠错**、**AI 助手**和 **Rime** 本地候选。
+<img src="docs/images/windows-input.png" alt="Windows 浅色主题候选窗口，橙色高亮当前选项，右侧标注 AI 纠错、AI 助手和 Rime 来源" width="425">
 
-Badges show language, script, and AI status at a glance; every candidate is clearly tagged as **AI correction**, **AI assistant**, or local **Rime**.
+橙色高亮表示当前选中的候选，右侧标明来源。按空格确认，或按数字键直接选词。
 
-### Android
-<img src="docs/images/android-keyboard.png" alt="左：Android 输入 woyaochihuogu，上排 Rime 本地候选，AI 栏右侧为剪贴板、简繁、AI 表情、AI 助手按键，中文模式字母键显示为大写；右：点左上角 ⋯ 打开的功能页，剪贴板、简繁、AI 表情、AI 助手、AI 设置、收起键盘和 Rime 开关都是带图标的按钮" width="720">
-
-左图中，上排显示 Rime 本地候选，下排用于显示 AI 纠错建议和助手回复。点选即可输入。右侧依次是剪贴板、简繁切换、AI 表情和 AI 助手。中文模式下，键帽显示大写字母，输入的拼音仍为小写。点左上角的「⋯」可打开右图中的功能菜单。截图时模拟器处于离线状态，因此助手图标上有红色提示。
-
-The top row shows local Rime suggestions. AI corrections and replies appear below. Tap a suggestion to insert it. The controls on the right open the clipboard, switch scripts, or request emoji and AI assistance. In Chinese mode, the key labels are uppercase but pinyin is entered in lowercase. Tap ⋯ to open the menu shown on the right. The red indicator appears because the emulator was offline.
-
-### iPhone
-<img src="docs/images/ios-keyboard.png" alt="左：iPhone 键盘输入 woyaochihuogu，上排 Rime 候选，AI 栏右侧为剪贴板、简繁、AI 表情、AI 助手按键，大小一致；右：深色模式下点 ⋯ 打开的功能页，顶部是橘脑一颗 Logo 和返回键盘，下面是六个带图标的功能按钮" width="720">
-
-左图上方是 Rime 候选栏。剪贴板、简繁切换、AI 表情和 AI 助手沿用 Android 版的图标。点左上角的「⋯」可打开功能菜单，右图展示了它在深色模式下的样式。进入「AI 设置」可以切换增强模式和方案（Policy）。截图时模拟器尚未配置 AI，因此表情和助手按钮显示为灰色。
-
-The left screenshot shows the Rime candidate bar and the same clipboard, script, emoji, and assistant icons used on Android. Tap ⋯ to open the menu, shown here in dark mode. Under **AI 设置**, you can switch AI modes and policies. The emoji and assistant buttons are grey because AI was not configured on the simulator.
+Orange highlights the current selection. Each suggestion shows its source on the right. Press Space to confirm or use a number key to choose another suggestion.
 
 ---
 
