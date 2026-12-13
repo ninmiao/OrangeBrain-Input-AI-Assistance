@@ -10,49 +10,82 @@
 
 ---
 
-## 这是什么？ · What is this?
+## 项目简介 · About OrangeCell
 
-我一直想要一个**打字顺手、隐私透明、还能看懂我手滑拼音**的输入法，找了一圈干脆自己写了一个，名叫**橘脑一颗（OrangeCell）**，支持 **Windows、Android 和 iPhone**。
+我一直想找一款打字顺手、偶尔按错键也能猜到我想打什么的拼音输入法。我也在意隐私，希望能清楚地知道哪些内容留在本机，哪些会发往云端。找了一圈，最后干脆自己写了一个，取名**橘脑一颗（OrangeCell）**。现在，Windows、Android 和 iPhone 上都能用。
 
-I wanted a keyboard that types fast, keeps privacy boundaries crystal clear, and actually understands my fat-fingered pinyin—so I built **OrangeCell** for myself on **Windows, Android, and iPhone**.
+I wanted a pinyin keyboard that felt natural to use, could handle the occasional typo, and made it clear what stayed on my device and what went to the cloud. After trying a few options, I decided to build my own. **OrangeCell** is available on **Windows, Android, and iPhone**.
 
-简单来说，它是 **离线 Rime 输入法 + 可选的在线大模型外挂**：
+橘脑一颗用 **Rime** 在本地处理拼音输入。日常打字无需联网，需要润色、翻译或续写时，可以按需开启在线 AI。
 
-In short, it's an **offline Rime keyboard + an optional online LLM boost**:
+OrangeCell uses **Rime** to process pinyin on your device. Everyday typing works offline. You can turn on cloud AI for editing, translation, or help finishing a sentence.
 
-- **断网也能好好打字**：底层是开源的 **Rime**，内置**万象**（默认）和**雾凇**两套热门词库，全在本地跑，不联网、不收钱、不传数据。还可以单独下载万象的本地语法模型，让长句排序更准。
-  - **Great offline typing out of the box**: Powered by **Rime** with both **Wanxiang** (default) and **Rime Ice** dictionaries bundled locally—no internet, no fees, no data sent. You can also download Wanxiang's local grammar model for better long-sentence ranking.
-- **联网后专治各种手残**：接上你自己的大模型 API（支持 **OpenAI / OpenRouter / Google Gemini**），就算少打字母、多打字、字母打反、按错隔壁键、一长串不加空格、或者中英文混着敲，它都能在候选栏直接帮你纠成通顺的话。
-  - **Clumsy-finger rescue (Online AI)**: Connect your own **OpenAI, OpenRouter, or Google Gemini** API key to fix missing/repeated/swapped letters, adjacent-key typos, unsegmented long pinyin, and mixed Chinese–English typing right in the candidate bar.
-- **不用切窗口，打字时顺便问 AI**：除了纠错，还可以顺手让它在候选栏里帮你补全句子、中英互译、查专业词、给个简短回复，甚至一键生成应景的颜文字和表情贴在句尾。
-  - **Built-in typing assistant without switching apps**: Beyond fixing typos, it can suggest a quick reply, translate between Chinese and English, look up a term, finish your thought, or drop a fitting kaomoji/emoji at the end of your sentence.
-- **隐私边界清楚**：云端 AI **默认关闭**。开了之后，也只把你当前正在打的字（以及可自行开关的前后文）发给你自己选的 API 服务商；密码框和系统标记的敏感输入框绝不自动请求；API Key 加密存在你自己的设备上。
-  - **Clear privacy boundaries**: Cloud AI is **off by default**. When enabled, only your current input and optional surrounding context are sent to the provider you chose. Password and sensitive fields never trigger automatic requests, and your API keys stay encrypted on your device.
+- **离线输入**。内置**万象**（默认）和**雾凇**两套词库。拼音转换和常见拼写纠错都在设备上完成。使用万象时，还可以下载本地语法模型，改善长句的选词和排序。
+  - **Offline typing.** Both **Wanxiang** (the default) and **Rime Ice** are included. Pinyin conversion and common typo corrections run on your device. An optional local grammar model helps Wanxiang rank suggestions for longer sentences.
+- **在线纠错**。使用自己的 **OpenAI、OpenRouter 或 Google Gemini** API 密钥，就可以让 AI 结合上下文处理整句拼音、中英文混输和拼写错误。修改建议直接显示在候选栏里。
+  - **AI corrections.** With your own **OpenAI, OpenRouter, or Google Gemini** API key, you can get suggestions for full sentences in pinyin, mixed Chinese and English, and spelling mistakes. Suggestions appear in the candidate bar.
+- **AI 助手**。写到一半想不起某个专业术语，或是想把一句话翻成英文，可以直接在键盘上请助手帮忙。它也能补全句子、拟一条简短回复，或生成合适的表情和颜文字。
+  - **AI assistant.** Look up a term or translate a sentence without leaving the app you're typing in. The assistant can also finish a sentence, suggest a short reply, or generate emoji and kaomoji.
+- **隐私设置**。云端 AI **默认关闭**。发起请求时，当前输入和你允许使用的前后文会发给所选服务商。你可以调整前后文长度，也可以完全关闭上下文。密码框和系统标记的敏感输入框不会自动请求 AI。API 密钥加密保存在设备上。
+  - **Privacy controls.** Cloud AI is **off by default**. Each request sends your current input and any context you allow to your chosen provider. You can adjust how much context to include or turn it off. Password fields and fields marked sensitive by the system never trigger automatic requests. API keys are encrypted on your device.
 
-> ⚠️ **先说在前头（原型提示） / Heads-up (Prototype)**
+> **使用说明 · Before you start**
 >
-> 虽然我自己已经在日常主力使用，但它目前还是个持续打磨中的原型，遇到 Bug 欢迎直接提 Issue 来当小白鼠。
-> 另外，**在线 AI 是在远程大模型服务器上跑的，不是在你手机或电脑本地跑大模型**，会消耗你对应 API 账号的额度。虽然已经尽量精简了提示词和输出长度，但输入特别长或者开了深度思考时，token 消耗依然可能不小——建议先拿**便宜、响应快的小模型**试水（我自己测下来 Luna 和 Qwen3.8 27B 效果挺不错）。
+> 我每天都在用橘脑一颗，也在根据实际使用体验不断改进这个原型。如果遇到问题，欢迎在 GitHub 上提交 Issue。
+> 在线 AI 会消耗你自己的 API 额度。较长的输入和深度思考模式都可能增加用量。建议先从**响应快、费用低的小模型**开始。我自己试过的模型里，Luna 和 Qwen3.8 27B 的表现都不错。
 >
-> I use OrangeCell daily, but it's still an evolving prototype—feel free to be a guinea pig and open an issue when something feels off.
-> Also, **online AI runs on remote servers (OpenAI / OpenRouter / Gemini), not locally on your phone or PC**, so it uses your own API quota. Prompts and outputs are already trimmed down, but long inputs or reasoning modes can still eat tokens—start with a **fast, inexpensive model** (Luna and Qwen3.8 27B have worked well in my own testing).
+> I use OrangeCell every day and keep refining the prototype as I go. If you run into a problem, please open an issue on GitHub.
+> Cloud AI uses your own API quota. Longer inputs and extended reasoning can increase usage. I recommend starting with a **fast, inexpensive model**. Luna and Qwen3.8 27B have worked well for me.
 
 ---
 
-## 长什么样？ · Preview
+## 输入示例 · Examples
 
-拼音错位、邻键误触、多敲或漏敲一个字母时，键盘可以从内置词库补充候选。例如输入 `xiagnyu` 可以选“相遇”“项羽”或“镶玉”。纠错选项标出建议拼法，原拼音仍可编辑。此功能离线运行。
+### 离线拼音纠错 · Offline pinyin correction
 
-Local suggestions cover swapped, nearby, extra and missing letters. The keyboard keeps your original spelling editable and shows possible corrections from the bundled dictionaries.
+想输入 `xiangyu` 时，即使把 `n` 和 `g` 的顺序敲反，打成了 `xiagnyu`，候选栏里仍可能出现「相遇」「项羽」「镶玉」等词。纠错候选旁会标出建议拼法，你也可以继续编辑原来的拼音。
 
-下面的图都拿同一句手滑输入 `woyaochihuogu`（少打了一个 `o`，想打“我要吃火锅”）做例子：Windows 截图里能看到在线 AI 给出的**纠错**和**助手接话**，手机截图展示了离线打字时的候选栏和功能菜单。
+If you type `xiagnyu` instead of `xiangyu`, you may still see 相遇, 项羽, and 镶玉 in the candidate bar. Each correction shows the suggested spelling, and you can keep editing the original input.
 
-All three previews use the same typo `woyaochihuogu` (missing the final `o` for “我要吃火锅” / “I want hotpot”). The Windows screenshot shows an AI **correction** and an **assistant follow-up**. The phone screenshots show the offline candidate bar and keyboard menus.
+### 在线纠错与翻译 · AI correction and translation
+
+| 输入 / Input | 模式 / Mode | AI 候选示例 / Example candidate |
+| --- | --- | --- |
+| `wo yao chi huo gu` | 中文 / CN | 我要吃火锅 |
+| `nihoa shijie` | 中文 / CN | 你好世界 |
+| `I wnated to recieve teh package` | 英文 / EN | I wanted to receive the package |
+| `wo jintian you meeting` | 中文 / CN | 我今天有 meeting |
+| `wo jintian you meeting` | 英文 / EN | I have a meeting today |
+| `hanbaowang haochi` | 中文 / CN | 汉堡王好吃 |
+
+同一句 `wo jintian you meeting`，在中文模式下可以保留英文单词，在英文模式下则会译成完整的英文句子。中文输出遵循你的简繁设置。实际结果和响应速度取决于所选模型。
+
+With `wo jintian you meeting`, Chinese mode can keep the English word “meeting”, while English mode translates the whole sentence. Chinese output follows your Simplified or Traditional Chinese setting. Results and response times vary by model.
+
+### AI 助手 · AI assistant
+
+AI 助手可以结合前文补全句子，也能根据简短的描述查找术语或生成表情。
+
+The assistant can complete a sentence using the preceding text. It can also suggest a term or emoticon from a short description.
+
+| 输入 / Input | 前文 / Context | AI 助手候选示例 / Assistant example |
+| --- | --- | --- |
+| `zhejiushi` | `1 1 2 3 5 8 13 21 34 55 89 144…` | 斐波那契数列 |
+| `o kaitoude 骨科医生相关专业词汇` | — | Orthopedist |
+| `颜表情 笑死`（按表情键 / emoji key） | — | `(„ಡωಡ„)` |
+
+---
+
+## 界面预览 · Screenshots
+
+三组截图都以「我要吃火锅」为例。输入的拼音 `woyaochihuogu` 末尾少了一个 `o`。Windows 截图展示了 AI 的纠错建议和助手回复，手机截图展示了离线输入时的候选栏和功能菜单。
+
+All three platforms show `woyaochihuogu`, missing the final `o` in the pinyin for 我要吃火锅 (“I want hotpot”). The Windows example shows an AI correction and reply. The mobile examples show the offline candidate bar and keyboard menus.
 
 ### Windows
 <img src="docs/images/windows-input.png" alt="Windows 输入 woyaochihuogu：状态栏显示中/简/AI状态，候选 1 为 AI 纠错“我要吃火锅”，候选 2 为 AI 助手回复，下方为 Rime 本地候选" width="645">
 
-状态行用徽章显示当前中英文、简繁和 AI 请求状态；每条候选右侧都会标明来源（**AI 纠错** / **AI 助手** / **Rime**），一眼分清谁生成的。
+状态栏显示当前输入语言、简繁设置和 AI 请求状态。每条候选右侧都会注明来源，方便区分 **AI 纠错**、**AI 助手**和 **Rime** 本地候选。
 
 Badges show language, script, and AI status at a glance; every candidate is clearly tagged as **AI correction**, **AI assistant**, or local **Rime**.
 
@@ -65,59 +98,32 @@ Badges show language, script, and AI status at a glance; every candidate is clea
 ### Android
 <img src="docs/images/android-keyboard.png" alt="左：Android 输入 woyaochihuogu，上排 Rime 本地候选，AI 栏右侧为剪贴板、简繁、AI 表情、AI 助手按键，中文模式字母键显示为大写；右：点左上角 ⋯ 打开的功能页，剪贴板、简繁、AI 表情、AI 助手、AI 设置、收起键盘和 Rime 开关都是带图标的按钮" width="720">
 
-左图：上排是 Rime 本地候选，AI 纠错和助手候选出现在下面一排，点一下就上屏；右侧是常用工具键：剪贴板、简繁切换、AI 表情、AI 助手。中文模式下字母键显示大写（比小写略小，跟微信输入法一样），打出来的拼音仍是小写。右图：点左上角 ⋯ 打开功能页，所有功能都是带图标的按钮。（模拟器离线截图，所以 AI 助手键上是红色失败标记。）
+左图中，上排显示 Rime 本地候选，下排用于显示 AI 纠错建议和助手回复。点选即可输入。右侧依次是剪贴板、简繁切换、AI 表情和 AI 助手。中文模式下，键帽显示大写字母，输入的拼音仍为小写。点左上角的「⋯」可打开右图中的功能菜单。截图时模拟器处于离线状态，因此助手图标上有红色提示。
 
-Left: local Rime candidates on top, AI correction and assistant on the row below—tap to commit; the keys on the right are clipboard, script toggle, AI emoji and AI assistant. Chinese mode labels the letters in capitals (drawn a bit smaller, like WeChat's keyboard). Right: the ⋯ key opens the function page, every function as an icon button. *(Captured offline on the emulator, hence the red failure mark on the assistant key.)*
+The top row shows local Rime suggestions. AI corrections and replies appear below. Tap a suggestion to insert it. The controls on the right open the clipboard, switch scripts, or request emoji and AI assistance. In Chinese mode, the key labels are uppercase but pinyin is entered in lowercase. Tap ⋯ to open the menu shown on the right. The red indicator appears because the emulator was offline.
 
 ### iPhone
 <img src="docs/images/ios-keyboard.png" alt="左：iPhone 键盘输入 woyaochihuogu，上排 Rime 候选，AI 栏右侧为剪贴板、简繁、AI 表情、AI 助手按键，大小一致；右：深色模式下点 ⋯ 打开的功能页，顶部是橘脑一颗 Logo 和返回键盘，下面是六个带图标的功能按钮" width="720">
 
-左图：打字时上排是 Rime 候选，AI 栏右侧的剪贴板、简繁、AI 表情、AI 助手用同一套图标，和 Android 一致。右图（深色模式）：点左上角 ⋯ 打开功能页，所有功能都是带图标的按钮，「AI 设置」里可切换 AI 增强和 Policy。（模拟器测试宿主截图，未配置 AI，所以表情和助手键是灰色。）
+左图上方是 Rime 候选栏。剪贴板、简繁切换、AI 表情和 AI 助手沿用 Android 版的图标。点左上角的「⋯」可打开功能菜单，右图展示了它在深色模式下的样式。进入「AI 设置」可以切换增强模式和方案（Policy）。截图时模拟器尚未配置 AI，因此表情和助手按钮显示为灰色。
 
-Left: Rime candidates on top; the clipboard, script, AI emoji and AI assistant keys share one icon set with Android. Right (dark mode): the ⋯ key opens the function page with icon buttons; **AI 设置** switches the AI mode and policy. *(Simulator test host without AI configured, hence the greyed emoji and assistant keys.)*
-
----
-
-## 它能帮你做什么？ · Examples
-
-| 输入 / Input | 模式 / Mode | AI 候选示例 / Example candidate |
-| --- | --- | --- |
-| `wo yao chi huo gu` | 中文 / CN | 我要吃火锅 |
-| `nihoa shijie` | 中文 / CN | 你好世界 |
-| `I wnated to recieve teh package` | 英文 / EN | I wanted to receive the package |
-| `wo jintian you meeting` | 中文 / CN | 我今天有 meeting |
-| `wo jintian you meeting` | 英文 / EN | I have a meeting today |
-| `hanbaowang haochi` | 中文 / CN | 汉堡王好吃 |
-
-开启 **AI 助手** 或手动呼出时，它还能结合前文直接帮你“想词”：
-
-With **AI Assistant** enabled (or triggered on demand), it can also read surrounding context to finish your thought:
-
-| 你敲进去的 / Input | 前面的字 / Context | AI 助手候选示例 / Assistant example |
-| --- | --- | --- |
-| `zhejiushi` | `1 1 2 3 5 8 13 21 34 55 89 144…` | 斐波那契数列 |
-| `o kaitoude 骨科医生相关专业词汇` | — | Orthopedist |
-| `颜表情 笑死`（按表情键 / emoji key） | — | `(„ಡωಡ„)` |
-
-实际回复内容和速度取决于你选的模型，以及你的钱包（笑）。中文模式下会按你的简繁设置把拼音转成汉字并保留/修正英文；英文模式下会把英文改顺，并把中文、拼音或混输翻译成英文。
-
-Quality and latency depend on your model—and your wallet. Chinese mode follows your Simplified or Traditional Chinese setting when converting pinyin, while keeping and fixing English; English mode polishes English and translates Chinese, pinyin, or mixed input into English.
+The left screenshot shows the Rime candidate bar and the same clipboard, script, emoji, and assistant icons used on Android. Tap ⋯ to open the menu, shown here in dark mode. Under **AI 设置**, you can switch AI modes and policies. The emoji and assistant buttons are grey because AI was not configured on the simulator.
 
 ---
 
-## 3 分钟上手 · Quickstart
+## 快速上手 · Quick start
 
-### 第一步：安装 · Step 1: Install
+### 安装并启用输入法 · Install and enable the keyboard
 
-- **Windows（Win 10/11 x64）**：下载上方的 `Setup` 安装包直接运行（覆盖安装即可升级，卸载走系统设置）。装完在系统输入法里切到 **橘脑一颗**，从开始菜单打开 **橘脑一颗 OrangeCell** 进行设置。
+- **Windows（Win 10/11 x64）**　运行上方的 `Setup` 安装程序。安装后切换到 **橘脑一颗**，从开始菜单打开 **橘脑一颗 OrangeCell** 调整设置。升级时可直接覆盖安装，卸载可在系统设置中完成。
   *注：安装包目前没有代码签名，首次运行如果 SmartScreen 提示“Windows 已保护你的电脑”，点 **更多信息 → 仍要运行** 即可（也可对照 `dist/SHA256SUMS` 核对）。Windows on ARM 为实验性支持（输入法模块原生 ARM64，后台服务走 x64 仿真）。*
   - **Windows (10/11 x64)**: Run `Setup` and approve UAC (re-run to upgrade; uninstall via Windows Settings). Pick **橘脑一颗** from your input methods and open **橘脑一颗 OrangeCell** from the Start menu. *The installer is unsigned, so if SmartScreen warns you, click **More info → Run anyway** (verify via `dist/SHA256SUMS`). Windows on ARM is experimental (native ARM64 TSF module, x64-emulated service).*
-- **Android（6.0+，ARM64）**：下载 APK 安装，按引导授予存储权限后启用键盘，等首次词库部署完成就能开打。
-  - **Android (6.0+, ARM64)**: Install the APK, grant storage permission as guided, enable the keyboard, and wait for the initial dictionary deployment to finish.
+- **Android（6.0+）**　多数手机请选择 ARM64 安装包，x86_64 模拟器请选择对应的 APK。安装后按提示授予所需权限并启用键盘，首次加载词库后即可输入。
+  - **Android (6.0+)** Choose the ARM64 APK for most phones or the x86_64 APK for an x86_64 emulator. Follow the prompts to grant the required permissions and enable the keyboard. Once the dictionaries load, you can start typing.
 - **iPhone（iOS 17+）**：目前暂不打算上架 App Store，可下载上方 IPA 侧载体验（参考 [iloader](https://iloader.app/)）。离线拼音开箱即用；如果想用云端 AI，需要在系统设置里给键盘打开「**允许完全访问**」。
   - **iPhone (iOS 17+)**: Sideload the IPA above (see [iloader](https://iloader.app/); no App Store release planned). Offline pinyin works right away; enable **Full Access** in iOS Settings if you want online AI.
 
-### 第二步：接入在线 AI（可选，不配也能离线打字） · Step 2: Online AI (Optional)
+### 配置在线 AI（可选） · Set up cloud AI (optional)
 
 1. 去 [OpenAI](https://platform.openai.com/api-keys)、[OpenRouter](https://openrouter.ai/settings/keys) 或 [Google AI Studio](https://aistudio.google.com/apikey) 申请一个 API Key。
    Get an API key from [OpenAI](https://platform.openai.com/api-keys), [OpenRouter](https://openrouter.ai/settings/keys), or [Google AI Studio](https://aistudio.google.com/apikey).
@@ -125,38 +131,38 @@ Quality and latency depend on your model—and your wallet. Chinese mode follows
    Open a **Policy**, add your key and model (you can save multiple policies and switch anytime; OpenRouter also supports provider routing):
    - **Windows**：打开 **方案 / Policy** 页填好后点 **保存并生效**；再到 **输入 / Input** 页选自动模式和快捷键。
      In **Policy**, enter your endpoint/key/model and click **Save**; set automatic mode and shortcuts under **Input**.
-   - **Android**：打开 **AI 辅助 → 编辑 Policy → 验证身份并配置连接 / 密钥**，选好模型与参数后回到列表勾选方案，打开云端 AI 开关，并在 **AI 增强（自动）** 里挑模式（即选即存）。
+   - **Android**：打开 **AI 辅助 → 编辑 Policy → 验证身份并配置连接 / 密钥**，选好模型与参数后回到列表勾选方案，打开云端 AI 开关，并在 **AI 增强（自动）** 中选择模式，设置会自动保存。
      Go to **AI assistance → Edit policy**, authenticate, save your key and model, select the policy, allow cloud AI, and pick an **Automatic AI** mode (saves immediately).
    - **iPhone**：打开主应用的 **AI 云端候选**，选好 Policy 填 Key 和模型，打开云端 AI 开关，并确认系统键盘已开启「允许完全访问」。
      Open **AI 云端候选** in the app, choose a policy, save your key and model, enable cloud AI, and ensure **Full Access** is on for the keyboard.
-3. 自动模式有三档：**关闭** / **仅纠错**（1 个候选） / **AI 助手＋纠错**（流式返回，先出纠错，再出助手）。哪怕关掉自动请求，也可以随时手动叫 AI 救急：
-   **Automatic AI** has three modes: **Off**, **Correction only** (1 candidate), and **Assistant + Correction** (streamed—correction shows first, then assistant). Even with auto mode off, you can summon AI on demand:
-   - **Windows**：按 `F8` 叫助手，按 `Shift+F8` 生成 5 个表情（可在设置里改键）。
-     Press `F8` for assistant, `Shift+F8` for 5 emoticons (customizable in settings).
-   - **Android / iPhone**：点候选栏的 **星光** 叫助手，点 **笑脸** 生成表情。
+3. 自动模式可选**关闭**、**仅纠错**或 **AI 助手＋纠错**。仅纠错时返回一条建议。选择助手模式后，候选栏会先显示纠错建议，再显示助手回复。关闭自动请求后，仍可手动调用助手。
+   Choose **Off**, **Correction only** for one suggestion, or **Assistant + Correction** to see the correction first and the reply as it arrives. You can still use the assistant manually when automatic requests are off.
+   - **Windows**　按 `F8` 打开助手，按 `Shift+F8` 生成 5 个表情。快捷键可在设置中修改。
+     Press `F8` for the assistant or `Shift+F8` for five emoticons. Both shortcuts are customizable.
+   - **Android / iPhone**　点候选栏的**星光**图标打开助手，点**笑脸**图标生成表情。
      Tap the **sparkle** for assistant, or the **smiley** for 5 emoticons.
 
 ---
 
-## 搞懂这三样东西：词表、语法模型、在线 AI · Local Data vs. Online AI
+## 词库、语法模型与在线 AI · Dictionaries, grammar models, and cloud AI
 
-很多人第一次用 Rime 类输入法会混淆它们，其实非常简单：
+日常输入只需内置词库。使用万象输入长句时，可以选装语法模型。需要整句润色或翻译时，再按需开启在线 AI。
 
-It's easy to mix these three up at first—here's the plain difference:
+The bundled dictionaries cover everyday typing. Wanxiang users can download a grammar model for longer sentences. Cloud AI is optional and can help with editing and translation.
 
-| 组件 / Component | 干嘛用的 / What it does | 在哪跑、要不要钱 / Where it runs & cost |
+| 组件 / Component | 用途 / Purpose | 运行方式与费用 / Where it runs and what it costs |
 | --- | --- | --- |
-| **万象 / 雾凇词表**<br>Dictionaries | 离线字词库，负责日常拼音打字<br>Words, pinyin & frequencies for daily typing | **本机离线运行**，两套都已内置，设置里各有 GitHub 一键更新按钮，不要 Key、不花钱<br>**100% local & offline**, both bundled, independently updated from GitHub; no key, no fees |
-| **万象语法模型**<br>Grammar model | 给万象加“语感”，让长句选词更准<br>Collocation stats for better Wanxiang sentence ranking | **本机离线运行**（约 407 MB，需在词库页单独下载）。它是**本地 n-gram 统计模型，不是本地大模型**，只配合万象生效，不花 API 费用<br>**Local & offline** (~407 MB separate download). It's a **local n-gram model, not a local LLM**—works with Wanxiang only, no API tokens |
-| **在线 AI**<br>Online AI | 强力纠错、中英混输、问答续写、颜文字<br>Typo rescue, mixed input, assistant & kaomoji | **远程云端运行**，需联网并填写自己的 API Key，按所选服务商规则计费<br>**Remote cloud LLM**; requires internet, your own key, and provider usage fees |
+| **万象 / 雾凇词表**<br>Dictionaries | 提供拼音、字词和词频<br>Pinyin, words, and word frequencies | 两套均已内置，离线免费使用。可在设置中分别从 GitHub 更新。<br>Both are included and free to use offline. Update either one from GitHub in Settings. |
+| **万象语法模型**<br>Grammar model | 根据词语搭配改善长句排序<br>Ranks suggestions using common word combinations | 仅适用于万象。需单独下载（约 407 MB），下载后在本地运行，不消耗 API 额度。<br>Optional download for Wanxiang only (about 407 MB). Runs locally without using API credits. |
+| **在线 AI**<br>Cloud AI | 整句纠错、中英混输、问答、续写和表情<br>Editing, mixed-language input, answers, completions, and emoji | 需要联网和自己的 API 密钥，费用由服务商决定。<br>Requires internet access and your own API key. Provider rates apply. |
 
-三者互不绑架：关掉在线 AI，本地词库照常流畅打字；换用雾凇词库，照样可以搭配在线 AI。词库更新入口：Windows **词库 / Dictionary** · Android **词库与语法模型** · iPhone **词库与输入方案**（[词表与模型来源 / Data sources](docs/rime/wanxiang-updates.md)）。
+两套词库都可以搭配在线 AI。更新词库时，Windows 用户可打开「词库」，Android 用户可打开「词库与语法模型」，iPhone 用户可打开「词库与输入方案」。[词表与模型来源 / Data sources](docs/rime/wanxiang-updates.md)
 
-None of these lock you in: turning off online AI leaves offline typing untouched, and online AI works with either dictionary. Update dictionaries under **Dictionary** (Windows), **词库与语法模型** (Android), or **词库与输入方案** (iPhone).
+Cloud AI works with either dictionary. To update a dictionary, open **Dictionary** on Windows, **词库与语法模型** on Android, or **词库与输入方案** on iPhone.
 
 ---
 
-## 日常顺手小技巧 · Everyday Tips
+## 常用操作 · Keyboard shortcuts and gestures
 
 - **Windows**：单按 `Shift` 切中英文，`Ctrl+Shift+T` 切繁简，数字键选词，`Enter` 默认提交原样字母；选完前半段词可以继续分段选剩下的拼音。
   - Tap `Shift` for CN/EN, `Ctrl+Shift+T` for Simplified/Traditional, numbers to pick candidates, `Enter` to commit raw text by default. Picking a Rime prefix lets you keep selecting the rest of the pinyin.
@@ -167,14 +173,14 @@ None of these lock you in: turning off online AI leaves offline typing untouched
 
 ---
 
-## 进阶说明：默认参数、提示词与架构 · Advanced & Developers
+## 进阶设置与开发文档 · Advanced settings and development
 
-下面这些内容平时用不到；如果你关心内置 API 默认参数、Prompt 怎么写的，或者想自己编译源码，点开看就行：
+以下各节列出了内置方案的默认参数、发送给模型的提示词，以及各平台的架构和构建方法。
 
-You don't need any of this for daily typing—expand below if you want default API settings, exact prompts, or build instructions:
+Expand a section to see the default settings, the prompts sent to each model, or instructions for building OrangeCell.
 
 <details>
-<summary><strong>展开查看 / Expand：三家 API 内置默认配置 · Built-in API defaults</strong></summary>
+<summary><strong>三家 API 内置默认配置 · Built-in API defaults</strong></summary>
 
 内置方案提供以下初始值，随时可在模型设置里换成自己 Key 有权限用的任何型号（点「更新模型列表」可刷新可选型号与参数）。
 These are the built-in policy defaults; switch to any model your key supports and refresh the model list to update available options.
@@ -191,7 +197,7 @@ These are the built-in policy defaults; switch to any model your key supports an
 </details>
 
 <details>
-<summary><strong>展开查看 / Expand：发送格式与内置提示词 · Payload & Prompts</strong></summary>
+<summary><strong>发送格式与内置提示词 · Payload & Prompts</strong></summary>
 
 每次请求会把当前输入 `i` 及可选前后文 `b` / `a`（默认前 50 / 后 0 字，可关闭或调整，空字段省略）打包成极简 JSON 发送：
 Each request sends your current input `i` and optional `b` / `a` context (defaults to 50 chars before, 0 after; empty fields omitted):
@@ -220,7 +226,7 @@ i is input; b/a context. Return only JSON ["correction","assistant"]. First corr
 </details>
 
 <details>
-<summary><strong>展开查看 / Expand：三端技术架构与开发构建 · Architecture & Building</strong></summary>
+<summary><strong>三端技术架构与开发构建 · Architecture & Building</strong></summary>
 
 三端共用两套核心：离线候选全部走 **librime**，AI 提示词拼装、请求构造和流式解析全部走 [`shared/native-core`](shared/native-core/) 里的同一份 C++17 代码；键盘界面、网络请求和密钥加密各自调用系统原生能力。
 All three clients share **librime** for offline candidates and the same C++17 protocol core in [`shared/native-core`](shared/native-core/) for prompts, requests, and streamed replies, while using native platform APIs for keyboard UI, networking, and credential storage.
@@ -246,7 +252,7 @@ All three clients share **librime** for offline candidates and the same C++17 pr
 OrangeCell stands on the shoulders of many great open-source projects—huge thanks to the authors and maintainers of Rime, Trime, Weasel, Wanxiang, Rime Ice, and all upstream dependencies.
 
 <details>
-<summary><strong>展开查看 / Expand：第三方组件与许可证清单 · Third-party components & licenses</strong></summary>
+<summary><strong>第三方组件与许可证清单 · Third-party components & licenses</strong></summary>
 
 | 项目 / Project | 作用 / Role | 许可证及本地说明 / License & notices |
 | --- | --- | --- |
