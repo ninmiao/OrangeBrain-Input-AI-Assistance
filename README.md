@@ -89,12 +89,6 @@ All three platforms show `woyaochihuogu`, missing the final `o` in the pinyin fo
 
 Badges show language, script, and AI status at a glance; every candidate is clearly tagged as **AI correction**, **AI assistant**, or local **Rime**.
 
-<img src="docs/images/windows-settings.png" alt="Windows 设置窗口的「输入」页：AI 增强、回车/空格提交原文、快捷键、停顿与超时、前后文长度、AI 候选位置，默认窗口大小下无需滚动" width="645">
-
-「AI 候选位置」默认把 AI 结果放在最前，本地词顺延。已有设置保持原样。选择替换模式时，被替换的本地词仍可翻页选取。
-
-**AI candidate position** defaults to placing AI results before local candidates. Existing preferences are preserved. In replacement mode, displaced local words remain available further down the list.
-
 ### Android
 <img src="docs/images/android-keyboard.png" alt="左：Android 输入 woyaochihuogu，上排 Rime 本地候选，AI 栏右侧为剪贴板、简繁、AI 表情、AI 助手按键，中文模式字母键显示为大写；右：点左上角 ⋯ 打开的功能页，剪贴板、简繁、AI 表情、AI 助手、AI 设置、收起键盘和 Rime 开关都是带图标的按钮" width="720">
 
