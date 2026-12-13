@@ -11,11 +11,44 @@ int main() {
     {std::ofstream f(settings);f<<R"({"enabled":true,"enterOriginal":false,"spaceOriginal":true})";}
     auto prefs=orangecell::readKeyPreferences(settings);
     check(prefs&&!prefs->enterOriginal&&prefs->spaceOriginal,"local shortcut settings ignore cloud state");
+    check(prefs && prefs->aiEnabled && !prefs->forceAi,"older settings keep smart triggering");
+    {std::ofstream f(settings);f<<R"({"languageShortcut":"shift","enabled":true,"forceAi":true})";}
+    prefs=orangecell::readKeyPreferences(settings);
+    check(prefs && prefs->aiEnabled && prefs->forceAi && !prefs->assistantEnabled,
+          "forced correction does not turn on the assistant");
+    {std::ofstream f(settings);f<<R"({"languageShortcut":"shift","enabled":true,"settingsRevision":3,"assistantEnabled":true,"forceAi":true})";}
+    prefs=orangecell::readKeyPreferences(settings);
+    check(prefs && prefs->aiEnabled && prefs->forceAi && prefs->assistantEnabled,
+          "forced correction and assistant use both roles");
+    {std::ofstream f(settings);f<<R"({"languageShortcut":"shift","enabled":false,"forceAi":true})";}
+    prefs=orangecell::readKeyPreferences(settings);
+    check(prefs && !prefs->aiEnabled && !prefs->forceAi,"force flag alone never enables AI");
     {std::ofstream f(settings);f<<R"({"candidateCount":3})";}
     check(!orangecell::readKeyPreferences(settings),"legacy settings keep pipe compatibility");
     {std::ofstream f(settings);f<<"invalid";}
     check(!orangecell::readKeyPreferences(settings),"invalid local settings never crash typing");
     std::filesystem::remove(settings);
+
+    {
+      orangecell::Composition pending;
+      check(!pending.allowAutomaticAi(true), "force mode ignores empty composition");
+      for(char c:std::string("xiangyu"))pending.insert(c);
+      pending.ambiguousSpelling=true;
+      pending.placement=orangecell::AiPlacement::Reserve;
+      pending.add(L"相遇",L"Rime",0);
+      pending.add(L"项羽",L"Rime",1);
+      pending.selected=1;
+      check(!pending.allowAutomaticAi() && pending.allowAutomaticAi(true),
+            "only forced mode bypasses homophone suppression");
+      pending.reserveAiSlots(2);
+      check(pending.selected==3 && pending.rimeIndices[3]==1,"switch preserves highlighted local candidate");
+      const auto previous=pending.revision;
+      pending.applyConfiguration(1);
+      check(!pending.allowAutomaticAi() && !pending.reserved && pending.selected==1 &&
+            pending.candidates.size()==2,"switching back to smart releases pending slots");
+      check(!pending.adopt(previous,{L"过期响应"}) && pending.commit.empty() && pending.input=="xiangyu",
+            "a late forced response cannot replace or commit input");
+    }
 
     for(bool chinese:{true,false}) {
       orangecell::Composition z;z.chinese=chinese;

@@ -461,6 +461,8 @@ public struct AiConfig: Codable, Equatable, Sendable {
     public var generation: Int64 = 0
     public var enabled = false
     public var assistantEnabled = false
+    /// Do not skip an automatic request just because local pinyin candidates are available.
+    public var forceAi = false
     public var consent = false
     public var automatic = true
     public var wordSegmentation = true
@@ -500,6 +502,7 @@ public struct AiConfig: Codable, Equatable, Sendable {
         generation = try c.value(.generation, Int64(0))
         enabled = try c.value(.enabled, false)
         assistantEnabled = try c.value(.assistantEnabled, false)
+        forceAi = try c.value(.forceAi, false)
         consent = try c.value(.consent, false)
         automatic = try c.value(.automatic, true)
         wordSegmentation = try c.value(.wordSegmentation, true)

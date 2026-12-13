@@ -26,6 +26,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.send_error(401);return
         type(self).requests += 1
         payload=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        if gemini and payload.get('model') == 'force-mode-test':
+            assert json.loads(payload['input'])['i'] == 'xiangyu'
+            system = payload['system_instruction']
+            pair = 'No requests for more info; Give your best result directly.' in system
+            assert pair or '一个完整候选' in system
+            values = ['相遇', '也可能是项羽'] if pair else ['相遇']
+            self.reply({'status':'completed','steps':[{'type':'model_output','content':[{'type':'text','text':values}]}]})
+            return
         if payload.get('model') in ('assistant-test','assistant-stream-test','assistant-retry-test'):
             system=payload.get('instructions',payload.get('system_instruction','')) or payload.get('messages',[{}])[0].get('content','')
             assert 'No requests for more info; Give your best result directly.' in system

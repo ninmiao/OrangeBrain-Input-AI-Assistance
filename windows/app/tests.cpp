@@ -71,10 +71,15 @@ int main(int argc, char** argv) {
     }
     auto source = c;
     source.erase("settingsRevision");
+    source.erase("forceAi");
     source["policies"].erase(2);
     source["candidateCount"] = 5;
     source["completion"] = true;
     auto migrated = normalizeConfiguration(source);
+    check(migrated["forceAi"]==false, "Old profiles never opt into forced requests");
+    auto invalidForce=c;
+    invalidForce["forceAi"]="true";
+    rejects([&] { validateConfiguration(invalidForce); }, "Reject malformed forced mode");
     check(migrated["policies"].size() == 3 && migrated["candidateCount"] == 1 &&
               !migrated["completion"].get<bool>(),
           "Legacy migration");
@@ -170,6 +175,19 @@ int main(int argc, char** argv) {
     auto single=payload["instructions"].get<std::string>();
     check(single.find(u8"只含一个完整候选")!=single.npos && single.find(u8"颜表情")==single.npos,
           "Automatic correction uses the correction-only prompt");
+    auto forced=c;
+    forced["enabled"]=true;
+    forced["forceAi"]=true;
+    forced["contextEnabled"]=false;
+    auto forcedPayload=requestPayload(forced,p,raw);
+    check(forcedPayload["instructions"]==single &&
+          J::parse(forcedPayload["input"].get<std::string>()).size()==1,
+          "Forced correction keeps its own prompt and respects disabled context");
+    forced["assistantEnabled"]=true;
+    auto manualChinese=raw;
+    manualChinese.manual=true;
+    check(requestPayload(forced,p,raw)["instructions"]==requestPayload(c,p,manualChinese)["instructions"],
+          "Forced assistant uses the two-candidate prompt");
     check(requestPayload(c,p,manual)["instructions"].get<std::string>().find(
               "No requests for more info; Give your best result directly.") != std::string::npos,
           "Manual request uses assistant prompt with both automatic modes off");

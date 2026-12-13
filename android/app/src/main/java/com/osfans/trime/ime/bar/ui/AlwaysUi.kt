@@ -52,7 +52,9 @@ class AlwaysUi(
     val moreButton: ToolButton = toolButton(
         theme.toolBar.primaryButton,
         R.drawable.ic_baseline_more_horiz_24,
-    )
+    ).apply {
+        if (theme.toolBar.primaryButton == null) contentDescription = "键盘功能菜单"
+    }
     val hideKeyboardButton = ToolButton(ctx, R.drawable.ic_baseline_arrow_drop_down_24)
 
     val buttonsUi = ButtonsBarUi(ctx, theme, onButtonClick)

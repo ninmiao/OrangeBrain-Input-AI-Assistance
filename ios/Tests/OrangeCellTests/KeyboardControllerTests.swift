@@ -149,6 +149,67 @@ final class KeyboardControllerTests: XCTestCase {
         XCTAssertEqual(bar, .disabled)
     }
 
+    @MainActor
+    func testForcedModesRespectAiAccess() async throws {
+        let legacy = Data(#"{"enabled":true,"assistantEnabled":true,"consent":true}"#.utf8)
+        var config = try JSONDecoder().decode(AiConfig.self, from: legacy)
+        XCTAssertFalse(config.forceAi)
+        XCTAssertEqual(AiMode.of(config), .assistant)
+        for mode in AiMode.allCases {
+            let data = try JSONEncoder().encode(mode.applying(to: config))
+            let decoded = try JSONDecoder().decode(AiConfig.self, from: data)
+            XCTAssertEqual(AiMode.of(decoded), mode)
+            XCTAssertFalse(AiMode.none.applying(to: decoded).forceAi)
+        }
+        config.debounceMs = 50
+        let editor = ChatEditor()
+        editor.contextBefore = ""
+        editor.composition = AiComposition(raw: "xiangyu", preedit: "xiang yu", hasAlternatives: true)
+        let correction = expectation(description: "Force correction sends a correction only")
+        let assistant = expectation(description: "Force assistant sends both roles")
+        var captures = 0
+        let ai = AiController(editor: editor, config: { config }, credential: { _ in
+            captures += 1
+            return "offline-test"
+        }, parameters: { _ in [:] }, send: { call, _ in
+            XCTAssertEqual(call.request.input, AiInput(input: "xiangyu"))
+            if call.request.assistantEnabled { assistant.fulfill() } else { correction.fulfill() }
+            throw CancellationError()
+        }, notice: { _ in }, render: { _ in })
+        defer { ai.finish() }
+
+        ai.start(access: .normal)
+        ai.compositionChanged()
+        try await Task.sleep(nanoseconds: 100_000_000)
+        XCTAssertEqual(captures, 0, "Ordinary mode leaves ambiguous pinyin to local candidates")
+        config = AiMode.forceCorrection.applying(to: config)
+        ai.configChanged()
+        await fulfillment(of: [correction], timeout: 2)
+        config = AiMode.forceAssistant.applying(to: config)
+        ai.configChanged()
+        await fulfillment(of: [assistant], timeout: 2)
+        XCTAssertEqual(captures, 2)
+
+        for access in [TextTraits.AiAccess.blocked, .manualOnly] {
+            ai.start(access: access)
+            ai.compositionChanged()
+            try await Task.sleep(nanoseconds: 80_000_000)
+        }
+        ai.start(access: .normal)
+        config.consent = false
+        ai.configChanged()
+        try await Task.sleep(nanoseconds: 80_000_000)
+        config.consent = true
+        editor.hasFullAccess = false
+        ai.compositionChanged()
+        try await Task.sleep(nanoseconds: 80_000_000)
+        editor.hasFullAccess = true
+        config = AiMode.correction.applying(to: config)
+        ai.configChanged()
+        try await Task.sleep(nanoseconds: 80_000_000)
+        XCTAssertEqual(captures, 2, "Field restrictions, consent, Full Access and ordinary mode still apply")
+    }
+
     private func sharedDirectory() throws -> String {
         guard let path = ProcessInfo.processInfo.environment["OC_RIME_SHARED"], !path.isEmpty else {
             throw XCTSkip("OC_RIME_SHARED is not set")

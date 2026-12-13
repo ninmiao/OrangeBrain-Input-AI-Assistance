@@ -15,7 +15,7 @@ import kotlinx.serialization.json.*
 
 class ModelSettingsActivity : AppCompatActivity() {
     private lateinit var store: AiStore
-    private lateinit var page: LinearLayout
+    private lateinit var page: SettingsPage
     private lateinit var status: TextView
     private val policyId get() = intent.getStringExtra("policy") ?: store.config.selectedPolicyId
     private fun current() = store.configForPolicy(policyId)
@@ -72,9 +72,9 @@ class ModelSettingsActivity : AppCompatActivity() {
     private fun render() {
         flushPending()
         val c = current()
-        page = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; isFocusableInTouchMode = true; setPadding(24, 48, 24, 48) }
-        setContentView(ScrollView(this).apply { addView(page) })
-        label("模型与参数", 24f)
+        val previous = if (::page.isInitialized) page else null
+        page = SettingsPage(this, "模型与参数")
+        page.show(previous)
         status = label("当前模型：${c.model.ifBlank { "未配置" }} · 列表 ${c.modelCatalog.version}")
         label("OpenRouter 从服务端同步思考档位。OpenAI 和 Gemini 的具体档位按已知型号显示。")
         if (c.endpoint.isBlank()) { label("请返回 AI 设置，先验证身份并配置连接和密钥。"); return }
@@ -233,9 +233,9 @@ class ModelSettingsActivity : AppCompatActivity() {
             }
         })
     }
-    private fun label(text: String, size: Float = 14f) = TextView(this).apply { this.text = text; textSize = size; setPadding(0, 12, 0, 12); page.addView(this) }
-    private fun field(hint: String, text: String): EditText { label(hint); return EditText(this).apply { this.hint = hint; contentDescription = hint; setText(text); isSingleLine = true; inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI; isSaveEnabled = false; page.addView(this) } }
-    private fun button(text: String, action: () -> Unit) { page.addView(Button(this).apply { this.text = text; isAllCaps = false; setOnClickListener { action() } }) }
+    private fun label(text: String, size: Float = 14f) = if (size >= 20f) page.section(text) else page.note(text)
+    private fun field(hint: String, text: String) = page.field(hint, text)
+    private fun button(text: String, action: () -> Unit) { page.action(text, action) }
     private fun report(text: String) { status.text = text }
     private fun work(action: suspend () -> Unit) { lifecycleScope.launch {
         report("处理中…")

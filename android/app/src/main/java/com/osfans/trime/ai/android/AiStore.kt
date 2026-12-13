@@ -85,6 +85,7 @@ data class AiConfig(
     /** Function keys at the right end of the AI bar, left to right; 0–5 ids of [FunctionKey]. */
     val functionKeys: List<String> = FunctionKey.DEFAULT_IDS,
     val forceDisablePrivacyKeyboard: Boolean = false,
+    val forceAi: Boolean = false,
 )
 
 class AiStore internal constructor(private val context: Context) {

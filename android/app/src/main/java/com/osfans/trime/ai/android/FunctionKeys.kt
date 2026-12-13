@@ -26,6 +26,7 @@ enum class FunctionKey(val id: String, val title: String) {
     ASSISTANT("assistant", "AI 助手"),
     SETTINGS("settings", "AI 设置"),
     HIDE("hide", "收起键盘"),
+    MODE("mode", "AI 模式"),
     ;
 
     companion object {
@@ -99,7 +100,27 @@ abstract class FunctionGlyphView(context: Context) : View(context) {
             FunctionKey.CLIPBOARD -> ClipboardGlyph(context)
             FunctionKey.SETTINGS -> SettingsGlyph(context)
             FunctionKey.HIDE -> HideKeyboardGlyph(context)
+            FunctionKey.MODE -> ModeGlyph(context)
         }
+    }
+}
+
+private class ModeGlyph(context: Context) : FunctionGlyphView(context) {
+    private val bolt = Path().apply {
+        moveTo(13.5f, 2f)
+        lineTo(4.5f, 13.5f)
+        lineTo(11f, 13.5f)
+        lineTo(9.5f, 22f)
+        lineTo(19.5f, 10f)
+        lineTo(12.5f, 10f)
+        close()
+    }
+
+    init { contentDescription = FunctionKey.MODE.title }
+
+    override fun drawGlyph(canvas: Canvas) {
+        fill.color = ORANGE
+        canvas.drawPath(bolt, fill)
     }
 }
 

@@ -261,7 +261,7 @@ final class AiSettingsModel: ObservableObject {
     func clearKey(policy id: String) async {
         guard await verify("验证身份以清除 Policy 密钥") else { return }
         vault?.remove(policyID: id)
-        if config.selectedPolicyId == id { update("本 Policy 密钥已清除") { $0.enabled = false; $0.assistantEnabled = false } }
+        if config.selectedPolicyId == id { update("本 Policy 密钥已清除") { $0 = AiMode.none.applying(to: $0) } }
         else { reload(); notice = "本 Policy 密钥已清除" }
     }
 

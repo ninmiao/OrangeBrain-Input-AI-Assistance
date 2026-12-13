@@ -116,6 +116,7 @@ open class OCKeyboardViewController: UIInputViewController {
         controller.aiEvents = ai.events
         self.ai = ai
         keyboardView = KeyboardView(controller: controller)
+        ai.onBarActivityChanged = { [weak self] in self?.updateAiBarVisibility() }
         if #available(iOS 26, *) {
             keyboardView.isOpaque = false
             // Not .clear: the system does not deliver touches on fully transparent pixels of a keyboard
@@ -389,10 +390,14 @@ open class OCKeyboardViewController: UIInputViewController {
         keyboardView.aiBar.configureTools(config.functionKeys, traditional: config.traditional)
         updateAiBarVisibility()
         let modes = AiMode.allCases.map { mode in
-            UIAction(title: mode.title, attributes: hasFullAccess && (mode == .none || config.consent) ? [] : .disabled,
-                     state: AiMode.of(config) == mode ? .on : .off) { [weak self] _ in
+            let action = UIAction(title: mode.title, attributes: hasFullAccess && (mode == .none || config.consent) ? [] : .disabled,
+                                  state: AiMode.of(config) == mode ? .on : .off) { [weak self] _ in
                 self?.changeTools { $0 = mode.applying(to: $0) }
             }
+            if mode.isForced {
+                action.subtitle = "停手后即使有本地候选也请求 AI"
+            }
+            return action
         }
         let policies = config.policies.map { policy in
             UIAction(title: policy.name, state: policy.id == config.selectedPolicyId ? .on : .off) { [weak self] _ in
@@ -422,7 +427,10 @@ open class OCKeyboardViewController: UIInputViewController {
         let hidesPrivacyRow = fieldTraits.map {
             !forceDisablePrivacyDetection && $0.isNumericPad && !$0.showsPrivacyKeyboard(forceDisabled: forceDisablePrivacyKeyboard)
         } ?? false
-        let showsAi = (toolsConfig.enabled || toolsConfig.assistantEnabled) && !hidesPrivacyRow
+        // A one-off assistant or emoji request from ⋯ needs its row even with automatic AI off.
+        let bar = controller.state.ai
+        let hasRequest = bar.enabled && bar.phase != .idle
+        let showsAi = hasRequest || ((toolsConfig.enabled || toolsConfig.assistantEnabled) && !hidesPrivacyRow)
         if keyboardView.showsAiBar != showsAi {
             keyboardView.showsAiBar = showsAi
             heightConstraint?.constant = currentHeight()

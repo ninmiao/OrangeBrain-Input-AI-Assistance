@@ -369,7 +369,7 @@ public final class AiController {
             let before = c.contextEnabled && c.beforeLength > 0 ? editor.contextBefore : ""
             let after = c.contextEnabled && c.afterLength > 0 ? editor.contextAfter : ""
             let snapshot = context(input, before: before, after: after, c: c)
-            if !manual, chinese, !hasHan, composition.hasAlternatives,
+            if !manual, !c.forceAi, chinese, !hasHan, composition.hasAlternatives,
                input.utf8.allSatisfy({ (97...122).contains($0) }),
                snapshot.before.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                snapshot.after.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {

@@ -93,6 +93,11 @@ class PrefMainActivity : AppCompatActivity() {
             binding.prefToolbar.toolbar.title = it
         }
         navController.addOnDestinationChangedListener { _, dest, _ ->
+            val home = dest.id == R.id.settingsHome
+            binding.prefToolbar.root.visibility = if (home) android.view.View.GONE else android.view.View.VISIBLE
+            val night = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
+                android.content.res.Configuration.UI_MODE_NIGHT_YES
+            WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = home && !night
             dest.label?.let { viewModel.setToolbarTitle(it.toString()) }
             binding.prefToolbar.toolbar.subtitle =
                 if (dest.id == R.id.prefFragment) {

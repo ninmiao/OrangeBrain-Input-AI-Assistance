@@ -129,17 +129,23 @@ class AiRedesignTest {
         val activity = ins.startActivitySync(Intent(ins.targetContext, AiSettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         try {
             assertTrue(device.wait(Until.hasObject(By.text("AI 云端候选")), 10000))
-            assertTrue(device.hasObject(By.text("停手等待（毫秒，50–2000）").clazz("android.widget.TextView")))
+            assertTrue(device.wait(Until.hasObject(By.textStartsWith("AI 增强（自动）：")), 5000))
             fun reveal(selector: BySelector) {
                 repeat(20) { if (device.hasObject(selector)) return; device.swipe(device.displayWidth-30, device.displayHeight*4/5, device.displayWidth-30, device.displayHeight/4, 20); Thread.sleep(120) }
                 assertTrue("Missing settings: $selector", device.hasObject(selector))
             }
+            reveal(By.descStartsWith("选择 Policy "))
+            reveal(By.text("新增 Policy"))
+            reveal(By.text("停手等待（毫秒，50–2000）"))
+            reveal(By.text("键盘与按键反馈"))
+            device.findObject(By.text("键盘与按键反馈")).click()
+            assertTrue(device.wait(Until.hasObject(By.text("邻键纠错")), 5000))
             reveal(By.text("按键震动"))
             reveal(By.text("按键音"))
             reveal(By.text("按键放大弹出动画"))
             reveal(By.desc("键盘高度"))
-            reveal(By.text("新增 Policy"))
-            assertTrue(device.hasObject(By.descStartsWith("选择 Policy ")))
+            device.pressBack()
+            assertTrue(device.wait(Until.hasObject(By.text("AI 云端候选")), 5000))
         } finally { ins.runOnMainSync { activity.finish() } }
     }
 }

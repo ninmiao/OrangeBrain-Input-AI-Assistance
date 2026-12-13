@@ -63,7 +63,7 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
             if (editor == null || !isCurrentRequest(request, current)) throw CancellationException("Editor changed")
             current to editor
         }
-        val key = withContext(Dispatchers.IO) { store.credentialsFor(config).read(config.endpoint) } ?: error("Missing credential")
+        val key = withContext(Dispatchers.IO) { store.credentialsFor(config).read(config.endpoint) } ?: throw MissingCredentialException()
         withContext(Dispatchers.Main.immediate) {
             if (connection !== service.currentInputConnection || !isCurrentRequest(request, store.config)) {
                 throw CancellationException("Editor changed")
@@ -73,7 +73,10 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
         client.request(config.endpoint, key, config.model, request, config.timeoutMs, store.parameters(config), config.provider)
     }, { update -> state = update; ready = update as? AiState.Ready; if (update !is AiState.Idle) awaitingStart = false; render() })
     private val configJob = scope.launch {
-        store.changes.collect { changed ->
+        store.changes.collect {
+            manualHold = false
+            awaitingStart = false
+            captureJob?.cancel()
             revision++
             coordinator.invalidate()
             if (active) syncScript()
@@ -142,8 +145,38 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
             FunctionKey.CLIPBOARD -> { view?.nudge(); openClipboard() }
             FunctionKey.SCRIPT -> { view?.nudge(); scope.launch { withContext(Dispatchers.IO) { store.update { it.copy(traditional = !it.traditional) } } } }
             FunctionKey.SETTINGS -> { view?.nudge(); openSettings() }
+            FunctionKey.MODE -> { view?.nudge(); showModePicker() }
             FunctionKey.HIDE -> service.requestHideSelf(0)
         }
+    }
+
+    private fun showModePicker() {
+        val modes = AiMode.entries
+        val context = ContextThemeWrapper(service, com.osfans.trime.R.style.Theme_TrimeAppTheme)
+        service.showDialog(
+            AlertDialog.Builder(context, androidx.appcompat.R.style.Theme_AppCompat_DayNight_Dialog_Alert)
+                .setTitle("AI 模式")
+                .setSingleChoiceItems(modes.map { it.title }.toTypedArray(), store.config.aiMode.ordinal) { dialog, index ->
+                    dialog.dismiss()
+                    val mode = modes[index]
+                    if (mode != AiMode.NONE && !store.config.consent) {
+                        notice("请先在设置里允许使用云端 AI")
+                        openSettings()
+                    } else if (mode != store.config.aiMode) {
+                        scope.launch {
+                            try {
+                                withContext(Dispatchers.IO) { store.update { it.withAiMode(mode) } }
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (_: Exception) {
+                                notice("AI 模式保存失败")
+                            }
+                        }
+                    }
+                }
+                .setNegativeButton("取消", null)
+                .create(),
+        )
     }
 
     private fun requestAi(kind: RequestKind, button: AiStatusButton?) {
@@ -249,8 +282,9 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
     private fun requestBusy() = awaitingStart || state is AiState.Loading || ready?.result?.streaming == true
     private fun render() {
         val c = store.config
-        // Both AI correction and the assistant off: the AI row and its buttons go away (same as iOS).
-        panel?.visibility = if (c.enabled || c.assistantEnabled) View.VISIBLE else View.GONE
+        // The ⋯ menu can still request a one-off reply with automatic AI switched off.
+        val showManual = manualHold && (requestBusy() || ready != null || state is AiState.Failed)
+        panel?.visibility = if (c.enabled || c.assistantEnabled || showManual) View.VISIBLE else View.GONE
         buildFunctionBar()
         (functionViews[FunctionKey.SCRIPT] as? ScriptToggleButton)?.setTraditional(c.traditional)
         val privacyStatus = privacy.showsPrivacyKeyboard(c.forceDisablePrivacyKeyboard)
@@ -515,9 +549,10 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
                 awaitingStart = false; render()
                 return@launch
             }
-            if (!manual && chinese && snapshot.composing && snapshot.input.before.isBlank() &&
-                snapshot.input.after.isBlank() && snapshot.input.input.all { it in 'a'..'z' } &&
-                rime.run { menuCached.candidates.count { it.text.length >= 2 } >= 2 }) {
+            val useLocal = snapshot.input.shouldPreferLocalPinyin(manual, c.forceAi, chinese, snapshot.composing) {
+                rime.run { menuCached.candidates.count { it.text.length >= 2 } >= 2 }
+            }
+            if (useLocal) {
                 awaitingStart = false
                 render()
                 return@launch

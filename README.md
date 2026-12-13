@@ -6,7 +6,7 @@
 
 *An input method simple enough for a cat with one orange braincell.*
 
-[Windows 1.14.7 · Setup](dist/OrangeCell-Windows-1.14.7-Setup-x86-arm64.exe) · [Android 1.12.13 · ARM64 APK](dist/OrangeCell-1.12.13-arm64-v8a-demo.apk) · [x86_64 APK](dist/OrangeCell-1.12.13-x86_64-demo.apk) · [iOS 0.3.66 · IPA](dist/OrangeCell-iOS-0.3.66.ipa) · [SHA-256](dist/SHA256SUMS) · [隐私说明 / Privacy](PRIVACY.md) · [GPL-3.0-or-later](LICENSE)
+[Windows 1.14.8 · Setup](dist/OrangeCell-Windows-1.14.8-Setup-x86-arm64.exe) · [Android 1.12.14 · ARM64 APK](dist/OrangeCell-1.12.14-arm64-v8a-demo.apk) · [x86_64 APK](dist/OrangeCell-1.12.14-x86_64-demo.apk) · [iOS 0.3.66 · IPA](dist/OrangeCell-iOS-0.3.66.ipa) · [SHA-256](dist/SHA256SUMS) · [隐私说明 / Privacy](PRIVACY.md) · [GPL-3.0-or-later](LICENSE)
 
 ---
 
@@ -120,12 +120,14 @@ Orange highlights the current selection. Each suggestion shows its source on the
    Open a **Policy**, add your key and model (you can save multiple policies and switch anytime; OpenRouter also supports provider routing):
    - **Windows**：打开 **方案 / Policy** 页填好后点 **保存并生效**；再到 **输入 / Input** 页选自动模式和快捷键。
      In **Policy**, enter your endpoint/key/model and click **Save**; set automatic mode and shortcuts under **Input**.
-   - **Android**：打开 **AI 辅助 → 编辑 Policy → 验证身份并配置连接 / 密钥**，选好模型与参数后回到列表勾选方案，打开云端 AI 开关，并在 **AI 增强（自动）** 中选择模式，设置会自动保存。
-     Go to **AI assistance → Edit policy**, authenticate, save your key and model, select the policy, allow cloud AI, and pick an **Automatic AI** mode (saves immediately).
+   - **Android**：打开 **AI 云端候选 → 使用方案 → 编辑 → 验证身份并配置连接 / 密钥**，选好模型与参数后回到列表勾选方案，打开云端 AI 开关，并在 **AI 增强（自动）** 中选择模式，设置会自动保存。
+     Go to **AI 云端候选 → 使用方案 → 编辑**, authenticate, save your key and model, select the policy, allow cloud AI, and pick an **Automatic AI** mode (saves immediately).
    - **iPhone**：打开主应用的 **AI 云端候选**，选好 Policy 填 Key 和模型，打开云端 AI 开关，并确认系统键盘已开启「允许完全访问」。
      Open **AI 云端候选** in the app, choose a policy, save your key and model, enable cloud AI, and ensure **Full Access** is on for the keyboard.
-3. 自动模式可选**关闭**、**仅纠错**或 **AI 助手＋纠错**。仅纠错时返回一条建议。选择助手模式后，候选栏会先显示纠错建议，再显示助手回复。关闭自动请求后，仍可手动调用助手。
-   Choose **Off**, **Correction only** for one suggestion, or **Assistant + Correction** to see the correction first and the reply as it arrives. You can still use the assistant manually when automatic requests are off.
+3. 在 **AI 增强** 里选择模式。**仅纠错**给出一条修改建议，**AI 助手＋纠错**还会给出一条回复。普通模式遇到没有上下文、已有多个本地候选的拼音时，可能会跳过请求。想让 AI 也处理这类输入，可以选**强制纠错**或**强制纠错＋AI 助手**。强制模式仍会等你停手，遵守隐私设置，用量可能增加。只想手动使用时，选「无」或「关闭」。
+
+   **Correction only** suggests an edit. **AI assistant + correction** adds a reply. Both can skip ambiguous pinyin when there’s no context and several local matches. Choose either **forced mode** to request AI in those cases too. It still waits for a pause and respects privacy settings. API usage may increase. Choose **Off** for manual use.
+
    - **Windows**　按 `F8` 打开助手，按 `Shift+F8` 生成 5 个表情。快捷键可在设置中修改。
      Press `F8` for the assistant or `Shift+F8` for five emoticons. Both shortcuts are customizable.
    - **Android / iPhone**　点候选栏的**星光**图标打开助手，点**笑脸**图标生成表情。
@@ -145,9 +147,9 @@ The bundled dictionaries cover everyday typing. Wanxiang users can download a gr
 | **万象语法模型**<br>Grammar model | 根据词语搭配改善长句排序<br>Ranks suggestions using common word combinations | 仅适用于万象。需单独下载（约 407 MB），下载后在本地运行，不消耗 API 额度。<br>Optional download for Wanxiang only (about 407 MB). Runs locally without using API credits. |
 | **在线 AI**<br>Cloud AI | 整句纠错、中英混输、问答、续写和表情<br>Editing, mixed-language input, answers, completions, and emoji | 需要联网和自己的 API 密钥，费用由服务商决定。<br>Requires internet access and your own API key. Provider rates apply. |
 
-两套词库都可以搭配在线 AI。更新词库时，Windows 用户可打开「词库」，Android 用户可打开「词库与语法模型」，iPhone 用户可打开「词库与输入方案」。[词表与模型来源 / Data sources](docs/rime/wanxiang-updates.md)
+两套词库都可以搭配在线 AI。更新词库时，Windows 用户可打开「词库」，Android 和 iPhone 用户可打开「词库与输入方案」。[词表与模型来源 / Data sources](docs/rime/wanxiang-updates.md)
 
-Cloud AI works with either dictionary. To update a dictionary, open **Dictionary** on Windows, **词库与语法模型** on Android, or **词库与输入方案** on iPhone.
+Cloud AI works with either dictionary. To update a dictionary, open **Dictionary** on Windows, **词库与输入方案** on Android or iPhone.
 
 ---
 
@@ -155,8 +157,8 @@ Cloud AI works with either dictionary. To update a dictionary, open **Dictionary
 
 - **Windows**：单按 `Shift` 切中英文，`Ctrl+Shift+T` 切繁简，数字键选词，`Enter` 默认提交原样字母；选完前半段词可以继续分段选剩下的拼音。
   - Tap `Shift` for CN/EN, `Ctrl+Shift+T` for Simplified/Traditional, numbers to pick candidates, `Enter` to commit raw text by default. Picking a Rime prefix lets you keep selecting the rest of the pinyin.
-- **Android**：中英文未上屏的字母都会在键盘上方小字区实时显示；长按回车键可连续删字。
-  - Uncommitted Chinese and English input appears in a compact strip above the keyboard; hold Enter to delete continuously.
+- **Android**：点键盘左上角的「⋯ → AI 模式」可以直接切换纠错方式。中英文未上屏的字母都会在键盘上方小字区实时显示；长按回车键可连续删字。
+  - Tap **⋯ → AI 模式** to switch modes. Uncommitted Chinese and English input appears in a compact strip above the keyboard; hold Enter to delete continuously.
 - **iPhone**：中文模式下点 `123 → #+= → ASCII` 可输半角标点；**长按空格左右拖动**可以直接移动拼音光标（没在打拼音时就移动正文光标）；长按回车键可连续删字。
   - Open `123 → #+= → ASCII` for half-width punctuation in Chinese mode; **hold Space and drag** to move the cursor inside your pinyin (or inside the text field when not composing); hold Enter to delete continuously.
 

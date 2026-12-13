@@ -27,8 +27,8 @@ android {
         minSdk = 23
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         targetSdk = 35
-        versionCode = 20261228
-        versionName = "1.12.13"
+        versionCode = 20261229
+        versionName = "1.12.14"
 
         multiDexEnabled = true
         setProperty("archivesBaseName", "OrangeCell-${versionName}")

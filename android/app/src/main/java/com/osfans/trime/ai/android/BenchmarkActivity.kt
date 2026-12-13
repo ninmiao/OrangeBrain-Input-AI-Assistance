@@ -24,13 +24,12 @@ class BenchmarkActivity:AppCompatActivity() {
   lifecycleScope.launch { store=withContext(Dispatchers.IO){AiStore.get(this@BenchmarkActivity)};render() }
  }
  private fun render() {
-  val page=LinearLayout(this).apply {orientation=LinearLayout.VERTICAL;setPadding(24,36,24,24)}
-  setContentView(ScrollView(this).apply {addView(page)})
-  fun label(s:String)=TextView(this).apply {text=s;setPadding(0,12,0,12);page.addView(this)}
-  fun input(caption:String,value:String):EditText {label(caption);return EditText(this).apply {setText(value);minLines=2;contentDescription=caption;page.addView(this)}}
-  label("选择已有 Policy（1–5 个）").textSize=22f
-  label("使用各 Policy 当前的模型、思考、速度、供应商、Key 和提示词。没有五个也可以测速。")
-  rows=LinearLayout(this).apply {orientation=LinearLayout.VERTICAL};page.addView(rows)
+  val page=SettingsPage(this,"一键测速")
+  page.show()
+  fun label(s:String)=page.note(s)
+  fun input(caption:String,value:String)=page.field(caption,value,multiline=true)
+  page.section("选择方案（最多 5 个）")
+  rows=page.add(LinearLayout(this).apply {orientation=LinearLayout.VERTICAL}, 12)
   val policies=store.config.policies
   val saved=prefs.getStringSet("ids",null)
   selected.addAll(if(saved==null) policies.take(5).map {it.id} else policies.filter {it.id in saved}.map {it.id}.take(5))
@@ -42,13 +41,15 @@ class BenchmarkActivity:AppCompatActivity() {
     else {if(checked)selected.add(p.id) else selected.remove(p.id);prefs.edit().putStringSet("ids",selected.toSet()).apply()}
    }
   }) }
-  language=Switch(this).apply {text="中文样例（关闭为英文）";isChecked=true};page.addView(language)
+  page.section("测试样例")
+  language=page.toggle("中文样例（关闭为英文）",true)
   sample=input("当前输入",LatencySamples.chinese)
   before=input("前文样例（按设置截取）",LatencySamples.before(true))
   after=input("后文样例（默认读取 0 字）",LatencySamples.after(true))
   language.setOnCheckedChangeListener {_,zh -> sample.setText(if(zh)LatencySamples.chinese else LatencySamples.english);before.setText(LatencySamples.before(zh));after.setText(LatencySamples.after(zh))}
-  run=Button(this).apply {text="测试所选 Policy";setOnClickListener {begin()}};page.addView(run)
-  page.addView(Button(this).apply {text="停止";setOnClickListener {job?.cancel()}})
+  label("所选服务商将收到以上样例和允许使用的前后文，可能产生 API 费用。")
+  run=page.action("测试所选 Policy") {begin()}
+  page.action("停止") {job?.cancel()}
   output=label("")
  }
  private fun begin() {

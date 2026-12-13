@@ -70,6 +70,7 @@ public final class AiKeyboardController {
     private var lastStampCheck: TimeInterval = -.infinity
     private var started = false
     var refreshField: (() -> Void)?
+    var onBarActivityChanged: (() -> Void)?
 
     public var handler: AiBarHandler { relay }
     public var events: KeyboardAiEvents { relay }
@@ -94,7 +95,12 @@ public final class AiKeyboardController {
                 return try await client.send(call, onPartial: onPartial)
             },
             notice: { _ in },
-            render: { [weak keyboard] state in keyboard?.setAi(state) })
+            render: { [weak self] state in
+                guard let self else { return }
+                let wasIdle = self.keyboard.state.ai.phase == .idle
+                self.keyboard.setAi(state)
+                if wasIdle != (state.phase == .idle) { self.onBarActivityChanged?() }
+            })
     }
 
     private var clientForCurrentField: AiChatClient? {

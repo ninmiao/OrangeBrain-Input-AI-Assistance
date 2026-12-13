@@ -69,6 +69,7 @@ int main(int argc, char** argv) {
       }
       if (input == "xiangyu") {
         require(!composition.allowAutomaticAi(), "ambiguous spelling without context");
+        require(composition.allowAutomaticAi(true), "forced AI accepts ambiguous spelling without context");
         composition.before = "楚霸王";
         require(composition.allowAutomaticAi(), "context can disambiguate");
       }

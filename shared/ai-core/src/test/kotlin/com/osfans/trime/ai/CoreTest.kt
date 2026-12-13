@@ -62,6 +62,54 @@ class CoreTest {
         assertEquals(0, calls)
     }
 
+    @Test fun onlyAutomaticUnforcedBarePinyinCanPreferLocalChoices() {
+        val pinyin = AiInput("xiangyu")
+        fun preferLocal(input: AiInput = pinyin, manual: Boolean = false, forced: Boolean = false,
+                        chinese: Boolean = true, composing: Boolean = true, multiple: Boolean = true) =
+            input.shouldPreferLocalPinyin(manual, forced, chinese, composing) { multiple }
+
+        assertTrue(preferLocal())
+        assertFalse(preferLocal(forced = true))
+        assertFalse(preferLocal(manual = true))
+        assertFalse(preferLocal(composing = false))
+        assertFalse(preferLocal(chinese = false))
+        assertFalse(preferLocal(multiple = false))
+        assertFalse(preferLocal(pinyin.copy(before = "楚霸王")))
+        assertFalse(preferLocal(pinyin.copy(after = "的故事")))
+        assertFalse(preferLocal(AiInput("xiang yu")))
+    }
+
+    @Test fun forceBypassesOnlyLocalChoiceFilterAndKeepsDebounceAndPrivacy() = runTest {
+        val calls = mutableListOf<Boolean>()
+        val coordinator = AiRequestCoordinator(this, { req ->
+            calls.add(req.assistantEnabled)
+            AiResult(listOf("相遇"))
+        }, {})
+        fun submit(forced: Boolean, assistant: Boolean, allowed: Boolean = true, sensitive: Boolean = false) {
+            val req = request().copy(input = AiInput("xiangyu"), assistantEnabled = assistant)
+            val local = req.input.shouldPreferLocalPinyin(false, forced, true, true) { true }
+            coordinator.submit(if (local) null else req, allowed, sensitive)
+        }
+        for (assistant in listOf(false, true)) {
+            submit(false, assistant)
+            advanceUntilIdle()
+            submit(true, assistant, allowed = false)
+            advanceUntilIdle()
+            submit(true, assistant, sensitive = true)
+            advanceUntilIdle()
+            submit(true, assistant)
+            advanceTimeBy(199)
+            coordinator.invalidate()
+            advanceUntilIdle()
+        }
+        assertTrue(calls.isEmpty())
+        submit(true, false)
+        advanceUntilIdle()
+        submit(true, true)
+        advanceUntilIdle()
+        assertEquals(listOf(false, true), calls)
+    }
+
     @Test fun rejectedEditorRequestReturnsToIdleAndCanRetry() = runTest {
         val states = mutableListOf<AiState>()
         val coordinator = AiRequestCoordinator(this, { request ->

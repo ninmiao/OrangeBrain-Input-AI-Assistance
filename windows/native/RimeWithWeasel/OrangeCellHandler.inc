@@ -3,10 +3,24 @@
 #include "OrangeCellTyping.h"
 // Included in RimeWithWeasel.cpp; all entry points already serialized by upstream IPC.
 constexpr size_t kOrangeCellLocalCandidates=60;
+void RimeWithWeaselHandler::_OrangeCellScheduleAi(
+    WeaselSessionId id, const orangecell::KeyPreferences& prefs) {
+  auto& z = m_orangecell[id];
+  z.placement = orangecell::aiPlacement(prefs.aiPlacement);
+  if (!prefs.aiEnabled || !z.allowAutomaticAi(prefs.forceAi)) {
+    m_orangecell_ai.cancel(id);
+    return;
+  }
+  z.reserveAiSlots(prefs.assistantEnabled ? 2 : 1);
+  // Forced requests still debounce, cancel on edits and use the configured prompt.
+  m_orangecell_ai.submit({id, z.revision,
+      z.partialSelection && !z.preedit.empty() ? wtou8(z.preedit) : z.input,
+      z.chinese, z.traditional, z.before, z.after});
+}
+
 void RimeWithWeaselHandler::_OrangeCellRefresh(WeaselSessionId id) {
   auto& z=m_orangecell[id];z.local.clear();z.ai.clear();z.reserved=0;z.rebuild();z.preedit.clear();
   const auto prefs=orangecell::currentKeyPreferences();
-  if(prefs)z.placement=orangecell::aiPlacement(prefs->aiPlacement);
   auto session=to_session_id(id);
   if(z.input.empty() || !z.chinese)rime_api->clear_composition(session);
   if(z.chinese&&!z.input.empty()) {
@@ -40,11 +54,9 @@ void RimeWithWeaselHandler::_OrangeCellRefresh(WeaselSessionId id) {
   }
   if(!z.input.empty()) {
     z.add(u8tow(z.input),z.chinese?L"原文":L"Original");
-    if(prefs&&prefs->aiEnabled && z.allowAutomaticAi()) {
-      z.reserveAiSlots(prefs->assistantEnabled?2:1);
-      m_orangecell_ai.submit({id,z.revision,z.partialSelection&&!z.preedit.empty()?wtou8(z.preedit):z.input,z.chinese,z.traditional,z.before,z.after});
-    } else m_orangecell_ai.cancel(id);
-  } else m_orangecell_ai.cancel(id);
+  }
+  if (prefs) _OrangeCellScheduleAi(id, *prefs);
+  else m_orangecell_ai.cancel(id);
 }
 bool RimeWithWeaselHandler::_OrangeCellChoose(WeaselSessionId id,size_t index) {
   auto& z=m_orangecell[id];
@@ -123,8 +135,7 @@ BOOL RimeWithWeaselHandler::_OrangeCellKey(weasel::KeyEvent key,WeaselSessionId 
     // A settings change can remove the AI prefix. Publish that reorder through
     // the poll so a selection key still refers to the list the user can see.
     if((code==0||z.input.empty())&&z.applyConfiguration(prefs->revision)) {
-      m_orangecell_ai.cancel(id);
-      if(prefs->aiEnabled&&!z.input.empty()&&z.allowAutomaticAi())m_orangecell_ai.submit({id,z.revision,z.partialSelection&&!z.preedit.empty()?wtou8(z.preedit):z.input,z.chinese,z.traditional,z.before,z.after});
+      _OrangeCellScheduleAi(id, *prefs);
     }
   }
   if(code==0) {

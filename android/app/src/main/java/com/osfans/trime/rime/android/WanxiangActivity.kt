@@ -10,8 +10,6 @@ import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.osfans.trime.R
 import com.osfans.trime.data.base.DataManager
@@ -104,26 +102,22 @@ class WanxiangActivity:AppCompatActivity() {
     override fun onCreate(savedInstanceState:Bundle?) {
         super.onCreate(savedInstanceState)
         title="词库与语法模型"
-        val dp=resources.displayMetrics.density
-        val page=LinearLayout(this).apply {orientation=LinearLayout.VERTICAL;setPadding((20*dp).toInt(),0,(20*dp).toInt(),0)}
-        val scroll=ScrollView(this).apply {addView(page)};setContentView(scroll)
-        ViewCompat.setOnApplyWindowInsetsListener(scroll) {v,insets ->
-            val bars=insets.getInsets(WindowInsetsCompat.Type.systemBars());v.setPadding(bars.left,bars.top,bars.right,bars.bottom);insets
-        }
-        fun label(value:String,size:Float=15f)=TextView(this).apply {text=value;textSize=size;setPadding(0,(7*dp).toInt(),0,(7*dp).toInt());page.addView(this)}
-        fun button(value:String)=Button(this).apply {text=value;isAllCaps=false;page.addView(this)}
-        label("词库与语法模型",24f)
-        label("万象、雾凇词表均已内置，离线可切换；各自从官方 GitHub 更新。")
-        label("词表与语法模型配合使用。万象模型下载后增强排序；切换雾凇时停用，切回万象后恢复开关。")
-        val choice=Spinner(this).apply {adapter=ArrayAdapter(this@WanxiangActivity,android.R.layout.simple_spinner_dropdown_item,arrayOf("万象拼音 / Wanxiang","雾凇拼音 / Rime Ice"));contentDescription="选择词库";page.addView(this)}
-        val grammar=Switch(this).apply {text="万象语法模型（默认开启，下载后生效）";isChecked=true;contentDescription="万象语法模型开关";page.addView(this)}
+        val page = com.osfans.trime.ai.android.SettingsPage(this, "词库与输入方案")
+        page.show()
+        fun label(value: String) = page.note(value)
+        fun button(value: String) = page.action(value)
+        page.section("当前词库")
+        val choice=Spinner(this).apply {adapter=ArrayAdapter(this@WanxiangActivity,android.R.layout.simple_spinner_dropdown_item,arrayOf("万象拼音 / Wanxiang","雾凇拼音 / Rime Ice"));contentDescription="选择词库";page.add(this, 14)}
+        val grammar = page.toggle("万象语法模型", true).apply { contentDescription = "万象语法模型开关" }
+        label("两套词库均已内置。语法模型仅在使用万象且已下载时生效。")
+        page.section("词库管理")
         val apply=button("重新部署当前词库")
         val wanxiang=button("更新万象词表")
         val ice=button("更新雾凇词表")
         val model=button("下载 / 更新万象语法模型")
         label("模型约 407 MB，不内置安装包；模型按钮才下载它。支持暂停续传，首次部署需几分钟。建议 Wi-Fi，预留 1.5 GB 空间。")
         val cancel=button("暂停下载 / Pause").apply {isEnabled=false}
-        val bar=ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply {max=100;page.addView(this,LinearLayout.LayoutParams(-1,(12*dp).toInt()))}
+        val bar=ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply {max=100;page.add(this, 16)}
         val info=label("读取状态…")
         label("万象：amzxyz · CC BY 4.0；雾凇：iDvel · GPL-3.0-only。词表和模型均在本地使用，云端 AI 独立配置。")
         var busy=false

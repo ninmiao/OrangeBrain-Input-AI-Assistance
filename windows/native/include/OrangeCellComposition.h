@@ -52,11 +52,16 @@ struct Composition {
     const auto match = std::find(localOrder.begin(), localOrder.end(), localIndex);
     return match == localOrder.end() ? npos : head + size_t(match - localOrder.begin());
   }
-  // Reserve mode: keep `slots` empty places at the top and highlight the first local candidate.
+  // Keep the same local choice highlighted if a mode switch adds reserved slots.
   void reserveAiSlots(size_t slots) {
+    const auto localIndex = localOf(selected);
     reserved = placement == AiPlacement::Reserve ? slots : 0;
     rebuild();
-    if (reserved && selected == 0) { selected = head < candidates.size() ? head : (candidates.empty() ? 0 : candidates.size() - 1); page = selected / 5; }
+    if (reserved) {
+      const auto moved = displayOf(localIndex);
+      selected = moved == npos ? 0 : moved;
+      page = selected / 5;
+    }
   }
   std::string input,before,after;
   std::string languageShortcut="shift",scriptShortcut="ctrl_shift_t";
@@ -69,8 +74,9 @@ struct Composition {
   std::vector<int> rimeIndices;
   bool partialSelection = false;
   bool ambiguousSpelling = false;
-  bool allowAutomaticAi() const {
-    return !ambiguousSpelling || !before.empty() || !after.empty();
+  bool allowAutomaticAi(bool forceAi = false) const {
+    return !input.empty() &&
+           (forceAi || !ambiguousSpelling || !before.empty() || !after.empty());
   }
   bool refreshPending = false;
   bool manualAi = false, emoticons = false;
@@ -137,7 +143,7 @@ struct Composition {
   }
   bool applyConfiguration(uint64_t value) {
     if(value==configurationRevision)return false;
-    configurationRevision=value;manualAi=false;emoticons=false;++revision;adopt(revision,{});aiError.clear();refreshPending=true;return true;
+    configurationRevision=value;manualAi=false;emoticons=false;reserved=0;++revision;adopt(revision,{});aiError.clear();refreshPending=true;return true;
   }
   bool reservedDigit(int digit) const {
     const auto index = page * 5 + size_t(digit - 1);

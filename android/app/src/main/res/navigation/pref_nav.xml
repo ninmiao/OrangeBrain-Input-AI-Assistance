@@ -9,7 +9,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/pref_nav"
-    app:startDestination="@id/prefFragment">
+    app:startDestination="@id/settingsHome">
+
+    <fragment
+        android:id="@+id/settingsHome"
+        android:name="com.osfans.trime.ui.fragments.SettingsHomeFragment"
+        android:label="@string/trime_app_name" />
 
     <fragment
         android:id="@+id/prefFragment"
