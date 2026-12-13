@@ -7,9 +7,21 @@ import XCTest
 
 /// The keyboard logic against the real engine and the data CI compiles.
 final class KeyboardControllerTests: XCTestCase {
+    @MainActor
+    private final class ChatEditor: AiEditor {
+        var isChinese = true
+        var hasFullAccess = true
+        var composition: AiComposition?
+        var contextBefore = "明天看第42场演出"
+        var contextAfter = ""
+        var selectedText: String?
+        func clearComposition() { composition = nil }
+        func insert(_ text: String) { XCTFail("Unexpected insertion") }
+        func deleteBackward(_ count: Int) { XCTFail("Unexpected deletion") }
+    }
 
     @MainActor
-    func testUIKitChatComposerDoesNotInheritPrivateTraits() {
+    func testUIKitChatComposerDoesNotInheritPrivateTraits() throws {
         let codeField = UITextField()
         codeField.textContentType = .oneTimeCode
         XCTAssertTrue(TextTraits(codeField, hasText: false).isPrivate)
@@ -29,6 +41,54 @@ final class KeyboardControllerTests: XCTestCase {
         let secure = TextTraits(codeField, hasText: false)
         XCTAssertTrue(secure.isPrivate)
         XCTAssertTrue(secure.showsPrivacyKeyboard(forceDisabled: true))
+
+        let document = UUID()
+        func binding(_ traits: TextTraits, force: Bool = false) throws -> AiFieldBinding {
+            try XCTUnwrap(AiFieldBinding(document: document, traits: traits, forceDisablePrivacyDetection: force))
+        }
+        let chat = try binding(initial)
+        XCTAssertEqual(chat.access, .normal)
+        XCTAssertNil(AiFieldBinding(document: nil, traits: initial, forceDisablePrivacyDetection: true))
+        XCTAssertFalse(chat.permitsAi(in: nil))
+        XCTAssertFalse(chat.permitsAi(in: AiFieldBinding(document: UUID(), traits: initial, forceDisablePrivacyDetection: true)))
+        XCTAssertFalse(chat.permitsAi(in: try binding(secure, force: true)))
+        composer.text = "请把第42章发给我"
+        composer.returnKeyType = .send
+        composer.keyboardType = .namePhonePad
+        composer.textContentType = nil
+        let mixed = TextTraits(composer)
+        XCTAssertEqual(mixed.layout, .text)
+        XCTAssertEqual(try binding(mixed).access, .manualOnly)
+        XCTAssertTrue(chat.permitsAi(in: try binding(mixed, force: true)))
+        composer.textContentType = .telephoneNumber
+        XCTAssertEqual(try binding(TextTraits(composer)).access, .blocked)
+        composer.textContentType = nil
+        composer.returnKeyType = .default
+        XCTAssertEqual(try binding(TextTraits(composer)).access, .blocked)
+        composer.returnKeyType = .send
+        for secret in [UITextContentType.password, .newPassword, .oneTimeCode, .creditCardNumber, .creditCardSecurityCode] {
+            composer.textContentType = secret
+            let protected = try binding(TextTraits(composer), force: true)
+            XCTAssertEqual(protected.access, .blocked)
+            XCTAssertFalse(protected.showPrivacyHint)
+            XCTAssertFalse(chat.permitsAi(in: protected))
+        }
+        composer.textContentType = nil
+        composer.keyboardType = .default
+        XCTAssertTrue(chat.permitsAi(in: try binding(TextTraits(composer))))
+        for kind in [UIKeyboardType.numberPad, .phonePad, .decimalPad, .asciiCapableNumberPad] {
+            composer.keyboardType = kind
+            let traits = TextTraits(composer)
+            XCTAssertEqual(try binding(traits).access, .blocked)
+            XCTAssertEqual(try binding(traits, force: true).access, .manualOnly)
+            XCTAssertFalse(chat.permitsAi(in: try binding(traits, force: true)))
+            XCTAssertTrue(traits.isPrivate)
+        }
+        var settings = try JSONDecoder().decode(KeyboardSettings.self, from: Data(#"{"forceDisablePrivacyKeyboard":true}"#.utf8))
+        XCTAssertTrue(settings.forceDisablePrivacyKeyboard)
+        XCTAssertFalse(settings.forceDisablePrivacyDetection)
+        settings.forceDisablePrivacyDetection = true
+        XCTAssertEqual(try JSONDecoder().decode(KeyboardSettings.self, from: JSONEncoder().encode(settings)), settings)
     }
 
     @MainActor
@@ -45,6 +105,48 @@ final class KeyboardControllerTests: XCTestCase {
                            enabled: true, sensitive: false, debounceMs: 0)
         await fulfillment(of: [idle], timeout: 2)
         XCTAssertFalse(coordinator.isBusy)
+
+        var config = AiConfig()
+        config.enabled = true
+        config.consent = true
+        config.debounceMs = 50
+        let editor = ChatEditor()
+        var bar = AiBarState.disabled
+        let automatic = expectation(description: "Chat accepts an automatic request after reactivation")
+        let manual = expectation(description: "Explicit manual request allowed in inferred fields")
+        var captures = 0
+        let ai = AiController(editor: editor, config: { config }, credential: { _ in
+            captures += 1
+            return "offline-test"
+        }, parameters: { _ in [:] }, send: { call, _ in
+            if call.request.assistantEnabled { manual.fulfill() } else { automatic.fulfill() }
+            throw CancellationError()
+        }, notice: { _ in }, render: { bar = $0 })
+        ai.start(access: .blocked)
+        ai.requestAssistant()
+        XCTAssertFalse(bar.enabled)
+        ai.finish()
+        XCTAssertEqual(bar, .disabled)
+        ai.start(access: .normal)
+        XCTAssertTrue(bar.enabled)
+        XCTAssertNil(bar.hint)
+        ai.textCommitted("演出")
+        await fulfillment(of: [automatic], timeout: 2)
+        ai.start(access: .blocked, showPrivacyHint: false)
+        XCTAssertNil(bar.hint)
+        XCTAssertFalse(bar.enabled)
+        ai.requestAssistant()
+        ai.start(access: .manualOnly)
+        XCTAssertTrue(bar.enabled)
+        XCTAssertNil(bar.hint)
+        ai.textCommitted("演出")
+        try? await Task.sleep(nanoseconds: 100_000_000)
+        XCTAssertEqual(captures, 1)
+        ai.requestAssistant()
+        await fulfillment(of: [manual], timeout: 2)
+        XCTAssertEqual(captures, 2)
+        ai.finish()
+        XCTAssertEqual(bar, .disabled)
     }
 
     private func sharedDirectory() throws -> String {

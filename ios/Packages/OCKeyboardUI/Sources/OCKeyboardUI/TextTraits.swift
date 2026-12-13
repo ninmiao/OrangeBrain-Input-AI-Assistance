@@ -8,7 +8,11 @@ extension TextTraits {
         self.init()
         switch traits.keyboardType ?? .default {
         case .numberPad, .asciiCapableNumberPad: layout = .numberPad
-        case .phonePad, .namePhonePad: layout = .phonePad
+        case .phonePad: layout = .phonePad
+        case .namePhonePad:
+            let phone = traits.textContentType.flatMap { $0 } == .telephoneNumber
+            isMixedSendField = traits.returnKeyType == .send && !phone
+            layout = isMixedSendField ? .text : .phonePad
         case .decimalPad: layout = .decimalPad
         case .numbersAndPunctuation: layout = .numbersAndPunctuation
         case .emailAddress: layout = .email
@@ -21,8 +25,6 @@ extension TextTraits {
         case .allCharacters: capitalization = .allCharacters
         default: capitalization = .sentences
         }
-        // Each read is a fresh snapshot. An explicit secret signal takes precedence over layout;
-        // missing or unrecognized content types convey no affirmative privacy signal.
         isSecure = traits.isSecureTextEntry == true
         hasSensitiveContentType = traits.textContentType.flatMap { $0 }.map { Self.sensitiveContentTypes.contains($0) } ?? false
         enablesReturnKeyAutomatically = traits.enablesReturnKeyAutomatically ?? false

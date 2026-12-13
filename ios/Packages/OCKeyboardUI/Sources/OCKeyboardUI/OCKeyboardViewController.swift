@@ -4,6 +4,23 @@ import OCCore
 import OCRime
 import UIKit
 
+struct AiFieldBinding: Equatable {
+    let document: UUID
+    let access: TextTraits.AiAccess
+    let showPrivacyHint: Bool
+
+    init?(document: UUID?, traits: TextTraits, forceDisablePrivacyDetection: Bool) {
+        guard let document else { return nil }
+        self.document = document
+        access = traits.aiAccess(forceDisablePrivacyDetection: forceDisablePrivacyDetection)
+        showPrivacyHint = access == .blocked && !forceDisablePrivacyDetection
+    }
+
+    func permitsAi(in current: AiFieldBinding?) -> Bool {
+        access != .blocked && current == self
+    }
+}
+
 /// Routes the extension's text document proxy to the controller. The proxy object is
 /// looked up on every call because the system may swap it when the host's field changes.
 private final class ProxyOutput: KeyboardTextOutput {
@@ -45,10 +62,13 @@ open class OCKeyboardViewController: UIInputViewController {
     private var localTraditional = false
     private var documentID: UUID?
     private var fieldTraits: TextTraits?
+    private var aiField: AiFieldBinding?
     private var appearanceID: UUID?
+    private var keyboardVisible = false
     private var fieldReady = false
     private var fieldRefreshScheduled = false
     private var forceDisablePrivacyKeyboard = false
+    private var forceDisablePrivacyDetection = false
     private var heightConstraint: NSLayoutConstraint?
     private var currentConfiguration: RimeServiceConfiguration?
     private var lastStamp: String?
@@ -56,9 +76,11 @@ open class OCKeyboardViewController: UIInputViewController {
     private var lastMigration: String?
     private var lastUserBuild: String?
     private var backgroundObserver: NSObjectProtocol?
+    private var activeObserver: NSObjectProtocol?
 
     deinit {
         if let backgroundObserver { NotificationCenter.default.removeObserver(backgroundObserver) }
+        if let activeObserver { NotificationCenter.default.removeObserver(activeObserver) }
         // The engine front door is closed with the controller (its session, its lease): an old keyboard
         // can never keep the user dictionary open or finalise what a new one uses.
         controller?.deactivate()
@@ -84,11 +106,12 @@ open class OCKeyboardViewController: UIInputViewController {
         // The AI row (Android AiKeyboardController): configuration and key from the App Group, read-only.
         let ai = AiKeyboardController(
             keyboard: controller, output: { [weak self] in
-                guard let self, self.permitsFieldText(self.textDocumentProxy) else { return nil }
+                guard let self, self.permitsAiText(self.textDocumentProxy) else { return nil }
                 return self.proxyOutput
             },
             hasFullAccess: { [weak self] in self?.hasFullAccess ?? false },
             groupContext: { [weak self] in self?.groupContext ?? AppGroupContext.detect() })
+        ai.refreshField = { [weak self] in self?.refreshBeforeInput() }
         controller.aiHandler = ai.handler
         controller.aiEvents = ai.events
         self.ai = ai
@@ -112,6 +135,18 @@ open class OCKeyboardViewController: UIInputViewController {
         backgroundObserver = NotificationCenter.default.addObserver(
             forName: NSNotification.Name.NSExtensionHostDidEnterBackground, object: nil, queue: .main
         ) { [weak self] _ in self?.keyboardWentAway() }
+        activeObserver = NotificationCenter.default.addObserver(
+            forName: NSNotification.Name.NSExtensionHostDidBecomeActive, object: nil, queue: .main
+        ) { [weak self] _ in
+            guard let self, self.keyboardVisible, self.viewIfLoaded?.window != nil else { return }
+            if self.appearanceID == nil {
+                self.prepareKeyboard()
+                self.activateField()
+            } else {
+                self.fieldChanged()
+                self.scheduleFieldRefresh()
+            }
+        }
         view.addSubview(keyboardView)
         NSLayoutConstraint.activate([
             keyboardView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -123,10 +158,15 @@ open class OCKeyboardViewController: UIInputViewController {
 
     open override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        prepareKeyboard()
+    }
+
+    private func prepareKeyboard() {
         fieldReady = false
         appearanceID = nil
         fieldRefreshScheduled = false
         fieldTraits = nil
+        aiField = nil
         documentID = nil
         ai?.finish()
         if heightConstraint == nil {
@@ -137,6 +177,7 @@ open class OCKeyboardViewController: UIInputViewController {
         }
         let settings = hasFullAccess ? KeyboardSettings.load(in: groupContext) : KeyboardSettings()
         forceDisablePrivacyKeyboard = settings.forceDisablePrivacyKeyboard
+        forceDisablePrivacyDetection = settings.forceDisablePrivacyDetection
         configureEngine(settings: settings)
         toolsConfig = hasFullAccess ? AiConfigFile.read(in: groupContext) ?? AiConfig() : AiConfig()
         if !hasFullAccess { toolsConfig.traditional = localTraditional }
@@ -163,7 +204,13 @@ open class OCKeyboardViewController: UIInputViewController {
 
     open override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        keyboardVisible = true
         undelaySystemEdgeTouches()
+        if appearanceID == nil { prepareKeyboard() }
+        activateField()
+    }
+
+    private func activateField() {
         fieldChanged()
         // Some hosts deliver the new proxy after the appearance callbacks, or omit textDidChange.
         // Wait for another main-queue pass before binding AI or replaying a draft.
@@ -171,10 +218,15 @@ open class OCKeyboardViewController: UIInputViewController {
             DispatchQueue.main.async { [weak self] in
                 guard let self, self.appearanceID == appearanceID else { return }
                 self.fieldChanged()
-                guard let traits = self.fieldTraits else { return }
                 self.fieldReady = true
-                self.ai?.start(traits: traits)
+                if let field = self.aiField { self.ai?.start(field: field) }
                 self.restoreDraft()
+            }
+            for delay in [0.15, 0.5] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+                    guard let self, self.appearanceID == appearanceID else { return }
+                    self.fieldChanged()
+                }
             }
         }
         scheduleDiagnostics()
@@ -191,7 +243,25 @@ open class OCKeyboardViewController: UIInputViewController {
         }
     }
 
-    /// A captured verdict and a live proxy snapshot must both permit a field-text operation.
+    private func refreshBeforeInput() {
+        guard fieldReady else { return }
+        let proxy = textDocumentProxy
+        let current = TextTraits(proxy)
+        if Self.documentIdentifier(of: proxy) != documentID ||
+            current.isPrivate != fieldTraits?.isPrivate ||
+            current.requiresPrivacyKeyboard != fieldTraits?.requiresPrivacyKeyboard ||
+            current.layout != fieldTraits?.layout {
+            fieldChanged()
+        }
+    }
+
+    private func permitsAiText(_ proxy: UITextDocumentProxy) -> Bool {
+        guard fieldReady, let aiField else { return false }
+        let live = AiFieldBinding(document: Self.documentIdentifier(of: proxy), traits: TextTraits(proxy),
+                                  forceDisablePrivacyDetection: forceDisablePrivacyDetection)
+        return aiField.permitsAi(in: live)
+    }
+
     private func permitsFieldText(_ proxy: UITextDocumentProxy) -> Bool {
         fieldReady && fieldTraits?.isPrivate == false && matchesCurrentDocument(proxy) &&
             !TextTraits(proxy).isPrivate
@@ -223,6 +293,7 @@ open class OCKeyboardViewController: UIInputViewController {
 
     open override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        keyboardVisible = false
         keyboardWentAway()
     }
 
@@ -230,6 +301,9 @@ open class OCKeyboardViewController: UIInputViewController {
     /// closes the user dictionary (another keyboard process may want it next).
     private func keyboardWentAway() {
         appearanceID = nil
+        aiField = nil
+        fieldTraits = nil
+        documentID = nil
         fieldReady = false
         fieldRefreshScheduled = false
         keyboardView?.cancelPendingLetters()
@@ -264,10 +338,16 @@ open class OCKeyboardViewController: UIInputViewController {
         guard let controller, appearanceID != nil else { return }
         defer { if fieldReady { restoreDraft() } }
         let proxy = textDocumentProxy
-        let before = proxy.documentContextBeforeInput
-        let after = proxy.documentContextAfterInput
-        let traits = TextTraits(proxy, hasText: Self.fieldHasText(proxy))
+        var traits = TextTraits(proxy, hasText: proxy.hasText)
+        let before = traits.isPrivate ? nil : proxy.documentContextBeforeInput
+        let after = traits.isPrivate ? nil : proxy.documentContextAfterInput
+        if !traits.isPrivate && !traits.hasText {
+            traits.hasText = before?.isEmpty == false || after?.isEmpty == false || proxy.selectedText?.isEmpty == false
+        }
         let identifier = Self.documentIdentifier(of: proxy)
+        let binding = AiFieldBinding(document: identifier, traits: traits,
+                                     forceDisablePrivacyDetection: forceDisablePrivacyDetection)
+        let bindingChanged = aiField != binding
         let previous = fieldTraits
         let newField = previous == nil || identifier != documentID
         let protectionChanged = previous.map {
@@ -276,7 +356,8 @@ open class OCKeyboardViewController: UIInputViewController {
         keyboardView?.returnKind = ReturnKeyKind(proxy.returnKeyType ?? .default)
         documentID = identifier
         fieldTraits = traits
-        if newField || protectionChanged {
+        aiField = binding
+        if newField || protectionChanged || bindingChanged {
             ai?.finish()
             if previous != nil {
                 keyboardView?.cancelPendingLetters()
@@ -287,7 +368,7 @@ open class OCKeyboardViewController: UIInputViewController {
             controller.setTraits(traits, contextBefore: before, contextAfter: after)
             updateAiBarVisibility()
             keyboardView?.setNeedsLayout()
-            if fieldReady { ai?.start(traits: traits) }
+            if fieldReady, let binding { ai?.start(field: binding) }
             return
         }
         if hostEvent || previous != traits {
@@ -318,8 +399,17 @@ open class OCKeyboardViewController: UIInputViewController {
                 self?.changeTools { c in if let latest = c.policies.first(where: { $0.id == policy.id }) { c = c.applying(latest) } }
             }
         }
+        let privacy = UIAction(title: "本次关闭自动隐私判断", attributes: hasFullAccess ? [] : .disabled,
+                               state: forceDisablePrivacyDetection ? .on : .off) { [weak self] _ in
+            guard let self, self.hasFullAccess, self.fieldReady else { return }
+            self.forceDisablePrivacyDetection.toggle()
+            self.fieldChanged()
+            self.applyTools()
+        }
+        privacy.subtitle = "混合发送框沿用聊天设置，数字键盘仅手动请求"
         let settings = UIMenu(title: "AI 设置", children: [
             UIMenu(title: "AI 增强", children: modes), UIMenu(title: "当前 Policy", children: policies),
+            privacy,
             UIAction(title: "重置 AI 请求", attributes: hasFullAccess ? [] : .disabled) { [weak self] _ in self?.changeTools { _ in } },
         ])
         keyboardView.aiBar.settingsMenu = settings
@@ -330,7 +420,7 @@ open class OCKeyboardViewController: UIInputViewController {
 
     private func updateAiBarVisibility() {
         let hidesPrivacyRow = fieldTraits.map {
-            $0.isPrivate && !$0.showsPrivacyKeyboard(forceDisabled: forceDisablePrivacyKeyboard)
+            !forceDisablePrivacyDetection && $0.isNumericPad && !$0.showsPrivacyKeyboard(forceDisabled: forceDisablePrivacyKeyboard)
         } ?? false
         let showsAi = (toolsConfig.enabled || toolsConfig.assistantEnabled) && !hidesPrivacyRow
         if keyboardView.showsAiBar != showsAi {

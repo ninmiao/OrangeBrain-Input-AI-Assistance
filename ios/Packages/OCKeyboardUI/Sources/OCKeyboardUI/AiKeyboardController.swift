@@ -15,12 +15,12 @@ public final class AiKeyboardController {
         weak var owner: AiKeyboardController?
 
         func aiItemTapped(_ index: Int) { run { $0.ai.itemTapped(index) } }
-        func aiAssistantTapped() { run { $0.reloadConfigIfChanged(); $0.ai.requestAssistant() } }
-        func aiEmojiTapped() { run { $0.reloadConfigIfChanged(); $0.ai.requestEmoji() } }
+        func aiAssistantTapped() { run { $0.refreshField?(); $0.reloadConfigIfChanged(); $0.ai.requestAssistant() } }
+        func aiEmojiTapped() { run { $0.refreshField?(); $0.reloadConfigIfChanged(); $0.ai.requestEmoji() } }
         func aiCancelTapped() { run { $0.ai.cancelRequest() } }
         func aiAdoptTapped(_ index: Int) { run { $0.ai.adopt(index) } }
         func aiDismissExpanded() { run { $0.ai.dismissExpanded() } }
-        func keyboardUserInput() { run { $0.ai.userInput() } }
+        func keyboardUserInput() { run { $0.refreshField?(); $0.ai.userInput() } }
         func keyboardCommitted(_ text: String) { run { $0.ai.textCommitted(text) } }
         func keyboardCompositionChanged() { run { $0.ai.compositionChanged() } }
 
@@ -69,6 +69,7 @@ public final class AiKeyboardController {
     private(set) var client = AiChatClient()
     private var lastStampCheck: TimeInterval = -.infinity
     private var started = false
+    var refreshField: (() -> Void)?
 
     public var handler: AiBarHandler { relay }
     public var events: KeyboardAiEvents { relay }
@@ -104,10 +105,10 @@ public final class AiKeyboardController {
     // MARK: lifecycle
 
     /// The keyboard appeared or the host moved to another field.
-    public func start(traits: TextTraits) {
+    func start(field: AiFieldBinding) {
         reloadConfigIfChanged(force: true)
         started = true
-        ai.start(sensitive: traits.isPrivate)
+        ai.start(access: field.access, showPrivacyHint: field.showPrivacyHint)
     }
 
     public func finish() {

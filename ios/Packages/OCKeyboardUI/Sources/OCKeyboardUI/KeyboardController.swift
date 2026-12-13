@@ -485,9 +485,9 @@ public final class KeyboardController {
     }
 
     func moveCursor(by offset: Int, target: CursorTarget) -> Bool {
-        guard cursorTarget == target else { return false }
-        guard offset != 0 else { return true }
+        guard offset != 0 else { return cursorTarget == target }
         aiEvents?.keyboardUserInput()
+        guard cursorTarget == target else { return false }
         if target.composition {
             guard let service else { return false }
             enqueue(.cursorMove) { service.moveCompositionCursor(by: offset, completion: $0) }
@@ -514,9 +514,9 @@ public final class KeyboardController {
     }
 
     public func selectCandidate(at index: Int) {
+        aiEvents?.keyboardUserInput()
         let visible = state.moreCandidates ?? state.candidates
         guard let service, visible.indices.contains(index) else { return }
-        aiEvents?.keyboardUserInput()
         let expected = visible[index].text
         enqueue(.other) { completion in
             service.select(candidateAt: index, expecting: expected, completion: completion)

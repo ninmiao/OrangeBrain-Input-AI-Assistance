@@ -86,12 +86,17 @@ struct KeyboardPreferencesView: View {
             }
             Section(locale.language.languageCode?.identifier == "zh" ? "隐私" : "Privacy") {
                 let chinese = locale.language.languageCode?.identifier == "zh"
-                Toggle(chinese ? "强制关闭隐私键盘" : "Force Disable Privacy Keyboard",
-                       isOn: setting(\.forceDisablePrivacyKeyboard))
-                    .accessibilityIdentifier("oc.kb.forceDisablePrivacyKeyboard")
-                Text(chinese ? "可隐藏部分输入框的隐私提示。安全输入和数字键盘保留原有布局，受保护的输入仍无法发送给 AI。"
-                     : "Hide the privacy row where the keyboard type alone restricts AI. Secure and numeric layouts stay in effect, and protected input stays off AI.")
+                Toggle(chinese ? "强制关闭自动隐私判断" : "Disable automatic privacy detection",
+                       isOn: setting(\.forceDisablePrivacyDetection))
+                    .accessibilityIdentifier("oc.kb.forceDisablePrivacyDetection")
+                Text(chinese ? "下次打开键盘生效。普通聊天沿用你的 AI 设置。开启后，带发送键的姓名电话混合框也沿用此设置，数字和电话键盘可手动请求 AI。密码、验证码、银行卡和安全输入框始终禁止发送。"
+                     : "Applies next time the keyboard opens. Mixed name and phone fields with a Send key follow your chat settings when enabled. Number and phone pads allow manual requests only. Passwords, verification codes, payment cards and secure fields remain blocked.")
                     .font(.footnote)
+                if !model.keyboard.forceDisablePrivacyDetection {
+                    Toggle(chinese ? "隐藏数字键盘隐私提示" : "Hide the privacy row on number pads",
+                           isOn: setting(\.forceDisablePrivacyKeyboard))
+                        .accessibilityIdentifier("oc.kb.forceDisablePrivacyKeyboard")
+                }
             }
             Section("按键反馈") {
                 Toggle("按键震动", isOn: setting(\.vibration))

@@ -16,6 +16,7 @@ public struct TextTraits: Equatable, Sendable {
     public var layout: Layout = .text
     public var capitalization: Capitalization = .sentences
     public var isSecure = false
+    public var isMixedSendField = false
     /// A content type AI must never see: password, one-time code, card data.
     public var hasSensitiveContentType = false
     public var enablesReturnKeyAutomatically = false
@@ -32,25 +33,23 @@ public struct TextTraits: Equatable, Sendable {
         self.hasText = hasText
     }
 
-    /// Port of the Android privacy rule (`AiKeyboardController`: anything that is not a plain text field, a
-    /// password, or a field that asks not to be learned from), plus what iOS adds: secure entry and the
-    /// content types that hold secrets. Numeric fields (number, phone, decimal pad) never go to AI.
-    ///
-    /// Deviations, recorded in docs/IOS_PLAN.md section 15: iOS has no "do not personalise" flag, and
-    /// `autocorrectionType == .no` is too common (code editors, search boxes) to mean "private"; Android's check
-    /// for its own package has no iOS equivalent (the app's key field is secure entry anyway).
-    public var isPrivate: Bool {
-        if requiresPrivacyKeyboard { return true }
-        switch layout {
-        case .numberPad, .phonePad, .decimalPad: return true
-        case .text, .numbersAndPunctuation, .email, .url: return false
-        }
+    public var isPrivate: Bool { requiresPrivacyKeyboard || isNumericPad || isMixedSendField }
+
+    public enum AiAccess: Equatable, Sendable {
+        case blocked, manualOnly, normal
+    }
+
+    public func aiAccess(forceDisablePrivacyDetection: Bool) -> AiAccess {
+        if requiresPrivacyKeyboard { return .blocked }
+        if isMixedSendField { return forceDisablePrivacyDetection ? .normal : .manualOnly }
+        if !isNumericPad { return .normal }
+        return forceDisablePrivacyDetection ? .manualOnly : .blocked
     }
 
     /// Explicit secure entry and sensitive content types always keep their privacy UI.
     public var requiresPrivacyKeyboard: Bool { isSecure || hasSensitiveContentType }
 
-    /// Presentation policy. AI and drafts always use `isPrivate`.
+    /// Presentation only. Existing preferences never authorize a request.
     public func showsPrivacyKeyboard(forceDisabled: Bool) -> Bool {
         requiresPrivacyKeyboard || (isPrivate && !forceDisabled)
     }

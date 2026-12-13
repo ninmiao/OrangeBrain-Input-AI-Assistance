@@ -100,6 +100,11 @@ private final class CallStore: @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         return calls.removeValue(forKey: stamp)
     }
+
+    func clear() {
+        lock.lock(); defer { lock.unlock() }
+        calls.removeAll()
+    }
 }
 
 /// The AI behaviour of the keyboard, a port of Android `AiKeyboardController` (1.12.1 rules):
@@ -136,7 +141,9 @@ public final class AiController {
     private var keyboardGeneration: Int64 = 0
     private var chinese = true
     private var active = false
-    private var sensitive = true
+    private var fieldAccess: TextTraits.AiAccess = .blocked
+    private var showPrivacyHint = true
+    private var sensitive: Bool { fieldAccess == .blocked }
     private var suppress = false
     private var applying = false
     private var directTarget: AiTarget?
@@ -177,22 +184,39 @@ public final class AiController {
 
     /// A text field was focused. `sensitive` is the verdict of the privacy rules for that field.
     public func start(sensitive: Bool) {
+        start(access: sensitive ? .blocked : .normal)
+    }
+
+    public func start(access: TextTraits.AiAccess, showPrivacyHint: Bool = true) {
         session += 1; revision += 1; active = true; suppress = false; applying = false; manualHold = false
-        stopAwaitingStart()
+        clearFieldFeedback()
         directTarget = nil; target = nil; captureTask?.cancel(); commitTask?.cancel()
         chinese = editor.isChinese
         keyboardGeneration += 1
-        self.sensitive = sensitive
-        observedContext = editor.contextBefore + "\u{0}" + editor.contextAfter
+        fieldAccess = access
+        self.showPrivacyHint = showPrivacyHint
+        observedContext = access == .normal ? editor.contextBefore + "\u{0}" + editor.contextAfter : ""
         coordinator.invalidate()
-        draw()
     }
 
     public func finish() {
         active = false; session += 1; revision += 1; manualHold = false
-        stopAwaitingStart()
+        fieldAccess = .blocked
+        observedContext = ""
+        clearFieldFeedback()
         captureTask?.cancel(); commitTask?.cancel(); coordinator.invalidate()
         target = nil; directTarget = nil
+    }
+
+    private func clearFieldFeedback() {
+        calls.clear()
+        stopAwaitingStart()
+        noticeTask?.cancel()
+        noticeTask = nil
+        noticeText = nil
+        expandedIndex = nil
+        emojiStamp = nil
+        lastKind = .auto
     }
 
     /// The configuration changed (the app wrote it): nothing running matches it any more.
@@ -246,6 +270,7 @@ public final class AiController {
     /// The document around the caret changed (`textDidChange`). If it was not us, the caret moved: a manual
     /// request no longer matches the text.
     public func contextChanged() {
+        guard active, !sensitive, fieldAccess == .normal || manualHold else { return }
         let context = editor.contextBefore + "\u{0}" + editor.contextAfter
         guard context != observedContext else { return }
         observedContext = context
@@ -283,7 +308,8 @@ public final class AiController {
 
     private func request(_ kind: Kind) {
         let c = config
-        if !active || sensitive {
+        guard active else { return }
+        if sensitive {
             show("此输入框不允许发送到 AI")
         } else if !editor.hasFullAccess {
             show("AI 需要在系统设置里开启「允许完全访问」")
@@ -332,7 +358,8 @@ public final class AiController {
 
     private func capture(manual: Bool) -> AiTarget? {
         let c = config
-        guard active, !sensitive, c.consent, manual || c.enabled || c.assistantEnabled, editor.hasFullAccess else { return nil }
+        guard active, !sensitive, manual || fieldAccess == .normal,
+              c.consent, manual || c.enabled || c.assistantEnabled, editor.hasFullAccess else { return nil }
         if let composition = editor.composition, !composition.raw.isEmpty {
             if composition.raw.count > c.targetLimit { return nil }
             // Segments Rime already confirmed are part of this composition, not surrounding text.
@@ -385,7 +412,7 @@ public final class AiController {
     // MARK: request
 
     private func canCaptureAutomatically(_ c: AiConfig) -> Bool {
-        active && !sensitive && c.consent && c.automatic && (c.enabled || c.assistantEnabled) && editor.hasFullAccess
+        active && fieldAccess == .normal && c.consent && c.automatic && (c.enabled || c.assistantEnabled) && editor.hasFullAccess
     }
 
     private func refresh(manual: Bool, emoji: Bool = false) {
@@ -519,11 +546,15 @@ public final class AiController {
             if result.streaming { return "生成中…" }
             return "已返回"
         }
-        if !c.automatic || (!c.enabled && !c.assistantEnabled) { return "手动触发" }
+        if fieldAccess == .manualOnly || !c.automatic || (!c.enabled && !c.assistantEnabled) { return "手动触发" }
         return "待请求"
     }
 
     public func draw() {
+        guard active else {
+            render(.disabled)
+            return
+        }
         var bar = AiBarState()
         let c = config
         bar.indicator = indicator
@@ -549,7 +580,7 @@ public final class AiController {
         } else if !editor.hasFullAccess {
             bar.hint = "AI 需要在系统设置里开启「允许完全访问」"
         } else if sensitive {
-            bar.hint = "隐私字段：不发送 AI"
+            if showPrivacyHint { bar.hint = "隐私字段：不发送 AI" }
         } else if !c.consent {
             bar.hint = "未授权：在橘脑一颗里允许云端 AI"
         }
