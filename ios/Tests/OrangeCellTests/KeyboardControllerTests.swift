@@ -70,6 +70,7 @@ final class KeyboardControllerTests: XCTestCase {
             composer.textContentType = secret
             let protected = try binding(TextTraits(composer), force: true)
             XCTAssertEqual(protected.access, .blocked)
+            XCTAssertEqual(protected.blockedFieldReason, .protectedInput)
             XCTAssertFalse(protected.showPrivacyHint)
             XCTAssertFalse(chat.permitsAi(in: protected))
         }
@@ -80,19 +81,32 @@ final class KeyboardControllerTests: XCTestCase {
             composer.keyboardType = kind
             let traits = TextTraits(composer)
             XCTAssertEqual(try binding(traits).access, .blocked)
+            XCTAssertEqual(try binding(traits).blockedFieldReason, .numericInput)
             XCTAssertEqual(try binding(traits, force: true).access, .manualOnly)
+            XCTAssertNil(try binding(traits, force: true).blockedFieldReason)
             XCTAssertFalse(chat.permitsAi(in: try binding(traits, force: true)))
             XCTAssertTrue(traits.isPrivate)
         }
+        let group = AppGroupContext(profile: nil, resolution: .init(identifier: nil, source: .missing),
+                                    containerURL: temporaryUserDirectory())
         var settings = try JSONDecoder().decode(KeyboardSettings.self, from: Data(#"{"forceDisablePrivacyKeyboard":true}"#.utf8))
-        XCTAssertTrue(settings.forceDisablePrivacyKeyboard)
-        XCTAssertFalse(settings.forceDisablePrivacyDetection)
+        XCTAssertTrue(settings.save(in: group))
+        let legacy = KeyboardSettings.load(in: group)
+        XCTAssertTrue(legacy.forceDisablePrivacyKeyboard)
+        XCTAssertFalse(legacy.forceDisablePrivacyDetection)
+        XCTAssertEqual(try binding(mixed, force: legacy.forceDisablePrivacyDetection).access, .manualOnly)
         settings.forceDisablePrivacyDetection = true
-        XCTAssertEqual(try JSONDecoder().decode(KeyboardSettings.self, from: JSONEncoder().encode(settings)), settings)
+        XCTAssertTrue(settings.save(in: group))
+        let updated = KeyboardSettings.load(in: group)
+        XCTAssertEqual(updated, settings)
+        XCTAssertEqual(try binding(mixed, force: updated.forceDisablePrivacyDetection).access, .normal)
+        XCTAssertEqual(try binding(secure, force: updated.forceDisablePrivacyDetection).access, .blocked)
+        XCTAssertFalse(try binding(mixed).permitsAi(in: try binding(mixed, force: updated.forceDisablePrivacyDetection)))
+        XCTAssertTrue(try binding(initial, force: updated.forceDisablePrivacyDetection).permitsAi(in: chat))
     }
 
     @MainActor
-    func testRejectedEditorRequestReturnsToIdle() async {
+    func testRejectedEditorRequestReturnsToIdle() async throws {
         let idle = expectation(description: "A rejected editor request clears loading")
         var wasLoading = false
         let coordinator = AiRequestCoordinator(transport: { _, _ in throw CancellationError() }) { state in
@@ -127,6 +141,44 @@ final class KeyboardControllerTests: XCTestCase {
         XCTAssertFalse(bar.enabled)
         ai.finish()
         XCTAssertEqual(bar, .disabled)
+
+        // The real keyboard action must re-read a just-revoked consent even inside the reload throttle.
+        let group = AppGroupContext(profile: nil, resolution: .init(identifier: nil, source: .missing),
+                                    containerURL: temporaryUserDirectory())
+        let store = try XCTUnwrap(AiStore(context: group))
+        try store.update { $0.consent = true }
+        let keyboard = KeyboardController(service: nil, output: nil)
+        let adapter = AiKeyboardController(keyboard: keyboard, output: { nil }, hasFullAccess: { true },
+                                           groupContext: { group })
+        keyboard.aiHandler = adapter.handler
+        let field = try XCTUnwrap(AiFieldBinding(document: UUID(), traits: TextTraits(),
+                                                 forceDisablePrivacyDetection: false))
+        adapter.start(field: nil)
+        keyboard.aiAssistantTapped()
+        XCTAssertEqual(keyboard.state.ai.indicator, "输入框未就绪")
+        XCTAssertTrue(keyboard.state.ai.hasTransientNotice)
+        let protected = try XCTUnwrap(AiFieldBinding(document: UUID(), traits: TextTraits(isSecure: true),
+                                                     forceDisablePrivacyDetection: true))
+        adapter.start(field: protected)
+        keyboard.aiAssistantTapped()
+        XCTAssertEqual(keyboard.state.ai.hint, "系统标记为敏感字段，AI 已停用")
+        let numeric = try XCTUnwrap(AiFieldBinding(document: UUID(), traits: TextTraits(layout: .numberPad),
+                                                   forceDisablePrivacyDetection: false))
+        adapter.start(field: numeric)
+        keyboard.aiEmojiTapped()
+        XCTAssertEqual(keyboard.state.ai.hint, "数字或电话字段，AI 已停用")
+        adapter.start(field: field)
+        // The adapter's nil output models a proxy that no longer matches the previously bound field.
+        XCTAssertFalse(keyboard.state.ai.enabled)
+        XCTAssertEqual(keyboard.state.ai.indicator, "输入框未就绪")
+        XCTAssertFalse(keyboard.state.ai.hasTransientNotice)
+        try store.update { $0.consent = false }
+        keyboard.aiAssistantTapped()
+        XCTAssertFalse(keyboard.state.ai.enabled)
+        XCTAssertEqual(keyboard.state.ai.hint, "请先在橘脑一颗里允许使用云端 AI")
+        adapter.finish()
+        keyboard.aiAssistantTapped()
+        XCTAssertEqual(keyboard.state.ai, .disabled)
         ai.start(access: .normal)
         XCTAssertTrue(bar.enabled)
         XCTAssertNil(bar.hint)
@@ -144,6 +196,22 @@ final class KeyboardControllerTests: XCTestCase {
         XCTAssertEqual(captures, 1)
         ai.requestAssistant()
         await fulfillment(of: [manual], timeout: 2)
+        XCTAssertEqual(captures, 2)
+        // Same synthetic composer, with permission switched off while the keyboard stays open.
+        config.consent = false
+        ai.start(access: .normal)
+        ai.requestAssistant()
+        ai.textCommitted("演出")
+        XCTAssertFalse(bar.enabled)
+        XCTAssertEqual(bar.hint, "请先在橘脑一颗里允许使用云端 AI")
+        config.consent = true
+        editor.hasFullAccess = false
+        ai.start(access: .normal)
+        ai.requestAssistant()
+        ai.textCommitted("演出")
+        XCTAssertFalse(bar.enabled)
+        XCTAssertEqual(bar.hint, "AI 需要在系统设置里开启「允许完全访问」")
+        try? await Task.sleep(nanoseconds: 100_000_000)
         XCTAssertEqual(captures, 2)
         ai.finish()
         XCTAssertEqual(bar, .disabled)

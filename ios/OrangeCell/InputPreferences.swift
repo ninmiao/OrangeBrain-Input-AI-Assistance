@@ -96,6 +96,9 @@ struct KeyboardPreferencesView: View {
                     Toggle(chinese ? "隐藏数字键盘隐私提示" : "Hide the privacy row on number pads",
                            isOn: setting(\.forceDisablePrivacyKeyboard))
                         .accessibilityIdentifier("oc.kb.forceDisablePrivacyKeyboard")
+                    Text(chinese ? "只隐藏提示，发送权限由输入框和 AI 设置决定。"
+                         : "Controls the privacy message. AI access follows the field and your AI settings.")
+                        .font(.footnote)
                 }
             }
             Section("按键反馈") {

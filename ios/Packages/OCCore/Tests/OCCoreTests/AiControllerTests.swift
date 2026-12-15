@@ -10,6 +10,7 @@ final class FakeEditor: AiEditor {
     var isChinese = true
     var composition: AiComposition?
     var hasFullAccess = true
+    var hasCurrentField = true
     var selectedText: String?
     /// The document as it really is.
     private(set) var before = ""
@@ -98,6 +99,37 @@ final class AiControllerTests: XCTestCase {
     }
 
     // MARK: automatic requests and the privacy / consent gates
+
+    func testBlockedFieldHintsDistinguishTheCauseWithoutSending() async {
+        editor.setDocument(before: "Synthetic sample.")
+
+        controller.start(access: .blocked, showPrivacyHint: false, blockedFieldReason: .protectedInput)
+        XCTAssertNil(bar.hint)
+        controller.requestAssistant()
+        XCTAssertEqual(bar.hint, "系统标记为敏感字段，AI 已停用")
+        XCTAssertTrue(bar.hasTransientNotice)
+
+        controller.start(access: .blocked, blockedFieldReason: .numericInput)
+        XCTAssertEqual(bar.indicator, "数字或电话字段")
+        controller.requestEmoji()
+        XCTAssertEqual(bar.hint, "数字或电话字段，AI 已停用")
+
+        controller.start(access: .normal)
+        XCTAssertTrue(bar.enabled)
+        XCTAssertNil(bar.hint)
+        XCTAssertFalse(bar.hasTransientNotice)
+        editor.hasCurrentField = false
+        compose("nihao")
+        controller.requestAssistant()
+        XCTAssertFalse(bar.enabled)
+        XCTAssertEqual(bar.hint, "输入框尚未就绪，请重新点选")
+        try? await Task.sleep(nanoseconds: 100_000_000)
+        XCTAssertTrue(calls.isEmpty)
+
+        controller.finish()
+        controller.requestEmoji()
+        XCTAssertEqual(bar, .disabled)
+    }
 
     func testNothingIsSentWithoutConsentFromASensitiveFieldOrWithoutFullAccess() async {
         config.consent = false

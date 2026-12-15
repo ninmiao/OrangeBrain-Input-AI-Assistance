@@ -43,6 +43,8 @@ public struct AiBarState: Equatable {
     public var placeholder: String?
     /// One line instead of candidates when the AI cannot be used (no Full Access, not consented, secure field).
     public var hint: String?
+    /// Feedback for a tapped control can briefly open the row even if it is normally hidden.
+    public var hasTransientNotice = false
     /// False greys the trigger buttons out.
     public var enabled = false
     public var busy = false

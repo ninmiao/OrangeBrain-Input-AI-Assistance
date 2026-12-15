@@ -26,9 +26,15 @@ public protocol AiEditor: AnyObject {
     var contextAfter: String { get }
     var selectedText: String? { get }
     var hasFullAccess: Bool { get }
+    /// The live document still matches the keyboard's binding for AI.
+    var hasCurrentField: Bool { get }
     func clearComposition()
     func insert(_ text: String)
     func deleteBackward(_ count: Int)
+}
+
+public extension AiEditor {
+    var hasCurrentField: Bool { true }
 }
 
 /// The text the AI works on in one request, with what surrounded it when it was captured. A result is adopted
@@ -142,6 +148,7 @@ public final class AiController {
     private var chinese = true
     private var active = false
     private var fieldAccess: TextTraits.AiAccess = .blocked
+    private var blockedFieldReason: FieldBlock?
     private var showPrivacyHint = true
     private var sensitive: Bool { fieldAccess == .blocked }
     private var suppress = false
@@ -187,21 +194,37 @@ public final class AiController {
         start(access: sensitive ? .blocked : .normal)
     }
 
-    public func start(access: TextTraits.AiAccess, showPrivacyHint: Bool = true) {
+    /// Labels describe the editor state only. The access decision comes from `AiAccess`.
+    public enum FieldBlock: Equatable, Sendable {
+        case protectedInput, numericInput, fieldNotReady
+
+        fileprivate var message: (indicator: String, hint: String) {
+            switch self {
+            case .protectedInput: return ("隐私字段", "系统标记为敏感字段，AI 已停用")
+            case .numericInput: return ("数字或电话字段", "数字或电话字段，AI 已停用")
+            case .fieldNotReady: return ("输入框未就绪", "输入框尚未就绪，请重新点选")
+            }
+        }
+    }
+
+    public func start(access: TextTraits.AiAccess, showPrivacyHint: Bool = true,
+                      blockedFieldReason: FieldBlock? = nil) {
         session += 1; revision += 1; active = true; suppress = false; applying = false; manualHold = false
         clearFieldFeedback()
         directTarget = nil; target = nil; captureTask?.cancel(); commitTask?.cancel()
         chinese = editor.isChinese
         keyboardGeneration += 1
         fieldAccess = access
+        self.blockedFieldReason = access == .blocked ? (blockedFieldReason ?? .protectedInput) : nil
         self.showPrivacyHint = showPrivacyHint
-        observedContext = access == .normal ? editor.contextBefore + "\u{0}" + editor.contextAfter : ""
+        observedContext = access == .normal && editor.hasCurrentField ? editor.contextBefore + "\u{0}" + editor.contextAfter : ""
         coordinator.invalidate()
     }
 
     public func finish() {
         active = false; session += 1; revision += 1; manualHold = false
         fieldAccess = .blocked
+        blockedFieldReason = nil
         observedContext = ""
         clearFieldFeedback()
         captureTask?.cancel(); commitTask?.cancel(); coordinator.invalidate()
@@ -309,12 +332,8 @@ public final class AiController {
     private func request(_ kind: Kind) {
         let c = config
         guard active else { return }
-        if sensitive {
-            show("此输入框不允许发送到 AI")
-        } else if !editor.hasFullAccess {
-            show("AI 需要在系统设置里开启「允许完全访问」")
-        } else if !c.consent {
-            show("请先在橘脑一颗里允许使用云端 AI")
+        if let restriction = requestRestriction(c) {
+            show(restriction.hint)
         } else if isBusy && kind == lastKind {
             // The same key again keeps its running request.
             show("AI 请求中，请稍候（长按可取消）")
@@ -359,7 +378,7 @@ public final class AiController {
     private func capture(manual: Bool) -> AiTarget? {
         let c = config
         guard active, !sensitive, manual || fieldAccess == .normal,
-              c.consent, manual || c.enabled || c.assistantEnabled, editor.hasFullAccess else { return nil }
+              c.consent, manual || c.enabled || c.assistantEnabled, editor.hasFullAccess, editor.hasCurrentField else { return nil }
         if let composition = editor.composition, !composition.raw.isEmpty {
             if composition.raw.count > c.targetLimit { return nil }
             // Segments Rime already confirmed are part of this composition, not surrounding text.
@@ -412,7 +431,8 @@ public final class AiController {
     // MARK: request
 
     private func canCaptureAutomatically(_ c: AiConfig) -> Bool {
-        active && fieldAccess == .normal && c.consent && c.automatic && (c.enabled || c.assistantEnabled) && editor.hasFullAccess
+        active && fieldAccess == .normal && c.consent && c.automatic && (c.enabled || c.assistantEnabled) &&
+            editor.hasFullAccess && editor.hasCurrentField
     }
 
     private func refresh(manual: Bool, emoji: Bool = false) {
@@ -426,7 +446,9 @@ public final class AiController {
             guard manual || self.canCaptureAutomatically(c) else { return }
             self.target = self.capture(manual: manual)
             guard let snapshot = self.target, !snapshot.input.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-                if manual && self.active { self.show("请先输入或选中文字") }
+                if manual && self.active {
+                    self.show(self.requestRestriction(c)?.hint ?? "请先输入或选中文字")
+                }
                 self.stopAwaitingStart()
                 self.draw()
                 return
@@ -533,12 +555,15 @@ public final class AiController {
         draw()
     }
 
-    /// The status the bar shows, like the Android indicator.
-    var indicator: String {
-        let c = config
-        if sensitive { return "隐私字段" }
-        if !editor.hasFullAccess { return "需要完全访问" }
-        if !c.consent { return "未授权" }
+    private func requestRestriction(_ c: AiConfig) -> (indicator: String, hint: String)? {
+        if let blockedFieldReason { return blockedFieldReason.message }
+        if !editor.hasFullAccess { return ("需要完全访问", "AI 需要在系统设置里开启「允许完全访问」") }
+        if !c.consent { return ("未授权", "请先在橘脑一颗里允许使用云端 AI") }
+        if !editor.hasCurrentField { return FieldBlock.fieldNotReady.message }
+        return nil
+    }
+
+    private func indicator(_ c: AiConfig) -> String {
         if state == .loading { return "请求中…" }
         if case .failed(_, let detail) = state { return detail }
         if let result = ready?.result {
@@ -557,14 +582,15 @@ public final class AiController {
         }
         var bar = AiBarState()
         let c = config
-        bar.indicator = indicator
-        bar.enabled = active && !sensitive && editor.hasFullAccess && c.consent
+        let restriction = requestRestriction(c)
+        bar.indicator = restriction?.indicator ?? indicator(c)
+        bar.enabled = restriction == nil
         bar.busy = isBusy
         bar.emojiShown = lastKind == .emoji
         bar.expandedIndex = expandedIndex
         let failed: Bool
         if case .failed = state { failed = true } else { failed = false }
-        if sensitive || !c.consent || !editor.hasFullAccess {
+        if restriction != nil {
             bar.phase = .idle
         } else if failed || ready?.result.streamError.isEmpty == false {
             bar.phase = .failed
@@ -575,16 +601,9 @@ public final class AiController {
         } else if ready != nil {
             bar.phase = .done
         }
-        if let noticeText {
-            bar.hint = noticeText
-        } else if !editor.hasFullAccess {
-            bar.hint = "AI 需要在系统设置里开启「允许完全访问」"
-        } else if sensitive {
-            if showPrivacyHint { bar.hint = "隐私字段：不发送 AI" }
-        } else if !c.consent {
-            bar.hint = "未授权：在橘脑一颗里允许云端 AI"
-        }
-        if bar.hint == nil, let current = ready {
+        bar.hasTransientNotice = noticeText != nil
+        bar.hint = noticeText ?? (sensitive && !showPrivacyHint ? nil : restriction?.hint)
+        if restriction == nil, bar.hint == nil, let current = ready {
             let isEmoji = current.request.stamp == emojiStamp
             if isEmoji {
                 bar.items = current.result.candidates.map { AiBarState.Item(role: "", text: $0, isEmoji: true) }
