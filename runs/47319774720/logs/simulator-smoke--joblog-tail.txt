@@ -1,0 +1,400 @@
+2026-12-04T10:54:34.4944390Z 2026-12-04 10:54:34.477 appintentsmetadataprocessor[3693:14567] Starting appintentsmetadataprocessor export
+2026-12-04T10:54:34.4968710Z 2026-12-04 10:54:34.480 appintentsmetadataprocessor[3693:14567] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+2026-12-04T10:54:34.4971650Z 
+2026-12-04T10:54:34.4974380Z CopySwiftLibs /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.4977990Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5002010Z     builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest/OrangeCellUITests --scan-folder /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest/Frameworks --scan-folder /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest/PlugIns --scan-folder /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.8vK66V/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Intermediates.noindex/OrangeCell.build/Debug-iphonesimulator/OrangeCellUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+2026-12-04T10:54:34.5028480Z 
+2026-12-04T10:54:34.5029290Z AppIntentsSSUTraining (in target 'OrangeCell' from project 'OrangeCell')
+2026-12-04T10:54:34.5030900Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5046250Z     /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app/Info.plist --temp-dir-path /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Intermediates.noindex/OrangeCell.build/Debug-iphonesimulator/OrangeCell.build/ssu --bundle-id io.github.ninmiao.orangecell --product-path /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app --extracted-metadata-path /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app/Metadata.appintents --metadata-file-list /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Intermediates.noindex/OrangeCell.build/Debug-iphonesimulator/OrangeCell.build/OrangeCell.DependencyMetadataFileList --source-file /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app/Info.plist --archive-ssu-assets
+2026-12-04T10:54:34.5181260Z 2026-12-04 10:54:34.510 appintentsnltrainingprocessor[3694:14568] Parsing options for appintentsnltrainingprocessor
+2026-12-04T10:54:34.5200910Z 2026-12-04 10:54:34.511 appintentsnltrainingprocessor[3694:14568] Starting AppIntents SSU YAML Generation
+2026-12-04T10:54:34.5204870Z 2026-12-04 10:54:34.511 appintentsnltrainingprocessor[3694:14568] No AppShortcuts found - Skipping.
+2026-12-04T10:54:34.5205260Z 
+2026-12-04T10:54:34.5205460Z AppIntentsSSUTraining (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5205960Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5211680Z     /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Intermediates.noindex/OrangeCell.build/Debug-iphonesimulator/OrangeCellUITests.build/ssu --bundle-id io.github.ninmiao.orangecell.uitests --product-path /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest --extracted-metadata-path /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Intermediates.noindex/OrangeCell.build/Debug-iphonesimulator/OrangeCellUITests.build/OrangeCellUITests.DependencyMetadataFileList --source-file /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest/Info.plist --archive-ssu-assets
+2026-12-04T10:54:34.5217030Z 2026-12-04 10:54:34.507 appintentsnltrainingprocessor[3695:14569] Parsing options for appintentsnltrainingprocessor
+2026-12-04T10:54:34.5217720Z 2026-12-04 10:54:34.508 appintentsnltrainingprocessor[3695:14569] Starting AppIntents SSU YAML Generation
+2026-12-04T10:54:34.5218280Z 2026-12-04 10:54:34.508 appintentsnltrainingprocessor[3695:14569] No AppShortcuts found - Skipping.
+2026-12-04T10:54:34.5218580Z 
+2026-12-04T10:54:34.5219360Z MkDir /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5220310Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5221100Z     /bin/mkdir -p /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app
+2026-12-04T10:54:34.5221650Z 
+2026-12-04T10:54:34.5222970Z CopyPlistFile /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Info.plist /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5224490Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5227700Z     builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME OrangeCellUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER io.github.ninmiao.orangecell.uitests.xctrunner --macro-expansion TESTPRODUCTNAME OrangeCellUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER io.github.ninmiao.orangecell.uitests --copy-value UIDeviceFamily /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest/Info.plist --outdir /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app -- /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+2026-12-04T10:54:34.5255260Z 
+2026-12-04T10:54:34.5256450Z CopyAndPreserveArchs /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/OrangeCellUITests-Runner (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5258020Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5261880Z     /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/OrangeCellUITests-Runner -extract arm64
+2026-12-04T10:54:34.5263420Z 
+2026-12-04T10:54:34.5269720Z Copy /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PkgInfo /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5274120Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5292470Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app
+2026-12-04T10:54:34.5302020Z 
+2026-12-04T10:54:34.5303240Z Copy /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5315030Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5316770Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks
+2026-12-04T10:54:34.5318250Z 
+2026-12-04T10:54:34.5320000Z Copy /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5322010Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5327840Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks
+2026-12-04T10:54:34.5445000Z 
+2026-12-04T10:54:34.5459200Z Copy /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5461100Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5462860Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks
+2026-12-04T10:54:34.5502460Z 
+2026-12-04T10:54:34.5509780Z Copy /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5515170Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5520710Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks
+2026-12-04T10:54:34.5525230Z 
+2026-12-04T10:54:34.5527610Z Copy /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5541290Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5543080Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks
+2026-12-04T10:54:34.5791170Z 
+2026-12-04T10:54:34.5872210Z Copy /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5885000Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5964280Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks
+2026-12-04T10:54:34.5966880Z 
+2026-12-04T10:54:34.5968160Z Copy /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5978310Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5980800Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks
+2026-12-04T10:54:34.5982630Z 
+2026-12-04T10:54:34.5984130Z Copy /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.5985960Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.5988170Z     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/Frameworks
+2026-12-04T10:54:34.6006010Z 
+2026-12-04T10:54:34.6009930Z CodeSign /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.6038740Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.6139380Z     
+2026-12-04T10:54:34.6242510Z     Signing Identity:     "Sign to Run Locally"
+2026-12-04T10:54:34.6342210Z     
+2026-12-04T10:54:34.6385450Z     /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest
+2026-12-04T10:54:34.6386970Z 
+2026-12-04T10:54:34.6387870Z CodeSign /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app (in target 'OrangeCell' from project 'OrangeCell')
+2026-12-04T10:54:34.6389060Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.6389660Z     
+2026-12-04T10:54:34.6390050Z     Signing Identity:     "Sign to Run Locally"
+2026-12-04T10:54:34.6391370Z     
+2026-12-04T10:54:34.6393010Z     /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Intermediates.noindex/OrangeCell.build/Debug-iphonesimulator/OrangeCell.build/OrangeCell.app.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app
+2026-12-04T10:54:34.7779700Z 
+2026-12-04T10:54:34.7787650Z CodeSign /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.7792660Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.7795000Z     
+2026-12-04T10:54:34.7801380Z     Signing Identity:     "Sign to Run Locally"
+2026-12-04T10:54:34.7804300Z     
+2026-12-04T10:54:34.7805310Z     /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app
+2026-12-04T10:54:34.7807360Z /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app: replacing existing signature
+2026-12-04T10:54:34.7808260Z 
+2026-12-04T10:54:34.7809220Z RegisterExecutionPolicyException /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.7810530Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.7811980Z     builtin-RegisterExecutionPolicyException /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest
+2026-12-04T10:54:34.7812880Z 
+2026-12-04T10:54:34.7813690Z Touch /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest (in target 'OrangeCellUITests' from project 'OrangeCell')
+2026-12-04T10:54:34.7815180Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.7816270Z     /usr/bin/touch -c /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest
+2026-12-04T10:54:34.7817030Z 
+2026-12-04T10:54:34.7818070Z ValidateEmbeddedBinary /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app/PlugIns/OrangeCellKeyboard.appex (in target 'OrangeCell' from project 'OrangeCell')
+2026-12-04T10:54:34.7819190Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:34.7821250Z     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app/PlugIns/OrangeCellKeyboard.appex -signing-cert - -info-plist-path /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app/Info.plist
+2026-12-04T10:54:36.5106000Z 
+2026-12-04T10:54:36.5112150Z RegisterExecutionPolicyException /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app (in target 'OrangeCell' from project 'OrangeCell')
+2026-12-04T10:54:36.5117630Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:36.5120240Z     builtin-RegisterExecutionPolicyException /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app
+2026-12-04T10:54:36.5121100Z 
+2026-12-04T10:54:36.5122400Z Validate /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app (in target 'OrangeCell' from project 'OrangeCell')
+2026-12-04T10:54:36.5125810Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:36.5131520Z     builtin-validationUtility /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app -shallow-bundle -infoplist-subpath Info.plist
+2026-12-04T10:54:36.5132410Z 
+2026-12-04T10:54:36.5134140Z Touch /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app (in target 'OrangeCell' from project 'OrangeCell')
+2026-12-04T10:54:36.5135980Z     cd /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios
+2026-12-04T10:54:36.5137720Z     /usr/bin/touch -c /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OrangeCell.app
+2026-12-04T10:54:36.5139120Z 
+2026-12-04T10:54:36.6040940Z ** TEST BUILD SUCCEEDED **
+2026-12-04T10:54:36.6041670Z 
+2026-12-04T10:54:36.7716970Z ##[endgroup]
+2026-12-04T10:54:36.8280030Z ##[group]Run export TEST_RUNNER_OC_RIME_SHARED="$GITHUB_WORKSPACE/ios/.rime-data/rime-shared"
+2026-12-04T10:54:36.8280670Z [36;1mexport TEST_RUNNER_OC_RIME_SHARED="$GITHUB_WORKSPACE/ios/.rime-data/rime-shared"[0m
+2026-12-04T10:54:36.8281260Z [36;1mbash ios/scripts/ci_step.sh unit-tests -- xcodebuild test-without-building \[0m
+2026-12-04T10:54:36.8281990Z [36;1m  -project ios/OrangeCell.xcodeproj -scheme OCUITests -configuration Debug \[0m
+2026-12-04T10:54:36.8282680Z [36;1m  -destination "id=$SIM_UDID" -derivedDataPath build/dd -parallel-testing-enabled NO \[0m
+2026-12-04T10:54:36.8283250Z [36;1m  -only-testing:OrangeCellTests -skip-testing:OrangeCellTests/MemoryBudgetTests[0m
+2026-12-04T10:54:36.8283850Z [36;1mpython3 ios/scripts/check_tests.py "$CI_OUT/logs/unit-tests.log"[0m
+2026-12-04T10:54:36.8858830Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T10:54:36.8860070Z env:
+2026-12-04T10:54:36.8860350Z   OC_VERSION: 0.3.60
+2026-12-04T10:54:36.8861910Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-12-04T10:54:36.8862860Z   CI_OUT: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/quick
+2026-12-04T10:54:36.8864110Z   SIM_UDID: 9A9925D0-3D9B-437D-B4D8-26A2469B658B
+2026-12-04T10:54:36.8865100Z ##[endgroup]
+2026-12-04T10:54:36.9655730Z ##[group]unit-tests
+2026-12-04T10:54:38.1394260Z Command line invocation:
+2026-12-04T10:54:38.1475690Z     /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/OrangeCell.xcodeproj -scheme OCUITests -configuration Debug -destination id=9A9925D0-3D9B-437D-B4D8-26A2469B658B -derivedDataPath build/dd -parallel-testing-enabled NO "-only-testing:OrangeCellTests" "-skip-testing:OrangeCellTests/MemoryBudgetTests"
+2026-12-04T10:54:38.1477070Z 
+2026-12-04T10:54:38.8570920Z Resolve Package Graph
+2026-12-04T10:54:41.1146150Z 
+2026-12-04T10:54:41.1177720Z 
+2026-12-04T10:54:41.1179590Z Resolved source packages:
+2026-12-04T10:54:41.1180720Z   OCCore: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCCore
+2026-12-04T10:54:41.1181510Z   ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ e7048f0
+2026-12-04T10:54:41.1182270Z   OCKeyboardUI: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCKeyboardUI
+2026-12-04T10:54:41.1183150Z   OCRime: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCRime
+2026-12-04T10:54:41.1183630Z 
+2026-12-04T10:55:46.9613280Z Test Suite 'Selected tests' started at 2026-12-04 10:55:46.744.
+2026-12-04T10:55:46.9740670Z Test Suite 'OrangeCellTests.xctest' started at 2026-12-04 10:55:46.745.
+2026-12-04T10:55:46.9846030Z Test Suite 'DictionaryInstallTests' started at 2026-12-04 10:55:46.745.
+2026-12-04T10:55:47.0316140Z Test Case '-[OrangeCellTests.DictionaryInstallTests testOfflineUpdateActivatesCompiledIceAndRejectsDamagedReplacement]' started.
+2026-12-04T10:55:47.1246580Z E20261204 10:55:46.836690 0x105069e00 entry_collector.cc:139] Encode failure: '3D打印'.
+2026-12-04T10:55:47.1249430Z Test Case '-[OrangeCellTests.DictionaryInstallTests testOfflineUpdateActivatesCompiledIceAndRejectsDamagedReplacement]' passed (0.162 seconds).
+2026-12-04T10:55:47.1253010Z Test Suite 'DictionaryInstallTests' passed at 2026-12-04 10:55:46.910.
+2026-12-04T10:55:47.1284260Z 	 Executed 1 test, with 0 failures (0 unexpected) in 0.162 (0.165) seconds
+2026-12-04T10:55:47.1295760Z Test Suite 'KeyboardControllerTests' started at 2026-12-04 10:55:46.910.
+2026-12-04T10:55:47.1306340Z Test Case '-[OrangeCellTests.KeyboardControllerTests testAddressBarRetainsLanguageAndComposesPinyin]' started.
+2026-12-04T10:55:47.5962140Z Test Case '-[OrangeCellTests.KeyboardControllerTests testAddressBarRetainsLanguageAndComposesPinyin]' passed (0.266 seconds).
+2026-12-04T10:55:47.6031340Z Test Case '-[OrangeCellTests.KeyboardControllerTests testAiRowDisappearsWhenAiIsOff]' started.
+2026-12-04T10:55:47.7744360Z Test Case '-[OrangeCellTests.KeyboardControllerTests testAiRowDisappearsWhenAiIsOff]' passed (0.569 seconds).
+2026-12-04T10:55:47.7876500Z Test Case '-[OrangeCellTests.KeyboardControllerTests testAutomaticReturnKeyFollowsOwnInsertsInSilentHosts]' started.
+2026-12-04T10:55:47.7993780Z Test Case '-[OrangeCellTests.KeyboardControllerTests testAutomaticReturnKeyFollowsOwnInsertsInSilentHosts]' passed (0.001 seconds).
+2026-12-04T10:55:47.8103040Z Test Case '-[OrangeCellTests.KeyboardControllerTests testBackspaceEditsTheBufferedLettersWhileTheEngineStarts]' started.
+2026-12-04T10:55:48.8289710Z Test Case '-[OrangeCellTests.KeyboardControllerTests testBackspaceEditsTheBufferedLettersWhileTheEngineStarts]' passed (1.070 seconds).
+2026-12-04T10:55:48.8333620Z Test Case '-[OrangeCellTests.KeyboardControllerTests testChineseModeShowsCapitalLettersButTypesLowercase]' started.
+2026-12-04T10:55:48.8338930Z Test Case '-[OrangeCellTests.KeyboardControllerTests testChineseModeShowsCapitalLettersButTypesLowercase]' passed (0.001 seconds).
+2026-12-04T10:55:48.8341740Z Test Case '-[OrangeCellTests.KeyboardControllerTests testChineseSymbolPagesKeepGeometryAndEnglishSymbolsLiteral]' started.
+2026-12-04T10:55:48.8345080Z Test Case '-[OrangeCellTests.KeyboardControllerTests testChineseSymbolPagesKeepGeometryAndEnglishSymbolsLiteral]' passed (0.001 seconds).
+2026-12-04T10:55:48.8346630Z Test Case '-[OrangeCellTests.KeyboardControllerTests testCollapsedCandidateGridDiscardsItsPendingRefresh]' started.
+2026-12-04T10:55:48.9534360Z Test Case '-[OrangeCellTests.KeyboardControllerTests testCollapsedCandidateGridDiscardsItsPendingRefresh]' passed (0.114 seconds).
+2026-12-04T10:55:48.9556940Z Test Case '-[OrangeCellTests.KeyboardControllerTests testGapTouchesGoToNearestKeyByEdge]' started.
+2026-12-04T10:55:48.9579140Z Test Case '-[OrangeCellTests.KeyboardControllerTests testGapTouchesGoToNearestKeyByEdge]' passed (0.001 seconds).
+2026-12-04T10:55:48.9580760Z Test Case '-[OrangeCellTests.KeyboardControllerTests testKeysTypedBeforeTheEngineIsReadyGiveTheNormalResult]' started.
+2026-12-04T10:55:50.2279920Z OCINFO f1.slowStart.inserted=你好 unhandled=0
+2026-12-04T10:55:50.2302450Z Test Case '-[OrangeCellTests.KeyboardControllerTests testKeysTypedBeforeTheEngineIsReadyGiveTheNormalResult]' passed (1.285 seconds).
+2026-12-04T10:55:50.2310440Z Test Case '-[OrangeCellTests.KeyboardControllerTests testLanguageChangeKeepsPendingReturnAheadOfNewEnglishText]' started.
+2026-12-04T10:55:50.2960890Z Test Case '-[OrangeCellTests.KeyboardControllerTests testLanguageChangeKeepsPendingReturnAheadOfNewEnglishText]' passed (0.059 seconds).
+2026-12-04T10:55:50.2990370Z Test Case '-[OrangeCellTests.KeyboardControllerTests testNearKeyCorrectionIsOnByDefaultAndSurvivesDecoding]' started.
+2026-12-04T10:55:50.3216980Z Test Case '-[OrangeCellTests.KeyboardControllerTests testNearKeyCorrectionIsOnByDefaultAndSurvivesDecoding]' passed (0.002 seconds).
+2026-12-04T10:55:50.3224950Z Test Case '-[OrangeCellTests.KeyboardControllerTests testPasteConfirmsTheNewestCompositionBeforeInserting]' started.
+2026-12-04T10:55:50.4127630Z Test Case '-[OrangeCellTests.KeyboardControllerTests testPasteConfirmsTheNewestCompositionBeforeInserting]' passed (0.110 seconds).
+2026-12-04T10:55:50.4231300Z Test Case '-[OrangeCellTests.KeyboardControllerTests testPendingURLCommitDoesNotEnterAnotherDocument]' started.
+2026-12-04T10:55:50.4683330Z Test Case '-[OrangeCellTests.KeyboardControllerTests testPendingURLCommitDoesNotEnterAnotherDocument]' passed (0.056 seconds).
+2026-12-04T10:55:50.4794290Z Test Suite 'KeyboardControllerTests' passed at 2026-12-04 10:55:50.449.
+2026-12-04T10:55:50.4817490Z 	 Executed 13 tests, with 0 failures (0 unexpected) in 3.533 (3.539) seconds
+2026-12-04T10:55:50.4973500Z Test Suite 'LetterTapOrderTests' started at 2026-12-04 10:55:50.450.
+2026-12-04T10:55:50.5051140Z Test Case '-[OrangeCellTests.LetterTapOrderTests testCancelAndTimeoutDoNotInventOrDuplicateTaps]' started.
+2026-12-04T10:55:50.5053050Z Test Case '-[OrangeCellTests.LetterTapOrderTests testCancelAndTimeoutDoNotInventOrDuplicateTaps]' passed (0.003 seconds).
+2026-12-04T10:55:50.5054690Z Test Case '-[OrangeCellTests.LetterTapOrderTests testReverseReleaseKeepsContactOrder]' started.
+2026-12-04T10:55:50.5055970Z Test Case '-[OrangeCellTests.LetterTapOrderTests testReverseReleaseKeepsContactOrder]' passed (0.001 seconds).
+2026-12-04T10:55:50.5057300Z Test Case '-[OrangeCellTests.LetterTapOrderTests testTextControlDrainsCompletedLettersAndCancelsUnfinishedOnes]' started.
+2026-12-04T10:55:50.5068680Z Test Case '-[OrangeCellTests.LetterTapOrderTests testTextControlDrainsCompletedLettersAndCancelsUnfinishedOnes]' passed (0.001 seconds).
+2026-12-04T10:55:50.5070910Z Test Suite 'LetterTapOrderTests' passed at 2026-12-04 10:55:50.456.
+2026-12-04T10:55:50.5414890Z 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+2026-12-04T10:55:50.5426560Z Test Suite 'PolicyDiscoveryTests' started at 2026-12-04 10:55:50.458.
+2026-12-04T10:55:50.5427410Z Test Case '-[OrangeCellTests.PolicyDiscoveryTests testGeminiDropsEmbeddingModelsAndOpenAIUsesLocalCapabilities]' started.
+2026-12-04T10:55:50.5428710Z Test Case '-[OrangeCellTests.PolicyDiscoveryTests testGeminiDropsEmbeddingModelsAndOpenAIUsesLocalCapabilities]' passed (0.010 seconds).
+2026-12-04T10:55:50.5432180Z Test Case '-[OrangeCellTests.PolicyDiscoveryTests testRouterRefreshRespectsMandatoryAndPerModelEfforts]' started.
+2026-12-04T10:55:50.5433220Z Test Case '-[OrangeCellTests.PolicyDiscoveryTests testRouterRefreshRespectsMandatoryAndPerModelEfforts]' passed (0.004 seconds).
+2026-12-04T10:55:50.5434340Z Test Suite 'PolicyDiscoveryTests' passed at 2026-12-04 10:55:50.472.
+2026-12-04T10:55:50.5435350Z 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.013 (0.015) seconds
+2026-12-04T10:55:50.5436640Z Test Suite 'RimeLifecycleTests' started at 2026-12-04 10:55:50.472.
+2026-12-04T10:55:50.5918160Z Test Case '-[OrangeCellTests.RimeLifecycleTests testAnOldServiceGoingAwayDoesNotTouchTheEngineOfANewOne]' started.
+2026-12-04T10:55:53.0224630Z Test Case '-[OrangeCellTests.RimeLifecycleTests testAnOldServiceGoingAwayDoesNotTouchTheEngineOfANewOne]' passed (2.506 seconds).
+2026-12-04T10:55:53.0330640Z Test Case '-[OrangeCellTests.RimeLifecycleTests testIdleSessionReopenedAfterMemoryWarningKeepsItsInputMode]' started.
+2026-12-04T10:55:53.0452760Z Test Case '-[OrangeCellTests.RimeLifecycleTests testIdleSessionReopenedAfterMemoryWarningKeepsItsInputMode]' passed (0.045 seconds).
+2026-12-04T10:55:53.0536590Z Test Case '-[OrangeCellTests.RimeLifecycleTests testObserveCandidatesForTheEndToEndPhrases]' started.
+2026-12-04T10:55:53.1477300Z OCINFO candidates.shijie=世界|时节|师姐|视界|食街|石阶
+2026-12-04T10:55:53.3241930Z OCINFO candidates.zhongguo=中国|种过|重过|种果|中过|中果
+2026-12-04T10:55:53.4085530Z OCINFO candidates.mingtian=明天|农田|名媛|名团|明远|命题
+2026-12-04T10:55:53.5730480Z OCINFO candidates.xiexie=谢谢|写写|歇歇|写些|斜斜|泄泻
+2026-12-04T10:55:53.6534240Z OCINFO candidates.women=我们|气门|气闷|祁门|奇门|我
+2026-12-04T10:55:53.9946290Z OCINFO learned.woyaochihuoguo.round1.picked=? order=火锅我要吃火锅|会过期|回归期|回火器
+2026-12-04T10:55:54.0503520Z OCINFO learned.woyaochihuoguo.round2.picked=? order=火锅我要吃火锅|会过期|回归期|回火器
+2026-12-04T10:55:54.0619060Z OCINFO learned.shijie.round1.picked=时节 order=时节|世界|师姐|视界
+2026-12-04T10:55:54.0856930Z OCINFO learned.shijie.round2.picked=世界 order=世界|时节|师姐|视界
+2026-12-04T10:55:54.1379270Z OCINFO learned.zhongguo.round1.picked=种过 order=种过|中国|重过|种果
+2026-12-04T10:55:54.1833480Z OCINFO learned.zhongguo.round2.picked=中国 order=中国|种过|重过|种果
+2026-12-04T10:55:54.1945810Z Test Case '-[OrangeCellTests.RimeLifecycleTests testObserveCandidatesForTheEndToEndPhrases]' passed (1.100 seconds).
+2026-12-04T10:55:54.2070110Z Test Case '-[OrangeCellTests.RimeLifecycleTests testTheUserDictionaryIsClosedWhenTheKeyboardIsHidden]' started.
+2026-12-04T10:55:54.2449350Z OCINFO r1.openUserdbFiles.visible=4
+2026-12-04T10:55:54.2584100Z OCINFO r1.openUserdbFiles.hidden=0
+2026-12-04T10:55:55.3293340Z /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeLifecycleTests.swift:84: error: -[OrangeCellTests.RimeLifecycleTests testTheUserDictionaryIsClosedWhenTheKeyboardIsHidden] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optional("拟好")")
+2026-12-04T10:55:55.3295740Z Test Case '-[OrangeCellTests.RimeLifecycleTests testTheUserDictionaryIsClosedWhenTheKeyboardIsHidden]' failed (1.142 seconds).
+2026-12-04T10:55:55.3297170Z Test Case '-[OrangeCellTests.RimeLifecycleTests testWhatWasLearnedIsOnDiskRightAfterTheCommit]' started.
+2026-12-04T10:55:55.3403180Z /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeLifecycleTests.swift:179: error: -[OrangeCellTests.RimeLifecycleTests testWhatWasLearnedIsOnDiskRightAfterTheCommit] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optional("拟好")") - the phrase learned just before the kill is missing from the copy
+2026-12-04T10:55:55.3409790Z Test Case '-[OrangeCellTests.RimeLifecycleTests testWhatWasLearnedIsOnDiskRightAfterTheCommit]' failed (0.063 seconds).
+2026-12-04T10:55:55.3410970Z Test Case '-[OrangeCellTests.RimeLifecycleTests testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary]' started.
+2026-12-04T10:55:55.6823110Z OCINFO r1.contended.startSeconds=0.32
+2026-12-04T10:55:55.7751200Z /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeLifecycleTests.swift:128: error: -[OrangeCellTests.RimeLifecycleTests testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optional("拟好")")
+2026-12-04T10:55:55.7774370Z Test Case '-[OrangeCellTests.RimeLifecycleTests testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary]' failed (0.384 seconds).
+2026-12-04T10:55:55.7864680Z Test Suite 'RimeLifecycleTests' failed at 2026-12-04 10:55:55.717.
+2026-12-04T10:55:55.7982660Z 	 Executed 6 tests, with 3 failures (0 unexpected) in 5.240 (5.244) seconds
+2026-12-04T10:55:55.8469690Z Test Suite 'RimeLinkTests' started at 2026-12-04 10:55:55.717.
+2026-12-04T10:55:55.8621060Z Test Case '-[OrangeCellTests.RimeLinkTests testAppGroupLocatorWithoutProfileUsesNominalName]' started.
+2026-12-04T10:55:55.8868450Z OCINFO appgroup.source=nominalNoProfile container=/Users/runner/Library/Developer/CoreSimulator/Devices/9A9925D0-3D9B-437D-B4D8-26A2469B658B/data/Containers/Shared/AppGroup/BA8DE160-55CF-42B6-9587-7102FE07C2AE
+2026-12-04T10:55:55.9014320Z Test Case '-[OrangeCellTests.RimeLinkTests testAppGroupLocatorWithoutProfileUsesNominalName]' passed (0.007 seconds).
+2026-12-04T10:55:55.9027110Z Test Case '-[OrangeCellTests.RimeLinkTests testMemoryProbeIsAvailable]' started.
+2026-12-04T10:55:55.9242500Z OCINFO test.footprintMB=29.5
+2026-12-04T10:55:55.9293700Z Test Case '-[OrangeCellTests.RimeLinkTests testMemoryProbeIsAvailable]' passed (0.001 seconds).
+2026-12-04T10:55:55.9572580Z Test Case '-[OrangeCellTests.RimeLinkTests testNativeCoreRoundTripInTheSameProcess]' started.
+2026-12-04T10:55:55.9957280Z OCINFO oc_core.encode=["i": "nihao", "b": "previous"]
+2026-12-04T10:55:56.0291590Z Test Case '-[OrangeCellTests.RimeLinkTests testNativeCoreRoundTripInTheSameProcess]' passed (0.003 seconds).
+2026-12-04T10:55:56.0932500Z Test Case '-[OrangeCellTests.RimeLinkTests testRequiredPluginModulesSurviveLinking]' started.
+2026-12-04T10:55:56.1041150Z Test Case '-[OrangeCellTests.RimeLinkTests testRequiredPluginModulesSurviveLinking]' passed (0.015 seconds).
+2026-12-04T10:55:56.1196630Z Test Case '-[OrangeCellTests.RimeLinkTests testSetupInitializeFinalizeRan]' started.
+2026-12-04T10:55:56.1311620Z Test Case '-[OrangeCellTests.RimeLinkTests testSetupInitializeFinalizeRan]' passed (0.003 seconds).
+2026-12-04T10:55:56.1419850Z Test Case '-[OrangeCellTests.RimeLinkTests testVersionMatchesTheLockedBuild]' started.
+2026-12-04T10:55:56.1861590Z OCINFO librime.version=1.17.0
+2026-12-04T10:55:56.1982710Z OCINFO librime.modules.beforeStart=default,core,dict,gears,levers,deployer,lua,octagram,grammar,predict,qjs
+2026-12-04T10:55:56.2097760Z OCINFO librime.modules.afterStart=default,core,dict,gears,levers,deployer,lua,octagram,grammar,predict,qjs
+2026-12-04T10:55:56.2205150Z OCINFO librime.started=true
+2026-12-04T10:55:56.2322750Z OCINFO librime.missingRequired=
+2026-12-04T10:55:56.2454920Z Test Case '-[OrangeCellTests.RimeLinkTests testVersionMatchesTheLockedBuild]' passed (0.003 seconds).
+2026-12-04T10:55:56.2560880Z Test Suite 'RimeLinkTests' passed at 2026-12-04 10:55:55.757.
+2026-12-04T10:55:56.2567750Z 	 Executed 6 tests, with 0 failures (0 unexpected) in 0.031 (0.039) seconds
+2026-12-04T10:55:56.2568480Z Test Suite 'RimeSessionTests' started at 2026-12-04 10:55:55.757.
+2026-12-04T10:55:56.2569140Z Test Case '-[OrangeCellTests.RimeSessionTests testAsciiModeIsAnOptionOfTheSession]' started.
+2026-12-04T10:55:56.2569940Z Test Case '-[OrangeCellTests.RimeSessionTests testAsciiModeIsAnOptionOfTheSession]' passed (0.028 seconds).
+2026-12-04T10:55:56.2570940Z Test Case '-[OrangeCellTests.RimeSessionTests testBackspaceEditsTheCompositionAndEnterCommitsRawInput]' started.
+2026-12-04T10:55:56.2572050Z Test Case '-[OrangeCellTests.RimeSessionTests testBackspaceEditsTheCompositionAndEnterCommitsRawInput]' passed (0.037 seconds).
+2026-12-04T10:55:56.2577480Z Test Case '-[OrangeCellTests.RimeSessionTests testChinesePunctuationAndCommitDoNotComposeWithoutInput]' started.
+2026-12-04T10:55:56.2656080Z OCINFO comma.handled=true commit=， composing=false
+2026-12-04T10:55:56.2656950Z Test Case '-[OrangeCellTests.RimeSessionTests testChinesePunctuationAndCommitDoNotComposeWithoutInput]' passed (0.022 seconds).
+2026-12-04T10:55:56.2658250Z Test Case '-[OrangeCellTests.RimeSessionTests testDataBundleMatchesTheLinkedLibrime]' started.
+2026-12-04T10:55:56.2659180Z OCINFO data.builtWithLibrime=1.17.0 linked=1.17.0
+2026-12-04T10:55:56.2660230Z Test Case '-[OrangeCellTests.RimeSessionTests testDataBundleMatchesTheLinkedLibrime]' passed (0.051 seconds).
+2026-12-04T10:55:56.2661580Z Test Case '-[OrangeCellTests.RimeSessionTests testLuaPluginRunsATranslatorFromASchema]' started.
+2026-12-04T10:55:56.2662470Z OCINFO lua.deployed=true
+2026-12-04T10:55:56.2662880Z OCINFO lua.candidates=LUA-OK composing=true
+2026-12-04T10:55:56.2663560Z Test Case '-[OrangeCellTests.RimeSessionTests testLuaPluginRunsATranslatorFromASchema]' passed (0.031 seconds).
+2026-12-04T10:55:56.2664930Z Test Case '-[OrangeCellTests.RimeSessionTests testNihaoGivesNiHaoAndCommitsIt]' started.
+2026-12-04T10:55:56.2665820Z OCINFO nihao.candidates=你好|不好|你是|你号|拟好|你家|你还|你
+2026-12-04T10:55:56.2666330Z OCINFO nihao.preedit=ni hao
+2026-12-04T10:55:56.2666830Z Test Case '-[OrangeCellTests.RimeSessionTests testNihaoGivesNiHaoAndCommitsIt]' passed (0.024 seconds).
+2026-12-04T10:55:56.2667730Z Test Case '-[OrangeCellTests.RimeSessionTests testPagingMovesTheHighlight]' started.
+2026-12-04T10:55:56.5416170Z Test Case '-[OrangeCellTests.RimeSessionTests testPagingMovesTheHighlight]' passed (0.023 seconds).
+2026-12-04T10:55:56.5603270Z Test Case '-[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart]' started.
+2026-12-04T10:55:56.5715560Z OCINFO learning.before=你好|不好|你是|你号|拟好 learn=你是
+2026-12-04T10:55:56.5893850Z OCINFO learning.orderAfterEachRound=你好,你是,不好 | 你好,你是,不好 | 你好,你是,不好 | 你好,你是,不好 | 你好,你是,不好 | 你好,你是,不好
+2026-12-04T10:55:56.7233940Z OCINFO learning.tapIndices=2,1,1,1,1,1
+2026-12-04T10:55:56.9311600Z /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeSessionTests.swift:142: error: -[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart] : XCTAssertEqual failed: ("[2, 1]") is not equal to ("[2, 0]") - the end-to-end learning schedule no longer matches the dictionary
+2026-12-04T10:55:57.5811600Z OCINFO learning.roundsToTop=never
+2026-12-04T10:55:59.2761280Z OCINFO learning.after=你好|你是|不好|你号|拟好
+2026-12-04T10:55:59.4373310Z /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeSessionTests.swift:146: error: -[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optional("你是")") - the learned candidate did not move to the top
+2026-12-04T10:55:59.6019900Z /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeSessionTests.swift:154: error: -[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optional("你是")") - learning was lost across a restart
+2026-12-04T10:55:59.6805970Z Test Case '-[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart]' failed (0.216 seconds).
+2026-12-04T10:55:59.6807170Z Test Case '-[OrangeCellTests.RimeSessionTests testSentenceCommitsWithSpace]' started.
+2026-12-04T10:55:59.6808850Z OCINFO woyaochihuoguo.candidates=我要吃火锅|我要吃|我要出|我掏出|我逃出
+2026-12-04T10:55:59.6809550Z Test Case '-[OrangeCellTests.RimeSessionTests testSentenceCommitsWithSpace]' passed (0.188 seconds).
+2026-12-04T10:55:59.6810220Z Test Suite 'RimeSessionTests' failed at 2026-12-04 10:55:56.516.
+2026-12-04T10:55:59.6810780Z 	 Executed 9 tests, with 3 failures (0 unexpected) in 0.621 (0.759) seconds
+2026-12-04T10:55:59.6811390Z Test Suite 'OrangeCellTests.xctest' failed at 2026-12-04 10:55:56.517.
+2026-12-04T10:55:59.6812020Z 	 Executed 40 tests, with 6 failures (0 unexpected) in 9.605 (9.772) seconds
+2026-12-04T10:55:59.6812740Z Test Suite 'Selected tests' failed at 2026-12-04 10:55:56.517.
+2026-12-04T10:55:59.6813210Z 	 Executed 40 tests, with 6 failures (0 unexpected) in 9.605 (9.773) seconds
+2026-12-04T11:00:31.0960240Z 2026-12-04 11:00:31.090 xcodebuild[3714:14649] [MT] IDETestOperationsObserverDebug: 347.078 elapsed -- Testing started completed.
+2026-12-04T11:00:31.1058810Z 2026-12-04 11:00:31.091 xcodebuild[3714:14649] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-04T11:00:31.1164990Z 2026-12-04 11:00:31.091 xcodebuild[3714:14649] [MT] IDETestOperationsObserverDebug: 347.078 sec, +347.078 sec -- end
+2026-12-04T11:00:38.8958520Z 
+2026-12-04T11:00:38.8962710Z Test session results, code coverage, and logs:
+2026-12-04T11:00:38.8964280Z 	/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Logs/Test/Test-OCUITests-2026.12.04_10-54-41-+0000.xcresult
+2026-12-04T11:00:38.8964980Z 
+2026-12-04T11:00:38.8965200Z Failing tests:
+2026-12-04T11:00:38.8966240Z 	RimeLifecycleTests.testTheUserDictionaryIsClosedWhenTheKeyboardIsHidden()
+2026-12-04T11:00:38.8967340Z 	RimeLifecycleTests.testWhatWasLearnedIsOnDiskRightAfterTheCommit()
+2026-12-04T11:00:38.8968200Z 	RimeLifecycleTests.testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary()
+2026-12-04T11:00:38.8993320Z 	RimeSessionTests.testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart()
+2026-12-04T11:00:38.8996400Z 	RimeSessionTests.testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart()
+2026-12-04T11:00:38.9014160Z 	RimeSessionTests.testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart()
+2026-12-04T11:00:38.9016780Z 
+2026-12-04T11:00:38.9019180Z ** TEST EXECUTE FAILED **
+2026-12-04T11:00:38.9021950Z 
+2026-12-04T11:00:38.9115650Z Testing started
+2026-12-04T11:00:39.0153960Z ##[endgroup]
+2026-12-04T11:00:39.1088940Z ##[error]step 'unit-tests' failed with exit code 65
+2026-12-04T11:00:39.1332230Z ##[error]88:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeLifecycleTests.swift:84: error: -[OrangeCellTests.RimeLifecycleTests testTheUserDictionaryIsClosedWhenTheKeyboardIsHidden] : XCTAssertEqual failed: ("Optional("你好")") is not equal to (
+2026-12-04T11:00:39.1336000Z ##[error]89:Test Case '-[OrangeCellTests.RimeLifecycleTests testTheUserDictionaryIsClosedWhenTheKeyboardIsHidden]' failed (1.142 seconds).
+2026-12-04T11:00:39.1348190Z ##[error]91:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeLifecycleTests.swift:179: error: -[OrangeCellTests.RimeLifecycleTests testWhatWasLearnedIsOnDiskRightAfterTheCommit] : XCTAssertEqual failed: ("Optional("你好")") is not equal to ("Optio
+2026-12-04T11:00:39.1357640Z ##[error]92:Test Case '-[OrangeCellTests.RimeLifecycleTests testWhatWasLearnedIsOnDiskRightAfterTheCommit]' failed (0.063 seconds).
+2026-12-04T11:00:39.1368450Z ##[error]95:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeLifecycleTests.swift:128: error: -[OrangeCellTests.RimeLifecycleTests testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary] : XCTAssertEqual failed: ("Optional("你好")")
+2026-12-04T11:00:39.1378280Z ##[error]96:Test Case '-[OrangeCellTests.RimeLifecycleTests testWhenAnotherProcessHoldsTheLockThisOneRunsWithoutTheUserDictionary]' failed (0.384 seconds).
+2026-12-04T11:00:39.1430060Z ##[error]147:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeSessionTests.swift:142: error: -[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart] : XCTAssertEqual failed: ("[2, 1]") is not 
+2026-12-04T11:00:39.1493350Z ##[error]150:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellTests/RimeSessionTests.swift:146: error: -[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart] : XCTAssertEqual failed: ("Optional("你好")")
+2026-12-04T11:00:39.1583970Z ##[error]Process completed with exit code 65.
+2026-12-04T11:00:39.2073230Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-04T11:00:39.2073910Z with:
+2026-12-04T11:00:39.2074350Z   name: keyboard-smoke-screenshots
+2026-12-04T11:00:39.2074880Z   path: ci-out/quick/screenshots/smoke-*.png
+ci-out/quick/ui-smoke/*.png
+ci-out/quick/logs/ui-smoke*.txt
+
+2026-12-04T11:00:39.2075500Z   if-no-files-found: ignore
+2026-12-04T11:00:39.2075940Z   retention-days: 3
+2026-12-04T11:00:39.2076210Z   compression-level: 6
+2026-12-04T11:00:39.2076380Z   overwrite: false
+2026-12-04T11:00:39.2076880Z   include-hidden-files: false
+2026-12-04T11:00:39.2077250Z   archive: true
+2026-12-04T11:00:39.2077400Z env:
+2026-12-04T11:00:39.2077870Z   OC_VERSION: 0.3.60
+2026-12-04T11:00:39.2078160Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-12-04T11:00:39.2078780Z   CI_OUT: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/quick
+2026-12-04T11:00:39.2079500Z   SIM_UDID: 9A9925D0-3D9B-437D-B4D8-26A2469B658B
+2026-12-04T11:00:39.2080010Z ##[endgroup]
+2026-12-04T11:00:40.2340460Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-04T11:00:40.2345480Z The least common ancestor is /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/quick. This will be the root directory of the artifact
+2026-12-04T11:00:40.2347810Z No files were found with the provided path: ci-out/quick/screenshots/smoke-*.png
+2026-12-04T11:00:40.2348850Z ci-out/quick/ui-smoke/*.png
+2026-12-04T11:00:40.2349780Z ci-out/quick/logs/ui-smoke*.txt. No artifacts will be uploaded.
+2026-12-04T11:00:40.2531370Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-04T11:00:40.2531720Z with:
+2026-12-04T11:00:40.2531940Z   name: ci-quick
+2026-12-04T11:00:40.2532290Z   path: ci-out/quick/logs/*.errors.txt
+ci-out/quick/logs/*.tail.txt
+ci-out/quick/screenshots/
+
+2026-12-04T11:00:40.2532650Z   retention-days: 3
+2026-12-04T11:00:40.2532830Z   if-no-files-found: warn
+2026-12-04T11:00:40.2533030Z   compression-level: 6
+2026-12-04T11:00:40.2533200Z   overwrite: false
+2026-12-04T11:00:40.2533390Z   include-hidden-files: false
+2026-12-04T11:00:40.2533660Z   archive: true
+2026-12-04T11:00:40.2533870Z env:
+2026-12-04T11:00:40.2534020Z   OC_VERSION: 0.3.60
+2026-12-04T11:00:40.2534230Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-12-04T11:00:40.2534740Z   CI_OUT: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/quick
+2026-12-04T11:00:40.2535330Z   SIM_UDID: 9A9925D0-3D9B-437D-B4D8-26A2469B658B
+2026-12-04T11:00:40.2535660Z ##[endgroup]
+2026-12-04T11:00:40.4614820Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-04T11:00:40.4616730Z The least common ancestor is /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/quick. This will be the root directory of the artifact
+2026-12-04T11:00:40.4617520Z With the provided path, there will be 7 files uploaded
+2026-12-04T11:00:40.4618400Z Artifact name is valid!
+2026-12-04T11:00:40.4618610Z Root directory input is valid!
+2026-12-04T11:00:40.6593670Z Uploading artifact: ci-quick.zip
+2026-12-04T11:00:40.6624860Z Beginning upload of artifact content to blob storage
+2026-12-04T11:00:40.7596210Z Uploaded bytes 6956
+2026-12-04T11:00:40.7747640Z Finished uploading artifact content to blob storage!
+2026-12-04T11:00:40.7749620Z SHA256 digest of uploaded artifact is 14776fa234a9344e7471ffcad300f0cdf2c504801b6830618ea217e2b31ba120
+2026-12-04T11:00:40.7751130Z Finalizing artifact upload
+2026-12-04T11:00:41.1324200Z Artifact ci-quick successfully finalized. Artifact ID 15832568077
+2026-12-04T11:00:41.1324830Z Artifact ci-quick has been successfully uploaded! Final size is 6956 bytes. Artifact ID is 15832568077
+2026-12-04T11:00:41.1518750Z Artifact download URL: https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/47319774720/artifacts/15832568077
+2026-12-04T11:00:41.1816140Z Post job cleanup.
+2026-12-04T11:00:41.1832680Z ##[start-action display=Cache prebuilt libraries;id=__5088597e-fb65-4163-a5fd-5309f5eee32c.__actions_cache]
+2026-12-04T11:00:41.1835800Z ##[end-action id=__5088597e-fb65-4163-a5fd-5309f5eee32c.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T11:00:41.1973370Z Post job cleanup.
+2026-12-04T11:00:41.3820310Z [command]/opt/homebrew/bin/git version
+2026-12-04T11:00:41.4602150Z git version 2.56.1
+2026-12-04T11:00:41.4626470Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/d0ff1225-1991-4870-a26d-a78fd906f7e4/.gitconfig'
+2026-12-04T11:00:41.4639840Z Temporarily overriding HOME='/Users/runner/work/_temp/d0ff1225-1991-4870-a26d-a78fd906f7e4' before making global git config changes
+2026-12-04T11:00:41.4642780Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T11:00:41.4645180Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance
+2026-12-04T11:00:41.4812660Z Removing SSH command configuration
+2026-12-04T11:00:41.4817170Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T11:00:41.4898640Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T11:00:41.6376440Z Removing HTTP extra header
+2026-12-04T11:00:41.6383260Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T11:00:41.6489360Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T11:00:41.8642250Z Removing includeIf entries pointing to credentials config files
+2026-12-04T11:00:41.8648990Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T11:00:41.8764140Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T11:00:42.3123620Z Cleaning up orphan processes

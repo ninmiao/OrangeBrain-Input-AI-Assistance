@@ -1,0 +1,8 @@
+29:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellUITests/EmbeddedKeyboardUITests.swift:20: error: -[OrangeCellUITests.EmbeddedKeyboardUITests testFunctionPageAndReadmeShots] : Failed to launch <XCUIApplicationImpl: 0x106bd7500 io.github.ninmiao.orangecell.testhost at /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Build/Products/Debug-iphonesimulator/OCTestHost.app> via Xcode: Timed out while launching application via Xcode.
+31:Test Case '-[OrangeCellUITests.EmbeddedKeyboardUITests testFunctionPageAndReadmeShots]' failed (79.404 seconds).
+163:Test Suite 'EmbeddedKeyboardUITests' failed at 2026-11-30 10:41:14.429.
+244:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellUITests/KeyboardUITests.swift:276: error: -[OrangeCellUITests.KeyboardUITests testInstalledKeyboardCommitsFirstCandidate] : XCTAssertTrue failed - expected 4 or 5 keys on the bottom row, found 0
+246:Test Case '-[OrangeCellUITests.KeyboardUITests testInstalledKeyboardCommitsFirstCandidate]' failed (84.299 seconds).
+247:Test Suite 'KeyboardUITests' failed at 2026-11-30 10:42:38.731.
+249:Test Suite 'OrangeCellUITests.xctest' failed at 2026-11-30 10:42:38.732.
+251:Test Suite 'Selected tests' failed at 2026-11-30 10:42:38.732.
