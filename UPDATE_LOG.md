@@ -8,7 +8,7 @@
 | --- | --- |
 | Windows 本地安装包 | 1.14.9，Setup 已更新到 dist/，打包模块和设置自检通过，本机升级等待 UAC |
 | Android 本地安装包 | 1.12.15，ARM64 和 x86_64 Demo APK 已更新到 dist/，签名与 1.12.14 一致，模拟器安装和测试通过 |
-| iOS 安装包 | 0.3.70，IPA 已发布到 dist/，模拟器测试通过 |
+| iOS 安装包 | 0.3.72，IPA 已发布到 dist/，模拟器测试通过 |
 | 源码提示词 | 单次请求最多三条纠错，可另加一条助手回复。前后文默认 50 / 0 |
 | 安装包提示词 | Windows 1.14.9 与 Android 1.12.15 支持多条纠错和独立助手回复 |
 | LLM 接入 | OpenAI、OpenRouter、Google Gemini 在线 API，始终发送完整提示词；Preset 已移除 |
@@ -639,6 +639,10 @@ README 加入 iPhone 键盘实拍、0.3.36 IPA 下载和 iloader 测试链接。
 
 
 ## 发布与更新记录
+
+### 2026-12-21 · iOS 0.3.72
+
+- IPA 由 Actions 构建，四项模拟器单测通过。未安装到实体设备。安装包与校验值由 Actions 推送至 `main`。[构建记录](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/50833289010)
 
 ### 2026-12-21 · Android 1.12.15 与 Windows 1.14.9
 
