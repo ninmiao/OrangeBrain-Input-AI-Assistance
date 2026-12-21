@@ -336,7 +336,20 @@ final class KeyboardControllerTests: XCTestCase {
     @MainActor
     private func checkCandidateButtons(_ bar: AiBarState, ai: AiController, editor: ChatEditor) throws {
         let view = AiBarView(frame: CGRect(x: 0, y: 0, width: 375, height: 30))
-        view.onItem = { ai.itemTapped($0) }
+        var tapped: [Int] = []
+        view.onItem = { index in
+            tapped.append(index)
+            ai.itemTapped(index)
+        }
+        // OrangeCellTests has no app host to dispatch UIControl events. Exercise the
+        // actual selector registered for the button and keep its weak target alive.
+        func tap(_ button: UIButton) throws {
+            let actions = try XCTUnwrap(button.actions(forTarget: view, forControlEvent: .touchUpInside))
+            XCTAssertEqual(actions.count, 1)
+            let selector = NSSelectorFromString(try XCTUnwrap(actions.first))
+            guard view.responds(to: selector) else { return XCTFail("Missing AI button target") }
+            _ = view.perform(selector, with: button)
+        }
         var inserted: [String] = []
         editor.onInsert = { inserted.append($0) }
         let scroll = try XCTUnwrap(view.subviews.compactMap { $0 as? UIScrollView }.first)
@@ -354,10 +367,12 @@ final class KeyboardControllerTests: XCTestCase {
         let complete = buttons()
         XCTAssertEqual(complete.map(\.tag), [0, 2, 3, 1])
         XCTAssertTrue(initial.first === complete.first)
-        initial.last?.sendActions(for: .touchUpInside)
+        try tap(XCTUnwrap(initial.last))
+        XCTAssertTrue(tapped.isEmpty, "A detached reply must not handle a late release")
         XCTAssertTrue(inserted.isEmpty)
         let third = try XCTUnwrap(complete.first { $0.tag == 3 })
-        third.sendActions(for: .touchUpInside)
+        try tap(third)
+        XCTAssertEqual(tapped, [3])
         XCTAssertEqual(inserted, ["镶玉"])
         XCTAssertNil(editor.composition)
     }
