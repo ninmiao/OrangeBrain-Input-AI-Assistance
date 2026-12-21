@@ -242,10 +242,18 @@ int main() {
       for(bool zh:{true,false}) for(bool traditional:{true,false}) {
         auto r=call("prompt",{{"assistantEnabled",true},{"chinese",zh},{"traditional",traditional}});
         auto s=r.at("ok").get<std::string>();
-        if(s.find("No requests for more info; Give your best result directly.")==s.npos || s.find("Return only JSON [\"correction\",\"assistant\"]")==s.npos)
+        if(s.find("No requests for more info; Give your best result directly.")==s.npos || s.find("Return only a JSON string array: [\"correction\",\"assistant\",\"alternative 1\",\"alternative 2\"]")==s.npos)
           throw std::runtime_error("approved assistant prompt missing");
-        if(s.find(zh?(traditional?"Traditional Chinese":"Simplified Chinese"):"Both candidates use English only.")==s.npos)
+        if(s.find(zh?(traditional?"Traditional Chinese":"Simplified Chinese"):"Use English only.")==s.npos)
           throw std::runtime_error("assistant language contract");
+        ++count;
+      }
+      for(bool roles:{true,false}) {
+        auto text=roles ? R"(["A","answer","A","B","B","C","D"])" : R"(["A","B","A","C","D"])";
+        auto r=call("envelope",{{"endpoint","https://example.org/v1/chat/completions"},{"assistantEnabled",roles},
+                        {"envelope",{{"choices",J::array({J{{"message",{{"content",text}}}}})}}}});
+        if(r.at("ok").at("candidates") != (roles ? J::array({"A","answer","B","C"}) : J::array({"A","B","C"})))
+          throw std::runtime_error("ranked corrections lost or duplicated");
         ++count;
       }
       auto dual=call("decode",{{"text","[\"hello\",\"hello\"]"},{"assistantEnabled",true}});

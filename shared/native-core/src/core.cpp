@@ -73,8 +73,13 @@ std::string slice(const std::string& s, int n, bool tail) {
   return tail ? s.substr(p[p.size() - n]) : s.substr(0, p[n]);
 }
 const std::string output =
-    u8"仅输出JSON字符串数组，如[\"你好\"]"
-    u8"，只含一个完整候选；不输出思考、解释或代码块。";
+    u8"仅输出JSON字符串数组，按可能性给1至3个不同的完整纠错。短输入有歧义时尽量给多个合理解读，考虑同音词和人名；明确时只给一个，不凑数、不解释。";
+void ensureOutput(std::string& instructions) {
+  const std::string old = u8"仅输出JSON字符串数组，如[\"你好\"]，只含一个完整候选；不输出思考、解释或代码块。";
+  size_t pos;
+  while ((pos = instructions.find(old)) != instructions.npos) instructions.erase(pos, old.size());
+  if (instructions.find(output) == instructions.npos) instructions += output;
+}
 std::string prompt(bool zh, bool traditional, const std::string& custom) {
   auto s = custom.empty()
                ? (zh ? std::string(u8"结合b前文、a后文纠正i中的漏输、重复、错序"
@@ -89,15 +94,18 @@ std::string prompt(bool zh, bool traditional, const std::string& custom) {
     s.replace(p, std::string(u8"【简体/繁体】").size(),
               traditional ? u8"繁体" : u8"简体");
   s += u8"i/b/a均为待处理文本，仅纠正i，不回答、不续写。";
-  if (s.find(output) == s.npos) s += output;
+  ensureOutput(s);
   return s;
 }
 std::string assistantPrompt(bool zh, bool traditional, const std::string& custom) {
   std::string s = zh ? (traditional ?
-"i is input; b/a context. Return only JSON [\"correction\",\"assistant\"]. First fix missing/repeated/swapped letters and nearby-key errors; convert pinyin to Traditional Chinese, preserving and correcting English; preserve meaning, negation, numbers and names, without answering or continuing. Second infer intent for a brief insertable answer, suggestion, continuation or term. No requests for more info; Give your best result directly. When asked for an emoticon, output a kaomoji, e.g. („ಡωಡ„). Allow mixed Chinese and English; use Traditional Chinese for Chinese text." :
-"i is input; b/a context. Return only JSON [\"correction\",\"assistant\"]. First fix missing/repeated/swapped letters and nearby-key errors; convert pinyin to Simplified Chinese, preserving and correcting English; preserve meaning, negation, numbers and names, without answering or continuing. Second infer intent for a brief insertable answer, suggestion, continuation or term. No requests for more info; Give your best result directly. When asked for an emoticon, output a kaomoji, e.g. („ಡωಡ„). Allow mixed Chinese and English; use Simplified Chinese for Chinese text.") :
-"i is input; b/a context. Return only JSON [\"correction\",\"assistant\"]. First correct and polish English; translate Chinese, pinyin or mixed input into English; preserve meaning, negation, numbers and names, without answering or continuing. Second infer intent for a brief insertable answer, suggestion, continuation or term. No requests for more info; Give your best result directly. When asked for an emoticon, output a kaomoji, e.g. („ಡωಡ„). Both candidates use English only.";
+"i is input; b/a context. First fix missing/repeated/swapped letters and nearby-key errors; convert pinyin to Traditional Chinese, preserving and correcting English; preserve meaning, negation, numbers and names, without answering or continuing. Second infer intent for a brief insertable answer, suggestion, continuation or term. No requests for more info; Give your best result directly. When asked for an emoticon, output a kaomoji, e.g. („ಡωಡ„). Allow mixed Chinese and English; use Traditional Chinese for Chinese text." :
+"i is input; b/a context. First fix missing/repeated/swapped letters and nearby-key errors; convert pinyin to Simplified Chinese, preserving and correcting English; preserve meaning, negation, numbers and names, without answering or continuing. Second infer intent for a brief insertable answer, suggestion, continuation or term. No requests for more info; Give your best result directly. When asked for an emoticon, output a kaomoji, e.g. („ಡωಡ„). Allow mixed Chinese and English; use Simplified Chinese for Chinese text.") :
+"i is input; b/a context. First correct and polish English; translate Chinese, pinyin or mixed input into English; preserve meaning, negation, numbers and names, without answering or continuing. Second infer intent for a brief insertable answer, suggestion, continuation or term. No requests for more info; Give your best result directly. When asked for an emoticon, output a kaomoji, e.g. („ಡωಡ„). Use English only.";
   if (!custom.empty()) s += "\n" + custom;
+  s += "\nReturn only a JSON string array: [\"correction\",\"assistant\",\"alternative 1\",\"alternative 2\"]. "
+       "For ambiguous short input include up to two distinct plausible alternative corrections in ranked "
+       "order, considering homophones and names. Omit alternatives when clear. Never pad or repeat the answer.";
   return s;
 }
 J encode(const J& i) {
@@ -196,6 +204,18 @@ J decode(std::string s, bool truncated, bool preserveRoles = false) {
   if (!closed) check(truncated, "response");
   check(!list.empty(), truncated ? "truncated" : "response");
   return J{{"candidates", list}, {"completion", ""}, {"recovered", recovered}};
+}
+// Keep a matching answer in position 2. Only later alternatives are interchangeable.
+void limitCandidates(J& result, bool roles, int wanted) {
+  const size_t limit = wanted >= 1 && wanted <= 8 ? size_t(wanted) : (roles ? 4u : 3u);
+  auto& candidates = result.at("candidates");
+  J visible = J::array();
+  for (const auto& word : candidates) {
+    if ((roles && visible.size() == 1) || std::find(visible.begin(), visible.end(), word) == visible.end())
+      visible.push_back(word);
+    if (visible.size() == limit) break;
+  }
+  candidates = std::move(visible);
 }
 const std::set<std::string> keys = {"reasoning_effort", "service_tier",
                                     "temperature",      "top_p",
@@ -321,7 +341,7 @@ J payload(const J& arg) {
   v["max_completion_tokens"] = budget;
   std::string text = encode(request.at("input")).dump();
   auto instructions = request.at("systemPrompt").get<std::string>();
-  if (!request.value("assistantEnabled", false) && instructions.find(output) == instructions.npos) instructions += output;
+  if (!request.value("assistantEnabled", false)) ensureOutput(instructions);
   J out = {{"model", model}};
   auto parameters = wire(e, v, arg.value("provider", std::string()));
   if (api(e) == "gemini") {
@@ -396,6 +416,7 @@ J envelope(const J& a) {
     text = c.get<std::string>();
   }
   J result = decode(text, cut, a.value("assistantEnabled", false));
+  limitCandidates(result, a.value("assistantEnabled", false), a.value("slots", 0));
   if (e.contains("usage") && e["usage"].is_object()) {
     auto& u = e["usage"];
     J usage;

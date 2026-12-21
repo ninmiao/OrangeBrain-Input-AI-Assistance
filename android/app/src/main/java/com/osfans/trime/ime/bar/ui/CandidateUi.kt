@@ -26,6 +26,11 @@ class CandidateUi(
             visibility = View.INVISIBLE
         }
 
+    val menuButton = ToolButton(ctx, R.drawable.ic_baseline_more_horiz_24).apply {
+        contentDescription = "键盘功能菜单"
+        visibility = View.GONE
+    }
+
     override val root =
         ctx.constraintLayout {
             add(
@@ -36,11 +41,18 @@ class CandidateUi(
                 },
             )
             add(
+                menuButton,
+                lParams(dp(40)) {
+                    centerVertically()
+                    before(unrollButton)
+                },
+            )
+            add(
                 compatView,
                 lParams {
                     centerVertically()
                     startOfParent()
-                    before(unrollButton)
+                    before(menuButton)
                 },
             )
         }

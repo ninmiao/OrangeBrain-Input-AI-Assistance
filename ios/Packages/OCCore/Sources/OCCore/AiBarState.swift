@@ -21,10 +21,11 @@ public struct AiBarState: Equatable {
         }
 
         /// The label on the bar: role, text cut at 45 characters.
-        public var label: String {
-            let prefix = role.isEmpty ? "" : role + "："
-            let shown = text.count > AiBarState.longTextLimit ? String(text.prefix(AiBarState.longTextLimit)) + "…" : text
-            return prefix + shown
+        public var label: String { label(showRole: true) }
+
+        public func label(showRole: Bool) -> String {
+            let prefix = showRole && !role.isEmpty ? role + "：" : ""
+            return prefix + (isLong ? String(text.prefix(AiBarState.longTextLimit)) + "…" : text)
         }
 
         public var isLong: Bool { text.count > AiBarState.longTextLimit }
@@ -39,6 +40,8 @@ public struct AiBarState: Equatable {
     /// Which button shows the running request: the assistant sparkle or the emoji key.
     public var emojiShown = false
     public var items: [Item] = []
+    /// Keep the wire index stable for adoption and expanded text. Draw the assistant after all corrections.
+    public var assistantIndex: Int?
     /// "助手：生成中…" and friends, shown after the items.
     public var placeholder: String?
     /// One line instead of candidates when the AI cannot be used (no Full Access, not consented, secure field).

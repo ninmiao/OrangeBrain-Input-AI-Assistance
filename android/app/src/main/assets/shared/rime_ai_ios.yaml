@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Derived from the Trime default theme.
-config_version: '4.4'
+config_version: '4.5'
 name: OrangeCell · iOS QWERTY
 author: osfans
 style:
@@ -1029,9 +1029,10 @@ preset_keys:
   ai_symbol_34:
     label: '"'
     commit: '"'
-  ai_symbol_46:
-    label: .
-    commit: .
+  # Always insert ASCII U+002E, including in Chinese mode. Bypass Rime punctuation.
+  ai_decimal:
+    label: '.'
+    commit: '.'
   ai_symbol_44:
     label: ','
     commit: ','
@@ -1254,7 +1255,7 @@ preset_keyboards:
     - click: ai_symbols
       width: 15
       key_back_color: '0xabb0ba'
-    - click: ai_symbol_46
+    - click: ai_decimal
       width: 14
     - click: ai_symbol_44
       width: 14
@@ -1333,7 +1334,7 @@ preset_keyboards:
     - click: ai_numbers
       width: 15
       key_back_color: '0xabb0ba'
-    - click: ai_symbol_46
+    - click: ai_decimal
       width: 14
     - click: ai_symbol_44
       width: 14
@@ -1412,7 +1413,7 @@ preset_keyboards:
     - click: ai_symbols
       width: 15
       key_back_color: '0xabb0ba'
-    - click: ai_symbol_46
+    - click: ai_decimal
       width: 14
     - click: ai_symbol_44
       width: 14

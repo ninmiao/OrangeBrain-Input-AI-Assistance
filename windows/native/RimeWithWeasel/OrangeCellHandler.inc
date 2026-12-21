@@ -7,12 +7,12 @@ void RimeWithWeaselHandler::_OrangeCellScheduleAi(
     WeaselSessionId id, const orangecell::KeyPreferences& prefs) {
   auto& z = m_orangecell[id];
   z.placement = orangecell::aiPlacement(prefs.aiPlacement);
-  if (!prefs.aiEnabled || !z.allowAutomaticAi(prefs.forceAi)) {
+  if (!z.allowAutomaticAi(prefs.aiEnabled)) {
     m_orangecell_ai.cancel(id);
     return;
   }
+  // Do not reserve space for optional alternative corrections.
   z.reserveAiSlots(prefs.assistantEnabled ? 2 : 1);
-  // Forced requests still debounce, cancel on edits and use the configured prompt.
   m_orangecell_ai.submit({id, z.revision,
       z.partialSelection && !z.preedit.empty() ? wtou8(z.preedit) : z.input,
       z.chinese, z.traditional, z.before, z.after});
@@ -81,7 +81,7 @@ std::wstring RimeWithWeaselHandler::_OrangeCellStatusLine(const orangecell::Comp
   const std::wstring& st=z.aiStatus;
   const wchar_t* phase=
     st==L"请求中…"?L"waiting":
-    (st==L"助手生成中…"||st==L"表情生成中…")?L"streaming":
+    (st==L"纠错生成中…"||st==L"助手生成中…"||st==L"表情生成中…")?L"streaming":
     st.rfind(L"✓",0)==0?L"done":
     (st==L"请求失败"||st==L"部分返回"||st==L"连接中断"||st==L"后台未连接")?L"failed":L"idle";
   std::wstring label=st.rfind(L"✓ ",0)==0?st.substr(2):st;

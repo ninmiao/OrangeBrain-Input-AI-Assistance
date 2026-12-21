@@ -24,11 +24,11 @@ class CandidateCountTest {
                 Json { encodeDefaults=true }.encodeToString(
                     old.copy(policyVersion=6,candidateCount=5,completion=true,enabled=false,assistantEnabled=true)))
             val migrated=AiStore(ins.targetContext).config
-            assertEquals(1,migrated.candidateCount);assertFalse(migrated.completion)
+            assertEquals(3,migrated.candidateCount);assertFalse(migrated.completion)
             assertFalse(migrated.assistantEnabled)
             assertEquals(old.policies,migrated.policies);assertEquals(old.selectedPolicyId,migrated.selectedPolicyId)
             store.update { old.copy(candidateCount=5,completion=true,assistantEnabled=false) }
-            assertEquals(1,store.config.candidateCount);assertFalse(store.config.completion)
+            assertEquals(3,store.config.candidateCount);assertFalse(store.config.completion)
             val first=store.addPolicy("Policy summary fast").also { ids+=it }
             val second=store.addPolicy("Policy summary normal").also { ids+=it }
             store.updatePolicyConfig(first) { it.copy(modelValues=mapOf(it.model to mapOf(
@@ -62,7 +62,7 @@ class CandidateCountTest {
             store.updatePolicyConfig(id) { it.copy(endpoint=endpoint,model="candidates-test") }
             store.credentialsForPolicy(id).save(endpoint,"emulator-test-key");store.selectPolicy(id)
             store.update { it.copy(enabled=true,assistantEnabled=false,consent=true,automatic=true,wordSegmentation=true,traditional=false) }
-            assertTrue(store.prompt(store.config,true).contains("一个完整候选"))
+            assertTrue(store.prompt(store.config,true).contains("1至3个不同的完整纠错"))
             // Rime deployment and cold IME creation can outlast the old 10-second UI wait.
             s.runOnReady { clearComposition();selectSchema("rime_ai_simp");setRuntimeOption("ascii_mode",false) }
             d.executeShellCommand("settings put secure show_ime_with_hard_keyboard 1")

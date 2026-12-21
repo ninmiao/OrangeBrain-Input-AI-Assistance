@@ -93,8 +93,10 @@ class AiRedesignTest {
             assertTrue(rows[1]!!.first().x > rows[0]!!.first().x)
             prefs.keyboardHeightDp.setValue(310)
             assertTrue(Keyboard(theme, theme.presetKeyboards.getValue("default")).height > keyboard.height)
-            listOf("ios_numbers", "ios_symbols").forEach { name ->
-                assertEquals(4, Keyboard(theme, theme.presetKeyboards.getValue(name)).keys.map { it.row }.distinct().size)
+            listOf("ios_numbers", "ios_symbols", "number").forEach { name ->
+                val keys = Keyboard(theme, theme.presetKeyboards.getValue(name)).keys
+                assertEquals(4, keys.map { it.row }.distinct().size)
+                assertEquals("$name decimal", ".", keys.single { it.click?.commit == "." }.getLabel())
             }
         } finally { prefs.numberRowEnabled.setValue(originalNumberRow); prefs.keyboardHeightDp.setValue(originalHeight); RimeDaemon.destroySession("layout-test") }
     }

@@ -99,7 +99,10 @@ final class AiBarView: UIView {
     @objc private func longPressed(_ gesture: UILongPressGestureRecognizer) {
         if gesture.state == .began { onCancel?() }
     }
-    @objc private func itemTapped(_ sender: UIButton) { onItem?(sender.tag) }
+    @objc private func itemTapped(_ sender: UIButton) {
+        guard itemButtons.contains(where: { $0 === sender }) else { return }
+        onItem?(sender.tag)
+    }
 
     // MARK: state
 
@@ -125,7 +128,7 @@ final class AiBarView: UIView {
     }
 
     func apply(_ newState: AiBarState) {
-        let itemsChanged = newState.items != state.items || newState.placeholder != state.placeholder
+        let previous = state
         state = newState
         dot.textColor = dotColor(newState.phase)
         dot.accessibilityLabel = "AI 状态：" + newState.indicator
@@ -140,7 +143,9 @@ final class AiBarView: UIView {
         }
         emojiButton.accessibilityValue = newState.emojiShown ? newState.indicator : nil
         assistantButton.accessibilityValue = newState.emojiShown ? nil : newState.indicator
-        if itemsChanged { rebuildItems() }
+        if newState.items != previous.items || newState.placeholder != previous.placeholder || newState.assistantIndex != previous.assistantIndex {
+            rebuildItems(previous: previous)
+        }
         setNeedsLayout()
     }
 
@@ -159,17 +164,32 @@ final class AiBarView: UIView {
         button.layer.removeAnimation(forKey: "pulse")
     }
 
-    private func rebuildItems() {
-        itemButtons.forEach { $0.removeFromSuperview() }
-        itemButtons = []
+    private func rebuildItems(previous: AiBarState) {
+        var order = Array(state.items.indices)
+        if let assistant = state.assistantIndex, order.indices.contains(assistant) {
+            order.remove(at: assistant)
+            order.append(assistant)
+        }
+        // Streaming can append a correction ahead of the reply. Keep unchanged buttons and
+        // scroll position, but never give a button under a finger a different candidate.
+        var keep = 0
+        while keep < min(itemButtons.count, order.count) {
+            let index = order[keep]
+            guard itemButtons[keep].tag == index, previous.items.indices.contains(index),
+                  previous.items[index] == state.items[index] else { break }
+            keep += 1
+        }
+        while itemButtons.count > keep { itemButtons.removeLast().removeFromSuperview() }
         placeholderLabel?.removeFromSuperview()
         placeholderLabel = nil
-        for (index, item) in state.items.enumerated() {
+        for index in order.dropFirst(keep) {
+            let item = state.items[index]
             let button = UIButton(type: .system)
             var configuration = UIButton.Configuration.plain()
             configuration.baseForegroundColor = KeyboardTheme.text
             configuration.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8)
-            var title = AttributedString(item.label)
+            let repeatCorrection = state.assistantIndex != nil && index > 1 && item.role == "纠错"
+            var title = AttributedString(item.label(showRole: !repeatCorrection))
             title.font = KeyboardTheme.candidateFont
             configuration.attributedTitle = title
             button.configuration = configuration
@@ -189,7 +209,7 @@ final class AiBarView: UIView {
             content.addSubview(label)
             placeholderLabel = label
         }
-        scroll.setContentOffset(.zero, animated: false)
+        if keep == 0 { scroll.setContentOffset(.zero, animated: false) }
     }
 
     // MARK: layout
@@ -207,7 +227,7 @@ final class AiBarView: UIView {
         hintLabel.frame = area
         var x: CGFloat = 0
         for button in itemButtons {
-            let width = ceil(button.sizeThatFits(CGSize(width: 10_000, height: height)).width)
+            let width = max(40, ceil(button.sizeThatFits(CGSize(width: 10_000, height: height)).width))
             button.frame = CGRect(x: x, y: 0, width: width, height: height)
             x += width
         }

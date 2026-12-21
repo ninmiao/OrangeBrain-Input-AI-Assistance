@@ -21,10 +21,13 @@ int main() {
           if(i==0 && wire.find("\t"+orangecell::hex("updated before")+"\t")!=wire.npos)
             updatedContextReceived=true;
           ++served;
-          std::string first="Z1\t1\t50\t1\t0\t1\t1\n"+orangecell::hex("corrected")+"\n";
+          const std::string header = i==0 ? "Z1\t1\t50\t1\t0\t0\t" : "Z1\t1\t50\t1\t0\t1\t";
+          std::string first=header+"1\n"+orangecell::hex("corrected")+"\n";
           WriteFile(pipe,first.data(),DWORD(first.size()),&n,nullptr);
           Sleep(350);
-          std::string last="Z1\t1\t50\t1\t0\t1\t0\n"+orangecell::hex("corrected")+"\n"+orangecell::hex("assistant")+"\n";
+          std::string last=header+"0\n"+orangecell::hex("corrected")+"\n";
+          if (i!=0) last+=orangecell::hex("assistant")+"\n";
+          last+=orangecell::hex("alternative")+"\n"+orangecell::hex("other")+"\n";
           WriteFile(pipe,last.data(),DWORD(last.size()),&n,nullptr);
           // Wait for the reader only on successful, non-cancelled requests.
           FlushFileBuffers(pipe);
@@ -39,12 +42,20 @@ int main() {
     auto take=[&](int revision,int size) {
       for(int i=0;i<100;++i) {
         Sleep(20);auto r=client.take(123);
-        if(r){if(r->revision!=revision||r->candidates.size()!=size){failed=true;return false;}
+        if(r){if(r->revision!=revision||r->candidates.size()!=size){
+            std::cerr<<"Unexpected revision/size: "<<r->revision<<"/"<<r->candidates.size()<<" expected "<<revision<<"/"<<size<<"\n";
+            failed=true;return false;
+          }
           auto status=client.status(123,revision);
-          if(size==1 && status!=L"助手生成中…"){std::wcerr<<L"First status: "<<status<<L"\n";failed=true;}
-          if(size==2 && status!=L"✓ 已返回" && status!=L"后台未连接"){std::wcerr<<L"Final status: "<<status<<L"\n";failed=true;}
+          if((size==1 && status!=(revision==1 ? L"纠错生成中…" : L"助手生成中…")) ||
+             (size>1 && status!=L"✓ 已返回" && status!=L"后台未连接")){
+            std::cerr<<"Unexpected status on revision "<<revision<<", size "<<size<<": ";
+            for(wchar_t c:status)std::cerr<<std::hex<<int(c)<<" ";
+            std::cerr<<std::dec<<"\n";failed=true;
+          }
           checks+=2;return true;}
       }
+      std::cerr<<"Timeout on revision "<<revision<<", size "<<size<<"\n";
       failed=true;return false;
     };
     WaitForSingleObject(ready,5000);ResetEvent(ready);
@@ -52,12 +63,12 @@ int main() {
     client.updateContext(123,1,"updated before","");
     take(1,1);
     client.updateContext(123,1,"late edit-session reply","");
-    take(1,2);
+    take(1,3);
     WaitForSingleObject(ready,5000);ResetEvent(ready);
     client.submit({123,2,"two",true,false});take(2,1);client.cancel(123);
     WaitForSingleObject(ready,5000);
     if(client.take(123))failed=true;else ++checks;
-    client.submit({123,3,"three",true,false,"","",true});take(3,1);take(3,2);
+    client.submit({123,3,"three",true,false,"","",true});take(3,1);take(3,4);
   }
   server.join();CloseHandle(ready);
   {

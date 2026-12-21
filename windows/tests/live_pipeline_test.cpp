@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <WeaselIPC.h>
 #include <ResponseParser.h>
+#include "OrangeCellKeySettings.h"
 #include <iostream>
 #include <algorithm>
 int main() {
@@ -15,16 +16,17 @@ int main() {
     if(language){key(ibus::Shift_L,ibus::SHIFT_MASK);key(ibus::Shift_L,ibus::RELEASE_MASK);}
     const std::string raw=language?"I wnated to recieve teh updated report before our meeting tomorrow, please keep the original file.":"jintianxiaban yihouwoxianghexiaowangyiqiquchi huoguo danshimingtianshangwuhaiyouhuiyi suoyiwomenzaodianhuijia";
     for(char c:raw)key(c);
-    bool ready=false, assistantMode=false;
+    const auto prefs=orangecell::currentKeyPreferences();
+    const bool assistantMode=prefs && prefs->assistantEnabled;
+    bool ready=false;
     for(int i=0;i<300;++i) {
       Sleep(100);
       if(client.ProcessKeyEvent(weasel::KeyEvent(0,0))) {
         if(!response())return 3;
         if(ctx.cinfo.currentPage!=0 || ctx.cinfo.comments.empty())continue;
         const auto& firstRole=ctx.cinfo.comments[0].str;
-        assistantMode=firstRole==L"AI 纠错";
-        ready=firstRole==L"AI" || (assistantMode && ctx.cinfo.comments.size()>=2 &&
-                                  ctx.cinfo.comments[1].str==L"AI 助手");
+        ready=firstRole==L"AI 纠错" && (!assistantMode || (ctx.cinfo.comments.size()>=2 &&
+                                  ctx.cinfo.comments[1].str==L"AI 助手"));
         if(ready)break;
       }
     }

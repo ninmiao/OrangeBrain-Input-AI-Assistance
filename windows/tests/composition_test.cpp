@@ -11,18 +11,18 @@ int main() {
     {std::ofstream f(settings);f<<R"({"enabled":true,"enterOriginal":false,"spaceOriginal":true})";}
     auto prefs=orangecell::readKeyPreferences(settings);
     check(prefs&&!prefs->enterOriginal&&prefs->spaceOriginal,"local shortcut settings ignore cloud state");
-    check(prefs && prefs->aiEnabled && !prefs->forceAi,"older settings keep smart triggering");
+    check(prefs && prefs->aiEnabled && !prefs->assistantEnabled,"legacy correction stays enabled");
     {std::ofstream f(settings);f<<R"({"languageShortcut":"shift","enabled":true,"forceAi":true})";}
     prefs=orangecell::readKeyPreferences(settings);
-    check(prefs && prefs->aiEnabled && prefs->forceAi && !prefs->assistantEnabled,
+    check(prefs && prefs->aiEnabled && !prefs->assistantEnabled,
           "forced correction does not turn on the assistant");
     {std::ofstream f(settings);f<<R"({"languageShortcut":"shift","enabled":true,"settingsRevision":3,"assistantEnabled":true,"forceAi":true})";}
     prefs=orangecell::readKeyPreferences(settings);
-    check(prefs && prefs->aiEnabled && prefs->forceAi && prefs->assistantEnabled,
+    check(prefs && prefs->aiEnabled && prefs->assistantEnabled,
           "forced correction and assistant use both roles");
     {std::ofstream f(settings);f<<R"({"languageShortcut":"shift","enabled":false,"forceAi":true})";}
     prefs=orangecell::readKeyPreferences(settings);
-    check(prefs && !prefs->aiEnabled && !prefs->forceAi,"force flag alone never enables AI");
+    check(prefs && !prefs->aiEnabled,"force flag alone never enables AI");
     {std::ofstream f(settings);f<<R"({"candidateCount":3})";}
     check(!orangecell::readKeyPreferences(settings),"legacy settings keep pipe compatibility");
     {std::ofstream f(settings);f<<"invalid";}
@@ -31,23 +31,22 @@ int main() {
 
     {
       orangecell::Composition pending;
-      check(!pending.allowAutomaticAi(true), "force mode ignores empty composition");
+      check(!pending.allowAutomaticAi(true), "automatic requests ignore empty composition");
       for(char c:std::string("xiangyu"))pending.insert(c);
-      pending.ambiguousSpelling=true;
       pending.placement=orangecell::AiPlacement::Reserve;
       pending.add(L"相遇",L"Rime",0);
       pending.add(L"项羽",L"Rime",1);
       pending.selected=1;
-      check(!pending.allowAutomaticAi() && pending.allowAutomaticAi(true),
-            "only forced mode bypasses homophone suppression");
+      check(!pending.allowAutomaticAi(false) && pending.allowAutomaticAi(true),
+            "AI enabled requests homophones even without context");
       pending.reserveAiSlots(2);
       check(pending.selected==3 && pending.rimeIndices[3]==1,"switch preserves highlighted local candidate");
       const auto previous=pending.revision;
       pending.applyConfiguration(1);
-      check(!pending.allowAutomaticAi() && !pending.reserved && pending.selected==1 &&
-            pending.candidates.size()==2,"switching back to smart releases pending slots");
+      check(!pending.allowAutomaticAi(false) && !pending.reserved && pending.selected==1 &&
+            pending.candidates.size()==2,"switching off releases pending slots");
       check(!pending.adopt(previous,{L"过期响应"}) && pending.commit.empty() && pending.input=="xiangyu",
-            "a late forced response cannot replace or commit input");
+            "a late response cannot replace or commit input");
     }
 
     for(bool chinese:{true,false}) {
@@ -120,6 +119,28 @@ int main() {
     check(roles.candidates.size()==1&&roles.candidates[0]==L"local","both AI roles invalidated");
     roles.adopt(roles.revision,{L"corrected",L"answer"},true);roles.chooseDigit(2);
     check(roles.commit==L"answer","assistant selection inserts only content");
+  }
+  for (bool assistant : {false,true}) {
+    orangecell::Composition variants;
+    for (char c : std::string("xiangyu")) variants.insert(c);
+    variants.add(L"相遇",L"Rime",0);
+    variants.add(L"xiangyu",L"原文");
+    std::vector<std::wstring> corrections{L"相遇",L"项羽",L"镶玉"};
+    if (assistant) corrections.insert(corrections.begin()+1, L"很高兴见到你");
+    variants.adopt(variants.revision,{corrections.front()},assistant);
+    variants.adopt(variants.revision,corrections,assistant);
+    auto repeated = corrections;
+    repeated.push_back(corrections.front());
+    variants.adopt(variants.revision,repeated,assistant);
+    check(variants.ai.size()==corrections.size() && variants.selected==corrections.size() &&
+          variants.rimeIndices[variants.selected]==0 && variants.page==0,
+          "optional corrections preserve the highlighted local choice and deduplicate");
+    for (size_t i=0; i<corrections.size(); ++i) {
+      auto copy=variants;
+      check(copy.comments[i]==(assistant && i==1 ? L"AI 助手" : L"AI 纠错") &&
+            copy.chooseDigit(int(i)+1) && copy.commit==corrections[i],
+            "each streamed correction or assistant has its own label and digit");
+    }
   }
   {
     orangecell::Composition stream;stream.placement=orangecell::AiPlacement::Shift;stream.insert('x');

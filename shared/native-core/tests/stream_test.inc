@@ -1,4 +1,4 @@
-// Assistant mode keeps two candidates unless the request asks for more slots (emoticon requests).
+// Keep three corrections, one optional assistant answer or five explicit emoticons.
 {
   auto invoke=[](const J& args) {auto r=J::parse(orangecell::invoke(J{{"op","stream"},{"args",args}}.dump()));if(r.contains("error"))throw std::runtime_error(r.dump());return r.at("ok");};
   auto hex=[](const std::string& v) {std::string h;for(unsigned char c:v){h+="0123456789abcdef"[c>>4];h+="0123456789abcdef"[c&15];}return h;};
@@ -7,9 +7,12 @@
   auto five=invoke({{"endpoint",endpoint},{"assistantEnabled",true},{"slots",5},{"chunkHex",hex(body)}});
   five=invoke({{"endpoint",endpoint},{"assistantEnabled",true},{"slots",5},{"state",five["state"]},{"finish",true}});
   if(five["result"]["candidates"].size()!=5)throw std::runtime_error("emoticon request must keep five candidates");
-  auto two=invoke({{"endpoint",endpoint},{"assistantEnabled",true},{"chunkHex",hex(body)}});
-  two=invoke({{"endpoint",endpoint},{"assistantEnabled",true},{"state",two["state"]},{"finish",true}});
-  if(two["result"]["candidates"].size()!=2)throw std::runtime_error("assistant mode keeps correction and assistant only");
+  for (bool assistant : {false,true}) {
+    auto r=invoke({{"endpoint",endpoint},{"assistantEnabled",assistant},{"chunkHex",hex(body)}});
+    r=invoke({{"endpoint",endpoint},{"assistantEnabled",assistant},{"state",r["state"]},{"finish",true}});
+    if (r["result"]["candidates"] != (assistant ? J::array({"a","b","c","d"}) : J::array({"a","b","c"})))
+      throw std::runtime_error("incorrect correction/assistant limit");
+  }
 }
 // All split points include UTF-8 bytes, SSE CRLF, JSON escapes and role order.
 {

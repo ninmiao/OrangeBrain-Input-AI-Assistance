@@ -41,7 +41,6 @@ J defaultConfiguration() {
   return J{{"settingsRevision", 3},
            {"enabled", false},
            {"assistantEnabled", false},
-           {"forceAi", false},
            {"selectedPolicy", "openai"},
            {"candidateCount", 1},
            {"completion", false},
@@ -103,6 +102,8 @@ J normalizeConfiguration(J c) {
     }
   }
   if (revision < 3) c["assistantEnabled"] = legacyAssistant;
+  // Both legacy trigger policies now request AI after the same debounce.
+  c.erase("forceAi");
   c["settingsRevision"] = 3;
   c["candidateCount"] = 1;
   c["completion"] = false;
@@ -160,11 +161,12 @@ std::string origin(const std::string& e) {
 }
 void validateConfiguration(const J& c) {
   require(c.is_object(), "Invalid settings");
-  for (auto key : {"enabled", "assistantEnabled", "forceAi", "enterOriginal", "spaceOriginal",
+  for (auto key : {"enabled", "assistantEnabled", "enterOriginal", "spaceOriginal",
                    "wordSegmentation", "contextEnabled"})
     require(c.at(key).is_boolean(), "Invalid switch");
+  // Legacy settings for older brokers. The shared stream parser limits slots.
   require(c.at("candidateCount") == 1 && c.at("completion") == false,
-          "Only one candidate is requested");
+          "Invalid legacy candidate settings");
   auto range = [&](const char* key, int low, int high) {
     require(c.at(key).is_number_integer() && c.at(key).get<int>() >= low &&
                 c.at(key).get<int>() <= high,

@@ -88,11 +88,8 @@ J requestPayload(const J& c, const J& p, const Input& raw, int budget) {
   std::string prompt = raw.emoticon ? emoticonPrompt : core(
       "prompt", {{"chinese", raw.chinese}, {"traditional", raw.traditional}, {"assistantEnabled", assistant}});
   auto custom = p.value(raw.chinese ? "chinesePrompt" : "englishPrompt", "");
-  if (!raw.emoticon && !custom.empty()) {
-    auto pos = prompt.find(u8"仅输出JSON字符串数组");
-    prompt.insert(pos == std::string::npos ? prompt.size() : pos,
-                  "\n" + custom + "\n");
-  }
+  // Keep the shared slot and output-format contract last in both languages.
+  if (!raw.emoticon && !custom.empty()) prompt = custom + "\n" + prompt;
   J parameters = {{"service_tier", p.at("speed")}};
   if (p.at("reasoning") != "omit")
     parameters["reasoning_effort"] = p.at("reasoning");

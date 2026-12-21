@@ -83,7 +83,7 @@ class AiSettingsActivity : AppCompatActivity() {
         val mode = c.aiMode
         fun allowCloud(enabled: Boolean, update: (AiConfig) -> AiConfig) {
             if (enabled && !c.consent) AlertDialog.Builder(this).setTitle("允许发送到云端 AI")
-                .setMessage("AI 会把当前输入及已启用的前后文发送到所选服务商，可能产生 API 费用。强制模式会增加请求次数。")
+                .setMessage("AI 会把当前输入及已启用的前后文发送到所选服务商，可能产生 API 费用。开启自动增强后，每次停顿都会请求 AI。")
                 .setPositiveButton("允许") { _, _ -> save { update(it).copy(consent = true) } }
                 .setNegativeButton("取消") { _, _ -> render() }.setOnCancelListener { render() }.show()
             else save(update)
@@ -104,8 +104,7 @@ class AiSettingsActivity : AppCompatActivity() {
         label(when {
             !c.consent -> "云端访问已关闭，手动和自动请求均已停用。"
             mode == AiMode.NONE -> "仅在点按助手或表情按钮时请求 AI。"
-            mode.forceAi -> "停手后即使本地候选充足也会请求 AI，用量可能增加。隐私限制仍然生效。"
-            else -> "没有上下文且本地已有多个候选时，会自动跳过请求。选择强制模式可取消这项判断。"
+            else -> "输入停顿后自动请求 AI，最多显示三条纠错。隐私保护仍然生效。"
         })
         page.section("使用方案")
         val selected = c.policies.first { it.id == c.selectedPolicyId }

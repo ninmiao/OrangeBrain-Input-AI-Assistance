@@ -6,7 +6,7 @@
 
 *An input method simple enough for a cat with one orange braincell.*
 
-[Windows 1.14.8 · Setup](dist/OrangeCell-Windows-1.14.8-Setup-x86-arm64.exe) · [Android 1.12.14 · ARM64 APK](dist/OrangeCell-1.12.14-arm64-v8a-demo.apk) · [x86_64 APK](dist/OrangeCell-1.12.14-x86_64-demo.apk) · [iOS 0.3.70 · IPA](dist/OrangeCell-iOS-0.3.70.ipa) · [SHA-256](dist/SHA256SUMS) · [隐私说明 / Privacy](PRIVACY.md) · [GPL-3.0-or-later](LICENSE)
+[Windows 1.14.9 · Setup](dist/OrangeCell-Windows-1.14.9-Setup-x86-arm64.exe) · [Android 1.12.15 · ARM64 APK](dist/OrangeCell-1.12.15-arm64-v8a-demo.apk) · [x86_64 APK](dist/OrangeCell-1.12.15-x86_64-demo.apk) · [iOS 0.3.70 · IPA](dist/OrangeCell-iOS-0.3.70.ipa) · [SHA-256](dist/SHA256SUMS) · [隐私说明 / Privacy](PRIVACY.md) · [GPL-3.0-or-later](LICENSE)
 
 ---
 
@@ -124,9 +124,9 @@ Orange highlights the current selection. Each suggestion shows its source on the
      Go to **AI 云端候选 → 使用方案 → 编辑**, authenticate, save your key and model, select the policy, allow cloud AI, and pick an **Automatic AI** mode (saves immediately).
    - **iPhone**：打开主应用的 **AI 云端候选**，选好 Policy 填 Key 和模型，打开云端 AI 开关，并确认系统键盘已开启「允许完全访问」。
      Open **AI 云端候选** in the app, choose a policy, save your key and model, enable cloud AI, and ensure **Full Access** is on for the keyboard.
-3. 在 **AI 增强** 里选择模式。**仅纠错**给出一条修改建议，**AI 助手＋纠错**还会给出一条回复。普通模式遇到没有上下文、已有多个本地候选的拼音时，可能会跳过请求。想让 AI 也处理这类输入，可以选**强制纠错**或**强制纠错＋AI 助手**。强制模式仍会等你停手，遵守隐私设置，用量可能增加。只想手动使用时，选「无」或「关闭」。
+3. 在 **AI 增强** 里选 **仅纠错** 或 **纠错＋AI 助手**。前者最多给出三条纠错建议，后者还会提供一条回复。开启后，每次输入停顿都会请求 AI，即使本地已有候选也一样。隐私保护仍然生效，API 用量可能增加。只想手动使用就选 **关闭**。
 
-   **Correction only** suggests an edit. **AI assistant + correction** adds a reply. Both can skip ambiguous pinyin when there’s no context and several local matches. Choose either **forced mode** to request AI in those cases too. It still waits for a pause and respects privacy settings. API usage may increase. Choose **Off** for manual use.
+   **Correction only** offers up to three suggestions. **Correction + AI assistant** adds a reply. Both modes request AI after you pause, even when local suggestions are available. Privacy settings still apply, and API usage may increase. Choose **Off** for manual use only.
 
    - **Windows**　按 `F8` 打开助手，按 `Shift+F8` 生成 5 个表情。快捷键可在设置中修改。
      Press `F8` for the assistant or `Shift+F8` for five emoticons. Both shortcuts are customizable.

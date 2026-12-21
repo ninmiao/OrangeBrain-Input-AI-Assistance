@@ -120,32 +120,36 @@ struct KeyboardLayout {
         keys.map { .key(KeySpec(id: "sym.\($0.title)", action: .character($0.send), title: $0.title, weight: weight, style: .normal)) }
     }
 
+    // Keep the panel and delete keys aligned across all three Chinese pages. A decimal point
+    // bypasses Rime's punctuator, while the adjacent Chinese full stop keeps its original mapping.
+    private var punctuationWidth: CGFloat { chinese ? 70.0 / 6.0 : 14 }
+
+    private var punctuationRow: [RowItem] {
+        guard chinese else { return symbolKeys([".", ",", "?", "!", "'"], weight: punctuationWidth) }
+        return symbolKeys(["."], weight: punctuationWidth, action: KeyAction.literal)
+            + punctuationKeys([("。", "."), ("，", ","), ("、", "\\"), ("？", "?"), ("！", "!")], weight: punctuationWidth)
+    }
+
     private var numberRows: [[RowItem]] {
         let second = symbolKeys(["-", "/", ":", ";", "(", ")", "$", "&", "@", "\""],
                                 legends: chinese ? ["/": "／", ":": "：", ";": "；", "(": "（", ")": "）", "$": "￥", "\"": "“”"] : [:])
-        let third = chinese
-            ? punctuationKeys([("。", "."), ("，", ","), ("、", "\\"), ("？", "?"), ("！", "!")], weight: 14)
-            : symbolKeys([".", ",", "?", "!", "'"], weight: 14)
         let extra = numberRow ? [symbolKeys(["+", "=", "%", "#", "*", "_", "<", ">", "[", "]"])] : []
-        return [symbolDigits] + extra + [second, [symbolsKey] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
+        return [symbolDigits] + extra + [second, [symbolsKey] + punctuationRow + [deleteKey], bottomRow(panelKey: lettersKey)]
     }
 
     private var symbolRows: [[RowItem]] {
         let first = symbolKeys(["[", "]", "{", "}", "#", "%", "^", "*", "+", "="])
         let second = symbolKeys(["_", "\\", "|", "~", "<", ">", "€", "£", "¥", "•"])
-        let third = chinese
-            ? punctuationKeys([("。", "."), ("，", ","), ("、", "\\"), ("？", "?"), ("！", "!")], weight: 14)
-            : symbolKeys([".", ",", "?", "!", "'"], weight: 14)
         let digits = numberRow ? [symbolDigits] : []
         let next = chinese ? asciiSymbolsKey : numbersKey15
-        return digits + [first, second, [next] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
+        return digits + [first, second, [next] + punctuationRow + [deleteKey], bottomRow(panelKey: lettersKey)]
     }
 
     private var asciiSymbolRows: [[RowItem]] {
         let digits = numberRow ? [symbolDigits] : []
         let first = symbolKeys(["-", "/", ":", ";", "(", ")", "$", "&", "@", "\""], action: KeyAction.literal)
         let second = symbolKeys(["[", "]", "{", "}", "#", "*", "_", "\\", "+", "="], action: KeyAction.literal)
-        let third = symbolKeys([".", ",", "?", "!", "'"], weight: 14, action: KeyAction.literal)
+        let third = symbolKeys([".", ",", "?", "!", "'"] + (chinese ? ["~"] : []), weight: punctuationWidth, action: KeyAction.literal)
         return digits + [first, second, [numbersKey15] + third + [deleteKey], bottomRow(panelKey: lettersKey)]
     }
 

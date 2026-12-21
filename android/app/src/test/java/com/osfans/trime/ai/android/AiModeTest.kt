@@ -9,9 +9,16 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 
 class AiModeTest : FunSpec({
-    test("legacy settings never opt into forced requests") {
+    test("legacy forced and normal settings share the same three modes") {
         val legacy = Json.decodeFromString<AiConfig>("""{"enabled":true,"assistantEnabled":true}""")
-        assertFalse(legacy.forceAi)
+        assertEquals(3, AiMode.entries.size)
+        val reader = Json { ignoreUnknownKeys = true }
+        for (forced in listOf(true, false)) {
+            val saved = reader.decodeFromString<AiConfig>("""{"enabled":true,"forceAi":$forced}""")
+            assertEquals(AiMode.CORRECTION, saved.aiMode)
+            assertEquals(AiMode.ASSISTANT, saved.copy(assistantEnabled = true).aiMode)
+            assertEquals(AiMode.NONE, saved.copy(enabled = false).aiMode)
+        }
         assertEquals(AiMode.ASSISTANT, legacy.aiMode)
         assertEquals(AiMode.CORRECTION, legacy.copy(assistantEnabled = false).aiMode)
         assertEquals(AiMode.NONE, legacy.copy(automatic = false).aiMode)
@@ -24,8 +31,7 @@ class AiModeTest : FunSpec({
             val updated = base.withAiMode(from).withAiMode(to)
             val saved = Json.decodeFromString<AiConfig>(Json.encodeToString(updated))
             assertEquals(to, saved.aiMode)
-            assertEquals(to == AiMode.FORCE_ASSISTANT || to == AiMode.FORCE_CORRECTION, saved.forceAi)
-            assertEquals(to == AiMode.ASSISTANT || to == AiMode.FORCE_ASSISTANT, saved.assistantEnabled)
+            assertEquals(to == AiMode.ASSISTANT, saved.assistantEnabled)
             assertEquals(to != AiMode.NONE, saved.enabled)
             assertEquals(to != AiMode.NONE, saved.automatic)
             assertFalse(saved.consent)
@@ -35,9 +41,9 @@ class AiModeTest : FunSpec({
     }
 
     test("policy selection does not change the requested mode") {
-        val forced = AiConfig(consent = true).withAiMode(AiMode.FORCE_ASSISTANT)
-        val changed = AiPolicy("test", "Test", forced.endpoint, forced.model).applyTo(forced)
+        val assistant = AiConfig(consent = true).withAiMode(AiMode.ASSISTANT)
+        val changed = AiPolicy("test", "Test", assistant.endpoint, assistant.model).applyTo(assistant)
         assertTrue(changed.consent)
-        assertEquals(AiMode.FORCE_ASSISTANT, changed.aiMode)
+        assertEquals(AiMode.ASSISTANT, changed.aiMode)
     }
 })

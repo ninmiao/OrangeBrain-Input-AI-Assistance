@@ -81,7 +81,7 @@ J streamDecode(const J& a) {
   J result=s.value("result",J());
   if(s.value("mode",std::string())=="json") {
     check(pending.size()<=65536,"response");
-    if(finish) { result=envelope({{"endpoint",endpoint},{"body",pending},{"assistantEnabled",roles}});done=true;pending.clear(); }
+    if(finish) { result=envelope({{"endpoint",endpoint},{"body",pending},{"assistantEnabled",roles},{"slots",a.value("slots",0)}});done=true;pending.clear(); }
   } else {
     size_t p;
     while((p=pending.find('\n'))!=pending.npos) {
@@ -119,12 +119,7 @@ J streamDecode(const J& a) {
     }
   }
   if(result.is_object()) {
-    auto& candidates = result.at("candidates");
-    // Assistant mode keeps correction + assistant; a request may ask for more (emoticons: 5).
-    size_t slots = roles ? 2 : 1;
-    const int wanted = a.value("slots", 0);
-    if (wanted >= 1 && wanted <= 8) slots = size_t(wanted);
-    if (candidates.size() > slots) candidates.erase(candidates.begin() + slots, candidates.end());
+    limitCandidates(result, roles, a.value("slots", 0));
     result["streaming"]=!finish&&!done;
     if(!error.empty() || ((done||finish) && cut)) {
       result["streamError"]=error.empty() ? "truncated" : error;

@@ -12,8 +12,8 @@ import android.content.Intent
 import androidx.test.uiautomator.*
 
 class AssistantModeTest {
- @Test fun keyboardPickerForcesAmbiguousInputButStillRespectsConsent() = checkKeyboardModes(false)
- @Test fun forcedCandidatesFromLocalFixtureWaitForSelection() = checkKeyboardModes(true)
+ @Test fun bothModesRequestAmbiguousInputButRespectConsent() = checkKeyboardModes(false)
+ @Test fun multipleCorrectionsFromLocalFixtureWaitForSelection() = checkKeyboardModes(true)
 
  private fun checkKeyboardModes(withFixture: Boolean) = runBlocking {
   val ins = InstrumentationRegistry.getInstrumentation()
@@ -29,7 +29,7 @@ class AssistantModeTest {
   val id = store.addPolicy("Offline mode test")
   try {
    val endpoint = TestNetwork.baseUrl + "/v1beta/interactions"
-   store.updatePolicyConfig(id) { it.copy(endpoint = endpoint, model = "force-mode-test") }
+   store.updatePolicyConfig(id) { it.copy(endpoint = endpoint, model = "multiple-mode-test") }
    store.selectPolicy(id)
    assertFalse(store.credentials.hasCredential())
    if (withFixture) store.credentialsForPolicy(id).save(endpoint, "emulator-test-key")
@@ -57,27 +57,28 @@ class AssistantModeTest {
    }
    delay(900)
    assertTrue(session.run { menuCached.candidates.count { it.text.length >= 2 } >= 2 })
-   assertEquals("待请求", AiRuntimeStatus.state.value)
-   for (mode in listOf(AiMode.FORCE_ASSISTANT, AiMode.CORRECTION, AiMode.FORCE_CORRECTION)) {
-    d.findObject(By.desc("AI 模式")).click()
-    assertTrue(d.wait(Until.hasObject(By.text(mode.title)), 5000))
-    d.findObject(By.text(mode.title)).click()
-    val expected = when {
-     !mode.forceAi -> "待请求"
-     withFixture -> "已返回"
-     else -> AiFailure.MISSING_CREDENTIAL.label
+   for (mode in listOf(AiMode.ASSISTANT, AiMode.CORRECTION)) {
+    if (mode != store.config.aiMode) {
+     d.findObject(By.desc("AI 模式")).click()
+     assertTrue(d.wait(Until.hasObject(By.text(mode.title)), 5000))
+     assertFalse(d.hasObject(By.textStartsWith("强制纠错")))
+     d.findObject(By.text(mode.title)).click()
     }
+    val expected = if (withFixture) "已返回" else AiFailure.MISSING_CREDENTIAL.label
     assertTrue("Expected $expected in $mode", d.wait(Until.hasObject(By.desc("AI 状态：$expected")), 8000))
-    if (withFixture && mode.forceAi) {
-     assertTrue(d.hasObject(By.desc(if (mode.assistantEnabled) "AI 纠错：相遇" else "AI 候选：相遇")))
+    if (withFixture) {
+     val prefix = if (mode.assistantEnabled) "AI 纠错：" else "AI 候选："
+     assertTrue(d.wait(Until.hasObject(By.desc(prefix + "相遇")), 5000))
      assertEquals(mode.assistantEnabled, d.hasObject(By.desc("AI 助手：也可能是项羽")))
+     if (!mode.assistantEnabled) for (word in listOf("项羽", "镶玉"))
+      assertTrue("Missing $word", d.wait(Until.hasObject(By.desc(prefix + word)), 5000))
     }
     assertEquals(mode, store.config.aiMode)
     assertEquals("xiangyu", session.run { rawInputCached })
    }
    if (withFixture) {
-    d.findObject(By.desc("AI 候选：相遇")).click()
-    assertTrue(d.wait(Until.hasObject(By.desc("test-editor").text("相遇")), 5000))
+    d.findObject(By.desc("AI 候选：镶玉")).click()
+    assertTrue(d.wait(Until.hasObject(By.desc("test-editor").text("镶玉")), 5000))
     return@runBlocking
    }
    store.update { it.copy(consent = false) }
@@ -119,8 +120,8 @@ class AssistantModeTest {
    store.update{it.copy(enabled=true,assistantEnabled=true,automatic=false,consent=true)}
    activity=ins.startActivitySync(Intent(ins.targetContext,AiSettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
    val picker=By.textStartsWith("AI 增强（自动）：")
-   assertTrue(d.wait(Until.hasObject(By.text("AI 增强（自动）：无")),5000))
-   val options = listOf("仅纠错", "AI 助手＋纠错", "强制纠错", "强制纠错＋AI 助手", "无")
+   assertTrue(d.wait(Until.hasObject(By.text("AI 增强（自动）：关闭")),5000))
+   val options = listOf("仅纠错", "纠错＋AI 助手", "关闭")
    for (title in options) {
     d.findObject(picker).click()
     for (option in options)
@@ -128,10 +129,9 @@ class AssistantModeTest {
     d.findObject(By.text(title)).click()
     assertTrue(d.wait(Until.hasObject(By.text("AI 增强（自动）：$title")),5000))
     val saved = AiStore(ins.targetContext).config
-    assertEquals(title != "无", saved.enabled)
-    assertEquals(title != "无", saved.automatic)
+    assertEquals(title != "关闭", saved.enabled)
+    assertEquals(title != "关闭", saved.automatic)
     assertEquals(title.contains("助手"), saved.assistantEnabled)
-    assertEquals(title.startsWith("强制"), saved.forceAi)
     assertEquals(title, saved.aiMode.title)
     assertTrue(saved.consent)
    }
@@ -150,7 +150,7 @@ class AssistantModeTest {
   val store=AiStore.get(context);val old=store.config
   try {
    store.update { it.copy(assistantEnabled=false) };assertFalse(AiStore(context).config.assistantEnabled)
-   assertTrue(store.prompt(store.config,true).contains("一个完整候选"))
+   assertTrue(store.prompt(store.config,true).contains("1至3个不同的完整纠错"))
    store.update { it.copy(assistantEnabled=true) };assertTrue(AiStore(context).config.assistantEnabled)
    assertTrue(store.prompt(store.config,true).contains("No requests for more info; Give your best result directly."))
   } finally {store.update {old}}
@@ -162,7 +162,7 @@ class AssistantModeTest {
    val payload=ChatCompletionsClient().payload("fixture-model",request,endpoint=endpoint).toString()
    assertTrue(payload.contains("No requests for more info; Give your best result directly."))
    assertFalse(payload.contains("默认一个候选"))
-   assertTrue(prompt.contains(if(chinese) "Allow mixed Chinese and English" else "Both candidates use English only"))
+   assertTrue(prompt.contains(if(chinese) "Allow mixed Chinese and English" else "Use English only"))
   }
  }
  @Test fun duplicateAndTruncatedRolesStayOrdered() {

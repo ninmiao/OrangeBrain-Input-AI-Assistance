@@ -14,6 +14,9 @@ import androidx.annotation.Keep
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.lifecycleScope
 import com.osfans.trime.R
+import com.osfans.trime.ai.android.AiMode
+import com.osfans.trime.ai.android.AiStore
+import com.osfans.trime.ai.android.aiMode
 import com.osfans.trime.core.RimeMessage
 import com.osfans.trime.daemon.RimeSession
 import com.osfans.trime.data.prefs.AppPrefs
@@ -98,10 +101,14 @@ class QuickBar(
         }
     }
 
+    private fun showFunctionMenu() {
+        windowManager.attachWindow(SwitchOptionWindow(context, service, rime, theme) { windowManager.attachWindow(KeyboardWindow) })
+    }
+
     private val alwaysUi: AlwaysUi by lazy {
         AlwaysUi(context, theme) { action ->
             action?.let { commonKeyboardActionListener.listener.onAction(KeyActionManager.getAction(it)) }
-                ?: windowManager.attachWindow(SwitchOptionWindow(context, service, rime, theme) { windowManager.attachWindow(KeyboardWindow) })
+                ?: showFunctionMenu()
         }.apply {
             hideKeyboardButton.apply {
                 setOnClickListener { service.requestHideSelf(0) }
@@ -112,6 +119,7 @@ class QuickBar(
 
     private val candidateUi by lazy {
         CandidateUi(context, candidate.compactCandidateModule.view).apply {
+            menuButton.setOnClickListener { showFunctionMenu() }
             unrollButton.apply {
                 onSwipeListener = swipeDownHideKeyboardCallback
             }
@@ -183,6 +191,12 @@ class QuickBar(
     }
 
     override fun onCandidateListUpdate(data: RimeMessage.CandidateListMessage.Data) {
+        // Local suggestions replace the toolbar. Keep a manual entry point when the AI strip is off.
+        if (data.candidates.isNotEmpty()) {
+            val config = AiStore.get(context).config
+            candidateUi.menuButton.visibility =
+                if (config.consent && config.aiMode == AiMode.NONE) View.VISIBLE else View.GONE
+        }
         barStateMachine.push(
             QuickBarStateMachine.TransitionEvent.CandidatesUpdated,
             QuickBarStateMachine.BooleanKey.CandidateEmpty to data.candidates.isEmpty(),

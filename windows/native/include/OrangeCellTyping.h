@@ -6,7 +6,6 @@ namespace orangecell {
 template <typename Convert>
 void mergeTyping(Composition& composition, const typing::Plan& plan, Convert toWide) {
   if (composition.partialSelection || !composition.chinese) return;
-  composition.ambiguousSpelling = plan.exact > 1;
   if (composition.traditional || plan.alternatives.empty()) return;
   auto& local = composition.local;
   auto position = (std::min)(plan.keepFirst(), local.size());

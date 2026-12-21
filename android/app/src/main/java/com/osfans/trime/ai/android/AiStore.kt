@@ -70,7 +70,7 @@ data class AiConfig(
     val modelValues: Map<String, Map<String, JsonPrimitive>> = TerraDefaults.values(),
     val modelCatalogUrl: String = "",
     val completion: Boolean = false,
-    val candidateCount: Int = 1,
+    val candidateCount: Int = 3,
     val remoteUrl: String = "",
     val autoUpdate: Boolean = false,
     val lastCheck: Long = 0,
@@ -85,7 +85,6 @@ data class AiConfig(
     /** Function keys at the right end of the AI bar, left to right; 0–5 ids of [FunctionKey]. */
     val functionKeys: List<String> = FunctionKey.DEFAULT_IDS,
     val forceDisablePrivacyKeyboard: Boolean = false,
-    val forceAi: Boolean = false,
 )
 
 class AiStore internal constructor(private val context: Context) {
@@ -106,7 +105,7 @@ class AiStore internal constructor(private val context: Context) {
     }
     init {
         // Migrate old multi-candidate/completion preferences without touching policies or keys.
-        if (config.candidateCount != 1 || config.completion) update { it }
+        if (config.candidateCount != 3 || config.completion) update { it }
         if (config.policyVersion == 0 || config.policies.isEmpty()) update { original ->
             var c = original.copy(remoteUrl = "", autoUpdate = false, modelCatalogUrl = "", policyVersion = 1)
             if (c.model.isBlank()) c = c.copy(endpoint = TerraDefaults.ENDPOINT, model = TerraDefaults.MODEL)
@@ -243,7 +242,7 @@ class AiStore internal constructor(private val context: Context) {
     @Synchronized
     fun update(transform: (AiConfig) -> AiConfig) {
         val old = config
-        var next = transform(old).copy(generation = old.generation + 1, candidateCount = 1, completion = false)
+        var next = transform(old).copy(generation = old.generation + 1, candidateCount = 3, completion = false)
         // Capabilities and values belong to this exact endpoint, not just a model name.
         if (next.endpoint != old.endpoint && next.selectedPolicyId == old.selectedPolicyId && !(old.policyVersion == 0 && next.policyVersion == 1)) next = next.copy(modelCatalog = ModelCatalog(), discoveredModels = emptyList(), modelValues = emptyMap(), modelCatalogUrl = "",provider=if(ApiRouting.isOpenRouter(next.endpoint))next.provider else "")
         next.modelCatalog.validate()

@@ -15,8 +15,9 @@ final class KeyboardControllerTests: XCTestCase {
         var contextBefore = "明天看第42场演出"
         var contextAfter = ""
         var selectedText: String?
+        var onInsert: (String) -> Void = { _ in XCTFail("Unexpected insertion") }
         func clearComposition() { composition = nil }
-        func insert(_ text: String) { XCTFail("Unexpected insertion") }
+        func insert(_ text: String) { onInsert(text) }
         func deleteBackward(_ count: Int) { XCTFail("Unexpected deletion") }
     }
 
@@ -103,6 +104,39 @@ final class KeyboardControllerTests: XCTestCase {
         XCTAssertEqual(try binding(secure, force: updated.forceDisablePrivacyDetection).access, .blocked)
         XCTAssertFalse(try binding(mixed).permitsAi(in: try binding(mixed, force: updated.forceDisablePrivacyDetection)))
         XCTAssertTrue(try binding(initial, force: updated.forceDisablePrivacyDetection).permitsAi(in: chat))
+        try checkChineseDecimalPoint()
+    }
+
+    @MainActor
+    private func checkChineseDecimalPoint() throws {
+        // A nil service forces English mode. Literal digits and the point need no running Rime session.
+        let directory = temporaryUserDirectory().path
+        let service = RimeService(configuration: RimeServiceConfiguration(sharedDataDirectory: directory, userDataDirectory: directory))
+        for numberRow in [true, false] {
+            for panel in [Panel.numbers, .symbols, .asciiSymbols] {
+                let layout = KeyboardLayout(panel: panel, mode: .chinese, shift: .off, returnKind: .standard,
+                                            showGlobe: true, numberRow: numberRow)
+                let keys = layout.rows.joined().compactMap { item -> KeySpec? in
+                    guard case .key(let spec) = item else { return nil }
+                    return spec
+                }
+                let dot = try XCTUnwrap(keys.first { $0.title == "." })
+                XCTAssertEqual(dot.action, .literal("."))
+                if panel != .asciiSymbols {
+                    XCTAssertEqual(keys.first { $0.title == "。" }?.action, .character("."))
+                }
+                let output = ProxyFake()
+                let controller = KeyboardController(service: service, output: output)
+                controller.handle(.panel(panel))
+                XCTAssertEqual(controller.state.mode, .chinese)
+                controller.handle(.character("3"))
+                controller.handle(dot.action)
+                controller.handle(.character("1"))
+                controller.handle(.character("4"))
+                XCTAssertEqual(output.before, "3.14")
+                XCTAssertEqual(controller.state.panel, panel)
+            }
+        }
     }
 
     @MainActor
@@ -219,44 +253,65 @@ final class KeyboardControllerTests: XCTestCase {
 
     @MainActor
     func testForcedModesRespectAiAccess() async throws {
-        let legacy = Data(#"{"enabled":true,"assistantEnabled":true,"consent":true}"#.utf8)
+        let legacy = Data(#"{"enabled":true,"assistantEnabled":true,"forceAi":true,"candidateCount":1,"consent":true}"#.utf8)
         var config = try JSONDecoder().decode(AiConfig.self, from: legacy)
-        XCTAssertFalse(config.forceAi)
         XCTAssertEqual(AiMode.of(config), .assistant)
+        XCTAssertEqual(config.candidateCount, 3)
+        XCTAssertEqual(AiMode.allCases, [.none, .correction, .assistant])
         for mode in AiMode.allCases {
             let data = try JSONEncoder().encode(mode.applying(to: config))
             let decoded = try JSONDecoder().decode(AiConfig.self, from: data)
             XCTAssertEqual(AiMode.of(decoded), mode)
-            XCTAssertFalse(AiMode.none.applying(to: decoded).forceAi)
+            XCTAssertFalse(String(decoding: data, as: UTF8.self).contains("\"forceAi\""))
         }
+        config = AiMode.correction.applying(to: config)
         config.debounceMs = 50
         let editor = ChatEditor()
         editor.contextBefore = ""
-        editor.composition = AiComposition(raw: "xiangyu", preedit: "xiang yu", hasAlternatives: true)
-        let correction = expectation(description: "Force correction sends a correction only")
-        let assistant = expectation(description: "Force assistant sends both roles")
+        editor.composition = AiComposition(raw: "xiangyu", preedit: "xiang yu")
+        let correction = expectation(description: "Automatic corrections for ambiguous pinyin")
+        let assistant = expectation(description: "Automatic corrections and one assistant reply")
+        var bar = AiBarState.disabled
         var captures = 0
         let ai = AiController(editor: editor, config: { config }, credential: { _ in
             captures += 1
             return "offline-test"
         }, parameters: { _ in [:] }, send: { call, _ in
             XCTAssertEqual(call.request.input, AiInput(input: "xiangyu"))
-            if call.request.assistantEnabled { assistant.fulfill() } else { correction.fulfill() }
-            throw CancellationError()
-        }, notice: { _ in }, render: { _ in })
+            let withReply = call.request.assistantEnabled
+            XCTAssertEqual(call.request.candidateCount, 3)
+            XCTAssertEqual(call.request.maxCandidates, withReply ? 4 : 3)
+            XCTAssertTrue(call.request.systemPrompt.contains(withReply ? "up to two" : "1至3"))
+            // Run an oversized, synthetic Gemini response through the same stream parser as the keyboard.
+            let text = withReply ? #"["相遇","也可能是项羽","项羽","镶玉","香芋"]"# : #"["相遇","项羽","镶玉","香芋"]"#
+            let step: [String: Any] = ["type": "model_output", "content": [["type": "text", "text": text]]]
+            let data = try JSONSerialization.data(withJSONObject: ["steps": [step]])
+            let reply = try NativeCore.call(op: "stream", args: [
+                "endpoint": ApiRouting.gemini, "assistantEnabled": withReply, "slots": call.request.maxCandidates,
+                "state": [String: Any](), "chunkHex": data.map { String(format: "%02x", $0) }.joined(), "finish": true,
+            ]) as? [String: Any]
+            let result = try XCTUnwrap(reply?["result"])
+            return try JSONDecoder().decode(AiResult.self, from: JSONSerialization.data(withJSONObject: result))
+        }, notice: { _ in }, render: { state in
+            bar = state
+            if state.phase == .done {
+                if state.assistantIndex != nil { assistant.fulfill() } else { correction.fulfill() }
+            }
+        })
         defer { ai.finish() }
 
         ai.start(access: .normal)
         ai.compositionChanged()
-        try await Task.sleep(nanoseconds: 100_000_000)
-        XCTAssertEqual(captures, 0, "Ordinary mode leaves ambiguous pinyin to local candidates")
-        config = AiMode.forceCorrection.applying(to: config)
-        ai.configChanged()
         await fulfillment(of: [correction], timeout: 2)
-        config = AiMode.forceAssistant.applying(to: config)
+        XCTAssertEqual(bar.items.map(\.text), ["相遇", "项羽", "镶玉"])
+        config = AiMode.assistant.applying(to: config)
         ai.configChanged()
         await fulfillment(of: [assistant], timeout: 2)
         XCTAssertEqual(captures, 2)
+        XCTAssertEqual(bar.items.map(\.role), ["纠错", "助手", "纠错", "纠错"])
+        XCTAssertEqual(bar.items.map(\.text), ["相遇", "也可能是项羽", "项羽", "镶玉"])
+        try checkCandidateButtons(bar, ai: ai, editor: editor)
+        editor.composition = AiComposition(raw: "xiangyu", preedit: "xiang yu")
 
         for access in [TextTraits.AiAccess.blocked, .manualOnly] {
             ai.start(access: access)
@@ -272,10 +327,39 @@ final class KeyboardControllerTests: XCTestCase {
         ai.compositionChanged()
         try await Task.sleep(nanoseconds: 80_000_000)
         editor.hasFullAccess = true
-        config = AiMode.correction.applying(to: config)
+        config = AiMode.none.applying(to: config)
         ai.configChanged()
         try await Task.sleep(nanoseconds: 80_000_000)
-        XCTAssertEqual(captures, 2, "Field restrictions, consent, Full Access and ordinary mode still apply")
+        XCTAssertEqual(captures, 2, "Field restrictions, consent, Full Access and automatic AI off still apply")
+    }
+
+    @MainActor
+    private func checkCandidateButtons(_ bar: AiBarState, ai: AiController, editor: ChatEditor) throws {
+        let view = AiBarView(frame: CGRect(x: 0, y: 0, width: 375, height: 30))
+        view.onItem = { ai.itemTapped($0) }
+        var inserted: [String] = []
+        editor.onInsert = { inserted.append($0) }
+        let scroll = try XCTUnwrap(view.subviews.compactMap { $0 as? UIScrollView }.first)
+        func buttons() -> [UIButton] {
+            view.layoutIfNeeded()
+            return scroll.subviews.flatMap { $0.subviews }.compactMap { $0 as? UIButton }.sorted { $0.frame.minX < $1.frame.minX }
+        }
+        var partial = bar
+        partial.items = Array(bar.items.prefix(2))
+        partial.phase = .streaming
+        view.apply(partial)
+        let initial = buttons()
+        XCTAssertEqual(initial.map(\.tag), [0, 1])
+        view.apply(bar)
+        let complete = buttons()
+        XCTAssertEqual(complete.map(\.tag), [0, 2, 3, 1])
+        XCTAssertTrue(initial.first === complete.first)
+        initial.last?.sendActions(for: .touchUpInside)
+        XCTAssertTrue(inserted.isEmpty)
+        let third = try XCTUnwrap(complete.first { $0.tag == 3 })
+        third.sendActions(for: .touchUpInside)
+        XCTAssertEqual(inserted, ["镶玉"])
+        XCTAssertNil(editor.composition)
     }
 
     private func sharedDirectory() throws -> String {

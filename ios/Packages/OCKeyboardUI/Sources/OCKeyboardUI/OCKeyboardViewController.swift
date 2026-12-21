@@ -428,14 +428,10 @@ open class OCKeyboardViewController: UIInputViewController {
         keyboardView.aiBar.configureTools(config.functionKeys, traditional: config.traditional)
         updateAiBarVisibility()
         let modes = AiMode.allCases.map { mode in
-            let action = UIAction(title: mode.title, attributes: hasFullAccess && (mode == .none || config.consent) ? [] : .disabled,
-                                  state: AiMode.of(config) == mode ? .on : .off) { [weak self] _ in
+            UIAction(title: mode.title, attributes: hasFullAccess && (mode == .none || config.consent) ? [] : .disabled,
+                     state: AiMode.of(config) == mode ? .on : .off) { [weak self] _ in
                 self?.changeTools { $0 = mode.applying(to: $0) }
             }
-            if mode.isForced {
-                action.subtitle = "停手后即使有本地候选也请求 AI"
-            }
-            return action
         }
         let policies = config.policies.map { policy in
             UIAction(title: policy.name, state: policy.id == config.selectedPolicyId ? .on : .off) { [weak self] _ in

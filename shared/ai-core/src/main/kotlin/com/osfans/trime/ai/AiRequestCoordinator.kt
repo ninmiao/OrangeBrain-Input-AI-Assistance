@@ -24,17 +24,6 @@ sealed interface AiState {
     data class Failed(val reason: AiFailure, val detail:String=reason.label) : AiState
 }
 
-/** Local ranking is optional. Consent, sensitive fields and cancellation are always enforced separately. */
-inline fun AiInput.shouldPreferLocalPinyin(
-    manual: Boolean,
-    forceAi: Boolean,
-    chinese: Boolean,
-    composing: Boolean,
-    hasMultipleWords: () -> Boolean,
-): Boolean = !manual && !forceAi && chinese && composing &&
-    before.isBlank() && after.isBlank() && input.isNotEmpty() && input.all { it in 'a'..'z' } &&
-    hasMultipleWords()
-
 /** All methods and callbacks must run on the same dispatcher (Android main thread).
  * Transport must move network and parsing work off that dispatcher.
  * Adoption still requires the editor adapter to revalidate text and selection.

@@ -73,18 +73,14 @@ struct Composition {
   std::vector<std::wstring> comments;
   std::vector<int> rimeIndices;
   bool partialSelection = false;
-  bool ambiguousSpelling = false;
-  bool allowAutomaticAi(bool forceAi = false) const {
-    return !input.empty() &&
-           (forceAi || !ambiguousSpelling || !before.empty() || !after.empty());
-  }
+  bool allowAutomaticAi(bool enabled) const { return enabled && !input.empty(); }
   bool refreshPending = false;
   bool manualAi = false, emoticons = false;
   std::wstring preedit;
   size_t preeditCaret = 0;
   std::wstring commit;
   std::wstring aiError,aiStatus=L"待请求";
-  void changed() { ambiguousSpelling=false; manualAi=false; emoticons=false; aiError.clear(); ++revision; selected = page = 0; reserved = 0; local.clear(); ai.clear(); rebuild(); }
+  void changed() { manualAi=false; emoticons=false; aiError.clear(); ++revision; selected = page = 0; reserved = 0; local.clear(); ai.clear(); rebuild(); }
   void retryAi(bool requestEmoticons = false) { manualAi=true; emoticons=requestEmoticons; ++revision; aiError.clear(); adopt(revision,{}); if (emoticons) selected = page = 0; }
   bool insert(char ch) {
     if (ch < 32 || ch > 126 || input.size() >= 300) return false;
@@ -122,10 +118,13 @@ struct Composition {
     size_t slot = 0;
     for (size_t i = 0; i < values.size(); ++i) {
       const auto& text = values[i];
-      if (text.empty() || (!assistant && std::find(values.begin(), values.begin() + i, text) != values.begin() + i))
-        continue;
-      if (slot++ < published) continue;
-      ai.push_back({text, emoticons ? L"AI 表情" : assistant ? (i == 0 ? L"AI 纠错" : L"AI 助手") : L"AI", -1});
+      if (text.empty() || slot++ < published) continue;
+      // Slot 2 is the only assistant answer. Other slots are corrections.
+      const auto label = emoticons ? L"AI 表情" : assistant && i == 1 ? L"AI 助手" : L"AI 纠错";
+      if (std::any_of(ai.begin(), ai.end(), [&](const Entry& entry) {
+            return entry.comment == label && entry.text == text;
+          })) continue;
+      ai.push_back({text, label, -1});
     }
     rebuild();
     // A highlighted local candidate stays highlighted wherever it moved; one

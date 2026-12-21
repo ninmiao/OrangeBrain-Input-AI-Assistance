@@ -92,20 +92,11 @@ const std::vector<std::string> languageValues = {"shift",
                                                "ctrl_shift_c", "disabled"},
                                aiShortcutValues = {"f8", "f9", "f10", "ctrl_shift_f8", "disabled"},
                                aiModeValues = {u8"关闭 / Off", u8"仅纠错 / Correction only",
-                                               u8"AI 助手＋纠错 / Assistant + correction",
-                                               u8"强制纠错 / Always correct",
-                                               u8"强制纠错＋AI 助手 / Always correct + assist"};
-enum AiMode { NoAi, Correction, AssistantAndCorrection, ForceCorrection, ForceAssistantAndCorrection };
-bool forcesAi(LRESULT mode) {
-  return mode == ForceCorrection || mode == ForceAssistantAndCorrection;
-}
+                                               u8"纠错＋AI 助手 / Correction + assistant"};
+enum AiMode { NoAi, Correction, AssistantAndCorrection };
 AiMode aiMode(const J& config) {
-  const bool force = config.at("forceAi").get<bool>();
-  if (config.at("assistantEnabled").get<bool>())
-    return force ? ForceAssistantAndCorrection : AssistantAndCorrection;
-  if (config.at("enabled").get<bool>())
-    return force ? ForceCorrection : Correction;
-  return NoAi;
+  if (config.at("assistantEnabled").get<bool>()) return AssistantAndCorrection;
+  return config.at("enabled").get<bool>() ? Correction : NoAi;
 }
 const std::vector<std::string> aiPlacementValues = {"shift", "replace", "reserve"},
                                aiPlacementLabels = {u8"顶在最前，本地顺延（默认）/ AI first",
@@ -194,7 +185,7 @@ class App {
     std::string value=std::string(u8"AI 后台：")+(broker?u8"运行":u8"未运行")+u8" · 输入服务："+(server?u8"运行":u8"未运行");
     const auto config = store_.load();
     const auto mode = aiMode(config);
-    value += mode == NoAi ? u8" · 手动请求" : forcesAi(mode) ? u8" · 强制请求" : u8" · 自动请求";
+    value += mode == NoAi ? u8" · 手动请求" : u8" · 自动请求";
     auto path=store_.directory()/L"last-request-status.json";
     if(fs::exists(path)) {auto r=J::parse(readFile(path,4096),nullptr,false);if(r.is_object())value+=u8"\n最近请求："+r.value("state",std::string())+" · "+r.value("time",std::string());}
     else value+=u8"\n尚未收到请求结果（运行不代表 API 已连通）";
@@ -216,7 +207,7 @@ class App {
     dirty_ = true;
     if (id && std::find(changed_.begin(), changed_.end(), id) == changed_.end())
       changed_.push_back(id);
-    if (id == AI_MODE && forcesAi(SendMessageW(control(AI_MODE), CB_GETCURSEL, 0, 0)))
+    if (id == AI_MODE && SendMessageW(control(AI_MODE), CB_GETCURSEL, 0, 0) > NoAi)
       status(u8"保存后，输入停顿时即使已有本地候选也会请求 AI，可能增加 API 用量。");
     else
       status(u8"有未保存的修改 / Unsaved changes");
@@ -781,10 +772,9 @@ class App {
                         {ENGLISH_PROMPT, "englishPrompt"}})
         p[pair.second] = utf8(text(control(pair.first)));
       auto mode = SendMessageW(control(AI_MODE), CB_GETCURSEL, 0, 0);
-      require(mode >= NoAi && mode <= ForceAssistantAndCorrection, "Choose an AI mode");
+      require(mode >= NoAi && mode <= AssistantAndCorrection, "Choose an AI mode");
       next["enabled"] = mode != NoAi;
-      next["assistantEnabled"] = mode == AssistantAndCorrection || mode == ForceAssistantAndCorrection;
-      next["forceAi"] = forcesAi(mode);
+      next["assistantEnabled"] = mode == AssistantAndCorrection;
       for (auto pair : {std::pair<int, const char*>{ENTER_ORIGINAL, "enterOriginal"},
                         {SPACE_ORIGINAL, "spaceOriginal"},
                         {SEGMENTATION, "wordSegmentation"},
@@ -1278,8 +1268,8 @@ class App {
       require(config_==original,"UI configuration mismatch");
       serviceState();
       require(IsWindow(control(SERVICE_RESTART)) && utf8(text(control(SERVICE_STATUS))).find(u8"AI 后台")!=std::string::npos,"Service indicator or restart button missing");
-      require(SendMessageW(control(AI_MODE), CB_GETCOUNT, 0, 0) == 5, "AI modes missing");
-      for (auto mode : {ForceCorrection, Correction, ForceAssistantAndCorrection, AssistantAndCorrection, NoAi}) {
+      require(SendMessageW(control(AI_MODE), CB_GETCOUNT, 0, 0) == 3, "AI modes missing");
+      for (auto mode : {Correction, AssistantAndCorrection, NoAi}) {
         const auto previous = store_.load();
         SendMessageW(control(AI_MODE), CB_SETCURSEL, mode, 0);
         command(AI_MODE, CBN_SELCHANGE);
@@ -1287,8 +1277,7 @@ class App {
         require(save(false), "AI mode save failed");
         const auto saved = store_.load();
         require(saved["enabled"] == (mode != NoAi) &&
-                saved["assistantEnabled"] == (mode == AssistantAndCorrection || mode == ForceAssistantAndCorrection) &&
-                saved["forceAi"] == (mode == ForceCorrection || mode == ForceAssistantAndCorrection),
+                saved["assistantEnabled"] == (mode == AssistantAndCorrection) && !saved.contains("forceAi"),
                 "Wrong saved AI mode");
         loadGlobal();
         require(SendMessageW(control(AI_MODE), CB_GETCURSEL, 0, 0) == mode,

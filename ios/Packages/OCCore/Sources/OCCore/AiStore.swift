@@ -143,7 +143,6 @@ public final class AiStore: @unchecked Sendable {
         var next = old
         try transform(&next)
         next.generation = old.generation + 1
-        next.candidateCount = 1
         next.completion = false
         // Capabilities and values belong to this exact endpoint, not just a model name.
         if next.endpoint != old.endpoint && next.selectedPolicyId == old.selectedPolicyId {

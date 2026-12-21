@@ -37,7 +37,7 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
     private var panel: LinearLayout? = null
     private var candidateRow: LinearLayout? = null
     private var candidateScroll: HorizontalScrollView? = null
-    private var renderedCandidates: AiState.Ready? = null
+    private var renderedStamp: RequestStamp? = null
     private var label: TextView? = null
     private var functionBar: LinearLayout? = null
     private val functionViews = mutableMapOf<FunctionKey, FunctionGlyphView>()
@@ -51,7 +51,7 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
     // True from a manual tap until the request is visible as Loading, so the button reacts at once.
     private var awaitingStart = false
     private var candidateTextSize = 18.15f
-    private var candidateHeightDp = 28
+    private var candidateHeightDp = MIN_CANDIDATE_HEIGHT_DP
     private var state: AiState = AiState.Idle
     private var captureJob: Job? = null
     private val clipboard = KeyboardClipboard(service,scope)
@@ -95,8 +95,15 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
         val context = ContextThemeWrapper(service, android.R.style.Theme_Material_Light)
         val style = com.osfans.trime.data.theme.ThemeManager.activeTheme.generalStyle
         candidateTextSize = style.candidateTextSize
-        candidateHeightDp = style.candidateViewHeight.coerceAtLeast(28)
-        val root = LinearLayout(context).apply { id = View.generateViewId(); orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL; setBackgroundColor(0xffd1d3d9.toInt()) }
+        candidateHeightDp = style.candidateViewHeight.coerceAtLeast(MIN_CANDIDATE_HEIGHT_DP)
+        val root = LinearLayout(context).apply {
+            id = View.generateViewId()
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            setBackgroundColor(0xffd1d3d9.toInt())
+            // Keep taps between the candidate strip and the top keyboard row off both targets.
+            setPadding(0, 0, 0, dp(8))
+        }
         label = TextView(context).apply { gravity = android.view.Gravity.CENTER; setPadding(dp(8), 0, dp(4), 0); textSize = 9f }
         root.addView(label, LinearLayout.LayoutParams(-2, dp(candidateHeightDp)))
         val content = LinearLayout(context).apply { gravity = android.view.Gravity.CENTER_VERTICAL }
@@ -327,18 +334,28 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
         })
         label?.setOnClickListener { android.widget.Toast.makeText(service,"AI：$indicator",android.widget.Toast.LENGTH_SHORT).show() }
         AiRuntimeStatus.state.value=indicator
-        if (renderedCandidates?.request?.stamp != ready?.request?.stamp) {
+        val row = candidateRow ?: return
+        val visible = ready?.takeUnless { sensitive }
+        if (renderedStamp != visible?.request?.stamp) {
             candidateScroll?.scrollTo(0, 0)
-            renderedCandidates = ready
+            row.removeAllViews()
+            renderedStamp = visible?.request?.stamp
         }
-        candidateRow?.removeAllViews()
+        var count = 0
         label?.visibility = if (sensitive && !privacyStatus) View.GONE else View.VISIBLE
-        ready?.takeUnless { sensitive }?.let { result ->
-            val emoji = result.request.stamp == emojiStamp
+        visible?.let { result ->
+            val stamp = result.request.stamp
+            val emoji = stamp == emojiStamp
             fun add(text: String, completion: Boolean, role: String = "") {
-                candidateRow?.addView(Button(panel!!.context).apply {
+                val description = (if (emoji) "AI 表情：" else if (completion) "AI 补全：" else if (role.isNotEmpty()) "AI $role：" else "AI 候选：") + text
+                val index = count++
+                val old = row.getChildAt(index)
+                // A stream update between DOWN and UP must not detach an unchanged touch target.
+                if (old is Button && old.contentDescription == description) return
+                if (old != null) row.removeViewAt(index)
+                row.addView(Button(row.context).apply {
                     isAllCaps = false
-                    contentDescription = (if (emoji) "AI 表情：" else if (completion) "AI 补全：" else if (role.isNotEmpty()) "AI $role：" else "AI 候选：") + text
+                    contentDescription = description
                     this.text = (if (completion) "补全：" else if (role.isNotEmpty()) "$role：" else "") + text.take(45) + if (text.length > 45) "…" else ""
                     textSize = candidateTextSize
                     setTextColor(0xff151515.toInt())
@@ -351,36 +368,48 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
                         android.content.res.ColorStateList.valueOf(0x24525966), null, pressMask)
                     if (!emoji) typeface = com.osfans.trime.data.theme.FontManager.getTypeface("candidate_font")
                     minHeight = 0; minimumHeight = 0; includeFontPadding = false; isSingleLine = true
+                    // Keep later corrections within a short swipe even for a paragraph-long reply.
+                    if (role == "助手") {
+                        maxWidth = dp(184)
+                        ellipsize = android.text.TextUtils.TruncateAt.END
+                    }
                     setPadding((8 * resources.displayMetrics.density).toInt(), 0, (8 * resources.displayMetrics.density).toInt(), 0)
                     layoutParams = LinearLayout.LayoutParams(-2, -1)
                     setOnClickListener {
+                        fun choose() = adopt(stamp, index, text, completion)
                         // The button context is a platform Material theme; the AndroidX dialog needs an
                         // AppCompat one or it throws on create (long English replies hit this path).
-                        if (text.length > 45) service.showDialog(AlertDialog.Builder(
+                        val clipped = layout?.let { it.lineCount > 0 && it.getEllipsisCount(0) > 0 } == true
+                        if (text.length > 45 || clipped) service.showDialog(AlertDialog.Builder(
                             ContextThemeWrapper(service, com.osfans.trime.R.style.Theme_TrimeAppTheme),
                             androidx.appcompat.R.style.Theme_AppCompat_DayNight_Dialog_Alert).setTitle(if (completion) "补全" else "AI 候选")
-                            .setMessage(text).setPositiveButton("采用") { _, _ -> adopt(result, text) }.setNegativeButton("取消", null).create())
-                        else adopt(result, text)
+                            .setMessage(text).setPositiveButton("采用") { _, _ -> choose() }.setNegativeButton("取消", null).create())
+                        else choose()
                     }
-                })
+                }, index)
             }
             fun placeholder(text: String) {
-                candidateRow?.addView(android.widget.TextView(panel!!.context).apply {
+                val index = count++
+                val old = row.getChildAt(index)
+                if (old is TextView && old !is Button && old.text == text) return
+                if (old != null) row.removeViewAt(index)
+                row.addView(TextView(row.context).apply {
                     this.text = text
                     textSize = candidateTextSize;setTextColor(0xff777777.toInt());gravity=android.view.Gravity.CENTER
                     setPadding(12,0,12,0);layoutParams=LinearLayout.LayoutParams(-2,-1)
-                })
+                }, index)
             }
             if (emoji) {
                 result.result.candidates.forEach { add(it, false) }
                 if (result.result.streaming) placeholder("表情生成中…")
                 return@let
             }
-            result.result.candidates.forEachIndexed { index, text -> add(text, false, if (result.request.assistantEnabled) (if (index == 0) "纠错" else "助手") else "") }
+            result.result.candidates.forEachIndexed { index, text -> add(text, false, if (result.request.assistantEnabled) (if (index == 1) "助手" else "纠错") else "") }
             if (result.request.assistantEnabled && result.result.candidates.size == 1)
                 placeholder(if (result.result.streaming) "助手：生成中…" else "助手：未完成")
             if (result.result.completion.isNotBlank()) add(result.result.completion, true)
         }
+        if (row.childCount > count) row.removeViews(count, row.childCount - count)
     }
 
     fun start(info: EditorInfo) {
@@ -497,12 +526,8 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
             val before=if(suffix!=null) textBefore.removeSuffix(suffix) else textBefore
             val after=if(c.contextEnabled && c.afterLength>0)connection.getTextAfterCursor(c.afterLength*2,0)?.toString().orEmpty() else ""
             val snapshot=Protocol.context(if(c.wordSegmentation && chinese) input.replace('\'', ' ') else input,before,after,c.contextEnabled,c.beforeLength,c.afterLength)
-            val currentSelection = readEditor(connection)?.let {
-                Selection(it.startOffset + it.selectionStart, it.startOffset + it.selectionEnd)
-                    .takeIf { _ -> it.startOffset >= 0 && it.selectionStart >= 0 && it.selectionEnd >= 0 }
-            }
             // A delayed selection callback cannot establish the live caret for a write.
-            val selection = currentSelection ?: if (requireCurrentSelection) return null
+            val selection = liveSelection(connection) ?: if (requireCurrentSelection) return null
                 else observedSelection ?: return null
             return Target(snapshot, true, 0, 0, selection, 0, manual)
         }
@@ -515,6 +540,23 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
         connection.getExtractedText(ExtractedTextRequest().apply { hintMaxChars = 2048 }, 0)
     } catch (_: RuntimeException) {
         null
+    }
+
+    private fun liveSelection(connection: InputConnection): Selection? {
+        readEditor(connection)?.let {
+            if (it.startOffset >= 0 && it.selectionStart >= 0 && it.selectionEnd >= 0)
+                return Selection(it.startOffset + it.selectionStart, it.startOffset + it.selectionEnd)
+        }
+        // Some editors don't support extracted text. Require a fresh absolute offset here too.
+        if (android.os.Build.VERSION.SDK_INT < 31) return null
+        val window = try {
+            connection.getSurroundingText(0, 0, 0)
+        } catch (_: RuntimeException) {
+            null
+        } ?: return null
+        if (window.offset < 0 || window.selectionStart !in 0..window.text.length ||
+            window.selectionEnd !in 0..window.text.length) return null
+        return Selection(window.offset + window.selectionStart, window.offset + window.selectionEnd)
     }
 
     private fun captureDirect(extracted: ExtractedText?, connection: InputConnection, manual: Boolean): Target? {
@@ -549,14 +591,6 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
                 awaitingStart = false; render()
                 return@launch
             }
-            val useLocal = snapshot.input.shouldPreferLocalPinyin(manual, c.forceAi, chinese, snapshot.composing) {
-                rime.run { menuCached.candidates.count { it.text.length >= 2 } >= 2 }
-            }
-            if (useLocal) {
-                awaitingStart = false
-                render()
-                return@launch
-            }
             val assistant = manual || c.assistantEnabled
             if (!manual) lastKind = RequestKind.AUTO
             // An emoticon request reuses the assistant transport: its own prompt, up to five items, no roles.
@@ -568,60 +602,75 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
         }
     }
 
-    private fun valid(result: AiState.Ready, snapshot: Target): Boolean =
-        isCurrentRequest(result.request, store.config) && capture(snapshot.manual, requireCurrentSelection = true) == snapshot
-
-    private fun adopt(result: AiState.Ready, text: String) {
+    private fun adopt(stamp: RequestStamp, index: Int, text: String, completion: Boolean) {
         val snapshot = target ?: return
-        manualHold = false
-        if (ready?.request?.stamp != result.request.stamp || !valid(result, snapshot)) { coordinator.invalidate(); return }
         val connection = service.currentInputConnection ?: return
+        fun canApply(): Boolean {
+            // A queued click or an old preview dialog must not cancel a newer request.
+            val live = ready?.takeIf { it.request.stamp == stamp } ?: return false
+            val candidate = if (completion) live.result.completion else live.result.candidates.getOrNull(index)
+            if (text != candidate || connection !== service.currentInputConnection) return false
+            manualHold = false
+            if (!isCurrentRequest(live.request, store.config) ||
+                capture(snapshot.manual, requireCurrentSelection = true) != snapshot) {
+                coordinator.invalidate()
+                notice("无法确认当前输入位置，请重新选择")
+                return false
+            }
+            return true
+        }
         if (snapshot.composing) {
             service.postRimeJob {
-                // The editor operation replaces its composing span in one write. Recheck the
-                // snapshot on Main, after waiting for Rime, and before touching the editor.
+                // Check once on Main after waiting for Rime, immediately before the write.
                 var attempted = false
                 try {
                     val committed = withContext(Dispatchers.Main.immediate) {
-                        if (!valid(result, snapshot) || connection !== service.currentInputConnection) return@withContext false
+                        if (!canApply()) return@withContext false
                         attempted = true
-                        applying = true; suppress = true; directTarget = null
-                        revision++; target = null; coordinator.invalidate()
-                        try {
+                        applying = true
+                        val accepted = try {
                             connection.commitText(text, 1)
                         } catch (_: RuntimeException) {
                             false
                         }
+                        if (accepted) {
+                            suppress = true; directTarget = null
+                            revision++; target = null; coordinator.invalidate()
+                        } else notice("当前输入框未接受候选，请重试")
+                        accepted
                     }
                     if (committed && withContext(Dispatchers.Main.immediate) {
-                            session == result.request.stamp.editorSession && connection === service.currentInputConnection
+                            session == stamp.editorSession && connection === service.currentInputConnection
                         }) clearComposition()
                 } finally {
                     if (attempted) withContext(NonCancellable + Dispatchers.Main.immediate) {
-                        if (session == result.request.stamp.editorSession) applying = false
+                        if (session == stamp.editorSession) applying = false
                     }
                 }
             }
-        } else if (result.request.stamp == emojiStamp) {
-            // Emoticons describe committed text, so they go after it instead of replacing it.
-            applying = true; suppress = true; directTarget = null; coordinator.invalidate()
-            connection.beginBatchEdit()
-            try {
-                if (connection.setSelection(snapshot.end, snapshot.end)) connection.commitText(text, 1)
-            } finally { connection.endBatchEdit(); applying = false; revision++; target = null }
         } else {
+            if (!canApply()) return
+            // Emoticons go after committed text. Corrections replace the verified range.
+            val emoji = stamp == emojiStamp
+            val start = if (emoji) snapshot.end else snapshot.start
             applying = true; suppress = true; directTarget = null; coordinator.invalidate()
             connection.beginBatchEdit()
             try {
-                if (connection.setSelection(snapshot.start, snapshot.end)) {
-                    if (connection.getSelectedText(0)?.toString() == snapshot.input.input) connection.commitText(text, 1)
-                    else connection.setSelection(snapshot.selection.start, snapshot.selection.end)
+                val positioned = snapshot.selection == Selection(start, snapshot.end) ||
+                    connection.setSelection(start, snapshot.end)
+                if (!positioned || (!emoji && connection.getSelectedText(0)?.toString() != snapshot.input.input) ||
+                    !connection.commitText(text, 1)) {
+                    if (positioned) connection.setSelection(snapshot.selection.start, snapshot.selection.end)
+                    notice("当前输入框未接受候选，请重试")
                 }
+            } catch (_: RuntimeException) {
+                notice("当前输入框未接受候选，请重试")
             } finally { connection.endBatchEdit(); applying = false; revision++; target = null }
         }
     }
 
     private companion object {
+        const val MIN_CANDIDATE_HEIGHT_DP = 48
         const val KEY_WIDTH_DP = 38
         /** Five emoticons in different styles: four kaomoji and one emoji. */
         const val EMOJI_PROMPT = "i is input; b/a context. Return only a JSON array of 5 strings: emoticons for the mood or meaning of i (use b/a if i is empty or unclear). Give each a different style, such as cute, smug, crying, excited or deadpan. Exactly one item is a standard emoji (one or a short sequence); the other four are kaomoji, e.g. (,,・ω・,,) or („ಡωಡ„). No words, no explanations."

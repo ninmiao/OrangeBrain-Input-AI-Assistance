@@ -58,7 +58,8 @@ class AiPipe {
   }
   std::wstring status(DWORD session,uint64_t revision) {
     std::lock_guard<std::mutex> lock(mutex);
-    if(GetTickCount64()-checkedAt>1000) {
+    // WaitNamedPipe checks for a free instance, not the active stream.
+    if(pipe==INVALID_HANDLE_VALUE && GetTickCount64()-checkedAt>1000) {
       checkedAt=GetTickCount64();wchar_t user[256];DWORD n=256;
       if(GetUserNameW(user,&n)) {
         auto name=nameOverride.empty()?L"\\\\.\\pipe\\OrangeCellAI-"+std::wstring(user):nameOverride;
@@ -151,7 +152,9 @@ class AiPipe {
             bool more=r.streaming;
             if (!r.error.empty()) statusText = r.candidates.empty() ? L"请求失败" : L"部分返回";
             else if (more && r.candidates.empty()) statusText = L"请求中…";
-            else if (more) statusText = w.emoticon ? L"表情生成中…" : L"助手生成中…";
+            else if (more && w.emoticon) statusText = L"表情生成中…";
+            else if (more) statusText = r.assistantEnabled && r.candidates.size() == 1
+                                         ? L"助手生成中…" : L"纠错生成中…";
             else if (r.candidates.empty()) statusText = L"无结果";
             else if (w.emoticon && r.candidates.size() < 5) statusText = L"部分返回";
             else if (!w.emoticon && r.assistantEnabled && r.candidates.size() == 1) statusText = L"助手未完成";

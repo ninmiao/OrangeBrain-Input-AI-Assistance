@@ -71,15 +71,21 @@ int main(int argc, char** argv) {
     }
     auto source = c;
     source.erase("settingsRevision");
-    source.erase("forceAi");
     source["policies"].erase(2);
     source["candidateCount"] = 5;
     source["completion"] = true;
     auto migrated = normalizeConfiguration(source);
-    check(migrated["forceAi"]==false, "Old profiles never opt into forced requests");
-    auto invalidForce=c;
-    invalidForce["forceAi"]="true";
-    rejects([&] { validateConfiguration(invalidForce); }, "Reject malformed forced mode");
+    for (bool force : {false,true}) {
+      for (bool assistant : {false,true}) {
+        auto legacy=c;
+        legacy["forceAi"]=force;
+        legacy["enabled"]=true;
+        legacy["assistantEnabled"]=assistant;
+        auto normalized=normalizeConfiguration(legacy);
+        check(!normalized.contains("forceAi") && normalized["enabled"]==true &&
+              normalized["assistantEnabled"]==assistant, "Merge legacy trigger policies, preserve roles");
+      }
+    }
     check(migrated["policies"].size() == 3 && migrated["candidateCount"] == 1 &&
               !migrated["completion"].get<bool>(),
           "Legacy migration");
@@ -172,25 +178,35 @@ int main(int argc, char** argv) {
     check(payload["max_output_tokens"].get<int>() >=
               int(raw.input.size()) * 4 + 32,
           "Soft budget full candidate reserve");
-    auto single=payload["instructions"].get<std::string>();
-    check(single.find(u8"只含一个完整候选")!=single.npos && single.find(u8"颜表情")==single.npos,
-          "Automatic correction uses the correction-only prompt");
-    auto forced=c;
-    forced["enabled"]=true;
-    forced["forceAi"]=true;
-    forced["contextEnabled"]=false;
-    auto forcedPayload=requestPayload(forced,p,raw);
-    check(forcedPayload["instructions"]==single &&
-          J::parse(forcedPayload["input"].get<std::string>()).size()==1,
-          "Forced correction keeps its own prompt and respects disabled context");
-    forced["assistantEnabled"]=true;
+    auto correction=c;
+    correction["enabled"]=true;
+    correction["contextEnabled"]=false;
+    auto correctionPayload=requestPayload(correction,p,raw);
+    check(correctionPayload["instructions"]==core("prompt",{{"chinese",true},{"assistantEnabled",false}}) &&
+          J::parse(correctionPayload["input"].get<std::string>()).size()==1,
+          "Automatic correction uses the shared prompt and respects disabled context");
+    auto assistant=correction;
+    assistant["assistantEnabled"]=true;
     auto manualChinese=raw;
     manualChinese.manual=true;
-    check(requestPayload(forced,p,raw)["instructions"]==requestPayload(c,p,manualChinese)["instructions"],
-          "Forced assistant uses the two-candidate prompt");
-    check(requestPayload(c,p,manual)["instructions"].get<std::string>().find(
-              "No requests for more info; Give your best result directly.") != std::string::npos,
+    check(requestPayload(assistant,p,raw)["instructions"]==requestPayload(c,p,manualChinese)["instructions"] &&
+          requestPayload(assistant,p,raw)["instructions"]!=correctionPayload["instructions"],
+          "Automatic and manual assistant share the same role order");
+    check(requestPayload(c,p,manual)["instructions"]==core("prompt",{{"chinese",false},{"assistantEnabled",true}}),
           "Manual request uses assistant prompt with both automatic modes off");
+    auto custom=p;
+    custom["chinesePrompt"]="Use preferred names";
+    custom["englishPrompt"]="Keep titles";
+    for (const auto& mode : {correction,assistant}) {
+      for (const auto& sample : {raw,latencySample(false)}) {
+        const auto prefix=sample.chinese ? "Use preferred names\n" : "Keep titles\n";
+        check(requestPayload(mode,custom,sample)["instructions"]==
+                  prefix+requestPayload(mode,p,sample)["instructions"].get<std::string>(),
+              "Additional instructions preserve the shared output format");
+      }
+    }
+    check(requestPayload(c,custom,emoji)["instructions"]==emojiPrompt,
+          "Emoticons are independent of custom correction instructions");
     c["assistantEnabled"]=true;
     c["contextEnabled"] = false;
     payload = requestPayload(c, p, raw);
@@ -230,6 +246,20 @@ int main(int argc, char** argv) {
       return HttpResponse{200,""};
     },[&](const J& r){updates++;check(r["candidates"].size()==updates,"Stable stream slots");});
     check(attempts==1 && updates==2 && result["candidates"].size()==2,"One request both candidates");
+    for (bool withAssistant : {false,true}) {
+      J choices=J::array({u8"相遇",u8"项羽",u8"镶玉"});
+      if (withAssistant) choices.insert(choices.begin()+1,u8"很高兴见到你");
+      int requests=0;
+      auto variants=requestAi(store,withAssistant ? assistant : correction,p,
+          decodeWire("Z4\tzh\t0\t"+hex("xiangyu")+"\t\t"),{}, {},[&](const HttpOptions& o) {
+        ++requests;
+        auto send=[&](const J& e){auto bytes="data: "+e.dump()+"\n\n";o.consume(bytes.data(),bytes.size());};
+        send({{"type","response.output_text.delta"},{"delta",choices.dump()}});
+        send({{"type","response.completed"},{"response",{{"usage",J::object()}}}});
+        return HttpResponse{200,""};
+      });
+      check(requests==1 && variants["candidates"]==choices, "One stream preserves all correction and assistant slots");
+    }
     rejects([&]{requestAi(store,c,p,raw,{}, {},[&](const HttpOptions&) {
       return HttpResponse{200,R"({"status":"incomplete","output":[]})"};
     });},"Truncated stream never silently doubles requests");

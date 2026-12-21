@@ -10,7 +10,7 @@ import kotlinx.serialization.json.*
  }
  companion object {
   const val KAOMOJI_RULE="When asked for an emoticon, output a kaomoji"
-  const val OUTPUT_RULE="仅输出JSON字符串数组，如[\"你好\"]，只含一个完整候选；不输出思考、解释或代码块。"
+  const val OUTPUT_RULE="仅输出JSON字符串数组，按可能性给1至3个不同的完整纠错。短输入有歧义时尽量给多个合理解读，考虑同音词和人名；明确时只给一个，不凑数、不解释。"
   const val ENGLISH_OUTPUT_RULE=OUTPUT_RULE
   fun outputRule(chinese:Boolean)=OUTPUT_RULE
   fun parse(bytes:ByteArray):PromptPackage {

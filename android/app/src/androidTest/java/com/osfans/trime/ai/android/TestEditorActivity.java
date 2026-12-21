@@ -5,6 +5,10 @@ import android.os.Bundle;
 import android.text.InputType;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.ExtractedText;
+import android.view.inputmethod.ExtractedTextRequest;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -21,6 +25,15 @@ public class TestEditorActivity extends Activity {
         android.widget.TextView selection = new android.widget.TextView(this);
         selection.setContentDescription("test-selection");
         EditText input = new EditText(this) {
+            @Override public InputConnection onCreateInputConnection(EditorInfo info) {
+                InputConnection editor = super.onCreateInputConnection(info);
+                if (editor == null || !getIntent().getBooleanExtra("no-extracted-text", false)) return editor;
+                return new InputConnectionWrapper(editor, false) {
+                    @Override public ExtractedText getExtractedText(ExtractedTextRequest request, int flags) {
+                        return null;
+                    }
+                };
+            }
             @Override protected void onSelectionChanged(int start, int end) {
                 super.onSelectionChanged(start, end);
                 selection.setText("selection:" + start + ":" + end);

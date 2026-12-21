@@ -68,10 +68,10 @@ int main(int argc, char** argv) {
         continue;
       }
       if (input == "xiangyu") {
-        require(!composition.allowAutomaticAi(), "ambiguous spelling without context");
-        require(composition.allowAutomaticAi(true), "forced AI accepts ambiguous spelling without context");
+        require(!composition.allowAutomaticAi(false), "off suppresses automatic AI");
+        require(composition.allowAutomaticAi(true), "multiple local readings still request AI without context");
         composition.before = "楚霸王";
-        require(composition.allowAutomaticAi(), "context can disambiguate");
+        require(composition.allowAutomaticAi(true), "context does not change the decision to request");
       }
       for (const auto term : {L"相遇", L"项羽", L"镶玉"})
         require(std::find(words.begin(), words.begin()+10, term) != words.begin()+10, "homophone coverage");

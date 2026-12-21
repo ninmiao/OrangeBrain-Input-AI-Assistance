@@ -5,12 +5,10 @@ import Foundation
 public struct AiComposition: Equatable, Sendable {
     public var raw: String
     public var preedit: String
-    public var hasAlternatives: Bool
 
-    public init(raw: String, preedit: String, hasAlternatives: Bool = false) {
+    public init(raw: String, preedit: String) {
         self.raw = raw
         self.preedit = preedit
-        self.hasAlternatives = hasAlternatives
     }
 }
 
@@ -122,8 +120,8 @@ private final class CallStore: @unchecked Sendable {
 /// * a key press, a candidate tap or a caret move clears the hold;
 /// * every request carries a stamp (editor session, input revision, config generation, keyboard generation);
 ///   a result is adopted only while its stamp is current and the capture is still true;
-/// * automatic requests wait for the person to stop typing (debounce) and are kinds `纠错` (one candidate) or
-///   `纠错 + 助手` (two); the emoji request asks for five.
+/// * after a typing pause, ask for up to three corrections, optionally with an assistant reply at index 1.
+///   The separate emoji request asks for five.
 ///
 /// Nothing is sent from a sensitive field or before the person consented.
 @MainActor
@@ -388,12 +386,6 @@ public final class AiController {
             let before = c.contextEnabled && c.beforeLength > 0 ? editor.contextBefore : ""
             let after = c.contextEnabled && c.afterLength > 0 ? editor.contextAfter : ""
             let snapshot = context(input, before: before, after: after, c: c)
-            if !manual, !c.forceAi, chinese, !hasHan, composition.hasAlternatives,
-               input.utf8.allSatisfy({ (97...122).contains($0) }),
-               snapshot.before.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-               snapshot.after.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                return nil
-            }
             return AiTarget(input: snapshot, composing: true, original: "", contextBefore: editor.contextBefore,
                             contextAfter: editor.contextAfter, selection: "", manual: manual)
         }
@@ -610,8 +602,10 @@ public final class AiController {
                 if current.result.streaming { bar.placeholder = "表情生成中…" }
             } else {
                 let roles = current.request.assistantEnabled
+                let assistantIndex: Int? = roles && current.result.candidates.count > 1 ? 1 : nil
+                bar.assistantIndex = assistantIndex
                 bar.items = current.result.candidates.enumerated().map { index, text in
-                    AiBarState.Item(role: roles ? (index == 0 ? "纠错" : "助手") : "", text: text)
+                    AiBarState.Item(role: roles ? (index == assistantIndex ? "助手" : "纠错") : "", text: text)
                 }
                 if roles && current.result.candidates.count == 1 {
                     bar.placeholder = current.result.streaming ? "助手：生成中…" : "助手：未完成"

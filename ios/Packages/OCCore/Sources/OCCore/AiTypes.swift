@@ -128,6 +128,7 @@ public struct RequestStamp: Hashable, Sendable {
 }
 
 public struct AiRequest: Equatable, Sendable {
+    public static let correctionLimit = 3
     public var stamp: RequestStamp
     public var input: AiInput
     public var systemPrompt: String
@@ -137,7 +138,7 @@ public struct AiRequest: Equatable, Sendable {
     public var assistantEnabled: Bool
     public var maxCandidates: Int
 
-    public init(stamp: RequestStamp, input: AiInput, systemPrompt: String, completionEnabled: Bool = false, candidateCount: Int = 1,
+    public init(stamp: RequestStamp, input: AiInput, systemPrompt: String, completionEnabled: Bool = false, candidateCount: Int = AiRequest.correctionLimit,
                 outputTokenBudget: Int = 256, assistantEnabled: Bool = false, maxCandidates: Int = 0) {
         self.stamp = stamp
         self.input = input
@@ -146,7 +147,7 @@ public struct AiRequest: Equatable, Sendable {
         self.candidateCount = candidateCount
         self.outputTokenBudget = outputTokenBudget
         self.assistantEnabled = assistantEnabled
-        self.maxCandidates = maxCandidates
+        self.maxCandidates = maxCandidates > 0 ? maxCandidates : candidateCount + (assistantEnabled ? 1 : 0)
     }
 }
 
@@ -461,8 +462,6 @@ public struct AiConfig: Codable, Equatable, Sendable {
     public var generation: Int64 = 0
     public var enabled = false
     public var assistantEnabled = false
-    /// Do not skip an automatic request just because local pinyin candidates are available.
-    public var forceAi = false
     public var consent = false
     public var automatic = true
     public var wordSegmentation = true
@@ -480,7 +479,8 @@ public struct AiConfig: Codable, Equatable, Sendable {
     public var modelValues = TerraDefaults.values()
     public var modelCatalogUrl = ""
     public var completion = false
-    public var candidateCount = 1
+    // Old settings wrote a fixed single candidate. Use the current protocol even before the next save.
+    public let candidateCount = AiRequest.correctionLimit
     public var remoteUrl = ""
     public var autoUpdate = false
     public var lastCheck: Int64 = 0
@@ -502,7 +502,6 @@ public struct AiConfig: Codable, Equatable, Sendable {
         generation = try c.value(.generation, Int64(0))
         enabled = try c.value(.enabled, false)
         assistantEnabled = try c.value(.assistantEnabled, false)
-        forceAi = try c.value(.forceAi, false)
         consent = try c.value(.consent, false)
         automatic = try c.value(.automatic, true)
         wordSegmentation = try c.value(.wordSegmentation, true)
@@ -520,7 +519,6 @@ public struct AiConfig: Codable, Equatable, Sendable {
         modelValues = try c.value(.modelValues, TerraDefaults.values())
         modelCatalogUrl = try c.value(.modelCatalogUrl, "")
         completion = try c.value(.completion, false)
-        candidateCount = try c.value(.candidateCount, 1)
         remoteUrl = try c.value(.remoteUrl, "")
         autoUpdate = try c.value(.autoUpdate, false)
         lastCheck = try c.value(.lastCheck, Int64(0))
