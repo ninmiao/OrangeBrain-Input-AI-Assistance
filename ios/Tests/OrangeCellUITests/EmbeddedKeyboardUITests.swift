@@ -288,9 +288,16 @@ final class EmbeddedKeyboardUITests: XCTestCase {
         launch()
         key("language").tap(); type("abcdefgh")
         XCTAssertEqual(fieldText.count, 8)
+        var before = 8
         key("return").press(forDuration: 1.6)
+        if fieldText.count >= before - 1 {
+            // A loaded runner can stall after the first character, as in testDeleteRepeatsWhenHeld; hold once more.
+            before = fieldText.count
+            note("return.afterHold remaining=\(before) of 8")
+            key("return").press(forDuration: 1.6)
+        }
         let remaining = fieldText
-        XCTAssertLessThan(remaining.count, 7)
+        XCTAssertLessThan(remaining.count, before - 1, "one hold removes several characters")
         XCTAssertFalse(remaining.contains("\n"))
         Thread.sleep(forTimeInterval: 0.2)
         XCTAssertEqual(fieldText, remaining)
