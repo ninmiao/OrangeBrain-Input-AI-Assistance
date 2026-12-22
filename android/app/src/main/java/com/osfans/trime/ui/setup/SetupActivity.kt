@@ -66,8 +66,6 @@ class SetupActivity : FragmentActivity() {
                     .Builder(this@SetupActivity)
                     .setMessage(R.string.setup__skip_hint)
                     .setPositiveButton(R.string.setup__skip_hint_yes) { _, _ ->
-                        // Asked once; 设置 › 学习与备份 still offers it. Weekly backups wait until then.
-                        com.osfans.trime.ai.android.BackupStore(this@SetupActivity).postpone()
                         finish()
                     }.setNegativeButton(R.string.setup__skip_hint_no, null)
                     .show()
@@ -123,7 +121,7 @@ class SetupActivity : FragmentActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        // The window can get focus before the pager has created the page, always so when the wizard opens at the last
+        // The window can get focus before the pager has created the page, as when the wizard opens at a later
         // step. The page syncs itself when it is created.
         val fragment = supportFragmentManager.findFragmentByTag("f${viewPager.currentItem}") as? SetupFragment
         if (fragment?.view != null) fragment.sync()

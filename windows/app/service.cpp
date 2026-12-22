@@ -318,6 +318,9 @@ void runBroker(const Store& store, bool startServer,
   // dictionaries for a moment, so this waits for a pause and gives up quietly until the next one.
   if (startServer)
     std::thread([store, version = appVersion()] {
+      try {
+        Backups(store).adoptOldSettings();
+      } catch (const std::exception&) {}  // the settings window does it as well
       for (;; std::this_thread::sleep_for(std::chrono::minutes(1))) {
         try {
           LASTINPUTINFO last{sizeof(last)};

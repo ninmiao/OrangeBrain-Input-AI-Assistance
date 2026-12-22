@@ -194,8 +194,8 @@ open class OCKeyboardViewController: UIInputViewController {
         forceDisablePrivacyKeyboard = settings.forceDisablePrivacyKeyboard
         savedPrivacyDetectionOverride = settings.forceDisablePrivacyDetection
         sessionPrivacyDetectionOverride = nil
-        weeklyBackup = settings.weeklyBackup && settings.backupReady
-        controller.learningEnabled = settings.learning
+        weeklyBackup = settings.weeklyBackup && settings.modelOn
+        controller.learningEnabled = settings.modelOn
         configureEngine(settings: settings)
         toolsConfig = hasFullAccess ? AiConfigFile.read(in: groupContext) ?? AiConfig() : AiConfig()
         if !hasFullAccess { toolsConfig.traditional = localTraditional }
@@ -370,7 +370,7 @@ open class OCKeyboardViewController: UIInputViewController {
         }
     }
 
-    /// The app asked for a copy of what was learned, or brings one (its 学习与备份 page). Before the session opens.
+    /// The app asked for a copy of what was learned, or brings one (its 自定义模型 page). Before the session opens.
     private func answerUserDataRequest(in context: AppGroupContext) {
         guard hasFullAccess, let service = controller.rimeService, let exchange = UserDataExchange(context: context),
               let request = exchange.claim() else { return }

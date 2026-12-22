@@ -26,6 +26,7 @@ import androidx.navigation.fragment.NavHostFragment
 import com.hjq.permissions.Permission
 import com.hjq.permissions.XXPermissions
 import com.osfans.trime.R
+import com.osfans.trime.ai.android.ModelIntroductionActivity
 import com.osfans.trime.daemon.RimeDaemon
 import com.osfans.trime.daemon.launchOnReady
 import com.osfans.trime.data.prefs.AppPrefs
@@ -178,6 +179,10 @@ class PrefMainActivity : AppCompatActivity() {
         super.onResume()
         if (isStorageAvailable()) {
             SoundEffectManager.init()
+        }
+        // First the wizard, if it is about to open; this runs again when it is closed.
+        if (!SetupActivity.shouldSetup() && !AppPrefs.defaultInstance().learning.asked.getValue()) {
+            startActivity(Intent(this, ModelIntroductionActivity::class.java))
         }
     }
 

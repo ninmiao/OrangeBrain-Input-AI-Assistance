@@ -30,7 +30,7 @@ class SetupFragment : Fragment() {
                 hintText.text = page.getHintText(requireContext())
                 actionButton.visibility = if (new) View.GONE else View.VISIBLE
                 actionButton.text = page.getButtonText(requireContext())
-                actionButton.setOnClickListener { page.getButtonAction(requireActivity()) { sync() } }
+                actionButton.setOnClickListener { page.getButtonAction(requireContext()) }
                 doneText.visibility = if (new) View.VISIBLE else View.GONE
             }
             field = new

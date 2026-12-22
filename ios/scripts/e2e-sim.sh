@@ -654,10 +654,15 @@ fi
 fi
 
 # ------------------------------------------------------------------ the app pages, for the screenshots
-# The first launch asks for a backup password; any -OC argument skips that.
+# The first launch introduces the custom model; any -OC argument skips that.
 xcrun simctl launch --terminate-running-process "$UDID" "$APP_ID" >/dev/null 2>&1
 sleep 4
 shot "e2e-app-first-launch"
+if run_ui_test "model" "OrangeCellUITests/ModelIntroductionUITests/testThePasswordComesOnlyAfterAgreeing" never; then
+  check "the custom model is introduced first; the backup password comes only after agreeing" 0
+else
+  check "the custom model is introduced first; the backup password comes only after agreeing" 1 "(see ui-model logs and screenshots)"
+fi
 xcrun simctl launch --terminate-running-process "$UDID" "$APP_ID" -OCHome >/dev/null 2>&1
 sleep 4
 shot "e2e-app-home"

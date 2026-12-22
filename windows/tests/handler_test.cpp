@@ -89,12 +89,17 @@ int main(int argc, char** argv) {
     std::filesystem::create_directories(WeaselUserDataPath());
     // Settings, logs and dictionaries of the installed keyboard are out of reach from here on.
     require(SetEnvironmentVariableW(L"APPDATA", home.c_str()) != 0, "own settings folder");
-    settings(true);
     auto& learner = orangecell::typing::Learner::instance();
     weasel::UI ui;
     Keyboard keyboard(ui);
     auto& z = keyboard.now();
     const std::wstring word = L"橘脑一颗";
+
+    // Nobody was asked yet, and there are no settings: nothing is learned.
+    keyboard.type("junsoyike");
+    keyboard.ai({word});
+    require(keyboard.take(0) == word && !learner.waiting(), "off by default");
+    settings(true);
 
     keyboard.type("women");
     require(z.candidates[0] == L"我们" && z.comments[0] == L"Rime", "typed right: " + keyboard.list());

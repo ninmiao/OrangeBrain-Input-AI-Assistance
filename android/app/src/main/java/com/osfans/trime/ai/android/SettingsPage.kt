@@ -23,8 +23,8 @@ import com.osfans.trime.R
 import kotlin.math.roundToInt
 
 /** Native grouped lists shared by the settings home and its detail screens. */
-internal class SettingsPage(private val host: AppCompatActivity, title: String, home: Boolean = false) {
-    private val dark = host.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+internal class SettingsPage(private val host: AppCompatActivity, title: String, home: Boolean = false, bar: Boolean = !home) {
+    val dark = host.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
     private val canvas = if (dark) Color.BLACK else 0xfff2f2f7.toInt()
     private val surface = if (dark) 0xff1c1c1e.toInt() else Color.WHITE
     val ink = if (dark) 0xfff5f5f7.toInt() else 0xff19191d.toInt()
@@ -39,7 +39,7 @@ internal class SettingsPage(private val host: AppCompatActivity, title: String, 
     private fun column() = LinearLayout(host).apply { orientation = LinearLayout.VERTICAL }
     fun line() = LinearLayout(host).apply { gravity = Gravity.CENTER_VERTICAL }
     fun weight() = LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f)
-    private fun shape(color: Int, radius: Int) = GradientDrawable().apply {
+    fun shape(color: Int, radius: Int) = GradientDrawable().apply {
         setColor(color)
         cornerRadius = dp(radius).toFloat()
     }
@@ -52,21 +52,21 @@ internal class SettingsPage(private val host: AppCompatActivity, title: String, 
 
     init {
         root.setBackgroundColor(canvas)
-        if (!home) {
-            val bar = FrameLayout(host)
-            bar.addView(text(title, 17f).apply {
+        if (bar) {
+            val top = FrameLayout(host)
+            top.addView(text(title, 17f).apply {
                 gravity = Gravity.CENTER
                 setTypeface(typeface, Typeface.BOLD)
                 setPadding(dp(52), dp(13), dp(52), dp(13))
             }, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.CENTER))
-            bar.addView(ImageButton(host).apply {
+            top.addView(ImageButton(host).apply {
                 setImageResource(R.drawable.ic_baseline_arrow_back_24)
                 setColorFilter(accent)
                 contentDescription = "返回"
                 background = ripple()
                 setOnClickListener { host.onBackPressedDispatcher.onBackPressed() }
             }, FrameLayout.LayoutParams(dp(48), dp(48), Gravity.START or Gravity.CENTER_VERTICAL))
-            root.addView(bar, MATCH_PARENT, WRAP_CONTENT)
+            root.addView(top, MATCH_PARENT, WRAP_CONTENT)
         }
         val side = dp(16)
         body.setPadding(side, dp(if (home) 14 else 2), side, dp(32))
@@ -89,8 +89,22 @@ internal class SettingsPage(private val host: AppCompatActivity, title: String, 
         host.enableEdgeToEdge()
         val y = previous?.scroll?.scrollY ?: 0
         host.setContentView(root)
+        // A page that is drawn again gets no insets by itself, and would lie under the status bar.
+        ViewCompat.requestApplyInsets(root)
         WindowCompat.getInsetsController(host.window, root).isAppearanceLightStatusBars = !dark
         if (y > 0) scroll.post { scroll.scrollTo(0, y) }
+    }
+
+    /** Outside of any card. */
+    fun plain(view: View) {
+        group = null
+        body.addView(view)
+    }
+
+    /** Stays below the scrolling part. */
+    fun footer(view: View) {
+        scroll.layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f)
+        root.addView(view, MATCH_PARENT, WRAP_CONTENT)
     }
 
     fun section(title: String): TextView {

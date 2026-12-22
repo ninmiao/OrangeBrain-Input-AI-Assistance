@@ -171,6 +171,24 @@ int main(int argc, char** argv) {
           for (auto& file : fs::directory_iterator(a[2])) imported[file.path().filename().u8string()] = readFile(file.path());
         return answer;
       });
+      auto model = [&](bool learning, bool asked, bool encrypts) {
+        auto config = store.load();
+        config["learning"] = learning;
+        config["learningAsked"] = asked;
+        config["encryptBackup"] = encrypts;
+        store.save(config);
+      };
+      auto adopted = [&](bool learning, bool asked) {
+        backups.adoptOldSettings();
+        const auto config = store.load();
+        return config["learning"] == learning && config["learningAsked"] == asked;
+      };
+      check(!c["learning"] && !c["learningAsked"] && adopted(false, false), "The model is off until it was introduced");
+      model(true, false, true);
+      check(adopted(false, false), "Learning that nobody agreed to is turned off");
+      model(true, false, false);
+      check(adopted(true, true), "Plain backups were chosen: the model stays on");
+      model(true, true, true);
       check(!backups.ready() && !backups.due(), "Backups wait for a password");
       rejects([&] { backups.create("1.0.0"); }, "No unencrypted backup without asking");
       rejects([&] { backups.setPassword("12345"); }, "Short backup password");
@@ -178,6 +196,10 @@ int main(int argc, char** argv) {
       check(backups.ready() && backups.due() && backups.password() == password &&
                 readFile(dir / L"backup-password.bin").find("Cafe") == std::string::npos,
             "Backup password protected by Windows");
+      model(false, false, true);
+      check(adopted(false, true) && !backups.due(), "Turned off by hand stays off, without backups");
+      model(true, false, true);
+      check(adopted(true, true) && backups.due(), "A password was chosen: the model stays on");
       const auto made = backups.create("1.0.0");
       check(backupEncrypted(readFile(made)) && readBackup(readFile(made), password).files == open.files && !backups.due(),
             "Encrypted backup in Documents");

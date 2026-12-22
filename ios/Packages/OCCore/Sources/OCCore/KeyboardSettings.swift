@@ -37,14 +37,18 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
     public var lightAccent = "tabby"
     public var darkAccent = "tabby"
     public var appearance = "system"
-    /// Words, slips and corrections are learned from what the person chooses, AI corrections included.
-    public var learning = true
+    /// 自定义模型: words, slips and corrections are learned from what the person chooses, AI corrections included.
+    /// Off until they turned it on in the app.
+    public var learning = false
     /// Backups get the password the person set in the app; off only when they chose so.
     public var encryptBackup = true
     public var weeklyBackup = true
-    /// The app can finish a backup by itself: a password is set, or none is wanted. The keyboard makes no
-    /// weekly copy before that.
+    /// The app can finish a backup by itself: a password is set, or none is wanted.
     public var backupReady = false
+
+    /// What the keyboard goes by. Up to 0.3.88 `learning` was on without asking; without a choice about backups
+    /// nobody has agreed to it, and it is off even before the app is opened again.
+    public var modelOn: Bool { learning && backupReady }
 
     public init(numberRow: Bool = true) {
         self.numberRow = numberRow
@@ -66,7 +70,7 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
         lightAccent = try c.decodeIfPresent(String.self, forKey: .lightAccent) ?? "tabby"
         darkAccent = try c.decodeIfPresent(String.self, forKey: .darkAccent) ?? "tabby"
         appearance = try c.decodeIfPresent(String.self, forKey: .appearance) ?? "system"
-        learning = try c.decodeIfPresent(Bool.self, forKey: .learning) ?? true
+        learning = try c.decodeIfPresent(Bool.self, forKey: .learning) ?? false
         encryptBackup = try c.decodeIfPresent(Bool.self, forKey: .encryptBackup) ?? true
         weeklyBackup = try c.decodeIfPresent(Bool.self, forKey: .weeklyBackup) ?? true
         backupReady = try c.decodeIfPresent(Bool.self, forKey: .backupReady) ?? false

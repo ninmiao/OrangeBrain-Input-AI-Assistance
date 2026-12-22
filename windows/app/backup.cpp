@@ -180,6 +180,14 @@ void Backups::setPassword(const std::string& password) const {
 }
 std::string Backups::password() const { return store_.secret(L"backup-password.bin"); }
 bool Backups::ready() const { return !store_.load().at("encryptBackup").get<bool>() || hasPassword(); }
+void Backups::adoptOldSettings() const {
+  auto config = store_.load();
+  if (config.at("learningAsked").get<bool>()) return;
+  const bool agreed = ready();
+  if (!agreed && !config.at("learning").get<bool>()) return;
+  config[agreed ? "learningAsked" : "learning"] = agreed;
+  store_.save(config);
+}
 
 std::vector<fs::path> Backups::list() const {
   std::vector<std::pair<fs::file_time_type, fs::path>> found;
@@ -237,7 +245,8 @@ void Backups::restore(const BackupContents& contents) const {
 }
 void Backups::forget() const { run({L"/userdata", L"forget"}); }
 bool Backups::due() const {
-  if (!store_.load().at("weeklyBackup").get<bool>() || !ready()) return false;
+  const auto config = store_.load();
+  if (!config.at("learning").get<bool>() || !config.at("weeklyBackup").get<bool>() || !ready()) return false;
   const auto now = fs::file_time_type::clock::now();
   for (const auto& file : list())
     if (file.filename().wstring().rfind(L"OrangeCell-windows-", 0) == 0) {

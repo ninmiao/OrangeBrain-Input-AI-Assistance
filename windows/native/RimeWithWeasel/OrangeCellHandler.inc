@@ -164,7 +164,7 @@ BOOL RimeWithWeaselHandler::_OrangeCellKey(weasel::KeyEvent key,WeaselSessionId 
     }
   }
   auto& learner=orangecell::typing::Learner::instance();
-  learner.enable(!prefs||prefs->learning);
+  learner.enable(prefs&&prefs->learning);
   learner.settleDue();
   if(code==0) {
     if(!z.commit.empty()||z.refreshPending){z.refreshPending=false;_OrangeCellRespond(id,eat);return TRUE;}

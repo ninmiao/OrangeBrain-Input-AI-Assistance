@@ -76,8 +76,11 @@ struct RootView: View {
                     }
                 }
         }
-        .sheet(isPresented: $learning.asksForPassword) {
-            BackupPasswordSheet(firstLaunch: path.isEmpty).environmentObject(learning)
+        .sheet(isPresented: $learning.asksForPassword, onDismiss: learning.passwordClosed) {
+            BackupPasswordSheet().environmentObject(learning)
+        }
+        .fullScreenCover(isPresented: $learning.introduces) {
+            ModelIntroductionView().environmentObject(learning)
         }
         .onAppear { learning.open(settings) }
         .environmentObject(settings)

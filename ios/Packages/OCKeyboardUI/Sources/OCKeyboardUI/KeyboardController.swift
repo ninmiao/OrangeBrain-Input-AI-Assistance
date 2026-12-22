@@ -75,7 +75,7 @@ public final class KeyboardController {
     public var onActivity: (() -> Void)?
     public var wordSegmentation = true
     /// The person lets the keyboard learn from what they choose (a setting of the app). Private fields never do.
-    public var learningEnabled = true { didSet { if learningEnabled != oldValue { updateLearning() } } }
+    public var learningEnabled = false { didSet { if learningEnabled != oldValue { updateLearning() } } }
     public weak var aiHandler: AiBarHandler?
     public weak var aiEvents: KeyboardAiEvents?
     /// Letters that went into the document as plain text although 中 mode (or the dictionary) was meant:

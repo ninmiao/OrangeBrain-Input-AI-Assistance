@@ -86,15 +86,19 @@ final class UserDataExchangeTests: XCTestCase {
         XCTAssertEqual(exchange.files(in: exchange.automatic), ["personal.tsv": "whole"])
     }
 
-    func testLearningAndEncryptedBackupsAreTheDefault() throws {
+    func testTheModelIsOffByDefaultAndItsBackupsAreEncrypted() throws {
         for settings in [KeyboardSettings(), try JSONDecoder().decode(KeyboardSettings.self, from: Data("{\"numberRow\":true}".utf8))] {
-            XCTAssertTrue(settings.learning)
+            XCTAssertFalse(settings.learning)
+            XCTAssertFalse(settings.modelOn)
             XCTAssertTrue(settings.encryptBackup)
             XCTAssertTrue(settings.weeklyBackup)
             XCTAssertFalse(settings.backupReady, "no copy before the person chose a password or none")
         }
         var changed = KeyboardSettings()
-        changed.learning = false
+        changed.learning = true
+        XCTAssertFalse(changed.modelOn, "on in an older version, where nobody was asked")
+        changed.backupReady = true
+        XCTAssertTrue(changed.modelOn)
         changed.encryptBackup = false
         let read = try JSONDecoder().decode(KeyboardSettings.self, from: JSONEncoder().encode(changed))
         XCTAssertEqual(read, changed)

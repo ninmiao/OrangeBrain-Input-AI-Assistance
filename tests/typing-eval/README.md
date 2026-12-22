@@ -144,7 +144,7 @@ python -m unittest discover -s tests/typing-eval -p test_typing_eval.py
    adb shell monkey -p io.github.ninmiao.orangecell.demo -c android.intent.category.LAUNCHER 1   # 首次打开，完成部署
    ```
 
-   全新安装时，等 `/sdcard/OrangeCell/user.yaml` 出现再开始评测。引导页最后一步问备份密码，评测用不到，跳过即可。存储权限没给，Rime 不会启动，评测会一直停在 0 条直到超时。
+   全新安装时，等 `/sdcard/OrangeCell/user.yaml` 出现再开始评测。第一次打开应用会介绍「自定义模型」，评测用不到，选「暂不打开」即可。存储权限没给，Rime 不会启动，评测会一直停在 0 条直到超时。
 
 3. 打开飞行模式：`adb shell cmd connectivity airplane-mode enable`。触控层会在真实输入框里打字，如果 AI 已开启并授权，断网才能保证不发出 AI 请求。解码层不经过 AI。
 

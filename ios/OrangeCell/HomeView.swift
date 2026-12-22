@@ -35,7 +35,7 @@ struct HomeView: View {
                     .accessibilityIdentifier("oc.home.ai")
                 NavigationLink(value: Route.keyboard) { Label("键盘与按键反馈", systemImage: "keyboard") }
                 NavigationLink(value: Route.dictionary) { Label("词库与输入方案", systemImage: "character.book.closed") }
-                NavigationLink(value: Route.learning) { Label("学习与备份", systemImage: "externaldrive.badge.timemachine") }
+                NavigationLink(value: Route.learning) { Label("自定义模型", systemImage: "externaldrive.badge.timemachine") }
                     .accessibilityIdentifier("oc.home.learning")
                 NavigationLink(value: Route.benchmark) { Label("一键测速", systemImage: "speedometer") }
             }

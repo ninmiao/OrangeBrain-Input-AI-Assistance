@@ -71,7 +71,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <service android:name=".rime.android.WanxiangDownloadService" android:exported="false" android:foregroundServiceType="dataSync" />
         <activity android:name=".rime.android.WanxiangActivity" android:exported="false" android:label="万象词库" />
         <activity android:name=".ai.android.BenchmarkActivity" android:exported="false" android:label="一键测速" />
-        <activity android:name=".ai.android.LearningActivity" android:exported="false" android:label="学习与备份" />
+        <activity android:name=".ai.android.LearningActivity" android:exported="false" android:label="自定义模型" />
+        <activity android:name=".ai.android.ModelIntroductionActivity" android:exported="false" android:label="自定义模型" />
         <activity android:name=".ai.android.ModelSettingsActivity" android:exported="false" android:label="模型与参数" />
         <activity android:name=".ai.android.AiSettingsActivity" android:exported="false" android:label="@string/trime_app_name" />
 

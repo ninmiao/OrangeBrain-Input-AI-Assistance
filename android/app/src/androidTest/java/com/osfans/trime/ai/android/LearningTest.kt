@@ -158,7 +158,6 @@ class LearningTest {
     @Test fun anEncryptedBackupBringsEverythingBack() = runBlocking {
         val store = BackupStore(ins.targetContext)
         val oldEncrypt = prefs.encryptBackup.getValue()
-        val oldAsked = prefs.backupAsked.getValue()
         val oldPassword = store.password()
         val oldLast = prefs.lastBackup.getValue()
         val word = newWord()
@@ -190,7 +189,6 @@ class LearningTest {
             file?.delete()
             if (oldPassword != null) store.setPassword(oldPassword) else CredentialStore(ins.targetContext, "orangecell-backup-v1", "backup-password.bin").clear()
             prefs.encryptBackup.setValue(oldEncrypt)
-            prefs.backupAsked.setValue(oldAsked)
             prefs.lastBackup.setValue(oldLast)
         }
         Unit

@@ -199,13 +199,13 @@ class AppPrefs(
         val speakOnCommit = bool(SPEAK_ON_COMMIT, false)
     }
 
-    /** 学习与备份 */
+    /** 自定义模型: off until the person agreed to it on its introduction page. */
     class Learning(
         shared: SharedPreferences,
     ) : PreferenceDelegateOwner(shared) {
-        val enabled = bool("learning__enabled", true)
+        val enabled = bool("learning__enabled", false)
+        val asked = bool("learning__asked", false)
         val encryptBackup = bool("backup__encrypt", true)
-        val backupAsked = bool("backup__asked", false)
         val weeklyBackup = bool("backup__weekly", true)
         val lastBackup = long("backup__last", 0L)
     }

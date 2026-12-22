@@ -49,7 +49,7 @@ class SettingsHomeFragment : Fragment() {
             link("词库与输入方案", R.drawable.ic_pref_schema, 0xff3384e8.toInt()) {
                 startActivity(Intent(host, WanxiangActivity::class.java))
             }
-            link("学习与备份", R.drawable.ic_baseline_assignment_24, 0xff9a5fd0.toInt()) {
+            link("自定义模型", R.drawable.ic_baseline_assignment_24, 0xff9a5fd0.toInt()) {
                 startActivity(Intent(host, LearningActivity::class.java))
             }
             link("一键测速", R.drawable.ic_baseline_sync_24, 0xff21a582.toInt()) {

@@ -29,21 +29,28 @@ class BackupStore(private val context: Context) {
     fun hasPassword() = vault.hasCredential()
     val ready get() = !encrypts || hasPassword()
 
-    /** Setup asks once: a password, or the explicit choice to go without. */
-    val decided get() = ready || prefs.backupAsked.getValue()
-
     fun setPassword(value: String) {
         vault.seal(LABEL, value)
         prefs.encryptBackup.setValue(true)
-        prefs.backupAsked.setValue(true)
     }
 
-    fun setPlain() {
-        prefs.encryptBackup.setValue(false)
-        prefs.backupAsked.setValue(true)
+    fun setPlain() = prefs.encryptBackup.setValue(false)
+
+    /** The answer to the introduction page, or the switch in the settings. On only once [ready]. */
+    fun turnModel(on: Boolean) {
+        prefs.enabled.setValue(on && ready)
+        prefs.asked.setValue(true)
     }
 
-    fun postpone() = prefs.backupAsked.setValue(true)
+    /**
+     * Up to 1.12.16 learning was on without asking. Whoever chose a password, or backups without one, keeps it as it
+     * was. For everyone else it is off until they answer the introduction page.
+     */
+    fun adoptOldSettings() {
+        if (prefs.asked.getValue()) return
+        val stored = prefs.enabled.run { sharedPreferences.contains(key) }
+        if (ready) turnModel(!stored || prefs.enabled.getValue()) else if (stored) prefs.enabled.setValue(false)
+    }
 
     fun list(): List<File> = folder.listFiles { file -> file.isFile && file.extension == BackupFile.EXTENSION }
         .orEmpty().sortedByDescending { it.lastModified() }
@@ -84,10 +91,10 @@ class BackupStore(private val context: Context) {
         }
     }
 
-    /** Once a week, when the keyboard goes away. Quietly does nothing until a password was chosen. */
+    /** Once a week, when the keyboard goes away, while 自定义模型 is on. */
     suspend fun createIfDue() {
         val last = prefs.lastBackup.getValue()
-        if (!prefs.weeklyBackup.getValue() || !ready || !context.isStorageAvailable()) return
+        if (!prefs.enabled.getValue() || !prefs.weeklyBackup.getValue() || !ready || !context.isStorageAvailable()) return
         if (System.currentTimeMillis() - last < WEEK_MS) return
         runCatching { create() }.onFailure { Timber.w("Weekly backup failed: ${it.javaClass.simpleName}") }
     }

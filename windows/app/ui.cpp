@@ -143,7 +143,7 @@ void choices(HWND h, const std::vector<std::string>& values,
 }
 // A new backup password (typed twice), or the password of a backup from elsewhere (typed once).
 struct PasswordPrompt {
-  bool fresh = true;
+  bool fresh = true, offersPlain = false, plain = false;
   std::wstring message, problem;
   std::string result;
   static INT_PTR CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
@@ -156,7 +156,9 @@ struct PasswordPrompt {
       SetDlgItemTextW(h, 204, L"再输入一次 / Repeat");
       SetDlgItemTextW(h, 206, self.problem.c_str());
       SetDlgItemTextW(h, IDOK, L"确定 / OK");
-      SetDlgItemTextW(h, IDCANCEL, self.fresh ? L"稍后 / Later" : L"取消 / Cancel");
+      SetDlgItemTextW(h, IDCANCEL, L"取消 / Cancel");
+      SetDlgItemTextW(h, 207, L"不加密备份 / No password");
+      ShowWindow(GetDlgItem(h, 207), self.offersPlain ? SW_SHOW : SW_HIDE);
       for (int id : {203, 205}) SendDlgItemMessageW(h, id, EM_SETLIMITTEXT, 256, 0);
       for (int id : {204, 205}) ShowWindow(GetDlgItem(h, id), self.fresh ? SW_SHOW : SW_HIDE);
       return TRUE;
@@ -164,6 +166,7 @@ struct PasswordPrompt {
     if (m != WM_COMMAND) return FALSE;
     auto self = reinterpret_cast<PasswordPrompt*>(GetWindowLongPtrW(h, DWLP_USER));
     if (LOWORD(w) == IDCANCEL) return EndDialog(h, IDCANCEL);
+    if (LOWORD(w) == 207 && self) { self->plain = true; return EndDialog(h, IDOK); }
     if (LOWORD(w) != IDOK || !self) return FALSE;
     auto first = text(GetDlgItem(h, 203)), second = text(GetDlgItem(h, 205));
     const wchar_t* problem = nullptr;
@@ -184,6 +187,60 @@ struct PasswordPrompt {
   }
   bool ask(HINSTANCE instance, HWND owner) {
     return DialogBoxParamW(instance, MAKEINTRESOURCEW(200), owner, proc, reinterpret_cast<LPARAM>(this)) == IDOK;
+  }
+};
+// What 自定义模型 does, shown once. `agreed` asks for the backup password; cancelling that leads back here.
+struct Introduction {
+  std::function<bool(HWND)> agreed;
+  HFONT title = nullptr, bold = nullptr;
+  ~Introduction() {
+    if (title) DeleteObject(title);
+    if (bold) DeleteObject(bold);
+  }
+  static INT_PTR CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
+    if (m == WM_INITDIALOG) {
+      SetWindowLongPtrW(h, DWLP_USER, l);
+      auto& self = *reinterpret_cast<Introduction*>(l);
+      LOGFONTW font{};
+      GetObjectW(reinterpret_cast<HFONT>(SendMessageW(h, WM_GETFONT, 0, 0)), sizeof(font), &font);
+      font.lfWeight = FW_SEMIBOLD;
+      self.bold = CreateFontIndirectW(&font);
+      font.lfHeight = font.lfHeight * 9 / 5;
+      self.title = CreateFontIndirectW(&font);
+      for (auto line : {std::pair<int, const wchar_t*>{211, L"自定义模型 / Custom model"},
+                        {212, L"让输入法记住您的输入习惯，越用越顺手。现在是关闭的，由您决定是否打开。"},
+                        {213, L"记住您的选择"},
+                        {214, L"您选过的纠错词、常按错的键，以及同一串字母对应的文字。下次打出同样的错，不用等 AI。"},
+                        {215, L"只存在这台电脑上"},
+                        {216, L"不上传，也不发给 AI。上屏后马上按退格删除，就不会记住。"},
+                        {217, L"每周自动备份一次"},
+                        {218, L"用您设置的密码加密，保存在「文档」的 OrangeCell 文件夹里。换电脑或在手机上恢复时需要这个密码。"},
+                        {219, L"随时可以关闭或清空"},
+                        {220, L"在设置的「自定义模型」页里操作。"},
+                        {221, L"OrangeCell can learn from the corrections you pick, on this computer only, with a weekly encrypted "
+                              L"backup. It is off until you turn it on."},
+                        {222, L"打开后设置备份密码，也可以不加密。\nNext: a backup password."},
+                        {IDOK, L"打开 / Turn on"},
+                        {IDCANCEL, L"暂不打开 / Not now"}})
+        SetDlgItemTextW(h, line.first, line.second);
+      SendDlgItemMessageW(h, 211, WM_SETFONT, reinterpret_cast<WPARAM>(self.title), TRUE);
+      for (int id : {213, 215, 217, 219})
+        SendDlgItemMessageW(h, id, WM_SETFONT, reinterpret_cast<WPARAM>(self.bold), TRUE);
+      return TRUE;
+    }
+    if (m != WM_COMMAND) return FALSE;
+    auto self = reinterpret_cast<Introduction*>(GetWindowLongPtrW(h, DWLP_USER));
+    if (LOWORD(w) == IDCANCEL) return EndDialog(h, IDCANCEL);
+    if (LOWORD(w) != IDOK || !self) return FALSE;
+    try {
+      if (self->agreed(h)) EndDialog(h, IDOK);
+    } catch (const std::exception& e) {
+      MessageBoxW(h, wide(errorText(e)).c_str(), L"OrangeCell", MB_OK | MB_ICONINFORMATION);
+    }
+    return TRUE;
+  }
+  bool ask(HINSTANCE instance, HWND owner) {
+    return DialogBoxParamW(instance, MAKEINTRESOURCEW(210), owner, proc, reinterpret_cast<LPARAM>(this)) == IDOK;
   }
 };
 struct Done {
@@ -506,7 +563,7 @@ class App {
     make(window_, L"BUTTON", L"删除 / Delete", WS_TABSTOP, DELETE_POLICY);
     auto tabs = make(window_, WC_TABCONTROLW, L"", WS_TABSTOP, TABS);
     for (auto caption : {L"输入 / Input", L"方案 / Policy", L"测速 / Benchmark",
-                         L"词库 / Dictionary", L"提示词 / Prompts", L"外观 / Theme", L"学习与备份 / Learning"}) {
+                         L"词库 / Dictionary", L"提示词 / Prompts", L"外观 / Theme", L"自定义模型 / Model"}) {
       TCITEMW ti{};
       ti.mask = TCIF_TEXT;
       ti.pszText = const_cast<LPWSTR>(caption);
@@ -611,11 +668,13 @@ class App {
     column_ = 1;
     field(5, DARK_ACCENT, L"深色主题色 / Dark accent", 12, true, true);
     column_ = 0;
-    check(6, LEARNING, L"从我的选择中学习 / Learn from my choices", 12);
+    check(6, LEARNING, L"自定义模型 / Custom model", 12);
     label(6, L"选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。"
-             L"\n\n全部保存在本机，不上传。上屏后马上按退格删除，就不会记住。", 46, 130);
-    button(6, LEARNING_FORGET, L"清空学到的错按和输入 / Forget", 184);
-    label(6, L"清空不影响词库里已经学会的词。", 222, 44);
+             L"\n\n全部保存在本机，不上传，也不发给 AI。上屏后马上按退格删除，就不会记住。"
+             L"\n\n关闭时不记您的选择和错按，不使用已经记住的内容，也不自动备份。已有的内容和备份文件都保留。要从备份恢复，请先打开。"
+             L"常用词仍会排到前面，那是词库自带的功能，不受这个开关影响。", 46, 250);
+    button(6, LEARNING_FORGET, L"清空学到的错按和输入 / Forget", 304);
+    label(6, L"清空不影响词库里已经学会的词。", 342, 44);
     column_ = 1;
     check(6, ENCRYPT_BACKUP, L"加密备份 / Encrypt backups", 12);
     check(6, WEEKLY_BACKUP, L"每周自动备份一次 / Weekly backup", 40);
@@ -643,22 +702,42 @@ class App {
     if (smoke_) SetTimer(window_, 9, 300, nullptr);
     else PostMessageW(window_, OPENED, 0, 0);
   }
-  // Backups are encrypted from the start, so the password is asked for once, at the first opening.
+  // The first opening introduces 自定义模型. The backup password is asked for only after it was agreed to.
   void opened() {
-    if (config_["encryptBackup"].get<bool>() && !config_["backupAsked"].get<bool>() && !Backups(store_).hasPassword()) {
-      askNewPassword();
+    if (!config_["learningAsked"].get<bool>()) {
+      bool plain = false;
+      Introduction page{[&](HWND owner) { return Backups(store_).ready() || askNewPassword(owner, &plain); }};
+      const bool on = page.ask(instance_, window_);
       auto next = store_.load();
-      next["backupAsked"] = true;
+      next["learning"] = on;
+      next["learningAsked"] = true;
+      if (plain) next["encryptBackup"] = false;
       store_.save(next);
-      config_["backupAsked"] = saved_["backupAsked"] = true;
+      for (auto key : {"learning", "learningAsked", "encryptBackup"}) config_[key] = saved_[key] = next[key];
+      checkValue(LEARNING, on);
+      checkValue(ENCRYPT_BACKUP, next["encryptBackup"]);
+      modelState();
+      backupState();
+      status(on ? u8"自定义模型已打开 / Custom model is on" : u8"以后可以在「自定义模型」页打开 / You can turn it on later");
     }
     startUpdate(true);
   }
-  bool askNewPassword() {
+  // Backups belong to the model: they are offered while it is on.
+  void modelState() {
+    const bool on = checked(LEARNING);
+    for (int id : {ENCRYPT_BACKUP, WEEKLY_BACKUP, BACKUP_PASSWORD}) EnableWindow(control(id), on);
+    for (int id : {BACKUP_NOW, BACKUP_RESTORE}) EnableWindow(control(id), on && !backupBusy_);
+    EnableWindow(control(LEARNING_FORGET), !backupBusy_);
+  }
+  // With `plain`, backups without a password can be chosen instead.
+  bool askNewPassword(HWND owner = nullptr, bool* plain = nullptr) {
     PasswordPrompt prompt;
+    prompt.offersPlain = plain != nullptr;
     prompt.message = L"用来加密自学习词库的备份，在手机或其他电脑上恢复时也需要它。请记好，忘记后无法找回。\n"
                      L"Encrypts the backups of your own words. It cannot be recovered.";
-    if (!prompt.ask(instance_, window_)) return false;
+    if (plain) prompt.message += L"\n不加密时，拿到备份文件的人都能看到您常打的词。";
+    if (!prompt.ask(instance_, owner ? owner : window_)) return false;
+    if (prompt.plain) return *plain = true;
     try {
       Backups(store_).setPassword(prompt.result);
     } catch (...) {
@@ -683,13 +762,13 @@ class App {
         break;
       }
     }
-    if (!backups.ready()) value += u8"\n请先设置备份密码 / Set a password first";
+    if (checked(LEARNING) && !backups.ready()) value += u8"\n请先设置备份密码 / Set a password first";
     text(control(BACKUP_STATUS), value);
   }
   void backupJob(int kind, std::function<std::string()> work) {
     if (backupBusy_) return;
     backupBusy_ = true;
-    for (int id : {BACKUP_NOW, BACKUP_RESTORE, LEARNING_FORGET}) EnableWindow(control(id), FALSE);
+    modelState();
     text(control(BACKUP_STATUS), L"处理中，输入服务会暂停片刻… / Working…");
     auto target = window_;
     workers_.emplace_back([target, kind, work = std::move(work)] {
@@ -755,7 +834,22 @@ class App {
   }
   void learningCommand(int id, int notification) {
     if (notification != BN_CLICKED) return;
-    if (id == LEARNING || id == WEEKLY_BACKUP) modified(id);
+    if (id == LEARNING) {
+      // The first time, how backups are protected is chosen before anything is learned.
+      bool plain = false;
+      if (checked(id) && checked(ENCRYPT_BACKUP) && !Backups(store_).hasPassword() && !askNewPassword(nullptr, &plain)) {
+        checkValue(id, false);
+        return;
+      }
+      if (plain) {
+        checkValue(ENCRYPT_BACKUP, false);
+        modified(ENCRYPT_BACKUP);
+      }
+      modified(id);
+      modelState();
+      if (!backupBusy_) backupState();
+    }
+    if (id == WEEKLY_BACKUP) modified(id);
     if (id == ENCRYPT_BACKUP) {
       if (!checked(id) &&
           MessageBoxW(window_, L"备份里有您常打的词，可能包括人名和地址。任何拿到文件的人都能看到内容。\n\n不加密备份？",
@@ -763,8 +857,11 @@ class App {
         checkValue(id, true);
         return;
       }
+      if (checked(id) && !Backups(store_).hasPassword() && !askNewPassword()) {
+        checkValue(id, false);
+        return;
+      }
       modified(id);
-      if (checked(id) && !Backups(store_).hasPassword()) askNewPassword();
     }
     if (id == BACKUP_PASSWORD && askNewPassword() && !checked(ENCRYPT_BACKUP)) {
       checkValue(ENCRYPT_BACKUP, true);
@@ -903,6 +1000,7 @@ class App {
     loadAccent(LIGHT_ACCENT, "lightAccent");
     loadAccent(DARK_ACCENT, "darkAccent");
     loading_ = false;
+    modelState();
   }
   std::string policyLabel(const J& p) {
     return (p["id"] == config_["selectedPolicy"] ? u8"● " : "  ") +
@@ -1202,7 +1300,7 @@ class App {
     if (d->kind == APP_UPDATE) { updateDone(*d); return; }
     if (d->kind >= LEARNING) {
       backupBusy_ = false;
-      for (int id : {BACKUP_NOW, BACKUP_RESTORE, LEARNING_FORGET}) EnableWindow(control(id), TRUE);
+      modelState();
       backupState(d->error.empty() ? d->output : d->error);
       return;
     }
@@ -1530,11 +1628,16 @@ class App {
       require(SendMessageW(control(AI_PLACEMENT),CB_GETCURSEL,0,0)==0,"AI candidate position must default to shift");
       SendMessageW(control(AI_PLACEMENT),CB_SETCURSEL,2,0);modified(AI_PLACEMENT);
       require(save(false) && store_.load()["aiPlacement"]=="reserve","AI candidate position not persisted");
+      require(!checked(LEARNING) && checked(ENCRYPT_BACKUP) && checked(WEEKLY_BACKUP),"The model must be off by default, its backups encrypted");
+      for(int id:{ENCRYPT_BACKUP,WEEKLY_BACKUP,BACKUP_NOW,BACKUP_RESTORE,BACKUP_PASSWORD})
+        require(!IsWindowEnabled(control(id)),"Backups offered while the model is off");
       for(auto pair:{std::pair<int,const char*>{LEARNING,"learning"},{ENCRYPT_BACKUP,"encryptBackup"},{WEEKLY_BACKUP,"weeklyBackup"}}) {
-        require(checked(pair.first),"Learning and encrypted backups must be on by default");
-        checkValue(pair.first,false);modified(pair.first);
-        require(save(false) && store_.load()[pair.second]==false,"Learning or backup setting not persisted");
+        const bool value=!checked(pair.first);
+        checkValue(pair.first,value);modified(pair.first);
+        require(save(false) && store_.load()[pair.second]==value,"Model or backup setting not persisted");
       }
+      modelState();
+      require(IsWindowEnabled(control(BACKUP_NOW)) && IsWindowEnabled(control(ENCRYPT_BACKUP)),"Backups not offered while the model is on");
       require(utf8(text(control(BACKUP_STATUS))).find(u8"备份")!=std::string::npos,"Backup status missing");
       config_=saved_=original;store_.save(original);reload();dirty_=false;
       require(GetClassLongPtrW(window_,GCLP_HICON)!=0,"Window logo missing");
@@ -1768,7 +1871,7 @@ class App {
   App(HINSTANCE instance, const Store& store, bool smoke)
       : instance_(instance),
         store_(store),
-        config_(store.load()),
+        config_((Backups(store).adoptOldSettings(), store.load())),
         saved_(config_),
         smoke_(smoke) {}
   ~App() {

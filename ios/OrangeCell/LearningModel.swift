@@ -36,12 +36,14 @@ struct BackupPassword {
     }
 }
 
-/// 学习与备份: copies of what the keyboard learned. The keyboard keeps it in its private folder, so every step goes
+/// 自定义模型: whether the keyboard learns, and copies of what the keyboard learned. The keyboard keeps it in its private folder, so every step goes
 /// through a request it answers when it comes up (`UserDataExchange`).
 @MainActor
 final class LearningModel: ObservableObject {
     static let shortestPassword = 6
-    private static let askedKey = "backup.asked"
+    private static let askedKey = "model.asked"
+    /// Up to 0.3.88 learning was on without asking, and only the backup password was asked for.
+    private static let passwordAskedKey = "backup.asked"
     private static let patience: TimeInterval = 120
 
     @Published private(set) var message = ""
@@ -51,6 +53,8 @@ final class LearningModel: ObservableObject {
     @Published private(set) var waiting = false
     @Published private(set) var busy = false
     @Published var asksForPassword = false
+    /// The first opening: what 自定义模型 does, and whether to turn it on.
+    @Published var introduces = false
     /// A backup that the saved password does not open.
     @Published var locked: Data?
 
@@ -58,6 +62,8 @@ final class LearningModel: ObservableObject {
     private let password = BackupPassword()
     private var exchange: UserDataExchange?
     private var poll: Task<Void, Never>?
+    /// The switch waits for a password, or for the choice to go without one.
+    private var turnsOn = false
 
     private var library: BackupLibrary? {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
@@ -66,17 +72,25 @@ final class LearningModel: ObservableObject {
 
     var ready: Bool { hasPassword || settings?.keyboard.encryptBackup == false }
 
-    /// When the app opens: asks for a password once, and packs the copy the keyboard made this week.
+    /// When the app opens: introduces 自定义模型 once, and packs the copy the keyboard made this week.
     func open(_ settings: AiSettingsModel, arguments: [String] = ProcessInfo.processInfo.arguments) {
         guard self.settings == nil else { return }
         self.settings = settings
         exchange = UserDataExchange(context: settings.context)
         let asked = UserDefaults.standard.bool(forKey: Self.askedKey)
         // The Keychain outlives the app: a password from before a reinstall is not one the person set here.
-        if !asked { password.delete() }
+        if !asked, !UserDefaults.standard.bool(forKey: Self.passwordAskedKey) { password.delete() }
         refresh()
         noteReady()
-        if !asked, !ready, !arguments.contains(where: { $0.hasPrefix("-OC") }) { asksForPassword = true }
+        if !asked {
+            if ready {
+                // Chose a password, or backups without one, in an older version: everything stays as it was.
+                markAsked()
+            } else {
+                if settings.keyboard.learning { settings.setKeyboard(\.learning, false) }
+                introduces = !arguments.contains { $0.hasPrefix("-OC") }
+            }
+        }
         packWeekly()
     }
 
@@ -85,9 +99,24 @@ final class LearningModel: ObservableObject {
         backups = library?.list() ?? []
     }
 
-    func markAsked() { UserDefaults.standard.set(true, forKey: Self.askedKey) }
+    private func markAsked() { UserDefaults.standard.set(true, forKey: Self.askedKey) }
 
-    /// The keyboard makes its weekly copy only when the app can finish the backup.
+    /// 打开 or 暂不打开 on the introduction page, and the switch in the settings.
+    func turn(_ on: Bool) {
+        guard !on || ready else { turnsOn = true; asksForPassword = true; return }
+        markAsked()
+        settings?.setKeyboard(\.learning, on)
+        if !on, let exchange { exchange.remove(exchange.automatic) }
+        introduces = false
+    }
+
+    /// The password sheet is gone, with or without an answer.
+    func passwordClosed() {
+        if turnsOn, ready { turn(true) }
+        turnsOn = false
+    }
+
+    /// The keyboard learns, and makes its weekly copy, only when the app can finish the backup.
     private func noteReady() {
         guard let settings, settings.keyboard.backupReady != ready else { return }
         settings.setKeyboard(\.backupReady, ready)
@@ -100,7 +129,6 @@ final class LearningModel: ObservableObject {
             message = "无法保存密码，请重试"
             return false
         }
-        markAsked()
         settings?.setKeyboard(\.encryptBackup, true)
         refresh()
         noteReady()
@@ -109,7 +137,6 @@ final class LearningModel: ObservableObject {
     }
 
     func setPlain() {
-        markAsked()
         settings?.setKeyboard(\.encryptBackup, false)
         noteReady()
     }
@@ -204,7 +231,7 @@ final class LearningModel: ObservableObject {
     }
 
     private func packWeekly() {
-        guard let exchange, ready else { return }
+        guard let exchange, let settings, settings.keyboard.modelOn else { return }
         let files = exchange.files(in: exchange.automatic)
         guard !files.isEmpty else { return }
         Task {

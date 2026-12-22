@@ -11,31 +11,28 @@ import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import com.osfans.trime.R
 import com.osfans.trime.daemon.RimeDaemon
-import com.osfans.trime.data.prefs.AppPrefs
 import com.osfans.trime.ui.setup.SetupActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
-import org.junit.Assume.assumeFalse
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import java.util.regex.Pattern
 
-/** An upgrade from 1.12.15 or older opens the setup wizard at the backup step, the only one that is not done yet. */
+/** The wizard opens at the first step that is not done yet, such as the last one when another keyboard is selected. */
 class SetupWizardTest {
     private val ins = InstrumentationRegistry.getInstrumentation()
-    private val prefs = AppPrefs.defaultInstance().learning
 
-    @Test fun theBackupStepOpensWhenTheWindowGetsFocusBeforeThePageExists() {
-        assumeFalse("this device has a backup password", BackupStore(ins.targetContext).hasPassword())
+    @Test fun aLaterStepOpensWhenTheWindowGetsFocusBeforeThePageExists() {
         val device = UiDevice.getInstance(ins)
         val packageName = ins.targetContext.packageName
         val service = "$packageName/com.osfans.trime.ime.core.TrimeInputMethodService"
         device.executeShellCommand("appops set $packageName MANAGE_EXTERNAL_STORAGE allow")
         device.executeShellCommand("ime enable $service")
-        device.executeShellCommand("ime set $service")
-        val asked = prefs.backupAsked.getValue()
-        val encrypts = prefs.encryptBackup.getValue()
+        val other = device.executeShellCommand("ime list -s").lines().map(String::trim).firstOrNull { it.isNotEmpty() && !it.startsWith(packageName) }
+        assumeTrue("there is no other keyboard", other != null)
+        device.executeShellCommand("ime set $other")
         var wizard: Activity? = null
         // The first start after an upgrade is slow enough for this to happen by itself.
         val early = object : Application.ActivityLifecycleCallbacks {
@@ -56,20 +53,17 @@ class SetupWizardTest {
         val app = ins.targetContext.applicationContext as Application
         app.registerActivityLifecycleCallbacks(early)
         try {
-            prefs.encryptBackup.setValue(true)
-            prefs.backupAsked.setValue(false)
             ins.targetContext.startActivity(
                 Intent(ins.targetContext, SetupActivity::class.java)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
             )
-            val button = Pattern.compile(Pattern.quote(ins.targetContext.getString(R.string.setup__backup)), Pattern.CASE_INSENSITIVE)
-            assertTrue("the backup step is not shown", device.wait(Until.hasObject(By.text(button)), 15_000))
+            val button = Pattern.compile(Pattern.quote(ins.targetContext.getString(R.string.setup__select_ime)), Pattern.CASE_INSENSITIVE)
+            assertTrue("the last step is not shown", device.wait(Until.hasObject(By.text(button)), 15_000))
             assertNotNull(wizard)
         } finally {
             app.unregisterActivityLifecycleCallbacks(early)
             wizard?.let { ins.runOnMainSync(it::finish) }
-            prefs.encryptBackup.setValue(encrypts)
-            prefs.backupAsked.setValue(asked)
+            device.executeShellCommand("ime set $service")
         }
     }
 

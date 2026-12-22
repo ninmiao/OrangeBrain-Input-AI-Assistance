@@ -59,10 +59,10 @@ J defaultConfiguration() {
            {"beforeLength", 50},
            {"afterLength", 0},
            {"outputTokenBudget", 256},
-           {"learning", true},
+           {"learning", false},
+           {"learningAsked", false},
            {"encryptBackup", true},
            {"weeklyBackup", true},
-           {"backupAsked", false},
            {"policies", J::array({defaultPolicy(), defaultPolicy("openrouter"),
                                   defaultPolicy("gemini")})}};
 }
@@ -108,6 +108,7 @@ J normalizeConfiguration(J c) {
   if (revision < 3) c["assistantEnabled"] = legacyAssistant;
   // Both legacy trigger policies now request AI after the same debounce.
   c.erase("forceAi");
+  c.erase("backupAsked");
   c["settingsRevision"] = 3;
   c["candidateCount"] = 1;
   c["completion"] = false;
@@ -167,7 +168,7 @@ void validateConfiguration(const J& c) {
   require(c.is_object(), "Invalid settings");
   for (auto key : {"enabled", "assistantEnabled", "enterOriginal", "spaceOriginal",
                    "wordSegmentation", "contextEnabled", "learning",
-                   "encryptBackup", "weeklyBackup", "backupAsked"})
+                   "learningAsked", "encryptBackup", "weeklyBackup"})
     require(c.at(key).is_boolean(), "Invalid switch");
   // Legacy settings for older brokers. The shared stream parser limits slots.
   require(c.at("candidateCount") == 1 && c.at("completion") == false,

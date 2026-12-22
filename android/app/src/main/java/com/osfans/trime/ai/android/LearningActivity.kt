@@ -23,7 +23,7 @@ import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.util.Date
 
-/** 学习与备份: what the keyboard learned from corrections, and copies of it in the user's own folder. */
+/** 自定义模型: whether the keyboard learns from corrections, what it learned, and copies of it in the user's own folder. */
 class LearningActivity : AppCompatActivity() {
     private val prefs = AppPrefs.defaultInstance().learning
     private lateinit var store: BackupStore
@@ -74,14 +74,22 @@ class LearningActivity : AppCompatActivity() {
 
     private fun render() {
         val previous = if (::page.isInitialized) page else null
-        page = SettingsPage(this, "学习与备份")
+        val on = prefs.enabled.getValue()
+        page = SettingsPage(this, "自定义模型")
         with(page) {
-            section("学习")
-            toggle("从我的选择中学习", prefs.enabled.getValue()) { prefs.enabled.setValue(it) }
-            note("选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传；密码框和无痕输入框不学习。上屏后马上删掉，就不会记住。")
+            section("记住您的输入习惯")
+            toggle("自定义模型", on, ::turn)
+            note("选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码框和无痕输入框不学习。上屏后马上删掉，就不会记住。")
+            if (!on) note("关闭时不记您的选择和错按，不使用已经记住的内容，也不自动备份。已有的内容和备份文件都保留。要从备份恢复，请先打开。常用词仍会排到前面，那是词库自带的功能，不受这个开关影响。")
+
+            section("学到的内容")
             action(if (memories.isEmpty()) "记住的输入：暂无" else "记住的输入：${memories.size} 条") { if (memories.isNotEmpty()) showMemories() }
             action("清空学到的错按和输入") { confirmClear() }
             note("清空不影响词库里已经学会的词。")
+            if (!on) {
+                status = note("")
+                return@with
+            }
 
             section("备份")
             status = note(statusText())
@@ -124,6 +132,15 @@ class LearningActivity : AppCompatActivity() {
                 busy = false
             }
         }
+    }
+
+    /** The first time, how backups are protected is chosen before anything is learned. */
+    private fun turn(on: Boolean) {
+        fun done() {
+            store.turnModel(on)
+            render()
+        }
+        if (!on || store.ready) done() else askNewPassword(this, store, plain = ::done, onCancel = { render() }, done = ::done)
     }
 
     private fun changeEncryption(on: Boolean) {
@@ -231,13 +248,13 @@ class LearningActivity : AppCompatActivity() {
             views.forEach { addView(it) }
         }
 
-        /** Asked at first setup and from the settings page. */
+        /** Asked when 自定义模型 is turned on, and from its settings page. */
         fun askNewPassword(activity: Activity, store: BackupStore, plain: (() -> Unit)? = null, onCancel: () -> Unit = {}, done: () -> Unit) {
             val first = passwordField(activity, "密码（至少 $MIN_PASSWORD 位）")
             val second = passwordField(activity, "再输入一次")
             val builder = AlertDialog.Builder(activity, androidx.appcompat.R.style.Theme_AppCompat_DayNight_Dialog_Alert)
                 .setTitle("设置备份密码")
-                .setMessage("用来加密自学习词库的备份。请记好，忘记后无法找回。")
+                .setMessage("用来加密自学习词库的备份。请记好，忘记后无法找回。" + if (plain != null) "\n\n不加密时，拿到备份文件的人都能看到您常打的词。" else "")
                 .setView(padded(activity, first, second))
                 .setPositiveButton("保存", null)
                 .setNegativeButton("取消") { _, _ -> onCancel() }

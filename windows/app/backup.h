@@ -28,12 +28,15 @@ class Backups {
   std::string password() const;
   // Encrypted backups wait until there is a password.
   bool ready() const;
+  // Up to 1.14.10 learning was on without asking. Whoever chose a password, or backups without one,
+  // keeps it as it was; for everyone else it is off until they answer the introduction.
+  void adoptOldSettings() const;
   std::vector<fs::path> list() const;  // newest first
   fs::path create(const std::string& version) const;
   // Adds to what is here: nothing is replaced, and twice is the same as once.
   void restore(const BackupContents& contents) const;
   void forget() const;
-  bool due() const;
+  bool due() const;  // never while 自定义模型 (`learning`) is off
 
  private:
   Store store_;

@@ -21,7 +21,7 @@ struct KeyPreferences {
   std::string lightAccent="tabby",darkAccent="tabby";
   bool assistantEnabled=false;
   std::string aiPlacement="shift";
-  bool learning=true;
+  bool learning=false;
 };
 inline std::optional<KeyPreferences> readKeyPreferences(const std::filesystem::path& path) {
   try {
@@ -40,7 +40,7 @@ inline std::optional<KeyPreferences> readKeyPreferences(const std::filesystem::p
         std::clamp(tree.get<int>("afterLength",0),0,500),0,
         tree.get<std::string>("aiShortcut","f8"),tree.get<bool>("wordSegmentation",true),
         tree.get<std::string>("lightAccent","tabby"),tree.get<std::string>("darkAccent","tabby"),
-        assistant,tree.get<std::string>("aiPlacement","shift"),tree.get<bool>("learning",true)};
+        assistant,tree.get<std::string>("aiPlacement","shift"),tree.get<bool>("learning",false)};
   } catch(...) { return {}; }
 }
 // Read settings independently of cloud latency. The serialized input-service thread
