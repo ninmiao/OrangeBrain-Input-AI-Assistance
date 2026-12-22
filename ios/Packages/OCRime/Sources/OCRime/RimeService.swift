@@ -400,7 +400,7 @@ public final class RimeService {
     public func commitComposition(completion: @escaping (RimeUpdate) -> Void) {
         deliver(completion) {
             guard let session = self.activeSession() else { return Self.failedUpdate }
-            if let first = session.preferred { return self.selectLocked(0, expecting: first.candidate.text) }
+            if let place = session.preferred { return self.selectLocked(place, expecting: nil) }
             let raw = session.rawInput()
             let handled = session.commitComposition()
             var update = self.finish(session, handled: handled)
@@ -565,9 +565,9 @@ public final class RimeService {
 
     private func processLocked(_ key: RimeKey, literalDigits: Bool = false, tap: LetterTapCosts? = nil) -> RimeUpdate {
         guard let session = activeSession() else { return Self.failedUpdate }
-        if let first = session.preferred, Self.confirms(key) {
+        if let place = session.preferred, Self.confirms(key) {
             // Rime does not know the candidate on screen and would confirm its own.
-            let chosen = selectLocked(0, expecting: first.candidate.text)
+            let chosen = selectLocked(place, expecting: nil)
             guard key != .space, let text = chosen.commit else { return chosen }
             var next = finish(session, handled: session.process(key))
             next.commit = text + (next.commit ?? "")

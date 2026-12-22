@@ -13,8 +13,8 @@ final class RimeSession {
     /// What is shown when it differs from Rime's own list: corrections and remembered texts are in it.
     private(set) var typingChoices: [Choice] = []
     private(set) var typingInput = ""
-    /// The first choice, when Rime would confirm another one (space, punctuation).
-    private(set) var preferred: Choice?
+    /// The place of the highlighted choice, when Rime would confirm another one (space, punctuation).
+    private(set) var preferred: Int?
     /// The letters as they were before the current operation: what a commit stands for.
     var composedInput = ""
 
@@ -41,16 +41,13 @@ final class RimeSession {
                 typingChoices.append(Choice(candidate: update.candidates[index], nativeIndex: index))
             }
         }
-        guard let first = typingChoices.first else { return }
+        guard !typingChoices.isEmpty else { return }
         typingInput = raw
         if typingChoices.count > limit { typingChoices.removeLast(typingChoices.count - limit) }
         update.candidates = typingChoices.map(\.candidate)
-        let highlighted = update.highlighted
-        if highlighted > 0 {
-            update.highlighted = typingChoices.firstIndex { $0.nativeIndex == highlighted } ?? 0
-        } else if first.nativeIndex != 0 {
-            preferred = first
-        }
+        // The highlight is a place on screen: the next page starts where it would in Rime's own list.
+        let place = update.highlighted
+        if typingChoices.indices.contains(place), typingChoices[place].nativeIndex != place { preferred = place }
     }
 
     private let api: UnsafeMutablePointer<RimeApi>

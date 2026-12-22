@@ -118,6 +118,17 @@ final class RimeSessionTests: XCTestCase {
         let cleared = service.clearSync()
         XCTAssertFalse(cleared.isComposing)
         XCTAssertEqual(cleared.preedit, "")
+        // Space takes the highlighted candidate, also in a list that is not in Rime's own order.
+        for input in ["ni", "nihao", "xianhyu"] {
+            _ = service.typeSync(input)
+            let page = service.changePageSync(backward: false)
+            guard page.candidates.indices.contains(page.highlighted) else { XCTFail(input); continue }
+            let text = page.candidates[page.highlighted].text
+            let done = service.processSync(.space)
+            // A candidate for part of the letters stays in the composition.
+            XCTAssertEqual(done.commit ?? String(done.preedit.prefix(text.count)), text, input)
+            _ = service.clearSync()
+        }
         service.stopSync()
     }
 
