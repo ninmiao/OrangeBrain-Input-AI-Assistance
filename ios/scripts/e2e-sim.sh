@@ -43,7 +43,7 @@ FOOTPRINTS="$OUT/footprints.tsv"
 : > "$FOOTPRINTS"
 FAILURES=0
 
-log() { echo "[e2e] $*"; }
+log() { echo "[e2e] +${SECONDS}s $*"; }
 row() { echo "| $1 | $2 |" >> "$RESULT"; log "$1: $2"; }
 check() {
   # check <name> <0|1 as exit status of the condition> [detail]
@@ -69,6 +69,48 @@ boot() {
 reboot() {
   xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
   boot
+}
+
+# Push, widgets, photos, health, Siri and the like: nothing a keyboard needs. In a new simulator they keep the three
+# cores of a runner busy for minutes, and the first UI test after a start then ran into time-outs.
+UNUSED_SERVICES="
+apsd amsaccountsd amsengagementd ap.adprivacyd ap.promotedcontentd activityawardsd activitysharingd appstored askpermissiond
+assetsd photoanalysisd photolibraryd mediaanalysisd medialibraryd assistant_cdmd assistant_service assistantd siri.context.service
+siriactionsd siriinferenced siriknowledged sirittsd avatarsd BiomeAgent biomesyncd calaccessd carkitd chronod cloudd
+contacts.postersyncd corespotlightservice searchd spotlightknowledged spotlightknowledged.updater dataaccess.dataaccessd
+duetexpertd proactived proactiveeventtrackerd suggestd email.maild icloudmailagent familycircled feedbackd financed
+findmy.findmylocated fitcore fitnesscoachingd fitnessintelligenced followupd gamed generativeexperiencesd geoanalyticsd geod navd
+healthappd healthcontentd healthd homed homeeventsd identityservicesd intelligencecontextd intelligenceplatformd
+knowledgeconstructiond itunescloudd itunesstored jetpackassetd modelcatalogd modelmanagerd nanoprefsyncd.2 nanoregistryd
+nanoregistrylaunchd nanotimekitcompaniond newsd parsecd parsec-fbf passd peopled remindd replicatord routined
+SafariBookmarksSyncAgent WebBookmarks.webbookmarksd sleepd sociallayerd sportsd StatusKitAgent triald tvremoted
+UsageTrackingAgent voicebankingd wcd weatherd
+"
+
+running_unused_services() {
+  xcrun simctl spawn "$UDID" launchctl list 2>/dev/null \
+    | awk -v names="$(echo $UNUSED_SERVICES)" 'BEGIN {count = split(names, list, " "); for (i = 1; i <= count; i++) unused["com.apple." list[i]] = 1}
+        $1 > 0 && $3 in unused {print $3}'
+}
+
+stop_unused_services() {
+  local label
+  if [ -n "${GITHUB_ACTIONS:-}" ]; then sudo -n mdutil -a -i off >/dev/null 2>&1 & fi
+  log "$(running_unused_services | wc -l | tr -d ' ') unused services running"
+  for label in $UNUSED_SERVICES; do echo "$label"; done \
+    | xargs -P 6 -I{} xcrun simctl spawn "$UDID" launchctl bootout "system/com.apple.{}" >> "$LOGS/services.txt" 2>&1 || true
+  log "$(running_unused_services | wc -l | tr -d ' ') unused services left"
+}
+
+# wait_until_idle <seconds>: until two samples in a row leave 40 percent of the processor free.
+wait_until_idle() {
+  local limit=$((SECONDS + $1)) idle calm=0
+  while [ "$SECONDS" -lt "$limit" ]; do
+    idle="$(top -l 2 -s 2 -n 0 2>/dev/null | awk '/CPU usage/ {value = $(NF - 1)} END {print int(value)}')"
+    if [ "${idle:-0}" -ge 40 ]; then calm=$((calm + 1)); else calm=0; fi
+    if [ "$calm" -ge 2 ]; then log "idle"; return; fi
+  done
+  log "still busy after $1 s"
 }
 
 keyboard_pid() { pgrep -f "OrangeCellKeyboard.appex/OrangeCellKeyboard" | head -n 1; }
@@ -109,7 +151,10 @@ measure_footprint() {
     return
   fi
   footprint "$pid" > "$LOGS/footprint-$label.txt" 2>&1 || true
-  vmmap -summary "$pid" > "$LOGS/vmmap-$label.txt" 2>&1 || true
+  # Where the memory goes is recorded once per run: vmmap holds the keyboard still for many seconds.
+  case "$label" in
+    typing | ai) vmmap -summary "$pid" > "$LOGS/vmmap-$label.txt" 2>&1 || true ;;
+  esac
   mb="$(footprint_mb "$LOGS/footprint-$label.txt")"
   printf '%s\t%s\n' "$label" "$mb" >> "$FOOTPRINTS"
   row "keyboard process footprint after $label ($CONFIGURATION, pid $pid)" "$mb MB"
@@ -220,6 +265,8 @@ run_ui_test() {
     find "$SIM_DATA/Containers/Data/PluginKitPlugin" -type d -name rime-user -prune -exec rm -rf {} + 2>/dev/null || true
   fi
   boot
+  stop_unused_services
+  wait_until_idle 120
   run_ui_test_once "$tag" "$target"
 }
 
@@ -279,6 +326,8 @@ if [ ! -d "$PRODUCTS/OrangeCell.app" ] || [ ! -d "$PRODUCTS/OCTestHost.app" ]; t
 fi
 
 boot
+log "booted"
+stop_unused_services
 [ "$MODE" = smoke ] || shot "e2e-00-springboard"
 if ! xcrun simctl install "$UDID" "$PRODUCTS/OrangeCell.app"; then row "install OrangeCell.app" "FAILED"; exit 2; fi
 if ! xcrun simctl install "$UDID" "$PRODUCTS/OCTestHost.app"; then row "install OCTestHost.app" "FAILED"; exit 2; fi
@@ -300,9 +349,16 @@ seed_keyboards() {
   # When the system brings up its own keyboard first, its introduction to slide typing covers the globe key.
   xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true >> "$LOGS/seed.txt" 2>&1
 }
+# An app reads the list when it starts: start the hosts and the keyboard anew, not the whole simulator.
+apply_keyboards() {
+  local id
+  for id in testhost testhost2; do xcrun simctl terminate "$UDID" "$APP_ID.$id" >/dev/null 2>&1 || true; done
+  pkill -9 -f "OrangeCellKeyboard.appex/OrangeCellKeyboard" >/dev/null 2>&1 || true
+}
 : > "$LOGS/seed.txt"
 seed_keyboards
-reboot
+apply_keyboards
+wait_until_idle 120
 
 if [ "$MODE" = smoke ]; then
   exec bash "$SCRIPTS/ui-test.sh" smoke \
@@ -408,7 +464,7 @@ PY
     check "Settings UI: Allow Full Access" 1 "(see ui-settings-fullaccess logs)"
   fi
   seed_keyboards
-  reboot
+  apply_keyboards
 
   # The app agrees to cloud AI, stores a made-up key and routes the three endpoints to the mock service.
   xcrun simctl launch "$UDID" "$APP_ID" -OCSeedAi "http://127.0.0.1:$MOCK_PORT" -OCSeedAiMode assistant >/dev/null 2>&1
@@ -456,7 +512,7 @@ PY
     check "Settings UI: Full Access off again" 1 "(see ui-settings-fullaccess-off logs)"
   fi
   seed_keyboards
-  reboot
+  apply_keyboards
   before_off="$(mock_requests)"
   NAME_OFF="ai: without Full Access the AI row shows its hint and the keys do nothing"
   if run_ui_test "ai-off" "OrangeCellUITests/KeyboardUITests/testAiNeedsFullAccess"; then
@@ -513,7 +569,7 @@ if [ "$MODE" = "full" ]; then
     check "Settings UI: Allow Full Access" 1 "(see ui-settings-fullaccess logs)"
   fi
   seed_keyboards
-  reboot
+  apply_keyboards
 
   # ------------------------------ phase B: Full Access on, same phrase first, deployment, restart
   NAME_B="phase B: with Full Access 种过 is still first, the app deploys, the keyboard restarts, 种过 is still first"
@@ -579,7 +635,7 @@ PY
   defaults_dump="$(xcrun simctl spawn "$UDID" defaults read -g AppleKeyboards 2>&1)"
   echo "$defaults_dump" > "$LOGS/keyboards-after-fullaccess-off.txt"
   seed_keyboards
-  reboot
+  apply_keyboards
   NAME_C="phase C: Full Access off again, 种过 is still first"
   if run_ui_test "fullaccess-off" "OrangeCellUITests/KeyboardUITests/testLearnedPhraseIsFirst"; then
     check "$NAME_C" 0
