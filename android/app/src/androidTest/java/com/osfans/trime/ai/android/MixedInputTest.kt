@@ -36,6 +36,16 @@ class MixedInputTest {
    }
   } finally {s.runOnReady{clearComposition();setRuntimeOption("ascii_mode",false)};RimeDaemon.destroySession("mixed-key-test")}
  }
+ @Test fun returnKeepsTheLettersAfterTheCaret()=runBlocking {
+  val d=UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());val s=RimeDaemon.createSession("caret-return-test")
+  try {
+   d.findObject(By.desc("test-editor")).text="";d.waitForIdle();delay(500)
+   s.runOnReady{clearComposition();selectSchema("orangecell_wanxiang");setRuntimeOption("ascii_mode",false)}
+   for(ch in "nihao") s.runOnReady{processKey(ch.code)}
+   s.runOnReady{moveCursorPos(3);processKey(0xff0d)};delay(300)
+   assertEquals("",s.run{rawInputCached});assertEquals("nihao",d.findObject(By.desc("test-editor")).text)
+  } finally {s.runOnReady{clearComposition()};RimeDaemon.destroySession("caret-return-test")}
+ }
  @Test fun numberRowCanBeDisabledAndUsesSmallFont()=runBlocking {
   val s=RimeDaemon.createSession("number-row-test");val prefs=AppPrefs.defaultInstance().keyboard;val old=prefs.numberRowEnabled.getValue()
   try {

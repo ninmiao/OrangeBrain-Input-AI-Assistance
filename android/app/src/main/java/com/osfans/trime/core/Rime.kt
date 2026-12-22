@@ -309,6 +309,11 @@ class Rime :
     }
 
     private fun processKeyInner(value: Int, modifiers: Int, isVirtual: Boolean): Boolean {
+        // Return commits only the letters up to the caret; the ones after it would be lost.
+        if (value == 0xff0d && modifiers == 0) {
+            val end = getRimeRawInput().length
+            if (getRimeCaretPos() < end) setRimeCaretPos(end)
+        }
         val handled = processRimeKey(value, modifiers)
         emitResponse()
         if (!handled) {

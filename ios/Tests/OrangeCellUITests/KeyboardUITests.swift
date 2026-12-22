@@ -401,25 +401,24 @@ final class KeyboardUITests: XCTestCase {
 
     // MARK: user dictionary: one live place, whatever the Full Access switch says
 
-    /// Which candidate to tap to teach the keyboard 拟好 for nihao. The phrase starts third and is first
-    /// after one choice; RimeSessionTests asserts that (`learning.tapIndices` starts 2, 0). These positions
-    /// hold with near-key correction off, which e2e-sim.sh sets for the full and hosts runs.
-    private let learnIndex = 2
+    // What the keyboard is taught: 种过 for zhongguo, 时节 for shijie, 写写 for xiexie. Each is second at first (after
+    // 中国, 世界, 谢谢) and first after one choice, with near-key correction on: without Full Access the keyboard cannot
+    // read the settings and uses the defaults. RimeSessionTests checks these places.
 
     /// Phase A (no Full Access): teach the keyboard.
     func testLearnAPhrase() throws {
         let field = openHostAndFocus()
         warmUp(field)
-        type("nihao")
+        type("zhongguo")
         Thread.sleep(forTimeInterval: 1)
         saveShot("system-learn-1-before")
-        candidate(learnIndex).tap()
-        waitForField(field, "candidate \(learnIndex) should have inserted 拟好") { $0 == "拟好" }
-        type("nihao")
+        candidate(1).tap()
+        waitForField(field, "the second candidate should have inserted 种过") { $0 == "种过" }
+        type("zhongguo")
         Thread.sleep(forTimeInterval: 1)
         saveShot("system-learn-2-learned")
         candidate(0).tap()
-        waitForField(field, "after learning, 拟好 should be the first candidate") { $0 == "拟好拟好" }
+        waitForField(field, "after learning, 种过 should be the first candidate") { $0 == "种过种过" }
         requestHelper("footprint-learned")
     }
 
@@ -427,11 +426,11 @@ final class KeyboardUITests: XCTestCase {
     func testLearnedPhraseIsFirst() throws {
         let field = openHostAndFocus()
         warmUp(field)
-        type("nihao")
+        type("zhongguo")
         Thread.sleep(forTimeInterval: 1)
         saveShot("system-learned-candidates")
         candidate(0).tap()
-        waitForField(field, "the learned 拟好 should be first after the Full Access switch changed") { $0 == "拟好" }
+        waitForField(field, "the learned 种过 should be first after the Full Access switch changed") { $0 == "种过" }
     }
 
     /// Phase B (Full Access on): the learned phrase is still first, the app deploys while the keyboard runs,
@@ -439,11 +438,11 @@ final class KeyboardUITests: XCTestCase {
     func testLearnedPhraseSurvivesDeployAndKeyboardRestart() throws {
         var field = openHostAndFocus()
         warmUp(field)
-        type("nihao")
+        type("zhongguo")
         Thread.sleep(forTimeInterval: 1)
         saveShot("system-learned-candidates")
         candidate(0).tap()
-        waitForField(field, "the learned 拟好 should be first with Full Access on") { $0 == "拟好" }
+        waitForField(field, "the learned 种过 should be first with Full Access on") { $0 == "种过" }
         requestHelper("footprint-fullaccess")
 
         // the app deploys while the keyboard is up; typing goes on
@@ -459,7 +458,7 @@ final class KeyboardUITests: XCTestCase {
         type("woyaochihuoguo")
         Thread.sleep(forTimeInterval: 1)
         candidate(0).tap()
-        waitForField(field, "typing must still work after the app deployed") { $0 == "拟好我要吃火锅" }
+        waitForField(field, "typing must still work after the app deployed") { $0 == "种过我要吃火锅" }
 
         // the keyboard process dies (as when the system reclaims memory); a new one starts
         requestHelper("kill-keyboard")
@@ -467,11 +466,11 @@ final class KeyboardUITests: XCTestCase {
         field = openHostAndFocus()
         warmUp(field)
         saveShot("system-restart-1-keyboard")
-        type("nihao")
+        type("zhongguo")
         Thread.sleep(forTimeInterval: 1)
         saveShot("system-restart-2-candidates")
         candidate(0).tap()
-        waitForField(field, "the learned 拟好 should still be first after the restart") { $0 == "拟好" }
+        waitForField(field, "the learned 种过 should still be first after the restart") { $0 == "种过" }
         requestHelper("footprint-restarted")
     }
 
@@ -508,48 +507,48 @@ final class KeyboardUITests: XCTestCase {
     /// folder for leftovers of a repair).
     func testLearningAcrossTwoHostApps() throws {
         let host1 = app
-        // host 1 learns 拟好 (third candidate of nihao)
+        // host 1 learns 种过 (second candidate of zhongguo)
         app = host1
         var field1 = openHostAndFocus()
         warmUp(field1)
-        type("nihao")
-        Thread.sleep(forTimeInterval: 1)
-        candidate(2).tap()
-        waitForField(field1, "host 1: the third candidate should have inserted 拟好") { $0 == "拟好" }
-
-        // host 2 (a second keyboard process) learns 种过 (second candidate of zhongguo)
-        app = host2
-        var field2 = openHostAndFocus()
-        warmUp(field2)
-        type("nihao")
-        Thread.sleep(forTimeInterval: 1)
-        candidate(0).tap()
-        waitForField(field2, "host 2 should already see the phrase host 1 learned") { $0 == "拟好" }
         type("zhongguo")
         Thread.sleep(forTimeInterval: 1)
         candidate(1).tap()
-        waitForField(field2, "host 2: the second candidate should have inserted 种过") { $0 == "拟好种过" }
+        waitForField(field1, "host 1: the second candidate should have inserted 种过") { $0 == "种过" }
+
+        // host 2 (a second keyboard process) learns 时节 (second candidate of shijie)
+        app = host2
+        var field2 = openHostAndFocus()
+        warmUp(field2)
+        type("zhongguo")
+        Thread.sleep(forTimeInterval: 1)
+        candidate(0).tap()
+        waitForField(field2, "host 2 should already see the phrase host 1 learned") { $0 == "种过" }
+        type("shijie")
+        Thread.sleep(forTimeInterval: 1)
+        candidate(1).tap()
+        waitForField(field2, "host 2: the second candidate should have inserted 时节") { $0 == "种过时节" }
         saveShot("system-hosts-2-learned")
         requestHelper("footprint-host2")
 
         // back to host 1 (its keyboard process was in the background): both phrases are first
         field1 = switchTo(host1)
+        type("shijie")
+        Thread.sleep(forTimeInterval: 1)
+        candidate(0).tap()
+        waitForField(field1, "host 1 should see the phrase host 2 learned") { $0 == "种过时节" }
         type("zhongguo")
         Thread.sleep(forTimeInterval: 1)
         candidate(0).tap()
-        waitForField(field1, "host 1 should see the phrase host 2 learned") { $0 == "拟好种过" }
-        type("nihao")
-        Thread.sleep(forTimeInterval: 1)
-        candidate(0).tap()
-        waitForField(field1, "host 1 keeps its own phrase") { $0 == "拟好种过拟好" }
+        waitForField(field1, "host 1 keeps its own phrase") { $0 == "种过时节种过" }
         saveShot("system-hosts-1-back")
 
         // and once more to host 2
         field2 = switchTo(host2)
-        type("zhongguo")
+        type("shijie")
         Thread.sleep(forTimeInterval: 1)
         candidate(0).tap()
-        waitForField(field2, "host 2 still has both phrases first") { $0 == "拟好种过种过" }
+        waitForField(field2, "host 2 still has both phrases first") { $0 == "种过时节时节" }
         requestHelper("footprint-hosts-done")
     }
 
@@ -557,29 +556,29 @@ final class KeyboardUITests: XCTestCase {
     /// Needs a phrase learned in an earlier process (testLearnAPhrase or the two-host test) to check both.
     func testLearningSurvivesAKillRightAfterTheCommit() throws {
         app = XCUIApplication(bundleIdentifier: hostBundleID)
-        // A process that learns 时节 and dies a moment later.
+        // A process that learns 写写 and dies a moment later.
         var field = openHostAndFocus()
         warmUp(field)
-        type("shijie")
+        type("xiexie")
         Thread.sleep(forTimeInterval: 1)
         candidate(1).tap()
-        waitForField(field, "the second candidate should have inserted 时节") { $0 == "时节" }
+        waitForField(field, "the second candidate should have inserted 写写") { $0 == "写写" }
         requestHelper("kill-keyboard")          // kill -9 at once: no hide, no deploy
         app.terminate()
 
         // The next process has the word learned just before the kill, and the one learned long before.
         field = openHostAndFocus()
         warmUp(field)
-        type("shijie")
+        type("xiexie")
         Thread.sleep(forTimeInterval: 1)
         saveShot("system-kill-1-last-word")
         candidate(0).tap()
-        waitForField(field, "the word committed right before the kill is missing") { $0 == "时节" }
-        type("nihao")
+        waitForField(field, "the word committed right before the kill is missing") { $0 == "写写" }
+        type("zhongguo")
         Thread.sleep(forTimeInterval: 1)
         saveShot("system-kill-2-earlier-word")
         candidate(0).tap()
-        waitForField(field, "the word learned earlier is missing") { $0 == "时节拟好" }
+        waitForField(field, "the word learned earlier is missing") { $0 == "写写种过" }
     }
 
     // MARK: the AI row (the mock service, the made-up key and the routes are set up by e2e-sim.sh in mode ai)

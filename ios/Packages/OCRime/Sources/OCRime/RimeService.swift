@@ -577,6 +577,7 @@ public final class RimeService {
             let costs = tap?.count == 26 ? tap! : []
             costs.withUnsafeBufferPointer { oc_learning_tap(CChar(key.code), costs.isEmpty ? nil : $0.baseAddress) }
         }
+        if key == .enter { session.moveCompositionCursorToEnd() }
         return finish(session, handled: literalDigits ? session.processKeyboardKey(key) : session.process(key))
     }
 

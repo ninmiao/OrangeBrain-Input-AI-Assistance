@@ -48,7 +48,7 @@ final class EmbeddedKeyboardUITests: XCTestCase {
             if condition() { return }
             Thread.sleep(forTimeInterval: 0.3)
         }
-        XCTFail(message)
+        XCTFail("\(message) (text: \(fieldText), composition: \(composition))")
     }
 
     // MARK: typing
@@ -79,7 +79,7 @@ final class EmbeddedKeyboardUITests: XCTestCase {
 
     func testSpaceMarksBoundaryUntilCandidateSelected() {
         launch()
-        type("woyaochihuogu")
+        type("woyaochihuoguo")
         wait("candidates never showed") { self.element("oc.candidate.0").exists }
         saveShot("embedded-sentence-light")
         key("space").tap()
@@ -163,7 +163,7 @@ final class EmbeddedKeyboardUITests: XCTestCase {
         XCTAssertEqual(key("language").label, "EN")
         type("hello")
         XCTAssertEqual(fieldText, "hello")
-        XCTAssertEqual(composition, "", "English letters must not compose")
+        XCTAssertEqual(composition, "hello", "the English word is shown above the keys while it is typed")
         key("shift").tap()
         key("w").tap()
         XCTAssertEqual(fieldText, "helloW")

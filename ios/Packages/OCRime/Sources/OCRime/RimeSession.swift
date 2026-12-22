@@ -128,6 +128,12 @@ final class RimeSession {
         return true
     }
 
+    /// Return commits only the letters up to the caret; the ones after it would be lost.
+    func moveCompositionCursorToEnd() {
+        let end = rawInput().utf8.count
+        if api.pointee.get_caret_pos(id) < end { api.pointee.set_caret_pos(id, end) }
+    }
+
     /// A key no processor handles. librime commits the pending user-dictionary transaction when a key stays
     /// unhandled (`Memory::OnUnhandledKey`), so this writes what was just learned to disk without
     /// waiting for the next commit or for the session to end.

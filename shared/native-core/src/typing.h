@@ -12,6 +12,13 @@
 #include <string_view>
 #include <vector>
 
+#ifdef __APPLE__
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#endif
+
 namespace orangecell::typing {
 
 struct Suggestion {
@@ -75,46 +82,62 @@ inline bool isSyllable(std::string_view spelling) {
   return std::binary_search(std::begin(syllables), std::end(syllables), spelling);
 }
 
+// The word table: lines of "reading<Tab>frequency<Tab>word", sorted by reading.
 class Index {
  public:
   explicit Index(const std::filesystem::path& path) {
+#ifdef __APPLE__
+    // An iOS keyboard has little memory of its own. A mapped file is not counted against it, and it is never rewritten
+    // in place: it is part of the app, or of a dictionary revision with its own folder.
+    const int file = ::open(path.c_str(), O_RDONLY | O_CLOEXEC);
+    if (file < 0) return;
+    struct stat info {};
+    if (!::fstat(file, &info) && info.st_size > 0 && info.st_size <= kLargest) {
+      const auto size = static_cast<size_t>(info.st_size);
+      void* start = ::mmap(nullptr, size, PROT_READ, MAP_PRIVATE, file, 0);
+      if (start != MAP_FAILED) rows_ = {static_cast<const char*>(start), size};
+    }
+    ::close(file);
+#else
     std::ifstream file(path, std::ios::binary | std::ios::ate);
     const auto size = file.tellg();
-    if (size <= 0 || size > 16 * 1024 * 1024) return;
+    if (size <= 0 || size > kLargest) return;
     data_.resize(static_cast<size_t>(size));
     file.seekg(0);
-    if (!file.read(data_.data(), size) || data_.back() != '\n') return;
-    for (size_t start = 0; start < data_.size();) {
-      offsets_.push_back(static_cast<uint32_t>(start));
-      start = data_.find('\n', start) + 1;
-    }
+    if (!file.read(data_.data(), size)) return;
+    rows_ = data_;
+#endif
+    whole_ = !rows_.empty() && rows_.back() == '\n';
   }
+  ~Index() {
+#ifdef __APPLE__
+    if (!rows_.empty()) ::munmap(const_cast<char*>(rows_.data()), rows_.size());
+#endif
+  }
+  Index(const Index&) = delete;
+  Index& operator=(const Index&) = delete;
 
   Plan search(const std::string& raw) const {
     Plan plan;
-    if (offsets_.empty() || raw.size() < 4 || raw.size() > 18 ||
+    if (!whole_ || raw.size() < 4 || raw.size() > 18 ||
         raw.find_first_not_of("abcdefghijklmnopqrstuvwxyz") != raw.npos)
       return plan;
     const auto lookup = [&](const std::string& spelling, int penalty) {
-      const auto first = std::lower_bound(offsets_.begin(), offsets_.end(), spelling,
-          [&](uint32_t offset, std::string_view key) {
-            return reading(offset) < key;
-          });
-      for (auto it = first; it != offsets_.end() && reading(*it) == spelling; ++it) {
+      for (size_t row = find(spelling); row < rows_.size() && reading(row) == spelling; row = next(row)) {
         if (spelling == raw) {
           ++plan.exact;
           continue;
         }
-        const auto start = *it + spelling.size() + 1;
-        const auto end = data_.find('\n', start);
-        if (end == data_.npos || end <= start) break;
+        const auto start = row + spelling.size() + 1;
+        const auto end = rows_.find('\n', start);
+        if (end == rows_.npos || end <= start) break;
         int frequency = 0;
-        const auto result = std::from_chars(data_.data() + start, data_.data() + end, frequency);
-        if (result.ec != std::errc{} || result.ptr >= data_.data() + end ||
-            *result.ptr != '\t' || frequency < 4 || frequency > 200 || result.ptr + 1 == data_.data() + end)
+        const auto result = std::from_chars(rows_.data() + start, rows_.data() + end, frequency);
+        if (result.ec != std::errc{} || result.ptr >= rows_.data() + end ||
+            *result.ptr != '\t' || frequency < 4 || frequency > 200 || result.ptr + 1 == rows_.data() + end)
           break;
         const auto word = result.ptr + 1;
-        plan.alternatives.push_back({std::string(word, data_.data() + end), spelling, frequency - penalty});
+        plan.alternatives.push_back({std::string(word, rows_.data() + end), spelling, frequency - penalty});
       }
     };
     lookup(raw, 0);
@@ -167,9 +190,26 @@ class Index {
   }
 
  private:
-  std::string_view reading(uint32_t offset) const {
-    const std::string_view row(data_.data() + offset, data_.size() - offset);
-    return row.substr(0, row.find('\t'));
+  static constexpr int kLargest = 16 * 1024 * 1024;
+
+  // Rows are named by where they start.
+  std::string_view reading(size_t row) const {
+    const auto rest = rows_.substr(row);
+    return rest.substr(0, rest.find('\t'));
+  }
+  size_t next(size_t row) const { return rows_.find('\n', row) + 1; }
+
+  // The first row whose reading is not before `key`, or the end.
+  size_t find(std::string_view key) const {
+    size_t low = 0, high = rows_.size();
+    while (low < high) {
+      const size_t middle = low + (high - low) / 2;
+      const size_t before = middle > low ? rows_.rfind('\n', middle - 1) : rows_.npos;
+      const size_t row = before == rows_.npos || before < low ? low : before + 1;
+      if (reading(row) < key) low = next(row);
+      else high = row;
+    }
+    return low;
   }
 
  public:
@@ -184,11 +224,14 @@ class Index {
   }
 
  private:
+#ifndef __APPLE__
   std::string data_;
-  std::vector<uint32_t> offsets_;
+#endif
+  std::string_view rows_;
+  bool whole_ = false;
 };
 
-// The word table in use. Only one is kept: each takes several megabytes.
+// The word table in use. Only one is kept: outside iOS each takes several megabytes.
 struct ActiveIndex {
   std::mutex lock;
   std::filesystem::path file;

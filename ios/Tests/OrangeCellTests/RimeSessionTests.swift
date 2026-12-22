@@ -104,6 +104,21 @@ final class RimeSessionTests: XCTestCase {
         service.stopSync()
     }
 
+    func testEnterKeepsTheLettersAfterTheCaret() throws {
+        let service = try makeService(userData: temporaryUserDirectory())
+        _ = service.typeSync("nihao")
+        let moved = expectation(description: "the caret moved")
+        service.moveCompositionCursor(by: -2) { update in
+            XCTAssertTrue(update.handled)
+            moved.fulfill()
+        }
+        wait(for: [moved], timeout: 10)
+        let committed = service.processSync(.enter)
+        XCTAssertEqual(committed.commit?.replacingOccurrences(of: " ", with: ""), "nihao")
+        XCTAssertFalse(committed.isComposing)
+        service.stopSync()
+    }
+
     func testPagingMovesTheHighlight() throws {
         let service = try makeService(userData: temporaryUserDirectory())
         let first = service.typeSync("ni")
@@ -167,12 +182,9 @@ final class RimeSessionTests: XCTestCase {
             if roundsToTop == nil, order.candidates.first?.text == learned { roundsToTop = round }
             _ = service.clearSync()
         }
-        // The end-to-end run learns the same way through the real keyboard and needs this number.
         ocInfo("learning.orderAfterEachRound=\(orderAfterEachRound.joined(separator: " | "))")
         ocInfo("learning.tapIndices=\(tapIndices.map(String.init).joined(separator: ","))")
-        // The system-level end-to-end test (KeyboardUITests) taps the third candidate once and expects
-        // the phrase to be first afterwards.
-        XCTAssertEqual(Array(tapIndices.prefix(2)), [2, 0], "the end-to-end learning schedule no longer matches the dictionary")
+        XCTAssertEqual(Array(tapIndices.prefix(2)), [2, 0], "one choice should be enough")
         ocInfo("learning.roundsToTop=\(roundsToTop.map(String.init) ?? "never")")
         let after = service.typeSync("nihao")
         ocInfo("learning.after=\(after.candidates.prefix(5).map(\.text).joined(separator: "|"))")
@@ -186,6 +198,18 @@ final class RimeSessionTests: XCTestCase {
         let again = restarted.typeSync("nihao")
         XCTAssertEqual(again.candidates.first?.text, learned, "learning was lost across a restart")
         restarted.stopSync()
+    }
+
+    /// The system-level end-to-end tests (KeyboardUITests) tap these places in the real keyboard, with the defaults.
+    func testTheWordsOfTheEndToEndRunAreSecondAndThenFirst() throws {
+        let service = try makeService(userData: temporaryUserDirectory())
+        for (input, first, second) in [("zhongguo", "中国", "种过"), ("shijie", "世界", "时节"), ("xiexie", "谢谢", "写写")] {
+            XCTAssertEqual(service.typeSync(input).candidates.prefix(2).map(\.text), [first, second], input)
+            XCTAssertEqual(service.selectSync(candidateAt: 1).commit, second)
+            XCTAssertEqual(service.typeSync(input).candidates.first?.text, second, "after one choice")
+            _ = service.clearSync()
+        }
+        service.stopSync()
     }
 
     /// Proof that the linked Lua plugin really loads and runs: a schema that asks for a Lua translator
