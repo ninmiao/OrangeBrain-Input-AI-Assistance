@@ -37,6 +37,7 @@ TEST_RUNNER_OC_SHOT_DIR="$DIR" TEST_RUNNER_OC_RIME_SHARED="${OC_RIME_SHARED:-}" 
   xcodebuild test-without-building \
   -project "$PROJECT" -scheme OCUITests -configuration "$CONFIGURATION" \
   -destination "id=$UDID" -derivedDataPath "$DD" -parallel-testing-enabled NO \
+  -collect-test-diagnostics never \
   "${only[@]}" \
   -resultBundlePath "$RUNNER_TEMP/results/ui-$TAG.xcresult" > "$LOGS/ui-$TAG.log" 2>&1
 code=$?
