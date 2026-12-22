@@ -35,6 +35,7 @@
 - 上面两项的验证（2026-12-22）
   - iOS（GitHub Actions，[完整测试](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/51023360378)）：模拟器单元测试 61 项、键盘界面测试 19 项、macOS 上的 OCCore 124 项、Linux 上的 101 项和共用核心 782 项全部通过。端到端的学词、完全访问、部署与重启、AI 流程通过。Release 键盘打字后 49 MB，AI 请求后 50 MB。「两个应用轮流打字」一项在模拟器重新打开测试用宿主应用时超时，没有测完；同样的测试在[上一轮](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/51015281990)（只差回车修复）通过，该轮键盘内存最高 52 MB。本次提交推送后再运行一次完整测试，全部通过才会发布安装包。
   - iOS 推送到 `main` 后的[完整测试](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/51030116449)：「两个应用轮流打字」通过，键盘内存最高 52 MB。只有「没有完全访问时不显示 AI 行」一项失败，因此没有发布安装包。原因是模拟器重启后先弹出 iOS 自带键盘，它的滑行输入介绍页盖住了地球键，测试切不回橘脑一颗键盘；同一项测试在前两轮通过。现在测试脚本预先标记介绍页已看过，仍出现时由测试关掉。只改测试，键盘代码不变。
+  - iOS [再下一轮](https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/51036145416)：上面失败的一项和其余任务通过，换成「真实键盘打字」一项因模拟器的辅助功能接口超时而中断，仍未发布安装包。三轮失败的是三个不同的项目，每一项在另外两轮都通过。现在端到端脚本遇到「应用启动超时」或「辅助功能接口超时」时重启模拟器，只把这一项再跑一次，并写进报告；断言失败不重试，学词测试重试前先清空学到的内容，强杀测试不重试。重试逻辑已在本机用替身命令核对 11 种情况。只改测试脚本。
   - Android 15 x86_64 模拟器：新增 `MixedInputTest.returnKeepsTheLettersAfterTheCaret`，在旧版上失败（只剩 `nih`），修复后通过。混合输入、空格移动光标、英文预览和学习的仪器测试通过。ARM64 Demo 构建成功，Demo JVM 测试 34 项通过。
   - Windows x64 组件编译通过，全部组件测试通过。x86 和 ARM64 在词表查找改动后未重新编译。
   - 词表查找新旧两版各用 36 663 个输入对照万象和雾凇词表，结果完全相同，平均耗时从 0.07 毫秒变为 0.12 毫秒。

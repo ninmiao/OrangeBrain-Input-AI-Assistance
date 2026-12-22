@@ -181,8 +181,8 @@ serve_requests() {
   done
 }
 
-# run_ui_test <tag> <OrangeCellUITests/Class[/method]>; returns the exit code of the tests
-run_ui_test() {
+# run_ui_test_once <tag> <OrangeCellUITests/Class[/method]>; returns the exit code of the tests
+run_ui_test_once() {
   local tag="$1" target="$2" pid code
   bash "$SCRIPTS/ui-test.sh" "$tag" "$target" &
   pid=$!
@@ -193,6 +193,34 @@ run_ui_test() {
   wait "$pid"
   code=$?
   return "$code"
+}
+
+# simulator_stalled <tag>: every error of the run says that the simulator did not answer (an app that never came
+# up, an accessibility call without a reply). A failed assertion never counts.
+simulator_stalled() {
+  local errors
+  errors="$(grep -E ': error: -\[' "$LOGS/ui-$1.log" 2>/dev/null || true)"
+  [ -n "$errors" ] && ! grep -qvE 'Timed out attempting to launch app|kAXErrorIPCTimeout' <<< "$errors"
+}
+
+# run_ui_test <tag> <test> [again|fresh|never]: one more run after a stalled simulator, and only then.
+#   again  the test can be repeated as it is
+#   fresh  it teaches the keyboard a phrase: forget what the first run may have learned
+#   never  it needs what an earlier test left behind, and changes it
+run_ui_test() {
+  local tag="$1" target="$2" retry="${3:-again}" code
+  run_ui_test_once "$tag" "$target"
+  code=$?
+  if [ "$code" -eq 0 ] || [ "$retry" = never ] || ! simulator_stalled "$tag"; then return "$code"; fi
+  cp "$LOGS/ui-$tag.tail.txt" "$LOGS/ui-$tag-first-run.tail.txt" 2>/dev/null || true
+  cp "$LOGS/ui-$tag.errors.txt" "$LOGS/ui-$tag-first-run.errors.txt" 2>/dev/null || true
+  row "$tag" "the simulator stopped answering: restarted, second and last run (see ui-$tag-first-run logs)"
+  xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
+  if [ "$retry" = fresh ]; then
+    find "$SIM_DATA/Containers/Data/PluginKitPlugin" -type d -name rime-user -prune -exec rm -rf {} + 2>/dev/null || true
+  fi
+  boot
+  run_ui_test_once "$tag" "$target"
 }
 
 collect_reports() {
@@ -299,7 +327,7 @@ if [ "$MODE" = "hosts" ]; then
     files="$(find "$SIM_DATA/Containers/Data/PluginKitPlugin" -type d -name '*.userdb' 2>/dev/null | wc -l | tr -d ' ')"
     row "$1: user dictionary folders" "$files"
   }
-  if run_ui_test "hosts" "OrangeCellUITests/KeyboardUITests/testLearningAcrossTwoHostApps"; then
+  if run_ui_test "hosts" "OrangeCellUITests/KeyboardUITests/testLearningAcrossTwoHostApps" fresh; then
     check "two host apps take turns typing and learning (one dictionary, both phrases)" 0
   else
     check "two host apps take turns typing and learning (one dictionary, both phrases)" 1 "(see ui-hosts logs and screenshots)"
@@ -313,7 +341,7 @@ if [ "$MODE" = "hosts" ]; then
     c=1; [ "$unhandled" = "0" ] && c=0
     check "two hosts: no letter fell through to plain text" "$c" "(unhandledLetters=$unhandled)"
   fi
-  if run_ui_test "kill" "OrangeCellUITests/KeyboardUITests/testLearningSurvivesAKillRightAfterTheCommit"; then
+  if run_ui_test "kill" "OrangeCellUITests/KeyboardUITests/testLearningSurvivesAKillRightAfterTheCommit" never; then
     check "kill -9 right after a commit (no hide, no deployment): the last word and the earlier one are both learned" 0
   else
     check "kill -9 right after a commit (no hide, no deployment): the last word and the earlier one are both learned" 1 "(see ui-kill logs and screenshots)"
@@ -404,7 +432,7 @@ PY
   xcrun simctl terminate "$UDID" "$APP_ID" >/dev/null 2>&1 || true
 
   NAME_AI="ai: typo corrected and adopted, assistant then emoji key mid-stream (emoji wins), memory after the requests"
-  if run_ui_test "ai" "OrangeCellUITests/KeyboardUITests/testAiRowCorrectsAssistsAndPrefersTheEmojiKey"; then
+  if run_ui_test "ai" "OrangeCellUITests/KeyboardUITests/testAiRowCorrectsAssistsAndPrefersTheEmojiKey" fresh; then
     check "$NAME_AI" 0
   else
     check "$NAME_AI" 1 "(see ui-ai logs and screenshots)"
@@ -470,7 +498,7 @@ fi
 if [ "$MODE" = "full" ]; then
   # ----------------------------------------------- phase A, second half: teach the keyboard a phrase
   NAME_L="phase A: learn 种过 without Full Access"
-  if run_ui_test "learn" "OrangeCellUITests/KeyboardUITests/testLearnAPhrase"; then
+  if run_ui_test "learn" "OrangeCellUITests/KeyboardUITests/testLearnAPhrase" fresh; then
     check "$NAME_L" 0
   else
     check "$NAME_L" 1 "(see ui-learn logs and screenshots)"
