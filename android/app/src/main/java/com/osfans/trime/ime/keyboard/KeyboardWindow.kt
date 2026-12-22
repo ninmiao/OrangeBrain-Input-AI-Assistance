@@ -68,9 +68,11 @@ class KeyboardWindow(
     val currentKeyboardHeight = _currentKeyboardHeight.asSharedFlow()
 
     private lateinit var keyboardView: FrameLayout
-    private var modeBeforeForcedAscii: Boolean? = null
 
-    companion object : ResidentWindow.Key
+    companion object : ResidentWindow.Key {
+        // Not in the window: the service replaces the whole view once Rime is ready. Only used in Rime jobs.
+        private var modeBeforeForcedAscii: Boolean? = null
+    }
 
     override val key: ResidentWindow.Key
         get() = KeyboardWindow
@@ -249,29 +251,27 @@ class KeyboardWindow(
             }
         switchKeyboard(targetKeyboard)
         currentKeyboardView?.invalidateAllKeys()
-        currentKeyboard?.let {
-            val isAsciiMode = rime.run { statusCached }.isAsciiMode
-            if (tempAsciiMode) {
-                if (modeBeforeForcedAscii == null) modeBeforeForcedAscii = isAsciiMode
-                if (!isAsciiMode) {
-                    service.postRimeJob { setRuntimeOption("ascii_mode", true) }
-                }
-            } else if (modeBeforeForcedAscii != null && (addressBar || !theme.generalStyle.resetASCIIMode)) {
-                val saved = modeBeforeForcedAscii == true
-                modeBeforeForcedAscii = null
-                service.postRimeJob { setRuntimeOption("ascii_mode", saved) }
-            } else if (!addressBar && theme.generalStyle.resetASCIIMode) {
-                modeBeforeForcedAscii = null
-                if (it.resetAsciiMode) {
-                    if (isAsciiMode != it.asciiMode) {
-                        service.postRimeJob { setRuntimeOption("ascii_mode", it.asciiMode) }
-                    }
+        val keyboard = currentKeyboard
+        val resets = theme.generalStyle.resetASCIIMode
+        service.postRimeJob {
+            // Asked in the job, not from the cached status, which says English until Rime has started: a password field
+            // that was the first to open the keyboard got the Chinese one, and left the keyboard in English.
+            val ascii = getRuntimeOption("ascii_mode")
+            val before = modeBeforeForcedAscii
+            val wanted =
+                if (tempAsciiMode) {
+                    if (before == null) modeBeforeForcedAscii = ascii
+                    true
+                } else if (before != null && (addressBar || !resets)) {
+                    modeBeforeForcedAscii = null
+                    before
+                } else if (!addressBar && resets && keyboard != null) {
+                    modeBeforeForcedAscii = null
+                    keyboard.resetAsciiMode && keyboard.asciiMode
                 } else {
-                    if (isAsciiMode) {
-                        service.postRimeJob { setRuntimeOption("ascii_mode", false) }
-                    }
+                    ascii
                 }
-            }
+            if (wanted != ascii) setRuntimeOption("ascii_mode", wanted)
         }
     }
 

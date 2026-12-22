@@ -123,8 +123,10 @@ class SetupActivity : FragmentActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        val fragment = supportFragmentManager.findFragmentByTag("f${viewPager.currentItem}")
-        (fragment as SetupFragment).sync()
+        // The window can get focus before the pager has created the page, always so when the wizard opens at the last
+        // step. The page syncs itself when it is created.
+        val fragment = supportFragmentManager.findFragmentByTag("f${viewPager.currentItem}") as? SetupFragment
+        if (fragment?.view != null) fragment.sync()
     }
 
     override fun onPause() {

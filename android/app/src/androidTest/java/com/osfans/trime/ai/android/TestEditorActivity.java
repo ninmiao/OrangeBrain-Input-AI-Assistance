@@ -53,7 +53,8 @@ public class TestEditorActivity extends Activity {
         layout.addView(password);
         layout.addView(selection);
         setContentView(layout);
-        input.requestFocus();
-        input.postDelayed(() -> ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(input, InputMethodManager.SHOW_IMPLICIT), 300);
+        EditText first = getIntent().getBooleanExtra("password-first", false) ? password : input;
+        first.requestFocus();
+        first.postDelayed(() -> ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(first, InputMethodManager.SHOW_IMPLICIT), 300);
     }
 }
