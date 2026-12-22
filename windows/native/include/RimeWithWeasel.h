@@ -79,6 +79,7 @@ class RimeWithWeaselHandler : public weasel::RequestHandler {
   void _OrangeCellRefresh(WeaselSessionId id);
   void _OrangeCellScheduleAi(WeaselSessionId id, const orangecell::KeyPreferences& prefs);
   bool _OrangeCellChoose(WeaselSessionId id, size_t index);
+  std::string _OrangeCellSchema(WeaselSessionId id);
   bool _OrangeCellRespond(WeaselSessionId id,EatLine eat);
   std::wstring _OrangeCellStatusLine(const orangecell::Composition& z,const orangecell::KeyPreferences& prefs);
   BOOL _OrangeCellKey(weasel::KeyEvent key,WeaselSessionId id,EatLine eat);

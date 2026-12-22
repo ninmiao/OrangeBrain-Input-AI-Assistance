@@ -28,9 +28,14 @@ class CredentialStore(context: Context, private val alias: String = "rime-ai-api
 
     @Synchronized fun save(endpoint: String, secret: String) {
         require(secret.isNotBlank() && !secret.contains('\n') && !secret.contains('\r'))
+        seal(origin(endpoint), secret)
+    }
+
+    /** Encrypts [secret] with a key that stays in the system key store; [open] needs the same [label]. */
+    @Synchronized fun seal(label: String, secret: String) {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE, key())
-        cipher.updateAAD(origin(endpoint).toByteArray(Charsets.UTF_8))
+        cipher.updateAAD(label.toByteArray(Charsets.UTF_8))
         val bytes = cipher.doFinal(secret.toByteArray(Charsets.UTF_8))
         val stream = file.startWrite()
         try {
@@ -41,13 +46,15 @@ class CredentialStore(context: Context, private val alias: String = "rime-ai-api
         } catch (e: Exception) { file.failWrite(stream); throw e }
     }
 
-    @Synchronized fun read(endpoint: String): String? = runCatching {
+    @Synchronized fun read(endpoint: String): String? = runCatching { origin(endpoint) }.getOrNull()?.let(::open)
+
+    @Synchronized fun open(label: String): String? = runCatching {
         val bytes = file.openRead().use { it.readBytes() }
         val size = bytes[0].toInt()
         require(size == 12 && bytes.size > size + 16)
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes.copyOfRange(1, 1 + size)))
-        cipher.updateAAD(origin(endpoint).toByteArray(Charsets.UTF_8))
+        cipher.updateAAD(label.toByteArray(Charsets.UTF_8))
         cipher.doFinal(bytes.copyOfRange(1 + size, bytes.size)).toString(Charsets.UTF_8)
     }.getOrNull()
 

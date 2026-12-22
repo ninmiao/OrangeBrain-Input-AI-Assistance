@@ -46,10 +46,16 @@ void RimeWithWeaselHandler::_OrangeCellRefresh(WeaselSessionId id) {
     }
   }
   if (z.chinese && !z.partialSelection && !z.input.empty()) {
-    char schema[128]{};
-    if (rime_api->get_current_schema(session, schema, sizeof(schema))) {
+    const auto schema = _OrangeCellSchema(id);
+    if (!schema.empty()) {
+      const auto toWide = [](const std::string& text) { return u8tow(text); };
       const auto plan = orangecell::typing::suggest(WeaselSharedDataPath(), schema, z.input);
-      orangecell::mergeTyping(z, plan, [](const std::string& text) { return u8tow(text); });
+      orangecell::mergeTyping(z, plan, toWide);
+      // What was remembered is in the script it was chosen in.
+      auto& learner = orangecell::typing::Learner::instance();
+      const auto remembered = z.traditional ? std::vector<orangecell::typing::Remembered>()
+                                            : learner.recall(schema, z.input);
+      orangecell::mergeGuesses(z, remembered, learner.respell(schema, z.traditional, z.input), toWide);
     }
   }
   if(!z.input.empty()) {
@@ -58,17 +64,36 @@ void RimeWithWeaselHandler::_OrangeCellRefresh(WeaselSessionId id) {
   if (prefs) _OrangeCellScheduleAi(id, *prefs);
   else m_orangecell_ai.cancel(id);
 }
+std::string RimeWithWeaselHandler::_OrangeCellSchema(WeaselSessionId id) {
+  char schema[128]{};
+  return rime_api->get_current_schema(to_session_id(id), schema, sizeof(schema)) ? schema : "";
+}
 bool RimeWithWeaselHandler::_OrangeCellChoose(WeaselSessionId id,size_t index) {
+  using orangecell::typing::Learner;
+  using orangecell::typing::Source;
   auto& z=m_orangecell[id];
   if(index>=z.candidates.size())return false;
   const int nativeIndex=z.rimeIndices[index];
   if(nativeIndex==orangecell::kReservedSlot)return false;
-  if(nativeIndex<0) {z.choose(index);return true;}
+  z.picked|=index>0;
+  if(nativeIndex<0) {
+    // Rime did not offer these, so it has to be taught. The original text, AI answers and emoticons are no corrections.
+    const auto& comment=z.comments[index];
+    const bool ai=comment==L"AI 纠错";
+    if(z.chinese&&(ai||comment.rfind(L"→ ",0)==0||comment.rfind(L"↺ ",0)==0))
+      Learner::instance().chosen(_OrangeCellSchema(id),z.traditional,z.input,wtou8(z.candidates[index]),
+                                 ai?Source::Ai:z.picked?Source::Choice:Source::Default,true);
+    z.choose(index);return true;
+  }
   const auto session=to_session_id(id);
   if(!rime_api->select_candidate(session,size_t(nativeIndex)))return false;
   RIME_STRUCT(RimeCommit,commit);
   if(rime_api->get_commit(session,&commit)) {
-    if(commit.text)z.commit=u8tow(commit.text);
+    if(commit.text) {
+      z.commit=u8tow(commit.text);
+      Learner::instance().chosen(_OrangeCellSchema(id),z.traditional,z.input,commit.text,
+                                 z.picked?Source::Choice:Source::Default,false);
+    }
     rime_api->free_commit(&commit);z.clear();
   } else {
     z.partialSelection=true;z.changed();
@@ -138,6 +163,9 @@ BOOL RimeWithWeaselHandler::_OrangeCellKey(weasel::KeyEvent key,WeaselSessionId 
       _OrangeCellScheduleAi(id, *prefs);
     }
   }
+  auto& learner=orangecell::typing::Learner::instance();
+  learner.enable(!prefs||prefs->learning);
+  learner.settleDue();
   if(code==0) {
     if(!z.commit.empty()||z.refreshPending){z.refreshPending=false;_OrangeCellRespond(id,eat);return TRUE;}
     auto result=m_orangecell_ai.take(id);
@@ -172,6 +200,8 @@ BOOL RimeWithWeaselHandler::_OrangeCellKey(weasel::KeyEvent key,WeaselSessionId 
   // Modifier key-down is not a shortcut by itself. Keep pending text until
   // the actual chord arrives (Ctrl+Enter, Alt+digit, Ctrl+Shift+Space, etc.).
   if(code>=ibus::Shift_L && code<=ibus::Hyper_R) {_OrangeCellRespond(id,eat);return FALSE;}
+  // Deleting what was just committed takes the lesson back.
+  if(code==ibus::BackSpace&&z.input.empty())learner.withdraw();
   bool changed=false,handled=true;
   if (!ctrl && !(key.mask & (ibus::SHIFT_MASK | ibus::SUPER_MASK)) &&
       code >= '1' && code <= '5' && z.reservedDigit(code - '0')) {

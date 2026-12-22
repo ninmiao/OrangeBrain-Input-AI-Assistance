@@ -161,6 +161,20 @@ std::string now() {
             t.wHour, t.wMinute, t.wSecond);
   return buf;
 }
+std::string appVersion() {
+  wchar_t path[32768];
+  const DWORD n = GetModuleFileNameW(nullptr, path, 32768);
+  DWORD unused = 0;
+  const DWORD size = n ? GetFileVersionInfoSizeW(path, &unused) : 0;
+  std::vector<char> data(size);
+  VS_FIXEDFILEINFO* info = nullptr;
+  UINT length = 0;
+  if (!size || !GetFileVersionInfoW(path, 0, size, data.data()) ||
+      !VerQueryValueW(data.data(), L"\\", reinterpret_cast<void**>(&info), &length) || !info)
+    return "0.0.0";
+  return std::to_string(HIWORD(info->dwFileVersionMS)) + "." + std::to_string(LOWORD(info->dwFileVersionMS)) + "." +
+         std::to_string(HIWORD(info->dwFileVersionLS));
+}
 std::wstring quote(const std::wstring& s) {
   std::wstring out = L"\"";
   size_t slashes = 0;

@@ -40,6 +40,7 @@ class AppPrefs(
     val general = General(shared).register()
     val keyboard = Keyboard(shared)
     val profile = Profile(shared).register()
+    val learning = Learning(shared)
     val clipboard = Clipboard(shared)
     val other = Other(shared)
 
@@ -196,6 +197,17 @@ class AppPrefs(
         val repeatInterval = int(REPEAT_INTERVAL, 50)
         val speakOnKeyPress = bool(SPEAK_ON_KEYPRESS, false)
         val speakOnCommit = bool(SPEAK_ON_COMMIT, false)
+    }
+
+    /** 学习与备份 */
+    class Learning(
+        shared: SharedPreferences,
+    ) : PreferenceDelegateOwner(shared) {
+        val enabled = bool("learning__enabled", true)
+        val encryptBackup = bool("backup__encrypt", true)
+        val backupAsked = bool("backup__asked", false)
+        val weeklyBackup = bool("backup__weekly", true)
+        val lastBackup = long("backup__last", 0L)
     }
 
     class Candidates(

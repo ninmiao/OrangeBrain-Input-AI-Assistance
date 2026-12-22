@@ -9,6 +9,7 @@ import com.osfans.trime.ai.android.NearKeyCorrection
 import com.osfans.trime.daemon.RimeDaemon
 import com.osfans.trime.data.prefs.AppPrefs
 import com.osfans.trime.ime.keyboard.KeyboardView
+import com.osfans.trime.ime.keyboard.LetterTap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -26,6 +27,8 @@ import java.io.File
  *
  *   --es action run      [--es cases cases.jsonl] [--es out results.jsonl] [--ei topk 5] [--es correction on|off]
  *        Feeds each case's keys to Rime in a separate session and records the top candidates (decoder level).
+ *        Nothing is learned and nothing learned is used. A case may hold "taps" (x, y per letter) after a first line
+ *        {"centers": [x, y for a..z]}: then the keys carry their coordinates, as on the keyboard.
  *   --es action geometry [--es out geometry.json]
  *        The visible letter panel's key rectangles in screen pixels (for real taps, touch level).
  *   --es action read     [--es out read.json] [--ei topk 5] [--ez clear true]
@@ -64,8 +67,10 @@ class TypingEvalReceiver : BroadcastReceiver() {
             AppPrefs.defaultInstance().keyboard.nearKeyCorrection.setValue(mode == "on")
             NearKeyCorrection.apply(mode == "on")
         }
-        val cases = File(dir, intent.getStringExtra("cases") ?: "cases.jsonl").readLines()
+        val lines = File(dir, intent.getStringExtra("cases") ?: "cases.jsonl").readLines()
             .filter { it.isNotBlank() }.map { JSONObject(it) }
+        val centers = lines.firstOrNull()?.optJSONArray("centers")?.floats()
+        val cases = lines.filter { it.has("id") }
         val tmp = File(dir, "$out.tmp")
         val session = RimeDaemon.createSession(SESSION)
         try {
@@ -76,11 +81,18 @@ class TypingEvalReceiver : BroadcastReceiver() {
                     check(schema.isNotBlank() && schema != ".default") { "Rime schema is not ready" }
                     val ascii = getRuntimeOption("ascii_mode")
                     setRuntimeOption("ascii_mode", false)
+                    setLearning(false)
                     for (case in cases) {
                         clearComposition()
                         val keys = case.getString("input")
                         val start = SystemClock.elapsedRealtimeNanos()
-                        for (c in keys) processKey(c.code)
+                        val taps = case.optJSONArray("taps")?.floats()
+                        for ((i, c) in keys.withIndex()) {
+                            if (taps != null && centers != null) {
+                                LetterTap.of(c, taps[2 * i], taps[2 * i + 1], centers)?.let { noteTap(it.letter, it.costs) }
+                            }
+                            processKey(c.code)
+                        }
                         val candidates = getCandidates(0, topK).map { it.text }
                         val micros = (SystemClock.elapsedRealtimeNanos() - start) / 1000
                         writer.write(
@@ -90,6 +102,7 @@ class TypingEvalReceiver : BroadcastReceiver() {
                         writer.newLine()
                     }
                     clearComposition()
+                    setLearning(AppPrefs.defaultInstance().learning.enabled.getValue())
                     setRuntimeOption("ascii_mode", ascii)
                 }
             }
@@ -98,6 +111,8 @@ class TypingEvalReceiver : BroadcastReceiver() {
         }
         check(tmp.renameTo(File(dir, out).apply { delete() })) { "could not write $out" }
     }
+
+    private fun JSONArray.floats() = FloatArray(length()) { getDouble(it).toFloat() }
 
     private suspend fun geometry(dir: File, out: String) {
         val keys = withContext(Dispatchers.Main) { KeyboardView.visible()?.keyRectsOnScreen() } ?: error("no keyboard on screen")

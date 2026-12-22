@@ -35,6 +35,8 @@ struct HomeView: View {
                     .accessibilityIdentifier("oc.home.ai")
                 NavigationLink(value: Route.keyboard) { Label("键盘与按键反馈", systemImage: "keyboard") }
                 NavigationLink(value: Route.dictionary) { Label("词库与输入方案", systemImage: "character.book.closed") }
+                NavigationLink(value: Route.learning) { Label("学习与备份", systemImage: "externaldrive.badge.timemachine") }
+                    .accessibilityIdentifier("oc.home.learning")
                 NavigationLink(value: Route.benchmark) { Label("一键测速", systemImage: "speedometer") }
             }
 
@@ -49,8 +51,8 @@ struct HomeView: View {
             }
 
             Section("关于「完全访问」") {
-                Text("不开完全访问：离线拼音输入照常使用；学到的词只保存在键盘自己的私有目录，键盘不联网，AI 行显示一句提示。")
-                Text("开启后：本应用的设置（含 AI 配置）和部署结果能让键盘读到；键盘才能联网请求 AI。用户词库仍只在键盘自己的私有目录。键入内容只在你同意云端 AI 之后才会发送，密码、验证码和纯数字输入框永远不发送。")
+                Text("不开完全访问：离线拼音输入照常使用；学到的词只保存在键盘自己的私有目录，不能备份；键盘不联网，AI 行显示一句提示。")
+                Text("开启后：本应用的设置（含 AI 配置）和部署结果能让键盘读到；键盘才能联网请求 AI。用户词库仍只在键盘自己的私有目录，备份时才交给本应用打包。键入内容只在你同意云端 AI 之后才会发送，密码、验证码和纯数字输入框永远不发送。")
             }
             .font(.footnote)
 

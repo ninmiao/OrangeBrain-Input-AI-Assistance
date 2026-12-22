@@ -77,6 +77,19 @@ public struct RimeUpdate: Equatable, Sendable {
     public init() {}
 }
 
+/// How far a finger was from every key a...z: 0 for the key that was hit, more for keys further away.
+public typealias LetterTapCosts = [Float]
+
+/// Moves what was learned in and out (backups). Paths of folders with text files.
+public enum UserDataAction: Equatable, Sendable {
+    /// Rime's user dictionaries and the personal file.
+    case export(to: String)
+    /// Adds them to what is here; doing it twice changes nothing.
+    case merge(from: String)
+    /// Empties the personal file: slips and corrections. Words in the user dictionary stay.
+    case forget
+}
+
 public struct RimeServiceConfiguration: Equatable, Sendable {
     public var sharedDataDirectory: String
     public var userDataDirectory: String
@@ -95,12 +108,14 @@ public struct RimeServiceConfiguration: Equatable, Sendable {
     public var useUserDictionary: Bool
     /// The schema whose configuration says "no user dictionary" while another process holds the lock.
     public var userDictionarySchema: String
-    /// When the engine goes idle (Full Access) the user dictionary is exported as text snapshots.
-    public var exportSnapshotOnIdle: Bool
-
     /// The advisory lock file next to the user dictionary (not inside the LevelDB folder).
     public var userDictionaryLockPath: String {
         (userDataDirectory as NSString).appendingPathComponent("orangecell.lock")
+    }
+
+    /// This person's slips and corrections (shared/native-core/src/personal.h).
+    public var personalPath: String {
+        (userDataDirectory as NSString).appendingPathComponent("personal.tsv")
     }
 
     public init(
@@ -113,8 +128,7 @@ public struct RimeServiceConfiguration: Equatable, Sendable {
         assetRevision: String? = nil,
         startDelay: TimeInterval = 0,
         useUserDictionary: Bool = true,
-        userDictionarySchema: String = "orangecell_wanxiang",
-        exportSnapshotOnIdle: Bool = false
+        userDictionarySchema: String = "orangecell_wanxiang"
     ) {
         self.sharedDataDirectory = sharedDataDirectory
         self.userDataDirectory = userDataDirectory
@@ -126,6 +140,5 @@ public struct RimeServiceConfiguration: Equatable, Sendable {
         self.startDelay = startDelay
         self.useUserDictionary = useUserDictionary
         self.userDictionarySchema = userDictionarySchema
-        self.exportSnapshotOnIdle = exportSnapshotOnIdle
     }
 }

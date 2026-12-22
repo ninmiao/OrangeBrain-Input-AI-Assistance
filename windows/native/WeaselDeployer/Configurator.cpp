@@ -17,6 +17,7 @@
 #include <fstream>
 #include <iostream>
 #include "WeaselDeployer.h"
+#include "../../../shared/native-core/src/userdata.h"
 
 namespace {
 
@@ -339,6 +340,43 @@ int Configurator::DictManagement(const std::vector<std::wstring>& args) {
     client.EndMaintenance();
   }
   return result;
+}
+
+int Configurator::UserData(const std::wstring& command, const std::wstring& folder) {
+  HANDLE hMutex = CreateMutex(NULL, TRUE, L"WeaselDeployerMutex");
+  if (!hMutex)
+    return 1;
+  if (GetLastError() == ERROR_ALREADY_EXISTS) {
+    LOG(WARNING) << "another deployer process is running; aborting operation.";
+    CloseHandle(hMutex);
+    return 1;
+  }
+
+  // The server writes down what it learned and closes the dictionaries.
+  weasel::Client client;
+  if (client.Connect())
+    client.StartMaintenance();
+
+  RimeApi* rime = rime_get_api();
+  if (RIME_API_AVAILABLE(rime, run_task))
+    rime->run_task("installation_update");  // sets up the folder for Rime's snapshots
+  const auto personal = WeaselUserDataPath() / L"orangecell-personal.tsv";
+  bool done = false;
+  try {
+    if (command == L"export")
+      done = orangecell::typing::exportUserData(rime, personal, folder);
+    else if (command == L"import")
+      done = orangecell::typing::importUserData(rime, personal, folder);
+    else
+      done = !std::filesystem::exists(personal) || std::filesystem::remove(personal);
+  } catch (const std::exception& e) {
+    LOG(ERROR) << "User data: " << e.what();
+  }
+
+  CloseHandle(hMutex);  // should be closed before resuming service.
+  if (client.Connect())
+    client.EndMaintenance();
+  return done ? 0 : 1;
 }
 
 int Configurator::SyncUserData() {

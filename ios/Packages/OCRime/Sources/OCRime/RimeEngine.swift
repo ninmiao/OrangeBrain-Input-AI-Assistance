@@ -24,10 +24,12 @@ public final class RimeEngine {
         "lua", "octagram", "grammar", "predict", "qjs",
     ]
     /// What the keyboard loads at run time: the engine core (`default` expands to
-    /// core, dict and gears). The shipped schema uses no Lua, no QuickJS and no
-    /// grammar model, so those plugins stay registered (linked in) but are not
-    /// initialised.
-    public static let minimalModules = ["default"]
+    /// core, dict and gears) and `levers`, which copies user dictionaries in and out. The
+    /// shipped schema uses no Lua, no QuickJS and no grammar model, so those plugins stay
+    /// registered (linked in) but are not initialised.
+    public static let minimalModules = ["default", "levers"]
+    /// The same with the Wanxiang grammar model.
+    public static let grammarModules = minimalModules + ["octagram"]
 
     public struct Directories: Equatable {
         public var sharedData: String
@@ -167,16 +169,6 @@ public final class RimeEngine {
         fresh.log_dir = keep(directories.log ?? "")
         if let staging = directories.stagingData, !staging.isEmpty { fresh.staging_dir = keep(staging) }
         return fresh
-    }
-
-    /// Exports the user dictionary as text snapshots into the sync directory (`sync_dir` of
-    /// `installation.yaml`) and waits for it. librime closes every session for this, so the
-    /// caller stops the engine right afterwards.
-    func syncUserData() -> Bool {
-        guard let api = rime_get_api(), isInitialized else { return false }
-        let started = api.pointee.sync_user_data() != 0
-        api.pointee.join_maintenance_thread()
-        return started
     }
 
     func finalize() {

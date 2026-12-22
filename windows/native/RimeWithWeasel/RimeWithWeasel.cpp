@@ -11,6 +11,7 @@
 #include <vector>
 #include <regex>
 #include <rime_api.h>
+#include "OrangeCellLearning.h"
 
 #define TRANSPARENT_COLOR 0x00000000
 
@@ -151,9 +152,14 @@ void RimeWithWeaselHandler::Initialize() {
     rime_api->config_close(&config);
   }
   m_last_schema_id.clear();
+  orangecell::typing::Learner::instance().start(
+      rime_api, WeaselSharedDataPath(), WeaselUserDataPath() / L"orangecell-personal.tsv");
 }
 
 void RimeWithWeaselHandler::Finalize() {
+  // Before the sessions go: what still waits is written down, and the user dictionaries are closed.
+  if (!m_disabled)
+    orangecell::typing::Learner::instance().stop();
   m_active_session = 0;
   m_disabled = true;
   m_session_status_map.clear();
@@ -324,6 +330,11 @@ void RimeWithWeaselHandler::FocusOut(DWORD param, WeaselSessionId ipc_id) {
   if (m_ui)
     m_ui->Hide();
   m_active_session = 0;
+  if (!m_disabled) {
+    auto& learner = orangecell::typing::Learner::instance();
+    learner.settle();
+    learner.save();
+  }
   if (!m_disabled && RIME_API_AVAILABLE(rime_api, cleanup_stale_sessions))
     rime_api->cleanup_stale_sessions();
 }
@@ -357,6 +368,8 @@ void RimeWithWeaselHandler::OnNotify(void* context_object,
   RimeWithWeaselHandler* self =
       reinterpret_cast<RimeWithWeaselHandler*>(context_object);
   if (!self || !message_type || !message_value)
+    return;
+  if (orangecell::typing::Learner::instance().working() && strcmp(message_type, "deploy"))
     return;
   std::lock_guard<std::mutex> lock(m_notifier_mutex);
   m_message_type = message_type;

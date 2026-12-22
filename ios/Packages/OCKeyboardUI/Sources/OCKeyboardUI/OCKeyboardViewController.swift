@@ -73,6 +73,7 @@ open class OCKeyboardViewController: UIInputViewController {
     private var keyboardVisible = false
     private var fieldReady = false
     private var fieldRefreshScheduled = false
+    private var weeklyBackup = false
     private var forceDisablePrivacyKeyboard = false
     private var savedPrivacyDetectionOverride = false
     private var sessionPrivacyDetectionOverride: Bool?
@@ -193,6 +194,8 @@ open class OCKeyboardViewController: UIInputViewController {
         forceDisablePrivacyKeyboard = settings.forceDisablePrivacyKeyboard
         savedPrivacyDetectionOverride = settings.forceDisablePrivacyDetection
         sessionPrivacyDetectionOverride = nil
+        weeklyBackup = settings.weeklyBackup && settings.backupReady
+        controller.learningEnabled = settings.learning
         configureEngine(settings: settings)
         toolsConfig = hasFullAccess ? AiConfigFile.read(in: groupContext) ?? AiConfig() : AiConfig()
         if !hasFullAccess { toolsConfig.traditional = localTraditional }
@@ -353,6 +356,31 @@ open class OCKeyboardViewController: UIInputViewController {
         // lives in the keyboard, never in the host text, so it is discarded (docs/IOS_PLAN.md section 15).
         ai?.finish()
         controller?.deactivate()
+        backUpWeekly()
+    }
+
+    /// Once a week a copy of what was learned for the app, which packs it into the person's own folder when it is
+    /// opened. Only when nobody types: the dictionary has to be closed for it.
+    private func backUpWeekly() {
+        guard hasFullAccess, weeklyBackup, let service = controller?.rimeService,
+              let exchange = UserDataExchange(context: groupContext), exchange.weeklyIsDue() else { return }
+        ProcessInfo.processInfo.performExpiringActivity(withReason: "OrangeCell backup") { expired in
+            guard !expired else { return }
+            exchange.exportWeekly { folder in service.performSync(.export(to: folder.path), onlyWhenClosed: true) }
+        }
+    }
+
+    /// The app asked for a copy of what was learned, or brings one (its 学习与备份 page). Before the session opens.
+    private func answerUserDataRequest(in context: AppGroupContext) {
+        guard hasFullAccess, let service = controller.rimeService, let exchange = UserDataExchange(context: context),
+              let request = exchange.claim() else { return }
+        let action: UserDataAction
+        switch request.action {
+        case .export: action = .export(to: exchange.outgoing.path)
+        case .merge: action = .merge(from: exchange.incoming.path)
+        case .forget: action = .forget
+        }
+        service.perform(action) { done in exchange.finish(request, done: done) }
     }
 
     open override func didReceiveMemoryWarning() {
@@ -570,12 +598,12 @@ open class OCKeyboardViewController: UIInputViewController {
         }
         // The live user dictionary is private to the keyboard whatever Full Access says. A dictionary an M1
         // build left in the App Group is moved here once; with Full Access the app deployments (staging)
-        // are read from the group and the dictionary is exported there as text when the engine is idle.
+        // are read from the group.
         if let legacy = directories.legacyUser {
             let result = UserDictionaryMigration.migrate(from: legacy, to: directories.user)
             if result != .notNeeded { lastMigration = result.summary }
         }
-        RimeInstallation.prepare(userDirectory: directories.user, syncDirectory: directories.syncExport)
+        RimeInstallation.prepare(userDirectory: directories.user)
         // The app deployment is used only when it matches the data bundled with this version of the app.
         var staging: URL?
         if let candidate = directories.staging {
@@ -619,8 +647,8 @@ open class OCKeyboardViewController: UIInputViewController {
         }
         let configuration = RimeServiceConfiguration(
             sharedDataDirectory: shared.path, userDataDirectory: directories.user.path,
-            modules: grammarRevision == nil ? RimeEngine.minimalModules : ["default", "octagram"],
-            schemaID: schema, stagingDirectory: staging?.path, assetRevision: grammarRevision, userDictionarySchema: schema, exportSnapshotOnIdle: directories.syncExport != nil)
+            modules: grammarRevision == nil ? RimeEngine.minimalModules : RimeEngine.grammarModules,
+            schemaID: schema, stagingDirectory: staging?.path, assetRevision: grammarRevision, userDictionarySchema: schema)
         let stamp = DeployStamp.read(in: context)
         if configuration != currentConfiguration {
             controller.setService(RimeService(configuration: configuration))
@@ -632,6 +660,7 @@ open class OCKeyboardViewController: UIInputViewController {
             controller.resetComposition()
             lastStamp = stamp
         }
+        answerUserDataRequest(in: context)
         controller.prepare()
     }
 

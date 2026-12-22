@@ -73,6 +73,7 @@ struct Composition {
   std::vector<std::wstring> comments;
   std::vector<int> rimeIndices;
   bool partialSelection = false;
+  bool picked = false;  // some part of it was not the first candidate
   bool allowAutomaticAi(bool enabled) const { return enabled && !input.empty(); }
   bool refreshPending = false;
   bool manualAi = false, emoticons = false;
@@ -95,6 +96,7 @@ struct Composition {
     after.clear();
     caret = 0;
     partialSelection = false;
+    picked = false;
     preedit.clear();
     changed();
   }

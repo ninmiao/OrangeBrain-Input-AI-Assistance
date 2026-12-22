@@ -20,7 +20,7 @@
 #include <rime/language.h>
 #include <rime/schema.h>
 #include <rime/service.h>
-#include "../../../../../../../../../shared/native-core/src/typing.h"
+#include "../../../../../../../../../shared/native-core/src/learner.h"
 #include <rime/translation.h>
 #include <rime/algo/syllabifier.h>
 #include <rime/dict/corrector.h>
@@ -214,6 +214,115 @@ ScriptTranslator::ScriptTranslator(const Ticket& ticket)
       corrector_.reset(corrector->Create(ticket));
     }
   }
+  if (orangecell::typing::Learner::supports(engine_->schema()->schema_id())) {
+    learn_connection_ = engine_->context()->commit_notifier().connect(
+        [this](Context* ctx) { Learn(ctx); });
+  }
+}
+
+ScriptTranslator::~ScriptTranslator() {
+  learn_connection_.disconnect();
+}
+
+// Rime learns the words it offered itself. A correction is not one of its words,
+// so the letters and the chosen text go to the learner.
+void ScriptTranslator::Learn(Context* ctx) {
+  auto& learner = orangecell::typing::Learner::instance();
+  if (learner.teaching()) return;
+  bool corrected = false;
+  for (const auto& seg : ctx->composition()) {
+    const auto candidate = seg.GetSelectedCandidate();
+    corrected |= candidate && candidate->type() == "typing_correction";
+  }
+  learner.chosen(engine_->schema()->schema_id(),
+                 ctx->get_option("traditionalization"), ctx->input(),
+                 ctx->GetCommitText(), learner.takeSource(), corrected);
+}
+
+// Puts what the letters most likely meant (another spelling, or what was chosen
+// for exactly these letters before) in front, next to the reading as typed.
+an<Translation> ScriptTranslator::WithGuesses(an<Translation> native,
+                                              const string& input,
+                                              size_t start,
+                                              bool enable_user_dict) {
+  auto& learner = orangecell::typing::Learner::instance();
+  const auto& schema = engine_->schema()->schema_id();
+  const auto& whole = engine_->context()->input();
+  if (learner.teaching() || !learner.supports(schema) || input.size() < 2 ||
+      start + input.size() != whole.size() ||
+      input.find_first_not_of("abcdefghijklmnopqrstuvwxyz") != string::npos)
+    return native;
+  const size_t end = start + input.size();
+  const auto& taps = learner.taps().align(whole);
+
+  vector<an<Candidate>> better;
+  if (enable_correction_) {
+    const auto guess = learner.guess(
+        schema, input, {taps.begin() + start, taps.begin() + end});
+    if (guess.changed) {
+      const auto& spelling = guess.spelling;
+      auto query = New<ScriptTranslation>(this, nullptr, poet_.get(),
+                                          spelling.text, 0, spelling.text.size());
+      if (query->Evaluate(dict_.get(),
+                          enable_user_dict ? user_dict_.get() : nullptr)) {
+        set<string> seen;
+        for (int i = 0; i < 30 && better.size() < 12 && !query->exhausted();
+             ++i, query->Next()) {
+          const auto candidate = query->Peek();
+          if (!candidate || !seen.insert(candidate->text()).second) continue;
+          // Where the candidate ends in the letters that were really typed.
+          for (const auto& [corrected, typed] : spelling.bounds) {
+            if (corrected != candidate->end()) continue;
+            better.push_back(New<SimpleCandidate>(
+                "typing_correction", start, start + typed, candidate->text(),
+                "→ " + spelling.text.substr(0, corrected),
+                input.substr(0, typed)));
+            break;
+          }
+        }
+      }
+    }
+  }
+  const auto remembered = start ? vector<orangecell::typing::Remembered>()
+                                : learner.recall(schema, input);
+  if (better.empty() && remembered.empty()) return native;
+
+  auto front = New<FifoTranslation>();
+  const auto keep = [&](size_t count) {
+    for (; count && native && !native->exhausted(); --count, native->Next())
+      front->Append(native->Peek());
+  };
+  size_t next = 0;
+  const auto take = [&](size_t count) {
+    for (; count && next < better.size(); --count) front->Append(better[next++]);
+  };
+  const auto recall = [&](const orangecell::typing::Remembered& entry) {
+    front->Append(New<SimpleCandidate>("typing_correction", 0, end, entry.text,
+                                       "↺ 上次选择", input));
+  };
+  // One finished syllable is never pushed aside, nor is a word this person has
+  // already chosen for the letters as they stand.
+  const auto first = native && !native->exhausted() ? native->Peek() : nullptr;
+  if (orangecell::typing::isSyllable(input) ||
+      (first && first->type() == "user_phrase" && first->end() == end))
+    keep(1);
+  size_t once = 0;
+  while (once < remembered.size() && remembered[once].count > 1)
+    recall(remembered[once++]);
+  take(1);
+  if (!front->size()) keep(1);
+  for (size_t i = once; i < remembered.size() && i < once + 2; ++i)
+    recall(remembered[i]);
+  keep(1);
+  take(2);
+  keep(2);
+  take(2);
+  keep(4);
+  take(better.size());
+  auto combined = New<UnionTranslation>();
+  *combined += front;
+  *combined += native;
+  return combined;
 }
 
 an<Translation> ScriptTranslator::Query(const string& input,
@@ -241,7 +350,10 @@ an<Translation> ScriptTranslator::Query(const string& input,
     plan = orangecell::typing::suggest(Service::instance().deployer().shared_data_dir,
                                       schema, input);
   }
-  auto result = New<ScriptTranslation>(this, plan.exact ? nullptr : corrector_.get(), poet_.get(),
+  // A complete syllable of any length is what was meant: near-key correction would
+  // put 你 before 目 for `mu`.
+  const bool exact = plan.exact || orangecell::typing::isSyllable(input);
+  auto result = New<ScriptTranslation>(this, exact ? nullptr : corrector_.get(), poet_.get(),
                                        input, segment.start, end_of_input);
   an<Translation> native;
   if (result->Evaluate(dict_.get(), enable_user_dict ? user_dict_.get() : nullptr)) {
@@ -267,6 +379,7 @@ an<Translation> ScriptTranslator::Query(const string& input,
     *combined += native;
     native = combined;
   }
+  native = WithGuesses(native, input, segment.start, enable_user_dict);
   if (!native) return nullptr;
   an<Translation> deduped;
   if (can_expand && !plan.exact) {

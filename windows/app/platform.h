@@ -36,6 +36,7 @@ std::string sha256(const fs::path& path);
 std::string hex(const std::string& value);
 std::string unhex(const std::string& value);
 std::string now();
+std::string appVersion();  // of this executable, from its version resource
 std::wstring quote(const std::wstring& s);
 DWORD run(const fs::path& exe, const std::vector<std::wstring>& args,
           DWORD timeout = 0);

@@ -66,6 +66,8 @@ class SetupActivity : FragmentActivity() {
                     .Builder(this@SetupActivity)
                     .setMessage(R.string.setup__skip_hint)
                     .setPositiveButton(R.string.setup__skip_hint_yes) { _, _ ->
+                        // Asked once; 设置 › 学习与备份 still offers it. Weekly backups wait until then.
+                        com.osfans.trime.ai.android.BackupStore(this@SetupActivity).postpone()
                         finish()
                     }.setNegativeButton(R.string.setup__skip_hint_no, null)
                     .show()

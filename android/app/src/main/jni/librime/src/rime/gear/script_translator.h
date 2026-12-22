@@ -29,6 +29,7 @@ class ScriptTranslator : public Translator,
                          public TranslatorOptions {
  public:
   ScriptTranslator(const Ticket& ticket);
+  virtual ~ScriptTranslator();
 
   virtual an<Translation> Query(const string& input,
                                 const Segment& segment) override;
@@ -64,6 +65,14 @@ class ScriptTranslator : public Translator,
   the<Corrector> corrector_;
   the<Poet> poet_;
   vector<an<Phrase>> queue_;
+
+ private:
+  void Learn(Context* ctx);
+  an<Translation> WithGuesses(an<Translation> native,
+                              const string& input,
+                              size_t start,
+                              bool enable_user_dict);
+  connection learn_connection_;
 };
 
 }  // namespace rime

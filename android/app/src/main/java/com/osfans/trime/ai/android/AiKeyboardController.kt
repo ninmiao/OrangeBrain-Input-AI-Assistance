@@ -619,6 +619,9 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
             }
             return true
         }
+        // Only a correction of the letters teaches typing, not an answer, a completion or an emoticon.
+        val correction = !completion && stamp != emojiStamp &&
+            !(index == 1 && ready?.request?.assistantEnabled == true)
         if (snapshot.composing) {
             service.postRimeJob {
                 // Check once on Main after waiting for Rime, immediately before the write.
@@ -641,7 +644,10 @@ class AiKeyboardController(private val service: TrimeInputMethodService, private
                     }
                     if (committed && withContext(Dispatchers.Main.immediate) {
                             session == stamp.editorSession && connection === service.currentInputConnection
-                        }) clearComposition()
+                        }) {
+                        if (correction) learnChoice(rawInputCached, text)
+                        clearComposition()
+                    }
                 } finally {
                     if (attempted) withContext(NonCancellable + Dispatchers.Main.immediate) {
                         if (session == stamp.editorSession) applying = false

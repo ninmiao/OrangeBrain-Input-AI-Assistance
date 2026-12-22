@@ -2,13 +2,16 @@
 #include <windows.h>
 
 #include <commctrl.h>
+#include <commdlg.h>
 #include <shellapi.h>
 #include <windowsx.h>
 
 #include <algorithm>
 #include <map>
+#include <sstream>
 #include <thread>
 
+#include "backup.h"
 #include "dictionary.h"
 #include "service.h"
 #include "../native/include/OrangeCellAccent.h"
@@ -73,15 +76,20 @@ enum Id {
   // App version and self-update; kept apart from the dictionary range above.
   VERSION_INFO = 600,
   GITHUB_LINK,
-  APP_UPDATE
+  APP_UPDATE,
+  LEARNING = 700,
+  LEARNING_FORGET,
+  ENCRYPT_BACKUP,
+  WEEKLY_BACKUP,
+  BACKUP_NOW,
+  BACKUP_RESTORE,
+  BACKUP_PASSWORD,
+  BACKUP_FOLDER,
+  BACKUP_STATUS
 };
 constexpr UINT JOB_DONE = WM_APP + 20, DICT_REPORT = WM_APP + 21,
-               FOCUS_ENTER = WM_APP + 22, UPDATE_REPORT = WM_APP + 23;
-std::string appVersion() {
-  return std::to_string(ORANGECELL_VER_MAJOR) + "." +
-         std::to_string(ORANGECELL_VER_MINOR) + "." +
-         std::to_string(ORANGECELL_VER_PATCH);
-}
+               FOCUS_ENTER = WM_APP + 22, UPDATE_REPORT = WM_APP + 23,
+               OPENED = WM_APP + 24;
 const std::vector<std::string> languageValues = {"shift",
                                                  "shift_left",
                                                  "shift_right",
@@ -133,6 +141,51 @@ void choices(HWND h, const std::vector<std::string>& values,
   else
     text(h, current);
 }
+// A new backup password (typed twice), or the password of a backup from elsewhere (typed once).
+struct PasswordPrompt {
+  bool fresh = true;
+  std::wstring message, problem;
+  std::string result;
+  static INT_PTR CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
+    if (m == WM_INITDIALOG) {
+      SetWindowLongPtrW(h, DWLP_USER, l);
+      const auto& self = *reinterpret_cast<PasswordPrompt*>(l);
+      SetWindowTextW(h, self.fresh ? L"设置备份密码 / Backup password" : L"输入备份密码 / Backup password");
+      SetDlgItemTextW(h, 201, self.message.c_str());
+      SetDlgItemTextW(h, 202, L"密码 / Password");
+      SetDlgItemTextW(h, 204, L"再输入一次 / Repeat");
+      SetDlgItemTextW(h, 206, self.problem.c_str());
+      SetDlgItemTextW(h, IDOK, L"确定 / OK");
+      SetDlgItemTextW(h, IDCANCEL, self.fresh ? L"稍后 / Later" : L"取消 / Cancel");
+      for (int id : {203, 205}) SendDlgItemMessageW(h, id, EM_SETLIMITTEXT, 256, 0);
+      for (int id : {204, 205}) ShowWindow(GetDlgItem(h, id), self.fresh ? SW_SHOW : SW_HIDE);
+      return TRUE;
+    }
+    if (m != WM_COMMAND) return FALSE;
+    auto self = reinterpret_cast<PasswordPrompt*>(GetWindowLongPtrW(h, DWLP_USER));
+    if (LOWORD(w) == IDCANCEL) return EndDialog(h, IDCANCEL);
+    if (LOWORD(w) != IDOK || !self) return FALSE;
+    auto first = text(GetDlgItem(h, 203)), second = text(GetDlgItem(h, 205));
+    const wchar_t* problem = nullptr;
+    int field = 203;
+    if (self->fresh && first.size() < Backups::MIN_PASSWORD) problem = L"至少 6 位 / At least 6 characters";
+    else if (first.empty()) problem = L"请输入密码 / Enter the password";
+    else if (self->fresh && first != second) { problem = L"两次输入不一致 / The two do not match"; field = 205; }
+    if (problem) {
+      SetDlgItemTextW(h, 206, problem);
+      SendMessageW(h, WM_NEXTDLGCTL, reinterpret_cast<WPARAM>(GetDlgItem(h, field)), TRUE);
+    } else {
+      self->result = utf8(first);
+      EndDialog(h, IDOK);
+    }
+    SecureZeroMemory(first.data(), first.size() * sizeof(wchar_t));
+    SecureZeroMemory(second.data(), second.size() * sizeof(wchar_t));
+    return TRUE;
+  }
+  bool ask(HINSTANCE instance, HWND owner) {
+    return DialogBoxParamW(instance, MAKEINTRESOURCEW(200), owner, proc, reinterpret_cast<LPARAM>(this)) == IDOK;
+  }
+};
 struct Done {
   int kind;
   bool partial = false, automatic = false;
@@ -168,7 +221,7 @@ class App {
   std::vector<std::string> benchmarkIds_;
   HWND window_ = nullptr;
   std::map<int, HWND> controls_;
-  static constexpr int PAGE_COUNT = 6;
+  static constexpr int PAGE_COUNT = 7;
   Page pages_[PAGE_COUNT];
   HFONT font_ = nullptr, smallFont_ = nullptr;
   int dpi_ = 96, tab_ = 0;
@@ -176,7 +229,7 @@ class App {
   std::string editing_;
   std::vector<std::thread> workers_;
   std::shared_ptr<Cancel> apiCancel_, dictCancel_;
-  bool apiBusy_ = false, dictBusy_ = false, dictCancelable_ = true;
+  bool apiBusy_ = false, dictBusy_ = false, dictCancelable_ = true, backupBusy_ = false;
   int px(int x) const { return MulDiv(x, dpi_, 96); }
   HWND control(int id) const { return controls_.at(id); }
   void serviceState() {
@@ -453,7 +506,7 @@ class App {
     make(window_, L"BUTTON", L"删除 / Delete", WS_TABSTOP, DELETE_POLICY);
     auto tabs = make(window_, WC_TABCONTROLW, L"", WS_TABSTOP, TABS);
     for (auto caption : {L"输入 / Input", L"方案 / Policy", L"测速 / Benchmark",
-                         L"词库 / Dictionary", L"提示词 / Prompts", L"外观 / Theme"}) {
+                         L"词库 / Dictionary", L"提示词 / Prompts", L"外观 / Theme", L"学习与备份 / Learning"}) {
       TCITEMW ti{};
       ti.mask = TCIF_TEXT;
       ti.pszText = const_cast<LPWSTR>(caption);
@@ -557,8 +610,29 @@ class App {
     field(5, LIGHT_ACCENT, L"浅色主题色 / Light accent", 12, true, true);
     column_ = 1;
     field(5, DARK_ACCENT, L"深色主题色 / Dark accent", 12, true, true);
+    column_ = 0;
+    check(6, LEARNING, L"从我的选择中学习 / Learn from my choices", 12);
+    label(6, L"选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。"
+             L"\n\n全部保存在本机，不上传。上屏后马上按退格删除，就不会记住。", 46, 130);
+    button(6, LEARNING_FORGET, L"清空学到的错按和输入 / Forget", 184);
+    label(6, L"清空不影响词库里已经学会的词。", 222, 44);
+    column_ = 1;
+    check(6, ENCRYPT_BACKUP, L"加密备份 / Encrypt backups", 12);
+    check(6, WEEKLY_BACKUP, L"每周自动备份一次 / Weekly backup", 40);
+    part_ = 1;
+    button(6, BACKUP_NOW, L"立即备份 / Back up", 78);
+    button(6, BACKUP_PASSWORD, L"备份密码 / Password", 114);
+    part_ = 2;
+    button(6, BACKUP_RESTORE, L"从备份恢复 / Restore", 78);
+    button(6, BACKUP_FOLDER, L"打开文件夹 / Folder", 114);
+    part_ = 0;
+    label(6, L"", 156, 48);
+    controls_[BACKUP_STATUS] = pages_[6].items.back().window;
+    label(6, L"备份包含自学习词库和学到的习惯，不含 AI 密钥，保留最近 5 份。恢复是合并，不会覆盖现有的词。"
+             L"\n\n在手机或其他电脑上恢复时需要备份密码，忘记后无法找回。", 212, 130);
     column_ = -1;
     loadGlobal();
+    backupState();
     reload();
     dictionaryState();
     status(u8"修改后请保存 / Save to apply changes");
@@ -567,7 +641,151 @@ class App {
     serviceState();SetTimer(window_,10,2000,nullptr);
     versionText(u8"可检查更新");
     if (smoke_) SetTimer(window_, 9, 300, nullptr);
-    else startUpdate(true);
+    else PostMessageW(window_, OPENED, 0, 0);
+  }
+  // Backups are encrypted from the start, so the password is asked for once, at the first opening.
+  void opened() {
+    if (config_["encryptBackup"].get<bool>() && !config_["backupAsked"].get<bool>() && !Backups(store_).hasPassword()) {
+      askNewPassword();
+      auto next = store_.load();
+      next["backupAsked"] = true;
+      store_.save(next);
+      config_["backupAsked"] = saved_["backupAsked"] = true;
+    }
+    startUpdate(true);
+  }
+  bool askNewPassword() {
+    PasswordPrompt prompt;
+    prompt.message = L"用来加密自学习词库的备份，在手机或其他电脑上恢复时也需要它。请记好，忘记后无法找回。\n"
+                     L"Encrypts the backups of your own words. It cannot be recovered.";
+    if (!prompt.ask(instance_, window_)) return false;
+    try {
+      Backups(store_).setPassword(prompt.result);
+    } catch (...) {
+      SecureZeroMemory(prompt.result.data(), prompt.result.size());
+      throw;
+    }
+    SecureZeroMemory(prompt.result.data(), prompt.result.size());
+    backupState(u8"备份密码已保存 / Password saved");
+    return true;
+  }
+  void backupState(const std::string& message = {}) {
+    const Backups backups(store_);
+    auto value = message;
+    if (value.empty()) {
+      value = u8"还没有备份过 / No backup yet";
+      for (const auto& file : backups.list()) {
+        const auto name = file.filename().wstring();
+        // OrangeCell-windows-20261231-235959.ocbackup
+        if (name.size() != 43 || name.rfind(L"OrangeCell-windows-", 0) != 0) continue;
+        value = u8"上次备份 / Last backup: " + utf8(name.substr(19, 4) + L"-" + name.substr(23, 2) + L"-" + name.substr(25, 2) +
+                                                    L" " + name.substr(28, 2) + L":" + name.substr(30, 2));
+        break;
+      }
+    }
+    if (!backups.ready()) value += u8"\n请先设置备份密码 / Set a password first";
+    text(control(BACKUP_STATUS), value);
+  }
+  void backupJob(int kind, std::function<std::string()> work) {
+    if (backupBusy_) return;
+    backupBusy_ = true;
+    for (int id : {BACKUP_NOW, BACKUP_RESTORE, LEARNING_FORGET}) EnableWindow(control(id), FALSE);
+    text(control(BACKUP_STATUS), L"处理中，输入服务会暂停片刻… / Working…");
+    auto target = window_;
+    workers_.emplace_back([target, kind, work = std::move(work)] {
+      auto d = std::make_unique<Done>();
+      d->kind = kind;
+      try { d->output = work(); } catch (const std::exception& e) { d->error = errorText(e); }
+      if (PostMessageW(target, JOB_DONE, 0, reinterpret_cast<LPARAM>(d.get()))) d.release();
+    });
+  }
+  void backUp() {
+    const Backups backups(store_);
+    if (!backups.ready() && !askNewPassword()) return;
+    backupJob(BACKUP_NOW, [backups] {
+      const auto file = backups.create(appVersion());
+      return u8"已备份：" + utf8(file.filename().wstring()) + u8"（" + std::to_string((fs::file_size(file) + 1023) / 1024) + " KB）";
+    });
+  }
+  void restoreBackup() {
+    const Backups backups(store_);
+    wchar_t name[32768]{};
+    const auto start = backups.folder().wstring();
+    OPENFILENAMEW dialog{sizeof(dialog)};
+    dialog.hwndOwner = window_;
+    dialog.lpstrFilter = L"OrangeCell (*.ocbackup)\0*.ocbackup\0*.*\0*.*\0";
+    dialog.lpstrFile = name;
+    dialog.nMaxFile = DWORD(std::size(name));
+    dialog.lpstrInitialDir = start.c_str();
+    dialog.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_HIDEREADONLY | OFN_NOCHANGEDIR;
+    if (!GetOpenFileNameW(&dialog)) return;
+    const auto file = readFile(name, 64 * 1024 * 1024);
+    // The saved password first, so restoring on the same computer asks nothing.
+    BackupContents contents;
+    PasswordPrompt prompt;
+    prompt.fresh = false;
+    prompt.message = L"这份备份有密码。请输入制作它时设置的备份密码。\nEnter the password this backup was made with.";
+    bool encrypted = backupEncrypted(file), saved = encrypted && backups.hasPassword();
+    for (;;) {
+      try {
+        SetCursor(LoadCursorW(nullptr, IDC_WAIT));
+        if (saved || !encrypted || !prompt.result.empty()) {
+          contents = readBackup(file, saved ? backups.password() : prompt.result);
+          break;
+        }
+      } catch (const std::exception& e) {
+        if (!encrypted) throw;
+        if (!saved) prompt.problem = wide(errorText(e));
+      }
+      saved = false;
+      if (!prompt.ask(instance_, window_)) return;
+    }
+    SecureZeroMemory(prompt.result.data(), prompt.result.size());
+    size_t words = 0, inputs = 0;
+    for (const auto& entry : contents.files) {
+      std::istringstream lines(entry.second);
+      for (std::string line; std::getline(lines, line);)
+        if (entry.first == "personal.tsv") inputs += line.rfind("text\t", 0) == 0;
+        else words += !line.empty() && line[0] != '#';
+    }
+    backupJob(BACKUP_RESTORE, [backups, contents, words, inputs] {
+      backups.restore(contents);
+      return u8"已合并 " + std::to_string(words) + u8" 个词、" + std::to_string(inputs) + u8" 条输入 / Restored";
+    });
+  }
+  void learningCommand(int id, int notification) {
+    if (notification != BN_CLICKED) return;
+    if (id == LEARNING || id == WEEKLY_BACKUP) modified(id);
+    if (id == ENCRYPT_BACKUP) {
+      if (!checked(id) &&
+          MessageBoxW(window_, L"备份里有您常打的词，可能包括人名和地址。任何拿到文件的人都能看到内容。\n\n不加密备份？",
+                      L"橘脑一颗 · 备份", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES) {
+        checkValue(id, true);
+        return;
+      }
+      modified(id);
+      if (checked(id) && !Backups(store_).hasPassword()) askNewPassword();
+    }
+    if (id == BACKUP_PASSWORD && askNewPassword() && !checked(ENCRYPT_BACKUP)) {
+      checkValue(ENCRYPT_BACKUP, true);
+      modified(ENCRYPT_BACKUP);
+    }
+    if (id == BACKUP_FOLDER) {
+      const auto folder = Backups(store_).folder();
+      fs::create_directories(folder);
+      ShellExecuteW(window_, L"open", folder.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    }
+    if (id != BACKUP_NOW && id != BACKUP_RESTORE && id != LEARNING_FORGET) return;
+    if (dirty_) { status(u8"请先保存修改 / Save changes first"); return; }
+    if (id == BACKUP_NOW) backUp();
+    if (id == BACKUP_RESTORE) restoreBackup();
+    if (id == LEARNING_FORGET &&
+        MessageBoxW(window_, L"会删除常按错的键和记住的输入。词库里已经学会的词不受影响。\n\n清空学到的内容？",
+                    L"橘脑一颗 · 学习", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES)
+      backupJob(LEARNING_FORGET, [backups = Backups(store_)] {
+        backups.forget();
+        return std::string(u8"已清空 / Forgotten");
+      });
   }
   void layout() {
     RECT rect; GetClientRect(window_, &rect);
@@ -656,7 +874,10 @@ class App {
     for (auto pair : {std::pair<int, const char*>{ENTER_ORIGINAL, "enterOriginal"},
                       {SPACE_ORIGINAL, "spaceOriginal"},
                       {SEGMENTATION, "wordSegmentation"},
-                      {CONTEXT, "contextEnabled"}})
+                      {CONTEXT, "contextEnabled"},
+                      {LEARNING, "learning"},
+                      {ENCRYPT_BACKUP, "encryptBackup"},
+                      {WEEKLY_BACKUP, "weeklyBackup"}})
       checkValue(pair.first, config_[pair.second]);
     for (auto pair : {std::pair<int, const char*>{DEBOUNCE, "debounceMs"},
                       {TIMEOUT, "timeoutMs"},
@@ -778,7 +999,10 @@ class App {
       for (auto pair : {std::pair<int, const char*>{ENTER_ORIGINAL, "enterOriginal"},
                         {SPACE_ORIGINAL, "spaceOriginal"},
                         {SEGMENTATION, "wordSegmentation"},
-                        {CONTEXT, "contextEnabled"}})
+                        {CONTEXT, "contextEnabled"},
+                        {LEARNING, "learning"},
+                        {ENCRYPT_BACKUP, "encryptBackup"},
+                        {WEEKLY_BACKUP, "weeklyBackup"}})
         next[pair.second] = checked(pair.first);
       for (auto pair : {std::pair<int, const char*>{DEBOUNCE, "debounceMs"},
                         {TIMEOUT, "timeoutMs"},
@@ -839,6 +1063,7 @@ class App {
       text(control(KEY_STATE),store_.hasKey(editing_)?u8"Key 已加密保存 / Key saved":u8"尚未配置 Key / No key");
       loading_=false;
       reload(false);
+      if(!backupBusy_)backupState();
       savedFeedback();
       if(dictionaryDirty_) { dictionaryDirty_=false; startDictionary(DICT_REDEPLOY); }
       return true;
@@ -975,6 +1200,12 @@ class App {
     if(d->kind==SERVICE_RESTART) {EnableWindow(control(SERVICE_RESTART),TRUE);serviceState();status(d->error.empty()?u8"重启已发起 / Restart requested":d->error);return;}
     if(d->partial) { text(control(BENCH_RESULT),d->output); return; }
     if (d->kind == APP_UPDATE) { updateDone(*d); return; }
+    if (d->kind >= LEARNING) {
+      backupBusy_ = false;
+      for (int id : {BACKUP_NOW, BACKUP_RESTORE, LEARNING_FORGET}) EnableWindow(control(id), TRUE);
+      backupState(d->error.empty() ? d->output : d->error);
+      return;
+    }
     if (d->kind >= DICT_REDEPLOY) {
       dictBusy_ = false;
       dictCancelable_ = true;
@@ -1174,6 +1405,7 @@ class App {
       return;
     }
     if (id == APP_UPDATE) { startUpdate(false); return; }
+    if (id >= LEARNING && id <= BACKUP_FOLDER) { learningCommand(id, notification); return; }
     if(id==SAVE) { save(false); return; }
     if(id==SERVICE_RESTART) {restartServices();return;}
     if (id == POLICIES && notification == LBN_SELCHANGE) {
@@ -1298,6 +1530,12 @@ class App {
       require(SendMessageW(control(AI_PLACEMENT),CB_GETCURSEL,0,0)==0,"AI candidate position must default to shift");
       SendMessageW(control(AI_PLACEMENT),CB_SETCURSEL,2,0);modified(AI_PLACEMENT);
       require(save(false) && store_.load()["aiPlacement"]=="reserve","AI candidate position not persisted");
+      for(auto pair:{std::pair<int,const char*>{LEARNING,"learning"},{ENCRYPT_BACKUP,"encryptBackup"},{WEEKLY_BACKUP,"weeklyBackup"}}) {
+        require(checked(pair.first),"Learning and encrypted backups must be on by default");
+        checkValue(pair.first,false);modified(pair.first);
+        require(save(false) && store_.load()[pair.second]==false,"Learning or backup setting not persisted");
+      }
+      require(utf8(text(control(BACKUP_STATUS))).find(u8"备份")!=std::string::npos,"Backup status missing");
       config_=saved_=original;store_.save(original);reload();dirty_=false;
       require(GetClassLongPtrW(window_,GCLP_HICON)!=0,"Window logo missing");
       require(utf8(text(control(VERSION_INFO))).find(appVersion())!=std::string::npos &&
@@ -1384,6 +1622,10 @@ class App {
           u8"operation");
       return;
     }
+    if (backupBusy_) {
+      status(u8"正在处理备份，请稍后关闭 / Please wait for the backup");
+      return;
+    }
     if(dirty_) {
       int result=MessageBoxW(window_,L"保存修改后关闭？\nSave changes before closing?",L"OrangeCell",MB_YESNOCANCEL|MB_ICONQUESTION);
       if(result==IDCANCEL) return;
@@ -1438,6 +1680,9 @@ class App {
       }
       case WM_COMMAND:
         command(LOWORD(w), HIWORD(w));
+        return 0;
+      case OPENED:
+        opened();
         return 0;
       case UPDATE_REPORT:
         if (!closing_)

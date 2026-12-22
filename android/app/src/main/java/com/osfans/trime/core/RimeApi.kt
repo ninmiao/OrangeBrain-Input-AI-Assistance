@@ -6,6 +6,9 @@ package com.osfans.trime.core
 
 import kotlinx.coroutines.flow.SharedFlow
 
+/** Letters typed before, and the text chosen for them. */
+data class TypingMemory(val typed: String, val text: String, val count: Int)
+
 interface RimeApi {
     val messageFlow: SharedFlow<RimeMessage<*>>
 
@@ -28,6 +31,30 @@ interface RimeApi {
     suspend fun deploy()
 
     suspend fun syncUserData(): Boolean
+
+    /** Whether choices are learned from, and what was learned is used, in the current editor. */
+    suspend fun setLearning(enabled: Boolean)
+
+    /** The position of the letter that [processKey] receives next, see [com.osfans.trime.ime.keyboard.LetterTap]. */
+    suspend fun noteTap(letter: Int, costs: FloatArray)
+
+    /** The user picked the AI correction [text] for the letters [raw]. */
+    suspend fun learnChoice(raw: String, text: String)
+
+    /** Keeps everything learned so far (the keyboard is going away). */
+    suspend fun settleLessons()
+
+    suspend fun memories(): List<TypingMemory>
+
+    suspend fun forgetMemory(memory: TypingMemory): Boolean
+
+    suspend fun clearMemories(): Boolean
+
+    /** File name to text: a snapshot of every user dictionary and what was learned about typing. */
+    suspend fun exportUserData(): Map<String, String>
+
+    /** Merges files from [exportUserData]; returns how many dictionary words they hold. */
+    suspend fun importUserData(files: Map<String, String>): Int
 
     suspend fun processKey(
         value: Int,

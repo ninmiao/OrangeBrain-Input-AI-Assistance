@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "service.h"
 
+#include "backup.h"
+
 #include <sddl.h>
 
 #include <algorithm>
@@ -312,6 +314,22 @@ void runBroker(const Store& store, bool startServer,
   std::wstring name = testPipe.empty()
                           ? L"\\\\.\\pipe\\OrangeCellAI-" + std::wstring(username)
                           : testPipe;
+  // Once a week, while nobody is typing: a copy of what was learned. The input service closes its
+  // dictionaries for a moment, so this waits for a pause and gives up quietly until the next one.
+  if (startServer)
+    std::thread([store, version = appVersion()] {
+      for (;; std::this_thread::sleep_for(std::chrono::minutes(1))) {
+        try {
+          LASTINPUTINFO last{sizeof(last)};
+          if (!GetLastInputInfo(&last) || GetTickCount() - last.dwTime < 60000) continue;
+          const Backups backups(store);
+          if (!backups.due()) continue;
+          backups.create(version);
+        } catch (const std::exception&) {
+          std::this_thread::sleep_for(std::chrono::hours(1));
+        }
+      }
+    }).detach();
   // Four bounded workers; each request is cancelled when its TSF client
   // disconnects.
   std::vector<std::thread> workers;

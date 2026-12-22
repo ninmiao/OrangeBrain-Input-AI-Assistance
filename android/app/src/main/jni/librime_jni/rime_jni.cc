@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include <rime_api.h>
+#include <rime_levers_api.h>
 
+#include <algorithm>
 #include <string>
 #include <vector>
 
@@ -11,6 +13,9 @@
 #include "objconv.h"
 #include "proto.h"
 #include "session.h"
+#include "../../../../../../shared/native-core/src/learner.h"
+
+using orangecell::typing::Learner;
 
 #define MAX_BUFFER_LENGTH 2048
 
@@ -60,6 +65,7 @@ class Rime {
     rime->initialize(&trime_traits);
     rime->set_notification_handler(notificationHandler, GlobalRef->jvm);
     rime->start_maintenance(fullCheck);
+    learner().start(rime, sharedDir, std::string(userDir) + "/orangecell-personal.tsv");
   }
 
   bool deploySchema(std::string_view schemaFile) {
@@ -72,8 +78,17 @@ class Rime {
   }
 
   bool processKey(int keycode, int mask) {
-    return rime->process_key(session(), keycode, mask);
+    constexpr int kBackSpace = 0xff08;
+    // Deleting what was just committed takes the lesson back, as Rime does for its own words.
+    if (keycode == kBackSpace && !mask && rawInput().empty()) learner().withdraw();
+    const bool handled = rime->process_key(session(), keycode, mask);
+    learner().taps().none();
+    return handled;
   }
+
+  static Learner &learner() { return Learner::instance(); }
+
+  bool traditional() { return getOption("traditionalization"); }
 
   bool simulateKeySequence(const std::string &sequence) {
     return rime->simulate_key_sequence(session(), sequence.data());
@@ -81,7 +96,10 @@ class Rime {
 
   bool commitComposition() { return rime->commit_composition(session()); }
 
-  void clearComposition() { rime->clear_composition(session()); }
+  void clearComposition() {
+    rime->clear_composition(session());
+    learner().takeSource();
+  }
 
   void commitProto(RIME_PROTO_BUILDER *builder) {
     proto->commit_proto(session(), builder);
@@ -140,6 +158,7 @@ class Rime {
   }
 
   bool selectCandidateOnCurrentPage(size_t index) {
+    learner().picked(index > 0);
     return rime->select_candidate_on_current_page(session(), index);
   }
 
@@ -148,6 +167,7 @@ class Rime {
   }
 
   bool selectCandidate(size_t index) {
+    learner().picked(index > 0);
     return rime->select_candidate(session(), index);
   }
 
@@ -177,13 +197,44 @@ class Rime {
   }
 
   void exit() {
+    learner().stop();
     session_.reset();
     rime->finalize();
   }
 
   bool sync() {
+    learner().stop();
     session_.reset();
     return rime->sync_user_data();
+  }
+
+  // Text snapshots of every user dictionary, written by Rime into its own sync folder. Returns the files.
+  std::vector<std::string> backupUserDicts() {
+    learner().stop();
+    session_.reset();
+    rime->cleanup_all_sessions();
+    std::vector<std::string> names, files;
+    auto *levers = (RimeLeversApi *)rime->find_module("levers")->get_api();
+    RimeUserDictIterator dicts{};
+    if (levers->user_dict_iterator_init(&dicts)) {
+      while (const char *name = levers->next_user_dict(&dicts)) names.emplace_back(name);
+      levers->user_dict_iterator_destroy(&dicts);
+    }
+    char folder[MAX_BUFFER_LENGTH]{};
+    rime->get_user_data_sync_dir(folder, sizeof(folder));
+    for (const auto &name : names)
+      if (levers->backup_user_dict(name.c_str()))
+        files.push_back(std::string(folder) + "/" + name + ".userdb.txt");
+    return files;
+  }
+
+  // Adds the words of a snapshot; the higher count wins, so the same file twice changes nothing.
+  bool restoreUserDict(const std::string &file) {
+    learner().stop();
+    session_.reset();
+    rime->cleanup_all_sessions();
+    auto *levers = (RimeLeversApi *)rime->find_module("levers")->get_api();
+    return levers->restore_user_dict(file.c_str());
   }
 
  private:
@@ -227,6 +278,7 @@ extern "C" JNIEXPORT void JNICALL Java_com_osfans_trime_core_Rime_startupRime(
   auto notificationHandler = [](void *context_object, RimeSessionId session_id,
                                 const char *message_type,
                                 const char *message_value) {
+    if (Learner::instance().working() && strcmp(message_type, "deploy") != 0) return;
     auto env = GlobalRef->AttachEnv();
     int type = 0;  // unknown
     if (strcmp(message_type, "schema") == 0) {
@@ -425,3 +477,5 @@ Java_com_osfans_trime_core_Rime_getRimeCandidates(JNIEnv *env, jclass clazz,
   return rimeCandidateListToJObjectArray(
       env, Rime::Instance().getCandidates(start_index, limit));
 }
+
+#include "learning.h"

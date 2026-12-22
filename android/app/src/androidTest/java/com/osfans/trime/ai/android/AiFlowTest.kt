@@ -79,12 +79,7 @@ class AiFlowTest {
             session.runOnReady { setRuntimeOption("ascii_mode", false) }
             store.credentials.save("${TestNetwork.baseUrl}/v1/chat/completions","emulator-test-key")
             store.update { it.copy(enabled=true,consent=true,automatic=true,traditional=false,endpoint="${TestNetwork.baseUrl}/v1/chat/completions",model="mock",localOverride=null,active=null) }
-            device.executeShellCommand("settings put secure show_ime_with_hard_keyboard 1")
-            device.executeShellCommand("ime enable --user 0 ${context.packageName}/com.osfans.trime.ime.core.TrimeInputMethodService")
-            device.executeShellCommand("ime set --user 0 ${context.packageName}/com.osfans.trime.ime.core.TrimeInputMethodService")
-            instrumentation.context.startActivity(Intent().setClassName(instrumentation.context.packageName, TestEditorActivity::class.java.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            assertTrue(device.wait(Until.hasObject(By.desc("test-editor")),15000))
-            device.findObject(By.desc("test-editor")).click()
+            TestKeyboard.open(instrumentation)
             session.runOnReady { setRuntimeOption("ascii_mode",false) }
             assertTrue("AI keyboard panel never appeared", device.wait(Until.hasObject(By.descContains("体输出")), 15000))
             "biru".forEach { key -> session.runOnReady { processKey(key.code) }; kotlinx.coroutines.delay(120) }
@@ -108,6 +103,8 @@ class AiFlowTest {
             session.runOnReady { setRuntimeOption("ascii_mode", true) }
             device.findObject(By.desc("test-editor")).text = "这个 model 的 latency 有点高"
             instrumentation.waitForIdleSync()
+            // Replacing the text makes the editor start its input connection again; what is typed before that is lost.
+            Thread.sleep(500)
             // Only text entered through the IME can arm a request for committed text.
             session.runOnReady {
                 assertTrue(processMixedKey('x'.code))
@@ -121,7 +118,7 @@ class AiFlowTest {
             val beforePassword = count()
             device.findObject(By.desc("test-password")).click()
             device.pressKeyCode(android.view.KeyEvent.KEYCODE_A)
-            assertTrue(device.wait(Until.hasObject(By.textContains("隐私字段")),5000))
+            assertTrue(device.wait(Until.hasObject(By.desc("AI 状态：隐私字段")),5000))
             Thread.sleep(500)
             assertEquals("Password field sent a network request", beforePassword, count())
             assertFalse(device.hasObject(By.descStartsWith("正在输入：")))
@@ -134,14 +131,14 @@ class AiFlowTest {
             instrumentation.waitForIdleSync()
             kotlinx.coroutines.delay(500)
             session.runOnReady { clearComposition(); setRuntimeOption("ascii_mode", false) }
-            assertTrue(device.wait(Until.hasObject(By.textStartsWith("AI ·")), 5000))
+            assertTrue(device.wait(Until.hasObject(By.descStartsWith("AI 状态：")), 5000))
             "biru".forEach { key -> session.runOnReady { processKey(key.code) }; kotlinx.coroutines.delay(120) }
             assertTrue("Raw key hint missing", device.wait(Until.hasObject(By.desc("正在输入：biru").text("biru")), 5000))
             device.takeScreenshot(java.io.File(context.getExternalFilesDir(null), "raw-input-biru.png"))
             session.runOnReady { clearComposition() }
             assertTrue(device.wait(Until.gone(By.desc("正在输入：biru")), 5000))
             "nihao".forEach { key -> session.runOnReady { processKey(key.code) }; kotlinx.coroutines.delay(120) }
-            assertTrue("API failure state missing", device.wait(Until.hasObject(By.textContains("Key 无效")), 15000))
+            assertTrue("API failure state missing", device.wait(Until.hasObject(By.descContains("Key 无效")), 15000))
             assertTrue("API error blocked local Rime", session.runOnReady { getCandidates(0, 3).isNotEmpty() })
             session.runOnReady { selectCandidate(0) }
             assertTrue("Local candidate failed to commit", device.wait(Until.hasObject(By.desc("test-editor").text("你好")), 5000))

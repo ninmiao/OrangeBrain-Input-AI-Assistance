@@ -31,6 +31,10 @@ class Store {
   std::string duplicate(const std::string& id) const;
   J remove(const std::string& id) const;
   void eraseKey(const std::string& id) const;
+  // Text only this Windows account can read back, in the settings folder.
+  bool hasSecret(const std::wstring& file) const;
+  void saveSecret(const std::wstring& file, const std::string& text) const;
+  std::string secret(const std::wstring& file) const;
   void requestStatus(const std::string& status) const;
 
  private:

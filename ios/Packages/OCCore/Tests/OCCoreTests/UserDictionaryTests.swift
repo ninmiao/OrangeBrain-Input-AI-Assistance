@@ -58,16 +58,15 @@ final class UserDictionaryTests: XCTestCase {
         XCTAssertNil(withoutAccess?.staging)
     }
 
-    func testInstallationFileGetsTheSyncDirectoryOnce() throws {
+    func testInstallationFileIsWrittenOnceAndLosesAnOldSyncDirectory() throws {
         let user = try temporaryDirectory()
-        let sync = try temporaryDirectory().appendingPathComponent("rime-sync")
-        XCTAssertTrue(RimeInstallation.prepare(userDirectory: user, syncDirectory: sync))
-        let text = try String(contentsOf: user.appendingPathComponent("installation.yaml"), encoding: .utf8)
-        XCTAssertTrue(text.contains("installation_id: \"orangecell-ios\""))
-        XCTAssertTrue(text.contains("sync_dir: \"\(sync.path)\""))
-        XCTAssertFalse(RimeInstallation.prepare(userDirectory: user, syncDirectory: sync), "unchanged: nothing to write")
-        // Without Full Access the export is switched off again.
-        XCTAssertTrue(RimeInstallation.prepare(userDirectory: user, syncDirectory: nil))
-        XCTAssertFalse(try String(contentsOf: user.appendingPathComponent("installation.yaml"), encoding: .utf8).contains("sync_dir"))
+        let file = user.appendingPathComponent("installation.yaml")
+        XCTAssertTrue(RimeInstallation.prepare(userDirectory: user))
+        XCTAssertTrue(try String(contentsOf: file, encoding: .utf8).contains("installation_id: \"orangecell-ios\""))
+        XCTAssertFalse(RimeInstallation.prepare(userDirectory: user), "unchanged: nothing to write")
+        // Earlier versions pointed librime at the App Group.
+        try "installation_id: \"mine\"\nsync_dir: \"/somewhere/rime-sync\"\n".write(to: file, atomically: true, encoding: .utf8)
+        XCTAssertTrue(RimeInstallation.prepare(userDirectory: user))
+        XCTAssertEqual(try String(contentsOf: file, encoding: .utf8), "installation_id: \"mine\"\n")
     }
 }

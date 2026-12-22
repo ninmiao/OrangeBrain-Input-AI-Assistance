@@ -36,6 +36,9 @@ final class FakeEditor: AiEditor {
         visibleAfter = after
     }
 
+    var learned: [String] = []
+    func learn(_ raw: String, as text: String) { learned.append(raw + ">" + text) }
+
     func clearComposition() { composition = nil; cleared += 1 }
 
     func insert(_ text: String) {
@@ -329,6 +332,24 @@ final class AiControllerTests: XCTestCase {
         XCTAssertEqual(editor.cleared, 1)
         XCTAssertEqual(editor.inserted, ["我要吃火锅"])
         XCTAssertEqual(editor.before, "我要吃火锅")
+        XCTAssertEqual(editor.learned, ["woyaochihuogou>我要吃火锅"])
+    }
+
+    func testAnswersAndEmoticonsTeachNoSpelling() async {
+        compose("woyaochihuogou")
+        _ = await eventually { transport.count == 1 }
+        transport.complete(0, AiResult(candidates: ["我要吃火锅", "好啊，一起去"]))
+        _ = await eventually { bar.items.count == 2 }
+        controller.adopt(1)
+        XCTAssertEqual(editor.inserted, ["好啊，一起去"])
+        compose("haha")
+        controller.requestEmoji()
+        _ = await eventually { transport.count >= 2 && transport.requests.last?.systemPrompt == PromptPackage.emojiPrompt }
+        transport.complete(0, AiResult(candidates: ["(≧▽≦)", "😋"]))
+        _ = await eventually { bar.items.map(\.text) == ["(≧▽≦)", "😋"] }
+        controller.adopt(0)
+        XCTAssertEqual(editor.inserted, ["好啊，一起去", "(≧▽≦)"])
+        XCTAssertEqual(editor.learned, [])
     }
 
     func testAdoptingCommittedTextReplacesTheSentenceAfterCheckingTheProxy() async {
@@ -341,6 +362,7 @@ final class AiControllerTests: XCTestCase {
         _ = await eventually { bar.items.count == 2 }
         controller.adopt(0)
         XCTAssertEqual(editor.before, "你好。我要吃火锅。")
+        XCTAssertEqual(editor.learned, [], "there are no typed letters to learn from")
     }
 
     func testAdoptionAbortsWhenTheTextBeforeTheCaretNoLongerEndsWithTheOriginal() async {

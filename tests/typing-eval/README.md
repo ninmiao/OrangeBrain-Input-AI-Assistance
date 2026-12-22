@@ -7,7 +7,7 @@
 | | `tests/corpus/` | `tests/typing-eval/`（本目录） |
 | --- | --- | --- |
 | 用途 | 评测云端 AI 纠错 | 评测手机上本地解码（Rime）和触控判定 |
-| 内容 | 雾凇词库抽样的词，46 万条自动变体 | 357 条人工编写的词、短句、长句，5374 条用例 |
+| 内容 | 雾凇词库抽样的词，46 万条自动变体 | 357 条人工编写的词、短句、长句，加上 415 个单音节和 225 条句子片段，共 6239 条用例 |
 | 错误模型 | 通用错键、邻键、漏输、重复、换位 | 手机上实际常见的：漏 -ng 的 n/g、漏翘舌 h、同排/上下排邻键、换位、连击、多按邻键、复合，以及按真实键位几何模拟的触控散布 |
 | 在哪跑 | Windows 设置程序调用真实 API | Android 模拟器或真机（adb），不联网、不花钱 |
 
@@ -17,10 +17,11 @@
 | --- | --- |
 | `phrases.txt` | 人工编写的参考文本，按类别分段。新增条目写在这里。 |
 | `phrases.tsv` | 每条参考文本的编号、类别、拼音和核对状态。拼音由万象词库推导，多音字逐条人工核对后 `review` 记为 `ok`。 |
-| `build.py` | 生成拼音（`--refresh-phrases`）和用例（默认）。只用标准库，结果确定、可复现。 |
+| `fragments.tsv` | 单音节和句子片段，由 `--refresh-phrases` 从词库和 `phrases.tsv` 推导，不手改。 |
+| `build.py` | 生成拼音和片段（`--refresh-phrases`）、用例（默认）。只用标准库，结果确定、可复现。 |
 | `run_android.py` | 在模拟器或真机上运行解码层、触控层评测，生成报告。 |
 | `test_typing_eval.py` | 生成器的单元测试。 |
-| 生成物 | `tests/corpus/generated/typing-eval/`：`cases.jsonl`、`manifest.json`、`runs/`（每次评测的 JSON 与 Markdown 报告）。不进 Git，清理时保留。 |
+| 生成物 | `tests/corpus/generated/typing-eval-v3/`（目录带用例格式版本，旧版 `typing-eval/` 原样保留）：`cases.jsonl`、`manifest.json`、`runs/`（每次评测的 JSON 与 Markdown 报告）。不进 Git，清理时保留。 |
 
 App 一侧只有一个评测入口：`android/.../eval/TypingEvalReceiver.kt`（见「安全」）。
 
@@ -43,6 +44,17 @@ App 一侧只有一个评测入口：`android/.../eval/TypingEvalReceiver.kt`（
 | `report` | 4 | 用户反馈的真实误触：触控屏上、我在触控屏上打字…… |
 
 各类别里重复的词只保留第一次出现（长城、声音、城市、深圳）。少数短输入不加分隔符本来就有歧义，例如 `xian`（西安 / 先）、`pingan`（平安 / 品感），保留它们，因为用户就是这样打的；报告里它们会排在未命中例子里，解读时要知道。
+
+### 单音节和句子片段（640 条）
+
+用户很少一口气打完整句再选词，中间会停在单字和半句上。这两类只看「打对了，首选有没有被纠错顶掉」和常速误触，2026-12-21 加入，原因见 `BASELINE.md`。
+
+| 类别 | 条数 | 内容 | 错误类型 |
+| --- | --- | --- | --- |
+| `char` | 415 | 每个合法音节一条。期望是这个音节最常用的 30 个同音字中的任意一个，首选变成词就算错（`shou` → 死后）。 | `clean` |
+| `fragment` | 225 | 从 `chat`、`long`、`report` 的句子里按词切出的 2～6 字片段（一个房间、下午开会），每句最多 3 条，拼音沿用原句已核对的读音，划分也跟随原句。 | `clean`、`touch_normal` 各一条 |
+
+片段的用例排在最后，前 5374 条和第 2 版逐字节相同，可以直接和旧结果比较。
 
 ### 拼音怎么来
 
@@ -88,14 +100,14 @@ App 一侧只有一个评测入口：`android/.../eval/TypingEvalReceiver.kt`（
 
 ### 规模与划分
 
-当前 5374 条用例：clean 357、drop_ng_n 185、drop_ng_g 185、drop_n 187、drop_h 168、drop_any 357、sub_row 357、sub_vertical 357、transpose 357、double 357、insert_neighbor 357、compound 329、touch_careful 464、touch_normal 654、touch_hurried 703。同一条参考文本的所有用例属于同一个划分（约 30% `dev`、70% `test`），调参只看 `dev`，结论看 `test`，避免拿测试集调参。
+当前 6239 条用例：clean 997（其中单音节 415、片段 225）、drop_ng_n 185、drop_ng_g 185、drop_n 187、drop_h 168、drop_any 357、sub_row 357、sub_vertical 357、transpose 357、double 357、insert_neighbor 357、compound 329、touch_careful 464、touch_normal 879（其中片段 225）、touch_hurried 703。同一条参考文本的所有用例属于同一个划分（约 30% `dev`、70% `test`），调参只看 `dev`，结论看 `test`，避免拿测试集调参。
 
 ## 生成
 
 ```bash
 python tests/typing-eval/build.py --refresh-phrases   # 改了 phrases.txt 之后：推导新条目的拼音
 # 打开 phrases.tsv，核对 review=check 的行，改对拼音后把 review 改成 ok
-python tests/typing-eval/build.py                     # 生成 tests/corpus/generated/typing-eval/cases.jsonl
+python tests/typing-eval/build.py                     # 生成 tests/corpus/generated/typing-eval-v3/cases.jsonl
 python tests/typing-eval/build.py --output 新目录      # 已有生成物时另存；明确要覆盖才加 --overwrite
 python -m unittest discover -s tests/typing-eval -p test_typing_eval.py
 ```
@@ -127,8 +139,12 @@ python -m unittest discover -s tests/typing-eval -p test_typing_eval.py
    adb install -r android/app/build/outputs/apk/demo/OrangeCell-<版本>-x86_64-demo.apk
    adb shell ime enable io.github.ninmiao.orangecell.demo/com.osfans.trime.ime.core.TrimeInputMethodService
    adb shell ime set    io.github.ninmiao.orangecell.demo/com.osfans.trime.ime.core.TrimeInputMethodService
+   adb shell appops set io.github.ninmiao.orangecell.demo MANAGE_EXTERNAL_STORAGE allow          # 全新安装时必须，否则停在引导页
+   adb shell pm grant io.github.ninmiao.orangecell.demo android.permission.POST_NOTIFICATIONS
    adb shell monkey -p io.github.ninmiao.orangecell.demo -c android.intent.category.LAUNCHER 1   # 首次打开，完成部署
    ```
+
+   全新安装时，等 `/sdcard/OrangeCell/user.yaml` 出现再开始评测。引导页最后一步问备份密码，评测用不到，跳过即可。存储权限没给，Rime 不会启动，评测会一直停在 0 条直到超时。
 
 3. 打开飞行模式：`adb shell cmd connectivity airplane-mode enable`。触控层会在真实输入框里打字，如果 AI 已开启并授权，断网才能保证不发出 AI 请求。解码层不经过 AI。
 
@@ -137,18 +153,22 @@ python -m unittest discover -s tests/typing-eval -p test_typing_eval.py
 ### 解码层（推荐先跑）
 
 ```bash
-python tests/typing-eval/run_android.py decoder                    # 全部 5374 条，用当前设置
+python tests/typing-eval/run_android.py decoder                    # 全部 6239 条，用当前设置
+python tests/typing-eval/run_android.py decoder --serial <设备> --shard 1/2         # 两台模拟器各跑一半，另一台用 2/2
+python tests/typing-eval/run_android.py decoder --errors touch_normal --no-taps    # 触控用例只送字母，不送落点
 python tests/typing-eval/run_android.py decoder --correction both  # 邻键纠错开、关各跑一遍并出对比表
 python tests/typing-eval/run_android.py decoder --split dev --errors drop_ng_n,drop_ng_g --limit 200
 ```
 
+改了纠错、方案或词库后跑全量，不要只跑某几个类别：1.12.13 当时只测了短词，单字被纠错词顶掉的问题因此没有发现。报告里「打对的输入，按内容类别」一节应当不低于上一版。
+
 做了什么：
 
 1. 把选中的用例（只有编号和输入串）推到 `/sdcard/Android/data/<包名>/files/eval/cases.jsonl`。
-2. `am broadcast` 让 `TypingEvalReceiver` 执行 `run`：给了 `--correction` 就先写入或删除 `orangecell_options.yaml` 并重新部署（和设置页的开关是同一段代码），然后在一个独立的 Rime 会话里逐条清空、送入字母、取前 K 个候选、记录耗时。只取候选不上屏，所以用户词库不会学习，评测本身不改变结果。
+2. `am broadcast` 让 `TypingEvalReceiver` 执行 `run`：给了 `--correction` 就先写入或删除 `orangecell_options.yaml` 并重新部署（和设置页的开关是同一段代码），然后在一个独立的 Rime 会话里逐条清空、送入字母、取前 K 个候选、记录耗时。触控用例还会送入每个字母的模拟落点，和键盘传给纠错的数据相同。只取候选不上屏，并且关掉个性化学习，所以词库和个人数据不会改变，也不影响结果。
 3. 拉回结果，和期望文本比对，写报告。`--correction both` 跑完会把设置恢复为开启。
 
-全部 5374 条在 x86_64 模拟器上一遍约 3～5 分钟，切换纠错开关时多一次部署（几秒到几十秒）。
+全部 6239 条在 x86_64 模拟器上一遍约 16 分钟（2026-12-21 实测，大部分时间花在 `long` 长句上），切换纠错开关时多一次部署（几秒到几十秒）。有多台模拟器时用 `--serial` 和 `--shard i/n` 分开跑，几份结果合起来就是全量。
 
 ### 触控层
 
@@ -186,7 +206,7 @@ python tests/typing-eval/run_android.py report runs/A.json runs/B.json   # 两�
 | 解码耗时 | 从送入第一个字母到取回候选，单位毫秒，给中位数和 p95。 |
 | 每键出错率（触控层） | 实际产生的字母串和应打字母串的编辑距离之和 ÷ 应打字母数。 |
 
-报告按错误类型、内容类别、音节数分组，列出首选未命中的例子（最多 40 条）。
+报告按错误类型、内容类别、音节数分组，另有一节只看打对的输入，列出首选未命中的例子（最多 40 条）。
 
 ## 解读与限制
 

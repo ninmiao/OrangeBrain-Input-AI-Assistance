@@ -88,6 +88,27 @@ int main(int argc, char** argv) {
         require(composition.chooseDigit(int(slot % 5 + 1)) && composition.commit == expected, "paged correction");
       }
     }
+    // A correct single syllable keeps its characters on top; longer words are only alternatives.
+    for (const std::string input : {"shou","jing","qing","ming","ying","sheng","zhao","shuang","zhong","xiang","nian"}) {
+      api->clear_composition(session);
+      api->set_input(session, input.c_str());
+      orangecell::Composition composition;
+      composition.input = input;
+      RimeCandidateListIterator iter{};
+      if (api->candidate_list_begin(session, &iter)) {
+        while (composition.local.size() < 60 && api->candidate_list_next(&iter))
+          if (iter.candidate.text) composition.add(wide(iter.candidate.text), L"Rime", iter.index);
+        api->candidate_list_end(&iter);
+      }
+      const auto native = composition.candidates;
+      orangecell::mergeTyping(composition, orangecell::typing::suggest(data, schema, input), wide);
+      const auto& words = composition.candidates;
+      std::cout << input << " choices=" << words.size() << std::endl;
+      require(words.size() >= 3 && native.size() >= 3 && words.front().size() == 1 &&
+                  std::equal(words.begin(), words.begin() + 3, native.begin()), "correct syllable keeps its characters");
+    }
+    require(orangecell::typing::isSyllable("mu") && orangecell::typing::isSyllable("lue") &&
+                !orangecell::typing::isSyllable("shoi") && !orangecell::typing::isSyllable("women"), "syllable list");
     require(!orangecell::typing::suggest(data, "rime_ai_simp", "zhongugo").alternatives.empty(), "Ice index");
     api->destroy_session(session);
     api->finalize();

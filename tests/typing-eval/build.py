@@ -2,7 +2,8 @@
 
   python tests/typing-eval/build.py --refresh-phrases   # phrases.txt -> phrases.tsv (pinyin from the bundled
                                                          # Wanxiang dictionary; reviewed rows are kept as they are)
-  python tests/typing-eval/build.py                      # phrases.tsv -> cases.jsonl + manifest.json
+                                                         # and phrases.tsv -> fragments.tsv (single syllables, sentence parts)
+  python tests/typing-eval/build.py                      # phrases.tsv + fragments.tsv -> cases.jsonl + manifest.json
 
 Every case is one way a person might have typed a reference phrase on a phone keyboard: the clean pinyin,
 one deliberate error of a known kind (dropped n/g/h, same-row or diagonal neighbour, transposition, double
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import functools
 import hashlib
 import json
 import math
@@ -23,8 +25,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 DICTS = ROOT / 'android/app/src/main/assets/shared/orangecell_wanxiang_d_2a94c48aa51e_data/dicts'
-DEFAULT_OUT = ROOT / 'tests/corpus/generated/typing-eval'
-SCHEMA = 2
+SCHEMA = 3
+# One folder per schema: generated sets and their runs are kept, never overwritten.
+DEFAULT_OUT = ROOT / f'tests/corpus/generated/typing-eval-v{SCHEMA}'
 
 # ---------------------------------------------------------------- pinyin from the Wanxiang dictionary
 
@@ -33,8 +36,13 @@ _TONES = {'̀', '́', '̄', '̌'}
 
 def toneless(reading: str) -> str:
     """'lǜ sè' -> 'lv se' (ü is typed as v)."""
+    return ' '.join(map(_toneless_syllable, reading.split(' ')))
+
+
+@functools.lru_cache(maxsize=None)
+def _toneless_syllable(syllable: str) -> str:
     out = []
-    for ch in unicodedata.normalize('NFD', reading.lower()):
+    for ch in unicodedata.normalize('NFD', syllable.lower()):
         if ch in _TONES:
             continue
         if ch == '̈':  # diaeresis: u + ¨ -> v
@@ -45,6 +53,7 @@ def toneless(reading: str) -> str:
     return unicodedata.normalize('NFC', ''.join(out)).replace('ü', 'v')
 
 
+@functools.lru_cache(maxsize=1)
 def load_dictionary():
     """word -> {toneless reading: weight}. Single characters also come from zi.dict.yaml."""
     entries: dict[str, dict[str, float]] = collections.defaultdict(dict)
@@ -149,6 +158,51 @@ def refresh_phrases():
     print(f'{len(rows)} phrases, {len(pending)} with readings to check by hand:')
     for r in pending:
         print(f"  {r['id']}\t{r['text']}\t{r['pinyin']}\t{r['review']}")
+    if not pending:
+        refresh_fragments(rows, entries)
+
+
+# Syllabic nasals (嗯, 呣, 哼) are typed `en`, `me`: the schema has no such spelling.
+NOT_TYPED = {'m', 'n', 'ng', 'hm'}
+HOMOPHONES = 30
+FRAGMENTS_PER_PHRASE = 3
+
+
+def refresh_fragments(phrases, entries):
+    """What people type between two selections, which whole words and whole sentences do not cover.
+
+    char: every syllable typed correctly; any of its characters is right, a longer word is not.
+    fragment: 1-3 consecutive words (2-6 characters) out of a reviewed sentence, with the sentence's own pinyin.
+    """
+    rows = []
+    by_syllable: dict[str, dict[str, float]] = collections.defaultdict(dict)
+    for word, readings in entries.items():
+        if len(word) == 1:
+            for reading, weight in readings.items():
+                by_syllable[reading][word] = weight
+    for syllable in sorted(set(by_syllable) - NOT_TYPED):
+        chars = sorted(by_syllable[syllable].items(), key=lambda kv: (-kv[1], kv[0]))[:HOMOPHONES]
+        rows.append(dict(id=f'char-{syllable}', category='char', source='', text='|'.join(c for c, _ in chars), pinyin=syllable))
+    whole = {p['text'] for p in phrases}
+    seen = set()
+    for p in phrases:
+        if p['category'] not in ('chat', 'long', 'report'):
+            continue
+        bounds = [0]
+        for word, _, _ in segment(p['text'], entries):
+            bounds.append(bounds[-1] + len(word))
+        runs = [(a, b) for i, a in enumerate(bounds) for b in bounds[i + 1:i + 4] if 2 <= b - a <= 6]
+        runs = [(a, b) for a, b in runs if p['text'][a:b] not in whole and p['text'][a:b] not in seen]
+        runs.sort(key=lambda r: hashlib.sha256(f"{p['text']}/{r[0]}/{r[1]}".encode()).digest())
+        for n, (a, b) in enumerate(sorted(runs[:FRAGMENTS_PER_PHRASE]), 1):
+            seen.add(p['text'][a:b])
+            rows.append(dict(id=f"fragment-{p['id']}-{n}", category='fragment', source=p['text'], text=p['text'][a:b],
+                             pinyin=' '.join(p['pinyin'].split()[a:b])))
+    with (HERE / 'fragments.tsv').open('w', encoding='utf-8', newline='\n') as f:
+        f.write('id\tcategory\tsource\ttext\tpinyin\n')
+        for row in rows:
+            f.write('\t'.join(row[k] for k in ('id', 'category', 'source', 'text', 'pinyin')) + '\n')
+    print(f'{len(rows)} fragments: {dict(collections.Counter(r["category"] for r in rows))}')
 
 
 def read_tsv(path: Path):
@@ -233,6 +287,24 @@ def touch_type(clean: str, sigma: float, rng: random.Random, bias_y: float = 0.0
         else:  # a function key: the letter is lost (delete/space/shift are modelled as no letter)
             ops.append(['lose', pos, ch, hit])
     return ''.join(typed), ops, errors
+
+
+def tap_points(row: dict) -> list[tuple[float, float]] | None:
+    """Where the simulated thumb landed for each letter of a touch case, in the units of CENTERS. The cases do not store
+    it, but the same seed gives the same taps. None for every other case."""
+    if 'touch' not in row:
+        return None
+    if row['category'] == 'fragment':
+        seed = f"{row['family']}/{row['id'].rsplit('-', 1)[0]}"
+    else:
+        seed = f"{row['family']}/{row['error']}/{row['touch']['sample']}"
+    rng, sigma = random.Random(seed), row['touch']['sigma']
+    taps = [(rng.gauss(CENTERS[ch][0], sigma), rng.gauss(CENTERS[ch][1], sigma * 1.2)) for ch in row['clean_input']]
+    taps = [(tap, nearest_key(*tap)) for tap in taps]
+    letters = [(tap, hit) for tap, hit in taps if len(hit) == 1]
+    if ''.join(hit for _, hit in letters) != row['input']:
+        raise ValueError(f"{row['id']}: the taps do not give the recorded letters")
+    return [tap for tap, _ in letters]
 
 
 # ---------------------------------------------------------------- deliberate single errors
@@ -329,6 +401,8 @@ def build(out: Path, overwrite: bool):
     touch_errors = collections.Counter()
     digest = hashlib.sha256()
     total = 0
+    # Fragments come last, so the rows of the earlier schema keep their order, ids and bytes.
+    fragments = read_tsv(HERE / 'fragments.tsv')
     with (out / 'cases.jsonl').open('w', encoding='utf-8', newline='\n') as f:
         for phrase in phrases:
             syllables = phrase['pinyin'].split()
@@ -362,10 +436,33 @@ def build(out: Path, overwrite: bool):
                 digest.update(line.encode())
                 counts[error] += 1
                 total += 1
+        for part in fragments:
+            syllables = part['pinyin'].split()
+            clean = ''.join(syllables)
+            family = family_of(part['source'] or clean)  # the same split as the sentence it was cut from
+            variants = [('clean', [], None)]
+            if part['category'] == 'fragment':
+                sigma = TOUCH_LEVELS['touch_normal']
+                _, ops, errors = touch_type(clean, sigma, random.Random(f"{family}/{part['id']}"))
+                variants.append(('touch_normal', ops, dict(sigma=sigma, sample=0, letter_errors=errors)))
+            for n, (error, ops, touch) in enumerate(variants):
+                typed = apply(clean, ops)
+                if not typed:
+                    continue
+                row = dict(id=f"{part['id']}-{n:02d}", family=family, split='dev' if int(family[:4], 16) % 10 < 3 else 'test',
+                           category=part['category'], error=error, input=typed, clean_input=clean, syllables=syllables,
+                           expected=part['text'].split('|'), ops=ops, reviewed=True)
+                if touch:
+                    row['touch'] = touch
+                line = json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n'
+                f.write(line)
+                digest.update(line.encode())
+                counts[error] += 1
+                total += 1
     rates = {level: round(touch_errors[level] / touch_letters[level], 4) for level in TOUCH_LEVELS}
     manifest = dict(
-        schema=SCHEMA, total=total, phrases=len(phrases), sha256=digest.hexdigest(),
-        categories=dict(collections.Counter(p['category'] for p in phrases)),
+        schema=SCHEMA, total=total, phrases=len(phrases), fragments=len(fragments), sha256=digest.hexdigest(),
+        categories=dict(collections.Counter(p['category'] for p in phrases + fragments)),
         errors=dict(sorted(counts.items())),
         touch=dict(levels=TOUCH_LEVELS, samples_per_phrase=TOUCH_SAMPLES, measured_letter_error_rate=rates,
                    geometry=dict(row_pitch=ROW_PITCH, key_w=KEY_W, key_h=KEY_H, rows=[r for r, _ in LETTER_ROWS])),

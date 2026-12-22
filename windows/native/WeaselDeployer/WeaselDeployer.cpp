@@ -142,6 +142,13 @@ static int Run(int argc, wchar_t* argv[]) {
         std::vector<std::wstring>(args.begin() + 1, args.end()));
   }
 
+  if (IsOption(args.front(), L"/userdata")) {
+    const bool folder = args.size() == 3 && (args[1] == L"export" || args[1] == L"import");
+    if (!folder && !(args.size() == 2 && args[1] == L"forget"))
+      return 1;
+    return configurator.UserData(args[1], folder ? args[2] : std::wstring());
+  }
+
   if (IsOption(args.front(), L"/sync") && args.size() == 1) {
     return configurator.SyncUserData();
   }

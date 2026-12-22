@@ -7,6 +7,7 @@
 #include <iostream>
 #include <thread>
 
+#include "backup.h"
 #include "dictionary.h"
 #include "service.h"
 #include "updater.h"
@@ -136,6 +137,66 @@ int main(int argc, char** argv) {
     LocalFree(out.pbData);
     check(store.key("openrouter", OPENROUTER) == "old-jna-dpapi",
           "Existing JVM credential format");
+    if (argc > 1) {
+      // The same files are read on Android and iOS. The password's é is typed as e + an accent here.
+      const auto fixtures = fs::absolute(argv[1]).parent_path().parent_path() / L"backup";
+      const std::string password = u8"橘脑 Cafe\u0301 123";
+      const auto sealed = readFile(fixtures / L"encrypted.ocbackup"), plain = readFile(fixtures / L"plain.ocbackup");
+      check(backupEncrypted(sealed) && !backupEncrypted(plain), "Backup mode");
+      const auto opened = readBackup(sealed, password), open = readBackup(plain, "");
+      check(opened.files == open.files && opened.files.size() == 2 && opened.created == 1766000000 &&
+                opened.files.at("personal.tsv").find(u8"text\tzongguo\t中国\t2\t1766000000") != std::string::npos,
+            "Shared backup fixtures");
+      check(readBackup(writeBackup(opened, u8"橘脑 Café 123", 1000), password).files == opened.files, "Backup round trip");
+      rejects([&] { readBackup(sealed, "wrong password"); }, "Wrong backup password");
+      rejects([&] { readBackup(sealed, ""); }, "Missing backup password");
+      for (size_t at : {size_t(8), size_t(20), size_t(50), sealed.size() - 1}) {
+        auto changed = sealed;
+        changed[at] ^= 1;
+        rejects([&] { readBackup(changed, password); }, "Tampered backup");
+      }
+      rejects([&] { readBackup(sealed.substr(0, 45), password); }, "Truncated backup");
+      auto unsafe = open;
+      unsafe.files["../settings.json"] = "x";
+      check(readBackup(writeBackup(unsafe, ""), "").files == open.files, "Only dictionaries leave a backup");
+
+      std::vector<std::string> commands;
+      std::map<std::string, std::string> imported;
+      DWORD answer = 0;
+      Backups backups(store, dir / L"documents", [&](const std::vector<std::wstring>& a) {
+        commands.push_back(utf8(a[1]));
+        if (a[1] == L"export")
+          for (auto& file : open.files) atomicWrite(fs::path(a[2]) / wide(file.first), file.second);
+        if (a[1] == L"import")
+          for (auto& file : fs::directory_iterator(a[2])) imported[file.path().filename().u8string()] = readFile(file.path());
+        return answer;
+      });
+      check(!backups.ready() && !backups.due(), "Backups wait for a password");
+      rejects([&] { backups.create("1.0.0"); }, "No unencrypted backup without asking");
+      rejects([&] { backups.setPassword("12345"); }, "Short backup password");
+      backups.setPassword(password);
+      check(backups.ready() && backups.due() && backups.password() == password &&
+                readFile(dir / L"backup-password.bin").find("Cafe") == std::string::npos,
+            "Backup password protected by Windows");
+      const auto made = backups.create("1.0.0");
+      check(backupEncrypted(readFile(made)) && readBackup(readFile(made), password).files == open.files && !backups.due(),
+            "Encrypted backup in Documents");
+      backups.restore(readBackup(readFile(made), password));
+      check(imported == open.files && commands == std::vector<std::string>{"export", "import"}, "Backup restored");
+      for (auto& entry : fs::directory_iterator(dir))
+        check(entry.path().filename().wstring().rfind(L"backup-work-", 0) != 0, "No plain text left behind");
+      for (int i = 0; i < 7; ++i) atomicWrite(dir / L"documents" / (L"OrangeCell-windows-old" + std::to_wstring(i) + L".ocbackup"), "x");
+      atomicWrite(dir / L"documents/OrangeCell-android-1.ocbackup", "x");
+      backups.create("1.0.0");
+      check(backups.list().size() == 6 && fs::exists(dir / L"documents/OrangeCell-android-1.ocbackup"), "Five own backups kept");
+      auto noEncryption = store.load();
+      noEncryption["encryptBackup"] = false;
+      store.save(noEncryption);
+      check(!backupEncrypted(readFile(backups.create("1.0.0"))), "Plain backup only when chosen");
+      answer = 1;
+      rejects([&] { backups.create("1.0.0"); }, "Busy dictionaries reported");
+      store.save(c);
+    }
     auto copy = store.duplicate("openai");
     check(store.key(copy, OPENAI) == "fixture-secret", "Copy policy key");
     store.saveKey(copy, "independent", OPENAI);

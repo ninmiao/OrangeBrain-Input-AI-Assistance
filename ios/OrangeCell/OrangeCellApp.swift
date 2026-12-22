@@ -5,7 +5,7 @@ import SwiftUI
 enum Route: Hashable {
     case diagnostics
     case licenses
-    case ai, keyboard, dictionary, benchmark
+    case ai, keyboard, dictionary, benchmark, learning
     case policy(String)
 }
 
@@ -43,6 +43,7 @@ struct OrangeCellApp: App {
 struct RootView: View {
     @StateObject private var downloads = DictionaryDownloads()
     @StateObject private var settings = AiSettingsModel()
+    @StateObject private var learning = LearningModel()
     /// `-OCOpenDiagnostics` / `-OCOpenLicenses` (launch arguments) land straight on that
     /// page; the CI screenshots use them.
     @State private var path: [Route] = {
@@ -50,6 +51,7 @@ struct RootView: View {
         if arguments.contains("-OCOpenDiagnostics") { return [.diagnostics] }
         if arguments.contains("-OCOpenLicenses") { return [.licenses] }
         if arguments.contains("-OCOpenAi") { return [.ai] }
+        if arguments.contains("-OCOpenLearning") { return [.learning] }
         if let index = arguments.firstIndex(of: "-OCOpenPolicy"), index + 1 < arguments.count { return [.ai, .policy(arguments[index + 1])] }
         return []
     }()
@@ -66,6 +68,7 @@ struct RootView: View {
                     case .keyboard: KeyboardPreferencesView()
                     case .dictionary: DictionaryPreferencesView()
                     case .benchmark: BenchmarkView()
+                    case .learning: LearningView()
                     case .ai:
                         AiSettingsView()
                     case .policy(let id):
@@ -73,7 +76,12 @@ struct RootView: View {
                     }
                 }
         }
+        .sheet(isPresented: $learning.asksForPassword) {
+            BackupPasswordSheet(firstLaunch: path.isEmpty).environmentObject(learning)
+        }
+        .onAppear { learning.open(settings) }
         .environmentObject(settings)
         .environmentObject(downloads)
+        .environmentObject(learning)
     }
 }

@@ -10,7 +10,7 @@ touch:   real taps (`adb shell input tap`) at points scattered around the keys o
          the letters the keyboard produced and the candidates; measures the whole path, hit testing included.
 
 Needs: the OrangeCell APK installed and selected as the input method; for `touch` a text field with the keyboard
-open (or --open-field). Results go to tests/corpus/generated/typing-eval/runs/ (kept out of Git).
+open (or --open-field). Results go to tests/corpus/generated/typing-eval-v<schema>/runs/ (kept out of Git).
 """
 from __future__ import annotations
 
@@ -30,11 +30,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-GENERATED = ROOT / 'tests/corpus/generated/typing-eval'
 RECEIVER = 'com.osfans.trime.eval.TypingEvalReceiver'
 KEYCODE_A = 29
 sys.path.insert(0, str(HERE))
 import build  # noqa: E402  (layout model, touch levels)
+
+GENERATED = build.DEFAULT_OUT
 
 
 # ---------------------------------------------------------------- adb
@@ -88,7 +89,7 @@ class Device:
         raise TimeoutError(f'{action} did not finish in {timeout:.0f} s')
 
     def push_text(self, text: str, name: str):
-        local = GENERATED / 'runs' / '.upload'
+        local = GENERATED / 'runs' / f'.upload-{self.serial or "device"}'
         local.parent.mkdir(parents=True, exist_ok=True)
         local.write_text(text, 'utf-8')
         self.run('push', str(local), f'{self.remote}/{name}')
@@ -143,6 +144,12 @@ def summarize(rows: list[dict], topk: int, keys=('error', 'category', 'length', 
             out['ms_p95'] = sorted(latencies)[int(0.95 * (len(latencies) - 1))]
         return out
     result = dict(overall=table(rows))
+    # Correct input, by content: correction must not push out what was typed right.
+    groups = collections.defaultdict(list)
+    for r in rows:
+        if r['error'] == 'clean':
+            groups[r['category']].append(r)
+    result['clean_by_category'] = {k: table(v) for k, v in sorted(groups.items())}
     for key in keys:
         groups = collections.defaultdict(list)
         for r in rows:
@@ -163,6 +170,9 @@ def load_cases(path: Path, args) -> list[dict]:
     if args.categories:
         wanted = set(args.categories.split(','))
         rows = [r for r in rows if r['category'] in wanted]
+    if args.shard:
+        part, parts = map(int, args.shard.split('/'))
+        rows = rows[part - 1::parts]
     if args.limit and len(rows) > args.limit:
         rows = sorted(random.Random(args.seed).sample(rows, args.limit), key=lambda r: r['id'])
     return rows
@@ -172,7 +182,11 @@ def decoder(device: Device, args) -> list[Path]:
     cases = load_cases(args.cases, args)
     if not cases:
         raise SystemExit('no cases selected')
-    device.push_text(''.join(json.dumps(dict(id=c['id'], input=c['input'])) + '\n' for c in cases), 'cases.jsonl')
+    lines = [dict(centers=[round(v, 4) for c in 'abcdefghijklmnopqrstuvwxyz' for v in build.CENTERS[c]])] if args.taps else []
+    for c in cases:
+        points = build.tap_points(c) if args.taps else None
+        lines.append(dict(id=c['id'], input=c['input']) | (dict(taps=[round(v, 4) for p in points for v in p]) if points else {}))
+    device.push_text(''.join(json.dumps(line) + '\n' for line in lines), 'cases.jsonl')
     modes = ['on', 'off'] if args.correction == 'both' else [args.correction]
     written = []
     for mode in modes:
@@ -191,7 +205,7 @@ def decoder(device: Device, args) -> list[Path]:
                        candidates=r['candidates'], us=r['us'], schema=r['schema'])
             row.update(score(row, args.topk))
             rows.append(row)
-        written.append(save_run('decoder', device, args, dict(correction=mode, seconds=round(time.time() - started, 1)), rows))
+        written.append(save_run('decoder', device, args, dict(correction=mode, taps=args.taps, seconds=round(time.time() - started, 1)), rows))
     if args.correction == 'both':
         print('restoring the setting: near-key correction on')
         device.push_text('', 'empty.jsonl')
@@ -290,7 +304,8 @@ def save_run(kind: str, device: Device, args, details: dict, rows: list[dict]) -
     stamp = dt.datetime.now().strftime('%Y%m%d-%H%M%S')
     out = Path(args.output) if args.output else GENERATED / 'runs'
     out.mkdir(parents=True, exist_ok=True)
-    name = f'{stamp}-{kind}' + (f"-correction-{details['correction']}" if 'correction' in details else '')
+    name = f'{stamp}-{kind}' + (f"-correction-{details['correction']}" if 'correction' in details else '') + (
+        '-no-taps' if details.get('taps') is False else '') + (f"-shard-{args.shard.replace('/', '-of-')}" if getattr(args, 'shard', None) else '')
     run = dict(kind=kind, created=stamp, device=device.info(), topk=args.topk, details=details,
                summary=summarize(rows, args.topk), rows=rows)
     if kind == 'touch':
@@ -349,14 +364,16 @@ def markdown(runs: list[dict]) -> str:
     lines.append('')
 
     def section(title, key, names=None):
-        groups = sorted(set().union(*(r['summary'][key].keys() for r in runs)))
+        groups = sorted(set().union(*(r['summary'].get(key, {}).keys() for r in runs)))
+        if not groups:
+            return
         head = '| 分组 | 条数 | ' + ' | '.join(f'{l} top1 | {l} top3 | {l} top{topk}' for l in labels) + ' |'
         lines.extend([f'## {title}', '', head, '|' + ' --- |' * (2 + 3 * len(runs))])
         for g in groups:
             cells = []
             n = None
             for r in runs:
-                t = r['summary'][key].get(g, {})
+                t = r['summary'].get(key, {}).get(g, {})
                 n = n or t.get('n')
                 cells += [pct(t.get('top1')), pct(t.get('top3')), pct(t.get(f'top{topk}'))]
             lines.append(f"| {(names or {}).get(g, g)} | {n} | " + ' | '.join(cells) + ' |')
@@ -372,6 +389,7 @@ def markdown(runs: list[dict]) -> str:
         lines.append('| 解码耗时 中位 / p95 (ms) | ' + ' | '.join(f"{x['ms_median']:.1f} / {x['ms_p95']:.1f}" for x in o) + ' |')
     lines.append('')
     section('按错误类型', 'by_error', ERROR_NAMES)
+    section('打对的输入，按内容类别', 'clean_by_category')
     section('按内容类别', 'by_category')
     section('按音节数', 'by_length')
     if first['kind'] == 'touch':
@@ -413,13 +431,15 @@ def main():
         p.add_argument('--topk', type=int, default=5)
         p.add_argument('--seed', type=int, default=1)
         p.add_argument('--categories', help='comma-separated phrase categories')
-        p.add_argument('--output', help='run folder (default tests/corpus/generated/typing-eval/runs)')
+        p.add_argument('--output', help='run folder (default: runs/ next to the cases)')
     d = sub.choices['decoder']
     d.add_argument('--cases', type=Path, default=GENERATED / 'cases.jsonl')
     d.add_argument('--correction', choices=['on', 'off', 'both', 'keep'], default='keep')
     d.add_argument('--split', choices=['dev', 'test', 'all'], default='all')
     d.add_argument('--errors', help='comma-separated error kinds')
     d.add_argument('--limit', type=int)
+    d.add_argument('--shard', help='i/n: every n-th case, to spread a full run over several emulators')
+    d.add_argument('--no-taps', dest='taps', action='store_false', help='touch cases: send the letters only, not where they were tapped')
     t = sub.choices['touch']
     t.add_argument('--phrases', type=int, default=40, help='phrases per level (sampled; 0 = all)')
     t.add_argument('--levels', default='touch_normal')

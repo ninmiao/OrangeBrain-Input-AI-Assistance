@@ -16,6 +16,7 @@ import com.osfans.trime.R
 import com.osfans.trime.ai.android.AiSettingsActivity
 import com.osfans.trime.ai.android.AppUpdater
 import com.osfans.trime.ai.android.BenchmarkActivity
+import com.osfans.trime.ai.android.LearningActivity
 import com.osfans.trime.ai.android.SettingsPage
 import com.osfans.trime.rime.android.WanxiangActivity
 import com.osfans.trime.ui.setup.SetupActivity
@@ -47,6 +48,9 @@ class SettingsHomeFragment : Fragment() {
             }
             link("词库与输入方案", R.drawable.ic_pref_schema, 0xff3384e8.toInt()) {
                 startActivity(Intent(host, WanxiangActivity::class.java))
+            }
+            link("学习与备份", R.drawable.ic_baseline_assignment_24, 0xff9a5fd0.toInt()) {
+                startActivity(Intent(host, LearningActivity::class.java))
             }
             link("一键测速", R.drawable.ic_baseline_sync_24, 0xff21a582.toInt()) {
                 startActivity(Intent(host, BenchmarkActivity::class.java))

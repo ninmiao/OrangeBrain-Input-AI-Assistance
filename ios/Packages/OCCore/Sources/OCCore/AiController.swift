@@ -29,10 +29,13 @@ public protocol AiEditor: AnyObject {
     func clearComposition()
     func insert(_ text: String)
     func deleteBackward(_ count: Int)
+    /// The typed letters `raw` stood for `text`: the person adopted this correction.
+    func learn(_ raw: String, as text: String)
 }
 
 public extension AiEditor {
     var hasCurrentField: Bool { true }
+    func learn(_ raw: String, as text: String) {}
 }
 
 /// The text the AI works on in one request, with what surrounded it when it was captured. A result is adopted
@@ -501,8 +504,13 @@ public final class AiController {
             draw()
         }
         if snapshot.composing {
+            // Corrections only: the assistant's answer is the second of two or more, and emoticons are no spelling.
+            let request = current.request
+            let answer = request.assistantEnabled && index == 1
+            let raw = request.stamp == emojiStamp || answer ? nil : editor.composition?.raw
             editor.clearComposition()
             editor.insert(text)
+            if let raw { editor.learn(raw, as: text) }
         } else if current.request.stamp == emojiStamp {
             // Emoticons describe committed text, so they go after it instead of replacing it.
             editor.insert(text)

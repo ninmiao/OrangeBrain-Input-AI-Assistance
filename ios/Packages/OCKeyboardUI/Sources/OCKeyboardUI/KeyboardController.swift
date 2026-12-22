@@ -74,6 +74,8 @@ public final class KeyboardController {
     /// refresh its diagnostics a little later).
     public var onActivity: (() -> Void)?
     public var wordSegmentation = true
+    /// The person lets the keyboard learn from what they choose (a setting of the app). Private fields never do.
+    public var learningEnabled = true { didSet { if learningEnabled != oldValue { updateLearning() } } }
     public weak var aiHandler: AiBarHandler?
     public weak var aiEvents: KeyboardAiEvents?
     /// Letters that went into the document as plain text although 中 mode (or the dictionary) was meant:
@@ -167,7 +169,10 @@ public final class KeyboardController {
             service?.setAsciiMode(true) { _ in }
         }
         if let old, old !== service { old.deactivate() }
+        updateLearning()
     }
+
+    private func updateLearning() { service?.setLearning(learningEnabled && !state.traits.isPrivate) }
 
     public var rimeService: RimeService? { service }
 
@@ -182,6 +187,9 @@ public final class KeyboardController {
     }
 
     public var isChineseMode: Bool { state.mode == .chinese }
+
+    /// The person adopted an AI correction of the typed letters.
+    public func learnFromAi(_ raw: String, as text: String) { service?.learnCorrection(of: raw, as: text) }
 
     /// Inserts text for the AI logic (an adopted candidate): not a key press, nothing to tell the AI about.
     public func insertForAi(_ text: String) {
@@ -214,6 +222,7 @@ public final class KeyboardController {
         let old = state.traits
         state.englishPreview = ""
         state.traits = traits
+        if old.isPrivate != traits.isPrivate { updateLearning() }
         hostTracker.reset(before: contextBefore, after: contextAfter)
         // Latin-only fields (email, password, digits) switch to EN and the language comes back afterwards.
         if traits.forcesEnglish {
@@ -325,11 +334,12 @@ public final class KeyboardController {
 
     // MARK: keys
 
-    /// `timestamp` is when the touch happened (UITouch clock); it only matters for double taps.
-    func handle(_ action: KeyAction, timestamp: TimeInterval = ProcessInfo.processInfo.systemUptime) {
+    /// `timestamp` is when the touch happened (UITouch clock); it only matters for double taps. `tap`: where the
+    /// finger was, for a letter.
+    func handle(_ action: KeyAction, timestamp: TimeInterval = ProcessInfo.processInfo.systemUptime, tap: LetterTapCosts? = nil) {
         aiEvents?.keyboardUserInput()
         switch action {
-        case .character(let text): tapCharacter(text)
+        case .character(let text): tapCharacter(text, tap: tap)
         case .literal(let text): tapLiteral(text)
         case .urlShortcut(let text): tapURLShortcut(text)
         case .space: tapSpace()
@@ -346,12 +356,12 @@ public final class KeyboardController {
     private var composingNow: Bool { state.isComposing || outstanding.contains { if case .letter = $0 { return true } else { return false } } }
 
     /// A key from the letters panel or the symbol panels.
-    func tapCharacter(_ text: String) {
+    func tapCharacter(_ text: String, tap: LetterTapCosts? = nil) {
         let isLetter = text.count == 1 && text.unicodeScalars.allSatisfy { ("a"..."z").contains(Character($0)) || ("A"..."Z").contains(Character($0)) }
         let mixedDigit = composingNow && !state.traits.isPrivate && text.utf8.count == 1 && text.utf8.allSatisfy { (48...57).contains($0) }
         if (state.panel == .letters && isLetter || mixedDigit), state.mode == .chinese, service != nil,
            let letter = text.lowercased().first, let key = RimeKey.character(letter) {
-            send(key, outstanding: .letter(letter), rawFallback: text)
+            send(key, outstanding: .letter(letter), rawFallback: text, tap: tap)
             return
         }
         // 中 mode: punctuation goes through Rime's punctuator (full-width marks, paired quotes, candidate lists),
@@ -410,6 +420,7 @@ public final class KeyboardController {
         if composingNow, service != nil {
             send(.backspace, outstanding: .backspace, rawFallback: nil)
         } else {
+            service?.withdrawLearning()
             editAfterPendingOperations { keyboard in
                 keyboard.output?.deleteBackward()
                 if !keyboard.state.englishPreview.isEmpty { keyboard.state.englishPreview.removeLast() }
@@ -575,11 +586,11 @@ public final class KeyboardController {
     // MARK: sending to the engine and handling the answers
 
     private func send(_ key: RimeKey, outstanding op: Outstanding, rawFallback: String?, service explicit: RimeService? = nil,
-                      then: (() -> Void)? = nil) {
+                      tap: LetterTapCosts? = nil, then: (() -> Void)? = nil) {
         guard let service = explicit ?? self.service else { return }
         let literalDigits = state.mode == .chinese && !state.traits.isPrivate
         enqueue(op, rawFallback: rawFallback, then: then) { completion in
-            service.process(key, literalDigits: literalDigits, completion: completion)
+            service.process(key, literalDigits: literalDigits, tap: tap, completion: completion)
         }
     }
 

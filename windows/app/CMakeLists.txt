@@ -4,12 +4,12 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 set(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../..")
-add_library(orangecell_windows STATIC platform.cpp configuration.cpp network.cpp service.cpp dictionary.cpp updater.cpp
+add_library(orangecell_windows STATIC platform.cpp configuration.cpp backup.cpp network.cpp service.cpp dictionary.cpp updater.cpp
   "${ROOT}/shared/native-core/src/core.cpp" third_party/miniz/miniz_tinfl.c)
 target_include_directories(orangecell_windows PUBLIC . "${ROOT}/shared/native-core/src" "${ROOT}/shared/native-core/third_party" PRIVATE third_party/miniz)
 target_compile_definitions(orangecell_windows PUBLIC UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN _WIN32_WINNT=0x0A00)
 target_compile_options(orangecell_windows PRIVATE /utf-8 /W4 /EHsc)
-target_link_libraries(orangecell_windows PUBLIC winhttp crypt32 bcrypt advapi32 shell32 ole32 user32)
+target_link_libraries(orangecell_windows PUBLIC winhttp crypt32 bcrypt normaliz version advapi32 shell32 ole32 user32)
 add_executable(OrangeCellSettings WIN32 main.cpp ui.cpp app.rc)
 add_executable(OrangeCellBroker WIN32 main.cpp app.rc)
 target_compile_definitions(OrangeCellBroker PRIVATE ORANGECELL_BROKER)
@@ -20,7 +20,7 @@ foreach(target OrangeCellSettings OrangeCellBroker)
     ORANGECELL_VER_MINOR=${PROJECT_VERSION_MINOR}
     ORANGECELL_VER_PATCH=${PROJECT_VERSION_PATCH})
   target_compile_options(${target} PRIVATE /utf-8 /W4 /EHsc)
-  target_link_libraries(${target} PRIVATE orangecell_windows comctl32 gdi32)
+  target_link_libraries(${target} PRIVATE orangecell_windows comctl32 comdlg32 gdi32)
   target_link_options(${target} PRIVATE /MANIFEST:EMBED "/MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/app.manifest")
 endforeach()
 # The settings executable also offers every colour when launched directly from the build tree.

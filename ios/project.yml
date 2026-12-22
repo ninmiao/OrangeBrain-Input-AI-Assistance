@@ -110,6 +110,9 @@ targets:
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
         NSFaceIDUsageDescription: 橘脑一颗用面容 ID 或锁屏密码确认是你本人在修改 API Key。
+        # The backups in Documents/backup show up in the Files app.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
         # Loopback only (the CI mock server); every address the person can enter is https and goes through ATS.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true

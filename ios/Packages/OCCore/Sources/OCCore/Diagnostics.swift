@@ -150,8 +150,6 @@ public struct DiagnosticsReport: Codable, Equatable, Sendable {
     public var userDataShared: Bool?
     /// App Group `rime-build`, where the app deploys (keyboard with Full Access only).
     public var stagingDirectory: String?
-    /// What the keyboard exported to App Group `rime-sync` (count, size, newest), if anything.
-    public var snapshotSummary: String?
     /// What happened to a user dictionary an M1 build left in the App Group.
     public var userDictionaryMigration: String?
     /// Start-up numbers of the keyboard (ms after it appeared): engine ready, first candidates on screen.
@@ -223,7 +221,6 @@ public enum DiagnosticsCollector {
             notes.append("no compiled Rime data found in the app bundle")
         }
         let directories = role == "keyboard" ? RimeDataLocator.keyboardDirectories(context: context, hasFullAccess: fullAccess ?? false) : nil
-        let snapshot = context.containerURL.flatMap { SnapshotSummary.describe(directory: $0.appendingPathComponent(RimeDataLocator.syncFolderName)) }
 
         return DiagnosticsReport(
             role: role,
@@ -257,7 +254,6 @@ public enum DiagnosticsCollector {
             userDataDirectory: directories?.user.path,
             userDataShared: directories == nil ? nil : false,
             stagingDirectory: directories?.staging?.path,
-            snapshotSummary: snapshot,
             userDictionaryMigration: userDictionaryMigration,
             engineReadyMs: engineReadyMs,
             firstCandidatesMs: firstCandidatesMs,
@@ -299,24 +295,5 @@ public enum DiagnosticsCollector {
     public static func json(_ report: DiagnosticsReport) -> String {
         guard let data = try? DiagnosticsFiles.encoder().encode(report) else { return "{}" }
         return String(decoding: data, as: UTF8.self)
-    }
-}
-
-/// One line about the snapshots the keyboard exports into the App Group (`*.userdb.txt`).
-public enum SnapshotSummary {
-    public static func describe(directory: URL, fileManager: FileManager = .default) -> String? {
-        guard let enumerator = fileManager.enumerator(at: directory, includingPropertiesForKeys: [.fileSizeKey, .contentModificationDateKey]) else { return nil }
-        var count = 0
-        var bytes = 0
-        var newest: Date?
-        for case let url as URL in enumerator where url.lastPathComponent.hasSuffix(".userdb.txt") {
-            let values = try? url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
-            count += 1
-            bytes += values?.fileSize ?? 0
-            if let date = values?.contentModificationDate, newest.map({ date > $0 }) ?? true { newest = date }
-        }
-        guard count > 0 else { return nil }
-        let when = newest.map { ISO8601DateFormatter().string(from: $0) } ?? "?"
-        return "\(count) file(s), \(bytes) bytes, newest \(when)"
     }
 }

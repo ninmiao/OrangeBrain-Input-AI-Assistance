@@ -47,7 +47,7 @@ Windows 客户端完全使用 C++。标准 Win32 设置窗口、WinHTTP 网络�
 
 每次一键测速从现有 Policy 勾选 1–5 项并点击运行，逐项追加全部成功或失败结果。使用各自的模型、Key 和参数，发送含前后文的长输入样例。它会发送实际请求并产生 API 用量。网络请求在独立后台进程执行，失败保留本地候选；默认读取前 50 / 后 0 字，可关闭上下文。
 
-配置位于 `%APPDATA%\OrangeCell\settings.json`，凭据经当前 Windows 用户的 DPAPI 加密，分别绑定 Policy 和 HTTPS 来源；接口域名或端口改变后必须重新保存对应 Key。Key 留空表示保留。用户词库位于 `%APPDATA%\OrangeCell\rime`。源代码、安装包和测试报告不包含真实 Key。
+配置位于 `%APPDATA%\OrangeCell\settings.json`，凭据经当前 Windows 用户的 DPAPI 加密，分别绑定 Policy 和 HTTPS 来源；接口域名或端口改变后必须重新保存对应 Key。Key 留空表示保留。用户词库位于 `%APPDATA%\OrangeCell\rime`。设置程序的「学习与备份」页可以关闭学习、备份和恢复；备份默认加密，存放在 `文档\OrangeCell\backup`，保留最近 5 份。源代码、安装包和测试报告不包含真实 Key。
 
 ## 开发与验证
 

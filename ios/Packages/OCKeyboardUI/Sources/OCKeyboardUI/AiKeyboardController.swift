@@ -53,6 +53,7 @@ public final class AiKeyboardController {
         func deleteBackward(_ count: Int) {
             if owner.output() != nil { owner.keyboard.deleteForAi(count) }
         }
+        func learn(_ raw: String, as text: String) { owner.keyboard.learnFromAi(raw, as: text) }
     }
 
     private let keyboard: KeyboardController

@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import random
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -38,6 +39,42 @@ class PhraseTests(unittest.TestCase):
     def test_ids_are_stable_and_categorised(self):
         for p in self.phrases:
             self.assertTrue(p['id'].startswith(p['category'] + '-'), p['id'])
+
+
+class FragmentTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.phrases = {p['text']: p for p in build.read_tsv(HERE / 'phrases.tsv')}
+        cls.fragments = build.read_tsv(HERE / 'fragments.tsv')
+        cls.entries = build.load_dictionary()
+        cls.syllables = {r for word, readings in cls.entries.items() if len(word) == 1 for r in readings if ' ' not in r}
+
+    def test_every_syllable_is_covered_once_with_its_own_characters(self):
+        rows = [f for f in self.fragments if f['category'] == 'char']
+        self.assertEqual([f['pinyin'] for f in rows], sorted(self.syllables - build.NOT_TYPED))
+        for f in rows:
+            for char in f['text'].split('|'):
+                self.assertEqual(len(char), 1, f['id'])
+                self.assertIn(f['pinyin'], self.entries[char], f['id'])
+
+    def test_sentence_parts_carry_the_reviewed_pinyin(self):
+        rows = [f for f in self.fragments if f['category'] == 'fragment']
+        self.assertGreaterEqual(len(rows), 200)
+        texts = [f['text'] for f in rows]
+        self.assertEqual(len(texts), len(set(texts)))
+        for f in rows:
+            self.assertNotIn(f['text'], self.phrases, f['id'])
+            source = self.phrases[f['source']]
+            starts = [i for i in range(len(source['text'])) if source['text'].startswith(f['text'], i)]
+            readings = [' '.join(source['pinyin'].split()[i:i + len(f['text'])]) for i in starts]
+            self.assertIn(f['pinyin'], readings, f['id'])
+
+    def test_the_decoder_knows_the_same_syllables(self):
+        """isSyllable() in shared/native-core/src/typing.h protects correct single syllables; it is written by hand."""
+        source = (build.ROOT / 'shared/native-core/src/typing.h').read_text('utf-8')
+        listed = re.findall(r'"([a-z]+)"', source.split('syllables[] = {', 1)[1].split('};', 1)[0])
+        self.assertEqual(listed, sorted(listed), 'binary search needs a sorted list')
+        self.assertEqual(set(listed), (self.syllables - build.NOT_TYPED) | {'lue', 'nue'})
 
 
 class GeneratorTests(unittest.TestCase):
@@ -77,6 +114,7 @@ class GeneratorTests(unittest.TestCase):
                 elif row['error'].startswith('touch_'):
                     # A simulated phrase can come out without a single mis-tap.
                     self.assertEqual(row['touch']['letter_errors'] == 0, row['input'] == row['clean_input'], row['id'])
+                    self.assertEqual(len(build.tap_points(row)), len(row['input']), row['id'])  # also checks the letters
                 else:
                     self.assertNotEqual(row['input'], row['clean_input'], row['id'])
                 self.assertTrue(row['input'].isascii() and row['input'].isalpha() and row['input'].islower(), row['id'])

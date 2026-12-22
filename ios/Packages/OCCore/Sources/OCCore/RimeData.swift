@@ -42,13 +42,11 @@ public struct RimeDataStamp: Codable, Equatable, Sendable {
 ///   opens it, so learned words do not depend on a setting the user can flip.
 /// * staging (Full Access): `rime-build/` in the App Group. The app deploys its compiled
 ///   configuration there, the keyboard reads it ahead of the prebuilt files.
-/// * snapshot export (Full Access): `rime-sync/` in the App Group, text snapshots of the user
-///   dictionary the keyboard writes when it goes idle, for the app to show or back up.
+/// * copies for a backup (Full Access): `exchange/` in the App Group, see `UserDataExchange`.
 public enum RimeDataLocator {
     public static let bundleFolderName = "rime-shared"
     public static let userFolderName = "rime-user"
     public static let stagingFolderName = "rime-build"
-    public static let syncFolderName = "rime-sync"
     /// The app scratch directory for deployments (it holds `default.custom.yaml`).
     public static let appFolderName = "rime-app"
     public static let stampFileName = "oc-data.json"
@@ -76,8 +74,6 @@ public enum RimeDataLocator {
         public var user: URL
         /// App Group `rime-build`, only with Full Access and a usable group.
         public var staging: URL?
-        /// App Group `rime-sync`, only with Full Access and a usable group.
-        public var syncExport: URL?
         /// App Group `rime-user` of an M1 build, if there is one to migrate.
         public var legacyUser: URL?
     }
@@ -97,10 +93,9 @@ public enum RimeDataLocator {
         fileManager: FileManager = .default
     ) -> KeyboardDirectories? {
         guard let user = privateUser ?? privateUserDirectory(fileManager: fileManager) else { return nil }
-        var directories = KeyboardDirectories(user: user, staging: nil, syncExport: nil, legacyUser: nil)
+        var directories = KeyboardDirectories(user: user, staging: nil, legacyUser: nil)
         if hasFullAccess, let container = context.containerURL {
             directories.staging = container.appendingPathComponent(stagingFolderName, isDirectory: true)
-            directories.syncExport = container.appendingPathComponent(syncFolderName, isDirectory: true)
             directories.legacyUser = container.appendingPathComponent(userFolderName, isDirectory: true)
         }
         return directories
@@ -167,27 +162,22 @@ public enum UserDictionaryMigration {
     }
 }
 
-/// `installation.yaml` tells librime where `sync_user_data` exports to. The keyboard writes the
-/// sync directory (App Group `rime-sync`) into it before the engine starts.
+/// `installation.yaml` tells librime where its snapshots of the user dictionary go. That is its own folder
+/// (`sync/` in the user directory), where a copy is only made for a backup.
 public enum RimeInstallation {
     public static let installationID = "orangecell-ios"
 
-    /// Creates or updates `installation.yaml` so that `sync_dir` is `syncDirectory`. Returns whether it changed.
+    /// Creates or updates `installation.yaml`. A `sync_dir` of an earlier version is removed. Returns whether it changed.
     @discardableResult
-    public static func prepare(userDirectory: URL, syncDirectory: URL?, fileManager: FileManager = .default) -> Bool {
+    public static func prepare(userDirectory: URL, fileManager: FileManager = .default) -> Bool {
         let file = userDirectory.appendingPathComponent("installation.yaml")
         let existing = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
         var lines = existing.split(separator: "\n", omittingEmptySubsequences: true).map(String.init)
-        func set(_ key: String, _ value: String?) {
-            lines.removeAll { $0.hasPrefix(key + ":") }
-            if let value { lines.append(key + ": \"" + value + "\"") }
-        }
-        if !lines.contains(where: { $0.hasPrefix("installation_id:") }) { set("installation_id", installationID) }
-        set("sync_dir", syncDirectory?.path)
+        lines.removeAll { $0.hasPrefix("sync_dir:") }
+        if !lines.contains(where: { $0.hasPrefix("installation_id:") }) { lines.append("installation_id: \"\(installationID)\"") }
         let text = lines.joined(separator: "\n") + "\n"
         guard text != existing else { return false }
         try? fileManager.createDirectory(at: userDirectory, withIntermediateDirectories: true)
-        if let syncDirectory { try? fileManager.createDirectory(at: syncDirectory, withIntermediateDirectories: true) }
         return (try? text.write(to: file, atomically: true, encoding: .utf8)) != nil
     }
 }

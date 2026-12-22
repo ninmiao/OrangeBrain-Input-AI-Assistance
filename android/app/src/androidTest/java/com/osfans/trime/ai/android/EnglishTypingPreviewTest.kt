@@ -1,6 +1,5 @@
 package com.osfans.trime.ai.android
 
-import android.content.Intent
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
@@ -39,15 +38,7 @@ class EnglishTypingPreviewTest {
             device.wakeUp()
             numberRow.setValue(false)
             store.update { it.copy(enabled = false, assistantEnabled = false) }
-            device.executeShellCommand("settings put secure show_ime_with_hard_keyboard 1")
-            val ime = "${instrumentation.targetContext.packageName}/com.osfans.trime.ime.core.TrimeInputMethodService"
-            device.executeShellCommand("ime enable $ime")
-            device.executeShellCommand("ime set $ime")
-            val testEditor = "${instrumentation.context.packageName}/${TestEditorActivity::class.java.name}"
-            device.executeShellCommand("am start -W -f 0x10008000 -n $testEditor")
-            assertTrue(device.wait(Until.hasObject(editor), 10000))
-            device.findObject(editor).click()
-            assertTrue(device.wait(Until.hasObject(keyboard), 30000))
+            TestKeyboard.open(instrumentation)
             session.runOnReady {
                 clearComposition()
                 selectSchema("rime_ai_simp")

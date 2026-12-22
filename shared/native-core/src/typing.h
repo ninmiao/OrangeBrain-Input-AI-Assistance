@@ -5,6 +5,9 @@
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
+#include <memory>
+#include <mutex>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -26,6 +29,51 @@ struct Plan {
     return alternatives.empty() || alternatives.front().score < 26 ? 1 : 0;
   }
 };
+
+// Every complete toneless syllable of the bundled dictionaries (and lue, nue for lve, nve),
+// sorted; checked by tests/typing-eval/test_typing_eval.py. The index below only holds words of two or
+// more characters, so without this a correct `shou` or `jing` looks like a typo.
+inline bool isSyllable(std::string_view spelling) {
+  static constexpr std::string_view syllables[] = {
+      "a", "ai", "an", "ang", "ao", "ba", "bai", "ban", "bang", "bao", "bei", "ben", "beng",
+      "bi", "bian", "biang", "biao", "bie", "bin", "bing", "bo", "bu", "ca", "cai", "can",
+      "cang", "cao", "ce", "cei", "cen", "ceng", "cha", "chai", "chan", "chang", "chao",
+      "che", "chen", "cheng", "chi", "chong", "chou", "chu", "chua", "chuai", "chuan",
+      "chuang", "chui", "chun", "chuo", "ci", "cong", "cou", "cu", "cuan", "cui", "cun",
+      "cuo", "da", "dai", "dan", "dang", "dao", "de", "dei", "den", "deng", "di", "dia",
+      "dian", "diao", "die", "ding", "diu", "dong", "dou", "du", "duan", "dui", "dun",
+      "duo", "e", "ei", "en", "eng", "er", "fa", "fan", "fang", "fei", "fen", "feng",
+      "fiao", "fo", "fou", "fu", "ga", "gai", "gan", "gang", "gao", "ge", "gei", "gen",
+      "geng", "gong", "gou", "gu", "gua", "guai", "guan", "guang", "gui", "gun", "guo",
+      "ha", "hai", "han", "hang", "hao", "he", "hei", "hen", "heng", "hong", "hou", "hu",
+      "hua", "huai", "huan", "huang", "hui", "hun", "huo", "ji", "jia", "jian", "jiang",
+      "jiao", "jie", "jin", "jing", "jiong", "jiu", "ju", "juan", "jue", "jun", "ka", "kai",
+      "kan", "kang", "kao", "ke", "kei", "ken", "keng", "kong", "kou", "ku", "kua", "kuai",
+      "kuan", "kuang", "kui", "kun", "kuo", "la", "lai", "lan", "lang", "lao", "le", "lei",
+      "leng", "li", "lia", "lian", "liang", "liao", "lie", "lin", "ling", "liu", "lo",
+      "long", "lou", "lu", "luan", "lue", "lun", "luo", "lv", "lve", "ma", "mai", "man", "mang",
+      "mao", "me", "mei", "men", "meng", "mi", "mian", "miao", "mie", "min", "ming", "miu",
+      "mo", "mou", "mu", "na", "nai", "nan", "nang", "nao", "ne", "nei", "nen", "neng",
+      "ni", "nian", "niang", "niao", "nie", "nin", "ning", "niu", "nong", "nou", "nu",
+      "nuan", "nue", "nun", "nuo", "nv", "nve", "o", "ou", "pa", "pai", "pan", "pang", "pao",
+      "pei", "pen", "peng", "pi", "pian", "piao", "pie", "pin", "ping", "po", "pou", "pu",
+      "qi", "qia", "qian", "qiang", "qiao", "qie", "qin", "qing", "qiong", "qiu", "qu",
+      "quan", "que", "qun", "ran", "rang", "rao", "re", "ren", "reng", "ri", "rong", "rou",
+      "ru", "rua", "ruan", "rui", "run", "ruo", "sa", "sai", "san", "sang", "sao", "se",
+      "sen", "seng", "sha", "shai", "shan", "shang", "shao", "she", "shei", "shen", "sheng",
+      "shi", "shou", "shu", "shua", "shuai", "shuan", "shuang", "shui", "shun", "shuo",
+      "si", "song", "sou", "su", "suan", "sui", "sun", "suo", "ta", "tai", "tan", "tang",
+      "tao", "te", "tei", "teng", "ti", "tian", "tiao", "tie", "ting", "tong", "tou", "tu",
+      "tuan", "tui", "tun", "tuo", "wa", "wai", "wan", "wang", "wei", "wen", "weng", "wo",
+      "wu", "xi", "xia", "xian", "xiang", "xiao", "xie", "xin", "xing", "xiong", "xiu",
+      "xu", "xuan", "xue", "xun", "ya", "yan", "yang", "yao", "ye", "yi", "yin", "ying",
+      "yo", "yong", "you", "yu", "yuan", "yue", "yun", "za", "zai", "zan", "zang", "zao",
+      "ze", "zei", "zen", "zeng", "zha", "zhai", "zhan", "zhang", "zhao", "zhe", "zhei",
+      "zhen", "zheng", "zhi", "zhong", "zhou", "zhu", "zhua", "zhuai", "zhuan", "zhuang",
+      "zhui", "zhun", "zhuo", "zi", "zong", "zou", "zu", "zuan", "zui", "zun", "zuo",
+  };
+  return std::binary_search(std::begin(syllables), std::end(syllables), spelling);
+}
 
 class Index {
  public:
@@ -70,6 +118,8 @@ class Index {
       }
     };
     lookup(raw, 0);
+    // A single correct syllable is an exact reading too: its characters stay on top.
+    if (!plan.exact && isSyllable(raw)) plan.exact = 1;
     for (size_t pos = 0; pos < raw.size(); ++pos) {
       std::string variant = raw;
       if (pos + 1 < raw.size() && raw[pos] != raw[pos + 1]) {
@@ -138,17 +188,53 @@ class Index {
   std::vector<uint32_t> offsets_;
 };
 
+// The word table in use. Only one is kept: each takes several megabytes.
+struct ActiveIndex {
+  std::mutex lock;
+  std::filesystem::path file;
+  std::unique_ptr<const Index> index;
+  static ActiveIndex& instance() {
+    static ActiveIndex active;
+    return active;
+  }
+  void release() {
+    const std::lock_guard<std::mutex> guard(lock);
+    index.reset();
+  }
+};
+
 inline Plan suggest(const std::filesystem::path& directory, const std::string& schema,
                     const std::string& input) {
-  if (schema == "orangecell_wanxiang" || schema == "orangecell_wanxiang_lts") {
-    static const Index wanxiang(directory / "typing-wanxiang.tsv");
-    return wanxiang.search(input);
+  const bool wanxiang = schema == "orangecell_wanxiang" || schema == "orangecell_wanxiang_lts";
+  if (!wanxiang && schema != "rime_ai_simp") return {};
+  const auto file = directory / (wanxiang ? "typing-wanxiang.tsv" : "typing-ice.tsv");
+  auto& active = ActiveIndex::instance();
+  const std::lock_guard<std::mutex> guard(active.lock);
+  if (!active.index || active.file != file) {
+    active.index.reset();
+    active.index = std::make_unique<Index>(file);
+    active.file = file;
   }
-  if (schema == "rime_ai_simp") {
-    static const Index ice(directory / "typing-ice.tsv");
-    return ice.search(input);
+  return active.index->search(input);
+}
+
+// Where Rime's own list cannot be changed (Windows, iOS), the candidate bar is put together from it afterwards. An
+// `Entry` has a `text`; `make` turns a text and its comment into one that Rime did not offer. A text that Rime offers
+// too keeps its own entry, so that Rime learns it itself.
+template <typename Entry, typename Make>
+void insertPlan(std::vector<Entry>& list, const Plan& plan, Make make) {
+  auto position = (std::min)(plan.keepFirst(), list.size());
+  for (const auto& word : plan.alternatives) {
+    Entry entry = make(word.text, "→ " + word.spelling);
+    const auto match = std::find_if(list.begin(), list.end(), [&](const Entry& other) { return other.text == entry.text; });
+    if (match == list.end()) {
+      list.insert(list.begin() + position, std::move(entry));
+    } else {
+      if (size_t(match - list.begin()) < position) continue;
+      std::rotate(list.begin() + position, match, match + 1);
+    }
+    ++position;
   }
-  return {};
 }
 
 }

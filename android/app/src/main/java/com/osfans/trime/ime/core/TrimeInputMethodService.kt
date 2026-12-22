@@ -568,8 +568,11 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
         Timber.d("onStartInputView: restarting=$restarting")
         aiController?.start(attribute)
         InputFeedbackManager.startInput()
+        val learns = prefs.learning.enabled.getValue() &&
+            !com.osfans.trime.ai.android.EditorPrivacy(attribute.inputType, attribute.imeOptions).blocksEditorText
         postRimeJob {
             updateRimeOption(this)
+            setLearning(learns)
         }
         val useVirtualKeyboard =
             inputDeviceManager.evaluateOnStartInputView(attribute, this)
@@ -664,7 +667,9 @@ open class TrimeInputMethodService : LifecycleInputMethodService() {
         }
         postRimeJob {
             clearComposition()
+            settleLessons()
         }
+        lifecycleScope.launch { com.osfans.trime.ai.android.BackupStore(this@TrimeInputMethodService).createIfDue() }
         InputFeedbackManager.finishInput()
     }
 

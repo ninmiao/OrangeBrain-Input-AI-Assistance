@@ -26,7 +26,7 @@
 
 ## 随源码复制的文件
 
-`ios/Packages/OCRime/Sources/CRime/include/rime_api.h` 是 librime 随预编译包发布的 C 头文件，原样复制（`ios/scripts/fetch-deps.sh` 会校验它与下载包里的文件逐字节相同）。librime 的许可证原文保存在 `ios/Packages/OCRime/Sources/CRime/LICENSE-librime.txt`，内容如下：
+`ios/Packages/OCRime/Sources/CRime/include/rime_api.h` 是 librime 随预编译包发布的 C 头文件，原样复制（`ios/scripts/fetch-deps.sh` 会校验它与下载包里的文件逐字节相同）。同目录 `private/rime_levers_api.h` 来自 librime 1.17.0 源码，原样复制，预编译包里没有它。librime 的许可证原文保存在 `ios/Packages/OCRime/Sources/CRime/LICENSE-librime.txt`，内容如下：
 
 ```
 Copyright (c) 2014, RIME Developers

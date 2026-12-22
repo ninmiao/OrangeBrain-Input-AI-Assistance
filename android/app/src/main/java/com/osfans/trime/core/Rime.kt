@@ -9,11 +9,15 @@ import com.osfans.trime.data.base.DataManager
 import com.osfans.trime.data.opencc.OpenCCDictManager
 import com.osfans.trime.util.appContext
 import com.osfans.trime.util.isStorageAvailable
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.io.File
 
 /**
  * Rime JNI and instance methods
@@ -84,6 +88,81 @@ class Rime :
 
     override suspend fun syncUserData(): Boolean = withRimeContext {
         syncRimeUserData()
+    }
+
+    override suspend fun setLearning(enabled: Boolean) = withRimeContext { setRimeLearning(enabled) }
+
+    override suspend fun noteTap(letter: Int, costs: FloatArray) = withRimeContext { noteRimeTap(letter, costs) }
+
+    override suspend fun learnChoice(raw: String, text: String) = withRimeContext {
+        learnRimeChoice(raw.toByteArray(), text.toByteArray())
+        keepLessons()
+    }
+
+    override suspend fun settleLessons(): Unit = withRimeContext { settleRimeLessons(true) }
+
+    override suspend fun memories(): List<TypingMemory> = withRimeContext {
+        getRimeMemories().toString(Charsets.UTF_8).lineSequence().map { it.split('\t') }.filter { it.size == 3 }
+            .map { (typed, text, count) -> TypingMemory(typed, text, count.toIntOrNull() ?: 1) }.toList()
+    }
+
+    override suspend fun forgetMemory(memory: TypingMemory): Boolean = withRimeContext {
+        forgetRimeMemory(memory.typed.toByteArray(), memory.text.toByteArray())
+    }
+
+    override suspend fun clearMemories(): Boolean = withRimeContext { clearRimeMemories() }
+
+    override suspend fun exportUserData(): Map<String, String> = withRimeContext {
+        joinRimeMaintenance() // it also works on the user dictionaries, and no session exists until it is done
+        val files = linkedMapOf("personal.tsv" to dumpRimePersonal().toString(Charsets.UTF_8))
+        val schema = getCurrentRimeSchema()
+        for (path in backupRimeUserDicts()) File(path).takeIf { it.isFile }?.let { files[it.name] = it.readText() }
+        reopen(schema)
+        files
+    }
+
+    override suspend fun importUserData(files: Map<String, String>): Int = withRimeContext {
+        joinRimeMaintenance()
+        var words = 0
+        val schema = getCurrentRimeSchema()
+        files["personal.tsv"]?.let { mergeRimePersonal(it.toByteArray()) }
+        val folder = File(appContext.cacheDir, "restore").apply { mkdirs() }
+        try {
+            for ((name, text) in files) {
+                if (!name.endsWith(".userdb.txt")) continue
+                val file = File(folder, File(name).name).apply { writeText(text) }
+                check(restoreRimeUserDict(file.path)) { "词库合并失败" }
+                words += text.lineSequence().count { it.isNotBlank() && !it.startsWith("#") }
+            }
+        } finally {
+            folder.deleteRecursively()
+            reopen(schema)
+        }
+        words
+    }
+
+    /** Copying a user dictionary closes the session; the next one keeps the schema the user was typing with. */
+    private fun reopen(schema: String) {
+        if (schema.isNotBlank() && schema != ".default" && getCurrentRimeSchema() != schema) selectRimeSchema(schema)
+        emitResponse()
+    }
+
+    private var lessons: Job? = null
+
+    /** A lesson waits a few seconds: deleting the text right away takes it back. */
+    private fun keepLessons() {
+        if (lessons?.isActive == true || !hasRimeLessons()) return
+        lessons = lifecycleImpl.lifecycleScope.launch {
+            var more = true
+            while (more) {
+                delay(LESSON_CHECK_MS)
+                more = try {
+                    withRimeContext { settleRimeLessons(false) }
+                } catch (_: IllegalStateException) {
+                    false // Rime stopped; it kept everything on its way out
+                }
+            }
+        }
     }
 
     override suspend fun processKey(
@@ -244,7 +323,9 @@ class Rime :
     private fun emitResponse(
         commit: (() -> RimeProto.Commit) = { getRimeCommit() },
     ) {
-        handleRimeMessage(4, arrayOf(commit.invoke()))
+        val committed = commit.invoke()
+        handleRimeMessage(4, arrayOf(committed))
+        if (!committed.text.isNullOrEmpty()) keepLessons()
         val context = getRimeContext()
         handleRimeMessage(5, arrayOf(context.composition))
         handleRimeMessage(6, arrayOf(context.menu))
@@ -329,6 +410,8 @@ class Rime :
     }
 
     companion object {
+        private const val LESSON_CHECK_MS = 1000L
+
         private val messageFlow_ =
             MutableSharedFlow<RimeMessage<*>>(
                 extraBufferCapacity = 15,
@@ -367,6 +450,43 @@ class Rime :
 
         @JvmStatic
         external fun syncRimeUserData(): Boolean
+
+        // learning and backup (librime_jni/learning.h)
+        @JvmStatic
+        external fun setRimeLearning(enabled: Boolean)
+
+        @JvmStatic
+        external fun noteRimeTap(letter: Int, costs: FloatArray)
+
+        @JvmStatic
+        external fun learnRimeChoice(raw: ByteArray, text: ByteArray)
+
+        @JvmStatic
+        external fun settleRimeLessons(all: Boolean): Boolean
+
+        @JvmStatic
+        external fun hasRimeLessons(): Boolean
+
+        @JvmStatic
+        external fun getRimeMemories(): ByteArray
+
+        @JvmStatic
+        external fun forgetRimeMemory(typed: ByteArray, text: ByteArray): Boolean
+
+        @JvmStatic
+        external fun clearRimeMemories(): Boolean
+
+        @JvmStatic
+        external fun dumpRimePersonal(): ByteArray
+
+        @JvmStatic
+        external fun mergeRimePersonal(contents: ByteArray): Boolean
+
+        @JvmStatic
+        external fun backupRimeUserDicts(): Array<String>
+
+        @JvmStatic
+        external fun restoreRimeUserDict(file: String): Boolean
 
         // input
         @JvmStatic

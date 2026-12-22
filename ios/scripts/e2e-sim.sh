@@ -525,8 +525,7 @@ if [ "$MODE" = "full" ]; then
     stamp="$(json_field "$LOGS/report-keyboard-B.json" deployStamp)"
     staging="$(json_field "$LOGS/report-keyboard-B.json" stagingDirectory)"
     user_b="$(json_field "$LOGS/report-keyboard-B.json" userDataDirectory)"
-    snapshot="$(json_field "$LOGS/report-keyboard-B.json" snapshotSummary)"
-    row "keyboard report (B)" "fullAccess=$fa userDataShared=$shared rimeRunning=$running deployStamp=$stamp staging=${staging:+set} snapshot=${snapshot:-none}"
+    row "keyboard report (B)" "fullAccess=$fa userDataShared=$shared rimeRunning=$running deployStamp=$stamp staging=${staging:+set}"
     c=1; [ "$fa" = "true" ] && c=0
     check "phase B: the keyboard runs with Full Access" "$c"
     c=1; [ "$shared" = "false" ] && [ -n "$user_b" ] && [ "$user_b" = "$USER_A" ] && c=0
@@ -559,9 +558,10 @@ PY
   c=1
   if [ -n "${USER_A:-}" ] && ls "$USER_A"/*.userdb/CURRENT >/dev/null 2>&1; then c=0; fi
   check "phase B: the user dictionary files are in the keyboard private folder" "$c"
-  # The text snapshot export is best effort (written when the engine goes idle); only reported.
+  # No password was set in the app, so nothing learned may lie readable in the shared folder.
   group="$(group_directory)"
-  row "snapshot export in the App Group (information)" "$(find "$group/rime-sync" -name '*.userdb.txt' 2>/dev/null | wc -l | tr -d ' ') file(s)"
+  c=1; [ -z "$(find "$group" -name '*.userdb.txt' -o -name 'personal.tsv' 2>/dev/null)" ] && c=0
+  check "phase B: no readable copy of the user dictionary in the App Group" "$c"
 
   # ------------------------------------------------ Full Access off again: the phrase is still first
   if OC_FULL_ACCESS=off run_ui_test "settings-fullaccess-off" "OrangeCellUITests/EnableKeyboardUITests"; then
@@ -592,9 +592,16 @@ fi
 fi
 
 # ------------------------------------------------------------------ the app pages, for the screenshots
+# The first launch asks for a backup password; any -OC argument skips that.
 xcrun simctl launch --terminate-running-process "$UDID" "$APP_ID" >/dev/null 2>&1
 sleep 4
+shot "e2e-app-first-launch"
+xcrun simctl launch --terminate-running-process "$UDID" "$APP_ID" -OCHome >/dev/null 2>&1
+sleep 4
 shot "e2e-app-home"
+xcrun simctl launch --terminate-running-process "$UDID" "$APP_ID" -OCOpenLearning >/dev/null 2>&1
+sleep 4
+shot "e2e-app-learning"
 xcrun simctl launch --terminate-running-process "$UDID" "$APP_ID" -OCOpenDiagnostics >/dev/null 2>&1
 sleep 5
 shot "e2e-app-diagnostics"

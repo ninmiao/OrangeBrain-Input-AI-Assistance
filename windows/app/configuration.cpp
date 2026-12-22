@@ -59,6 +59,10 @@ J defaultConfiguration() {
            {"beforeLength", 50},
            {"afterLength", 0},
            {"outputTokenBudget", 256},
+           {"learning", true},
+           {"encryptBackup", true},
+           {"weeklyBackup", true},
+           {"backupAsked", false},
            {"policies", J::array({defaultPolicy(), defaultPolicy("openrouter"),
                                   defaultPolicy("gemini")})}};
 }
@@ -162,7 +166,8 @@ std::string origin(const std::string& e) {
 void validateConfiguration(const J& c) {
   require(c.is_object(), "Invalid settings");
   for (auto key : {"enabled", "assistantEnabled", "enterOriginal", "spaceOriginal",
-                   "wordSegmentation", "contextEnabled"})
+                   "wordSegmentation", "contextEnabled", "learning",
+                   "encryptBackup", "weeklyBackup", "backupAsked"})
     require(c.at(key).is_boolean(), "Invalid switch");
   // Legacy settings for older brokers. The shared stream parser limits slots.
   require(c.at("candidateCount") == 1 && c.at("completion") == false,
@@ -238,6 +243,38 @@ fs::path Store::keyPath(const std::string& id) const {
           "Invalid policy ID");
   return directory_ / wide("credential-" + id + ".bin");
 }
+bool Store::hasSecret(const std::wstring& file) const {
+  return fs::is_regular_file(directory_ / file);
+}
+void Store::saveSecret(const std::wstring& file, const std::string& text) const {
+  auto raw = text;
+  DATA_BLOB in{DWORD(raw.size()), reinterpret_cast<BYTE*>(raw.data())}, out{};
+  bool ok = CryptProtectData(&in, L"OrangeCell", nullptr, nullptr, nullptr,
+                             CRYPTPROTECT_UI_FORBIDDEN, &out) != 0;
+  SecureZeroMemory(raw.data(), raw.size());
+  require(ok, "Windows cannot encrypt this key");
+  try {
+    atomicWrite(directory_ / file,
+                std::string(reinterpret_cast<char*>(out.pbData), out.cbData));
+  } catch (...) {
+    LocalFree(out.pbData);
+    throw;
+  }
+  LocalFree(out.pbData);
+}
+std::string Store::secret(const std::wstring& file) const {
+  if (!hasSecret(file)) return {};
+  auto bytes = readFile(directory_ / file, 32768);
+  DATA_BLOB in{DWORD(bytes.size()), reinterpret_cast<BYTE*>(bytes.data())},
+      out{};
+  require(CryptUnprotectData(&in, nullptr, nullptr, nullptr, nullptr,
+                             CRYPTPROTECT_UI_FORBIDDEN, &out) != 0,
+          "Key belongs to another Windows account or is damaged");
+  std::string raw(reinterpret_cast<char*>(out.pbData), out.cbData);
+  SecureZeroMemory(out.pbData, out.cbData);
+  LocalFree(out.pbData);
+  return raw;
+}
 bool Store::hasKey(const std::string& id) const {
   return fs::is_regular_file(keyPath(id));
 }
@@ -247,54 +284,31 @@ void Store::saveKey(const std::string& id, const std::string& key,
               key.find_first_of("\r\n") == std::string::npos,
           "Invalid API key");
   auto raw = J{{"origin", origin(endpoint)}, {"key", key}}.dump();
-  DATA_BLOB in{DWORD(raw.size()), reinterpret_cast<BYTE*>(raw.data())}, out{};
-  bool ok = CryptProtectData(&in, L"OrangeCell", nullptr, nullptr, nullptr,
-                             CRYPTPROTECT_UI_FORBIDDEN, &out) != 0;
-  SecureZeroMemory(raw.data(), raw.size());
-  require(ok, "Windows cannot encrypt this key");
   try {
-    atomicWrite(keyPath(id),
-                std::string(reinterpret_cast<char*>(out.pbData), out.cbData));
+    saveSecret(keyPath(id).filename(), raw);
   } catch (...) {
-    LocalFree(out.pbData);
+    SecureZeroMemory(raw.data(), raw.size());
     throw;
   }
-  LocalFree(out.pbData);
+  SecureZeroMemory(raw.data(), raw.size());
 }
 std::string Store::key(const std::string& id,
                        const std::string& endpoint) const {
   if (!hasKey(id)) return {};
-  auto bytes = readFile(keyPath(id), 32768);
-  DATA_BLOB in{DWORD(bytes.size()), reinterpret_cast<BYTE*>(bytes.data())},
-      out{};
-  require(CryptUnprotectData(&in, nullptr, nullptr, nullptr, nullptr,
-                             CRYPTPROTECT_UI_FORBIDDEN, &out) != 0,
-          "Key belongs to another Windows account or is damaged");
-  try {
-    std::string raw(reinterpret_cast<char*>(out.pbData), out.cbData);
-    SecureZeroMemory(out.pbData, out.cbData);
-    LocalFree(out.pbData);
-    out.pbData = nullptr;
-    J data;
-    if (!raw.empty() && raw[0] == '{')
-      data = J::parse(raw);
-    else {
-      require(id == "openai" || id == "openrouter",
-              "Save a key for this API origin");
-      data = {{"origin", origin(id == "openrouter" ? OPENROUTER : OPENAI)},
-              {"key", raw}};
-    }
-    SecureZeroMemory(raw.data(), raw.size());
-    require(data["origin"] == origin(endpoint),
-            "Endpoint origin changed; enter the API key again");
-    return data["key"];
-  } catch (...) {
-    if (out.pbData) {
-      SecureZeroMemory(out.pbData, out.cbData);
-      LocalFree(out.pbData);
-    }
-    throw;
+  auto raw = secret(keyPath(id).filename());
+  J data;
+  if (!raw.empty() && raw[0] == '{')
+    data = J::parse(raw);
+  else {
+    require(id == "openai" || id == "openrouter",
+            "Save a key for this API origin");
+    data = {{"origin", origin(id == "openrouter" ? OPENROUTER : OPENAI)},
+            {"key", raw}};
   }
+  SecureZeroMemory(raw.data(), raw.size());
+  require(data["origin"] == origin(endpoint),
+          "Endpoint origin changed; enter the API key again");
+  return data["key"];
 }
 std::string Store::duplicate(const std::string& id) const {
   auto c = load();

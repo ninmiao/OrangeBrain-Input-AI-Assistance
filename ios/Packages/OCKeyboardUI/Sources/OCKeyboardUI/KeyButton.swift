@@ -14,6 +14,8 @@ final class KeyButton: UIControl {
     /// When the touch of the last completed tap happened (system uptime, the clock of UITouch).
     /// Double taps are measured with it: it does not drift when the main thread is busy.
     private(set) var lastTouchTimestamp: TimeInterval = ProcessInfo.processInfo.systemUptime
+    /// Where the finger came down, in the keyboard's coordinates; `nil` without a finger.
+    private(set) var touchDown: CGPoint?
     private var tapConsumed = false
 
     private var accent = KeyboardTheme.dynamic(light: 0xE58B42, dark: 0xF5AC69)
@@ -151,14 +153,24 @@ final class KeyButton: UIControl {
 
     override func beginTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
         tapConsumed = false
-        guard onTouchDown?(self, touch.location(in: superview)) != false else { return false }
+        touchDown = touch.location(in: superview)
+        guard onTouchDown?(self, touchDown) != false else { return false }
         isHighlighted = true
         return true
     }
 
+    /// The finger is still on the key or close to it. A tap in the margin beside A or L belongs to them
+    /// (`KeyboardView.hitTest`) although it is further away, so a finger that stays where it came down counts too.
+    private func holds(_ touch: UITouch) -> Bool {
+        if bounds.insetBy(dx: -12, dy: -12).contains(touch.location(in: self)) { return true }
+        guard let touchDown else { return false }
+        let point = touch.location(in: superview)
+        return hypot(point.x - touchDown.x, point.y - touchDown.y) <= 12
+    }
+
     override func continueTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
         onTouchMove?(touch.location(in: superview))
-        let inside = bounds.insetBy(dx: -12, dy: -12).contains(touch.location(in: self))
+        let inside = holds(touch)
         if spec.action == .enter && !bounds.contains(touch.location(in: self)) {
             onExit?()
             isHighlighted = false
@@ -171,8 +183,7 @@ final class KeyButton: UIControl {
     override func endTracking(_ touch: UITouch?, with event: UIEvent?) {
         if let touch { onTouchMove?(touch.location(in: superview)) }
         let tapped = isHighlighted && !tapConsumed && (touch.map {
-            let acceptedBounds = spec.action == .enter ? bounds : bounds.insetBy(dx: -12, dy: -12)
-            return acceptedBounds.contains($0.location(in: self))
+            spec.action == .enter ? bounds.contains($0.location(in: self)) : holds($0)
         } ?? false)
         isHighlighted = false
         onTouchUp?(self)
@@ -188,6 +199,7 @@ final class KeyButton: UIControl {
 
     /// For XCUITest: an accessibility activation taps the key.
     override func accessibilityActivate() -> Bool {
+        touchDown = nil
         guard isEnabled, onTouchDown?(self, nil) != false else { return false }
         onTouchUp?(self)
         lastTouchTimestamp = ProcessInfo.processInfo.systemUptime

@@ -10,45 +10,46 @@ final class RimeSession {
         let nativeIndex: Int?
     }
 
+    /// What is shown when it differs from Rime's own list: corrections and remembered texts are in it.
     private(set) var typingChoices: [Choice] = []
     private(set) var typingInput = ""
+    /// The first choice, when Rime would confirm another one (space, punctuation).
+    private(set) var preferred: Choice?
+    /// The letters as they were before the current operation: what a commit stands for.
+    var composedInput = ""
 
     func supplement(_ update: inout RimeUpdate, directory: String, limit: Int) {
         typingChoices.removeAll(keepingCapacity: true)
         typingInput = ""
+        preferred = nil
         let raw = update.rawInput
-        guard limit > 0, update.isComposing, !update.asciiMode, (4...18).contains(raw.utf8.count),
-              raw.utf8.allSatisfy({ (97...122).contains($0) }),
+        // Part of the text is already chosen when the composition holds characters.
+        guard limit > 0, update.isComposing, !update.asciiMode,
               !update.preedit.unicodeScalars.contains(where: { (0x3400...0x9fff).contains($0.value) }),
-              !option("traditionalization"), let schema = currentSchema() else { return }
-        var buffer = [CChar](repeating: 0, count: 512)
-        let keep = oc_typing_plan(directory, schema, raw, &buffer, 512)
-        guard keep >= 0 else { return }
-        var seen = Set<String>()
-        for (index, candidate) in update.candidates.enumerated() where seen.insert(candidate.text).inserted {
-            typingChoices.append(Choice(candidate: candidate, nativeIndex: index))
+              let schema = currentSchema() else {
+            _ = oc_typing_candidates(directory, nil, 0, raw, nil)   // the taps still follow the letters
+            return
         }
-        var slot = min(Int(keep), typingChoices.count)
-        for row in String(cString: buffer).split(separator: "\n") {
-            let fields = row.split(separator: "\t")
-            guard fields.count == 2 else { continue }
-            let word = String(fields[0])
-            let choice: Choice
-            if let index = typingChoices.firstIndex(where: { $0.candidate.text == word }) {
-                guard index >= slot else { continue }
-                choice = typingChoices.remove(at: index)
-            } else {
-                choice = Choice(candidate: RimeCandidate(text: word, comment: "→ " + String(fields[1])), nativeIndex: nil)
+        let offered = update.candidates.map(\.text).joined(separator: "\n")
+        guard let list = oc_typing_candidates(directory, schema, option("traditionalization") ? 1 : 0, raw, offered) else { return }
+        for row in String(cString: list).split(separator: "\n") {
+            let fields = row.split(separator: "\t", omittingEmptySubsequences: false)
+            guard fields.count == 3, let index = Int(fields[2]) else { continue }
+            if index < 0 {
+                typingChoices.append(Choice(candidate: RimeCandidate(text: String(fields[0]), comment: String(fields[1])), nativeIndex: nil))
+            } else if update.candidates.indices.contains(index) {
+                typingChoices.append(Choice(candidate: update.candidates[index], nativeIndex: index))
             }
-            typingChoices.insert(choice, at: slot)
-            slot += 1
         }
+        guard let first = typingChoices.first else { return }
         typingInput = raw
         if typingChoices.count > limit { typingChoices.removeLast(typingChoices.count - limit) }
         update.candidates = typingChoices.map(\.candidate)
         let highlighted = update.highlighted
         if highlighted > 0 {
             update.highlighted = typingChoices.firstIndex { $0.nativeIndex == highlighted } ?? 0
+        } else if first.nativeIndex != 0 {
+            preferred = first
         }
     }
 
@@ -56,10 +57,6 @@ final class RimeSession {
     private(set) var id: RimeSessionId = 0
     /// The engine generation this session was created in (see `RimeRuntime.currentGeneration`).
     let generation: Int
-    /// Called after the session was destroyed (the user dictionary is closed by then); the runtime counts
-    /// live sessions with it and releases the user-dictionary lock after the last one.
-    var onClose: ((Int) -> Void)?
-
     init?(generation: Int) {
         guard let api = rime_get_api() else { return nil }
         self.api = api
@@ -74,11 +71,14 @@ final class RimeSession {
 
     func markStale() { stale = true }
 
-    deinit {
+    deinit { close() }
+
+    /// Destroys the librime session now (`RimeRuntime.close` does it, which also counts the open sessions).
+    func close() {
         // A session of an older engine generation is already gone (its id may even belong to a new
         // session by now), so only the current generation is destroyed.
         if id != 0, !stale, generation == RimeRuntime.currentGeneration { _ = api.pointee.destroy_session(id) }
-        onClose?(generation)
+        id = 0
     }
 
     // MARK: input

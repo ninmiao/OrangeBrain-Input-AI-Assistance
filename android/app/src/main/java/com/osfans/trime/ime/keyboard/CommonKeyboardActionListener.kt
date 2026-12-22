@@ -308,6 +308,7 @@ class CommonKeyboardActionListener(
                 metaState: Int,
             ) {
                 shouldReleaseKey = false
+                val tap = LetterTap.current
                 val value =
                     RimeKeyMapping
                         .keyCodeToVal(keyEventCode)
@@ -326,6 +327,7 @@ class CommonKeyboardActionListener(
                         Timber.d("handleKey: hook")
                         return@postRimeJob
                     }
+                    if (tap != null && tap.letter == value) noteTap(tap.letter, tap.costs)
                     if (processKey(value, modifiers)) {
                         shouldReleaseKey = true
                         Timber.d("handleKey: processKey")

@@ -41,7 +41,8 @@ final class SchemaConfigHold {
 /// went away and nobody asked for it again for a while (the delayed finalise belongs to the runtime, so no
 /// stale controller can finalise under a new one).
 ///
-/// The user dictionary is open exactly as long as a session is, and only under a cross-process lock.
+/// The user dictionary is open exactly as long as a session is, and only under a cross-process lock. So is the
+/// learner (`oc_learning_*`), which writes to it through a second librime session.
 final class RimeRuntime {
     struct Configuration: Equatable {
         var sharedData: String
@@ -107,6 +108,7 @@ final class RimeRuntime {
 
     func finalizeLocked() {
         guard let engine else { return }
+        oc_learning_stop()
         engine.finalize()
         self.engine = nil
         configuration = nil
@@ -119,9 +121,6 @@ final class RimeRuntime {
 
     var isRunning: Bool { engine?.isInitialized == true }
 
-    @discardableResult
-    func syncUserDataLocked() -> Bool { engine?.syncUserData() ?? false }
-
     // MARK: leases
 
     func retainLease() {
@@ -129,14 +128,13 @@ final class RimeRuntime {
         idleToken += 1   // a pending idle finalise is void
     }
 
-    func releaseLease(exportSnapshot: Bool) {
+    func releaseLease() {
         leases = max(0, leases - 1)
         guard leases == 0 else { return }
         idleToken += 1
         let token = idleToken
         queue.asyncAfter(deadline: .now() + Self.idleFinalizeDelay) { [self] in
             guard token == idleToken, leases == 0, liveSessions == 0 else { return }
-            if exportSnapshot { syncUserDataLocked() }
             finalizeLocked()
         }
     }
@@ -172,21 +170,40 @@ final class RimeRuntime {
         if let id = service.schemaID, session.currentSchema() != id {
             _ = session.selectSchema(id)
         }
-        session.onClose = { [weak self] closedGeneration in
-            self?.queue.async { self?.sessionClosed(generation: closedGeneration) }
-        }
+        // Another keyboard process may have learned in the meantime: its file is read again.
+        if tookLock { oc_learning_start(service.sharedDataDirectory, service.personalPath) }
         liveSessions += 1
         return session
     }
 
-    private func sessionClosed(generation closed: Int) {
-        guard closed == generation else { return }
+    /// Closes a session. The last one takes the learner along: it keeps what is waiting and closes its own
+    /// session, so librime closes the LevelDB, and only then the lock goes.
+    func close(_ session: RimeSession) {
+        guard session.generation == generation else { return session.markStale() }
+        if liveSessions <= 1 { oc_learning_stop() }
+        session.close()
         liveSessions = max(0, liveSessions - 1)
         if liveSessions == 0 {
-            // The last session is gone, so librime closed the LevelDB: now the lock can go.
             userdbLock?.release()
             userdbLock = nil
             userDictionaryMode = .off
+        }
+    }
+
+    /// Copies learned data out or in: nobody types meanwhile, in this process or another one.
+    func perform(_ action: UserDataAction, service: RimeServiceConfiguration, engine wanted: Configuration) -> Bool {
+        guard liveSessions == 0 else { return false }
+        retainLease()
+        defer { releaseLease() }
+        guard ensureStarted(wanted) == nil,
+              let lock = UserDictionaryLock.acquire(path: service.userDictionaryLockPath, timeout: 2) else { return false }
+        defer { lock.release() }
+        // librime writes its own copy first; only the one in the folder that was asked for is wanted.
+        defer { try? FileManager.default.removeItem(atPath: (service.userDataDirectory as NSString).appendingPathComponent("sync")) }
+        switch action {
+        case .export(let folder): return oc_userdata_export(service.personalPath, folder) != 0
+        case .merge(let folder): return oc_userdata_import(service.personalPath, folder) != 0
+        case .forget: return oc_userdata_forget(service.personalPath) != 0
         }
     }
 }
@@ -208,6 +225,9 @@ public final class RimeService {
     private var leased = false
     private var traditional: Bool?
     private var asciiMode: Bool?
+    private var learning = true
+    /// The composition holds something picked from further down the list.
+    private var picked = false
 
     public init(configuration: RimeServiceConfiguration) {
         self.configuration = configuration
@@ -218,10 +238,9 @@ public final class RimeService {
         // engine stays up; another controller may already be using it.
         let leftover = session
         let wasLeased = leased
-        let export = configuration.exportSnapshotOnIdle
         runtime.queue.async { [runtime] in
-            withExtendedLifetime(leftover) {}
-            if wasLeased { runtime.releaseLease(exportSnapshot: export) }
+            if let leftover { runtime.close(leftover) }
+            if wasLeased { runtime.releaseLease() }
         }
     }
 
@@ -271,13 +290,13 @@ public final class RimeService {
     /// Explicit stop: deactivate and finalise the engine now when nobody else uses it (tests, tools).
     public func stop(completion: (() -> Void)? = nil) {
         runtime.queue.async { [self] in
-            stopLocked(exportSnapshot: false)
+            stopLocked()
             if let completion { DispatchQueue.main.async { completion() } }
         }
     }
 
-    public func stopSync(exportSnapshot: Bool = false) {
-        runtime.queue.sync { stopLocked(exportSnapshot: exportSnapshot) }
+    public func stopSync() {
+        runtime.queue.sync { stopLocked() }
     }
 
     public var isRunning: Bool {
@@ -298,17 +317,62 @@ public final class RimeService {
     public func handleMemoryWarning() {
         runtime.queue.async { [self] in
             oc_typing_release()
-            guard let session, sessionGeneration == runtime.generation else { return }
+            guard session != nil, sessionGeneration == runtime.generation else { return }
             var probe = RimeUpdate()
-            session.snapshot(limit: 0, into: &probe)
-            if !probe.isComposing { self.session = nil }
+            session?.snapshot(limit: 0, into: &probe)
+            if !probe.isComposing { closeSessionLocked() }
+        }
+    }
+
+    // MARK: learning (shared/native-core/src/learner.h)
+
+    /// Off: nothing is learned from corrections and nothing learned from them is used (a setting, private fields).
+    public func setLearning(_ enabled: Bool) {
+        runtime.queue.async { self.learning = enabled }
+    }
+
+    /// An AI correction of the letters `raw` was adopted.
+    public func learnCorrection(of raw: String, as text: String) {
+        runtime.queue.async {
+            guard let session = self.session, self.sessionGeneration == self.runtime.generation else { return }
+            self.learn(raw, as: text, source: 2, teach: true, in: session)
+        }
+    }
+
+    /// The person deletes the text that was just committed: it was not what they wanted.
+    public func withdrawLearning() {
+        runtime.queue.async { oc_learning_withdraw() }
+    }
+
+    /// Copies learned data out or in. The session closes for it; the next key or `start` opens it again.
+    /// Completion on main, with `false` when anything failed or another keyboard process holds the dictionary.
+    public func perform(_ action: UserDataAction, completion: @escaping (Bool) -> Void) {
+        runtime.queue.async {
+            let done = self.performLocked(action)
+            DispatchQueue.main.async { completion(done) }
+        }
+    }
+
+    /// `onlyWhenClosed`: gives up when this keyboard is on screen again, instead of closing its session.
+    public func performSync(_ action: UserDataAction, onlyWhenClosed: Bool = false) -> Bool {
+        runtime.queue.sync { onlyWhenClosed && session != nil ? false : performLocked(action) }
+    }
+
+    /// Waits for what `learnCorrection` and the like put on the queue, and keeps it at once (tests).
+    func settleSync() {
+        runtime.queue.sync {
+            guard session != nil else { return }
+            closeSessionLocked()
+            _ = startLocked()
         }
     }
 
     // MARK: typing, asynchronous (completion on main, in issue order)
 
-    public func process(_ key: RimeKey, literalDigits: Bool = false, completion: @escaping (RimeUpdate) -> Void) {
-        deliver(completion) { self.processLocked(key, literalDigits: literalDigits) }
+    /// `tap`: where the finger was, for a letter of the touch keyboard.
+    public func process(_ key: RimeKey, literalDigits: Bool = false, tap: LetterTapCosts? = nil,
+                        completion: @escaping (RimeUpdate) -> Void) {
+        deliver(completion) { self.processLocked(key, literalDigits: literalDigits, tap: tap) }
     }
 
     public func moveCompositionCursor(by offset: Int, completion: @escaping (RimeUpdate) -> Void) {
@@ -336,6 +400,7 @@ public final class RimeService {
     public func commitComposition(completion: @escaping (RimeUpdate) -> Void) {
         deliver(completion) {
             guard let session = self.activeSession() else { return Self.failedUpdate }
+            if let first = session.preferred { return self.selectLocked(0, expecting: first.candidate.text) }
             let raw = session.rawInput()
             let handled = session.commitComposition()
             var update = self.finish(session, handled: handled)
@@ -427,23 +492,29 @@ public final class RimeService {
         return nil
     }
 
+    /// Destroys this service's librime session: the user dictionary is flushed and closed.
+    private func closeSessionLocked() {
+        if let session { runtime.close(session) }
+        session = nil
+        picked = false
+    }
+
     private func deactivateLocked() {
-        session = nil          // destroys this service's librime session: the user dictionary is flushed and closed
+        closeSessionLocked()
         if leased {
-            runtime.releaseLease(exportSnapshot: configuration.exportSnapshotOnIdle)
+            runtime.releaseLease()
             leased = false
         }
     }
 
-    private func stopLocked(exportSnapshot: Bool) {
-        session = nil
-        if leased {
-            runtime.releaseLease(exportSnapshot: false)
-            leased = false
-        }
-        guard runtime.leaseCount == 0 else { return }
-        if exportSnapshot { runtime.syncUserDataLocked() }
-        runtime.finalizeLocked()
+    private func stopLocked() {
+        deactivateLocked()
+        if runtime.leaseCount == 0 { runtime.finalizeLocked() }
+    }
+
+    private func performLocked(_ action: UserDataAction) -> Bool {
+        closeSessionLocked()
+        return runtime.perform(action, service: configuration, engine: runtimeConfiguration)
     }
 
     /// What a key gets back when the engine or its session cannot start: nothing handled, `engineFailed` set.
@@ -455,7 +526,16 @@ public final class RimeService {
 
     private func activeSession() -> RimeSession? {
         _ = startLocked()
+        oc_learning_enable(learning ? 1 : 0)
         return session
+    }
+
+    /// `typed` became `text`. Nothing is kept for a moment, so deleting the text right away takes it back.
+    private func learn(_ typed: String, as text: String, source: Int32, teach: Bool, in session: RimeSession) {
+        guard learning, typed.utf8.count > 1, let schema = session.currentSchema() else { return }
+        oc_learning_enable(1)
+        oc_learning_chosen(schema, session.option("traditionalization") ? 1 : 0, typed, text, source, teach ? 1 : 0)
+        runtime.queue.asyncAfter(deadline: .now() + .milliseconds(Int(OC_LEARNING_SETTLE_MS) + 100)) { _ = oc_learning_settle() }
     }
 
     /// The state after an operation. A commit is followed by the flush key, so what was learned is
@@ -464,17 +544,38 @@ public final class RimeService {
         var update = RimeUpdate()
         update.handled = handled
         update.commit = session.takeCommit()
+        if let commit = update.commit {
+            learn(session.composedInput, as: commit, source: picked ? 1 : 0, teach: false, in: session)
+        }
         let count = limit ?? configuration.maxCandidates
         session.snapshot(limit: count, into: &update)
         session.supplement(&update, directory: configuration.sharedDataDirectory, limit: count)
+        session.composedInput = update.rawInput
+        if !update.isComposing { picked = false }
         if update.commit != nil { session.flushLearning() }
         return update
     }
 
-    private func processLocked(_ key: RimeKey, literalDigits: Bool = false) -> RimeUpdate {
+    /// Space and punctuation confirm the first candidate. Letters and digits continue the input, and with candidates
+    /// on screen `'` separates syllables while `-`, `=` and `.` turn the page (key_bindings.yaml).
+    private static func confirms(_ key: RimeKey) -> Bool {
+        guard key.mask == 0, (32...126).contains(key.code), let scalar = UnicodeScalar(UInt32(key.code)) else { return false }
+        return !CharacterSet.alphanumerics.contains(scalar) && !"'-=.".unicodeScalars.contains(scalar)
+    }
+
+    private func processLocked(_ key: RimeKey, literalDigits: Bool = false, tap: LetterTapCosts? = nil) -> RimeUpdate {
         guard let session = activeSession() else { return Self.failedUpdate }
-        if key == .space, let first = session.typingChoices.first, first.nativeIndex != 0 {
-            return selectLocked(0, expecting: first.candidate.text)
+        if let first = session.preferred, Self.confirms(key) {
+            // Rime does not know the candidate on screen and would confirm its own.
+            let chosen = selectLocked(0, expecting: first.candidate.text)
+            guard key != .space, let text = chosen.commit else { return chosen }
+            var next = finish(session, handled: session.process(key))
+            next.commit = text + (next.commit ?? "")
+            return next
+        }
+        if key.mask == 0, (97...122).contains(key.code) {
+            let costs = tap?.count == 26 ? tap! : []
+            costs.withUnsafeBufferPointer { oc_learning_tap(CChar(key.code), costs.isEmpty ? nil : $0.baseAddress) }
         }
         return finish(session, handled: literalDigits ? session.processKeyboardKey(key) : session.process(key))
     }
@@ -491,8 +592,10 @@ public final class RimeService {
                 guard session.candidateText(at: native) == choice.candidate.text else {
                     return finish(session, handled: false)
                 }
+                picked = picked || index > 0
                 return finish(session, handled: session.selectCandidate(at: native))
             }
+            learn(session.typingInput, as: choice.candidate.text, source: index > 0 ? 1 : 0, teach: true, in: session)
             session.clearComposition()
             var selected = finish(session, handled: true)
             selected.commit = choice.candidate.text
@@ -501,6 +604,7 @@ public final class RimeService {
         if let expecting, session.candidateText(at: index) != expecting {
             return finish(session, handled: false)
         }
+        picked = picked || index > 0
         return finish(session, handled: session.selectCandidate(at: index))
     }
 

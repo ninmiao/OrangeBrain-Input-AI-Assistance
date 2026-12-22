@@ -423,10 +423,23 @@ public final class KeyboardView: UIView {
         }
     }
 
-    private func isPlainLetter(_ key: KeyButton) -> Bool {
+    private func isPlainLetter(_ key: KeyButton) -> Bool { letterIndex(key) != nil }
+
+    /// 0...25 for a letter of the letters panel.
+    private func letterIndex(_ key: KeyButton) -> Int? {
         guard controller.state.panel == .letters, case .character(let text) = key.spec.action,
-              let value = text.utf8.first, text.utf8.count == 1 else { return false }
-        return (65...90).contains(value) || (97...122).contains(value)
+              let value = text.utf8.first, text.utf8.count == 1 else { return nil }
+        let lower = value | 32
+        return (97...122).contains(lower) ? Int(lower) - 97 : nil
+    }
+
+    private func tapCosts(_ key: KeyButton) -> LetterTapCosts? {
+        guard let point = key.touchDown, let hit = letterIndex(key) else { return nil }
+        var centers = [CGPoint?](repeating: nil, count: 26)
+        for other in keyButtons {
+            if let index = letterIndex(other) { centers[index] = CGPoint(x: other.frame.midX, y: other.frame.midY) }
+        }
+        return LetterTap.costs(hit: hit, at: point, centers: centers)
     }
 
     private func dispatchLetters(_ ids: [String]) {
@@ -437,7 +450,7 @@ public final class KeyboardView: UIView {
         for id in ids {
             guard letterDocument == controller.cursorTarget.document else { break }
             guard let key = keyButtons.first(where: { $0.spec.id == id }), isPlainLetter(key) else { continue }
-            controller.handle(key.spec.action, timestamp: key.lastTouchTimestamp)
+            controller.handle(key.spec.action, timestamp: key.lastTouchTimestamp, tap: tapCosts(key))
         }
         letterTimer?.invalidate()
         letterTimer = nil

@@ -37,6 +37,14 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
     public var lightAccent = "tabby"
     public var darkAccent = "tabby"
     public var appearance = "system"
+    /// Words, slips and corrections are learned from what the person chooses, AI corrections included.
+    public var learning = true
+    /// Backups get the password the person set in the app; off only when they chose so.
+    public var encryptBackup = true
+    public var weeklyBackup = true
+    /// The app can finish a backup by itself: a password is set, or none is wanted. The keyboard makes no
+    /// weekly copy before that.
+    public var backupReady = false
 
     public init(numberRow: Bool = true) {
         self.numberRow = numberRow
@@ -58,6 +66,10 @@ public struct KeyboardSettings: Codable, Equatable, Sendable {
         lightAccent = try c.decodeIfPresent(String.self, forKey: .lightAccent) ?? "tabby"
         darkAccent = try c.decodeIfPresent(String.self, forKey: .darkAccent) ?? "tabby"
         appearance = try c.decodeIfPresent(String.self, forKey: .appearance) ?? "system"
+        learning = try c.decodeIfPresent(Bool.self, forKey: .learning) ?? true
+        encryptBackup = try c.decodeIfPresent(Bool.self, forKey: .encryptBackup) ?? true
+        weeklyBackup = try c.decodeIfPresent(Bool.self, forKey: .weeklyBackup) ?? true
+        backupReady = try c.decodeIfPresent(Bool.self, forKey: .backupReady) ?? false
     }
 
     public static let fileName = "keyboard.json"

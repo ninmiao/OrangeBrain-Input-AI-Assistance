@@ -17,7 +17,8 @@ let package = Package(
             name: "CRime",
             path: "Sources/CRime",
             exclude: ["LICENSE-librime.txt"],
-            publicHeadersPath: "include"
+            publicHeadersPath: "include",
+            cxxSettings: [.headerSearchPath("private")]
         ),
         .target(
             name: "OCRime",
