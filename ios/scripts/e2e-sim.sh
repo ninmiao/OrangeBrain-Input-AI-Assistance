@@ -269,6 +269,8 @@ fi
 seed_keyboards() {
   xcrun simctl spawn "$UDID" defaults write -g AppleKeyboards -array "$KB_ID" "en_US@sw=QWERTY;hw=Automatic" "emoji@sw=Emoji" >> "$LOGS/seed.txt" 2>&1
   xcrun simctl spawn "$UDID" defaults write -g AppleKeyboardsExpanded -int 1 >> "$LOGS/seed.txt" 2>&1
+  # When the system brings up its own keyboard first, its introduction to slide typing covers the globe key.
+  xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true >> "$LOGS/seed.txt" 2>&1
 }
 : > "$LOGS/seed.txt"
 seed_keyboards

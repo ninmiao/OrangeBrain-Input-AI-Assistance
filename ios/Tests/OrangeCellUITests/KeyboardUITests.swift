@@ -218,6 +218,13 @@ final class KeyboardUITests: XCTestCase {
             // iOS sometimes brings up the system pinyin keyboard after the Full Access switch changed:
             // the globe key cycles to the next keyboard until ours shows.
             for _ in 0..<3 where fromPixels == nil {
+                // Its introduction to slide typing covers the globe key.
+                let introduction = app.buttons["Continue"]
+                if introduction.exists {
+                    note("closing the system keyboard's introduction")
+                    introduction.tap()
+                    Thread.sleep(forTimeInterval: 1.5)
+                }
                 point(x: 41, y: app.windows.firstMatch.frame.height - 37).tap()
                 Thread.sleep(forTimeInterval: 2.5)
                 fromPixels = screen()?.keyboardTop
