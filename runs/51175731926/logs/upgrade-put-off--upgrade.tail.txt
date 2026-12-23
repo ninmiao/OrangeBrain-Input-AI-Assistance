@@ -1,0 +1,36 @@
+[e2e] +0s versions: 0.3.88 -> 0.3.89
+[e2e] +179s 74 unused services running
+[e2e] +245s 0 unused services left
+[e2e] +272s idle
+[ui-test] fullaccess: OrangeCellUITests/EnableKeyboardUITests
+	 Executed 1 test, with 0 failures (0 unexpected) in 33.636 (33.643) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +368s Allow Full Access: PASS 
+[ui-test] learn: OrangeCellUITests/KeyboardUITests/testLearnAPhrase
+[e2e] +452s request: footprint-learned
+[e2e] +452s keyboard process footprint after learned (Release, pid 12428): 48.0 MB
+[e2e] +456s no letter fell through to plain text in 中 mode (until learned): PASS (unhandledLetters=0)
+	 Executed 1 test, with 0 failures (0 unexpected) in 58.681 (58.698) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +458s the keyboard learns 种过 (in 0.3.88): PASS 
+[ui-test] old-open: OrangeCellUITests/UpgradeUITests/testOldAppPutsThePasswordOff
+	 Executed 1 test, with 0 failures (0 unexpected) in 10.177 (10.188) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +502s old version: the password is put off: PASS 
+[e2e] +503s before the upgrade: learning, backupReady, encryptBackup: absent absent absent
+[e2e] +504s before the upgrade: version 0.3.88 is installed: PASS (found 0.3.88)
+[e2e] +510s now: version 0.3.89 is installed: PASS (found 0.3.89)
+[e2e] +518s introduced, not answered: the model is off: PASS (absent absent absent)
+[ui-test] open: OrangeCellUITests/ModelIntroductionUITests/testThePasswordComesOnlyAfterAgreeing
+	 Executed 1 test, with 0 failures (0 unexpected) in 44.021 (44.025) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +585s introduction, password only after 打开, back leads to it again, the switch: PASS 
+[e2e] +585s after agreeing: learning, backupReady, encryptBackup = true true true: PASS (found true true true)
+[ui-test] backup: OrangeCellUITests/UpgradeUITests/testBackUp
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.325 (16.333) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +627s backup with the new password: PASS 
+[e2e] +629s no readable copy of the learned words in the shared folder: PASS 
+[e2e] +629s backups: OrangeCell-ios-20261222-214820.ocbackup 
+[e2e] +629s no crash report of the app or the keyboard: PASS 
+[e2e] +635s failed checks: 0

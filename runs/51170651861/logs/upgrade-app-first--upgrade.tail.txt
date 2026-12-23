@@ -1,0 +1,52 @@
+[e2e] +0s versions: 0.3.72 -> 0.3.88
+[e2e] +85s 75 unused services running
+[e2e] +117s 0 unused services left
+[e2e] +153s idle
+[ui-test] old-setting: OrangeCellUITests/UpgradeUITests/testOldAppChangesASetting
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.878 (13.881) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +195s old version: opens, a setting is changed: PASS 
+[e2e] +201s after the first UI test: version 0.3.72 is installed: PASS (found 0.3.72)
+[ui-test] old-fullaccess: OrangeCellUITests/EnableKeyboardUITests
+	 Executed 1 test, with 0 failures (0 unexpected) in 63.584 (63.595) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +301s old version: Allow Full Access: PASS 
+[e2e] +319s app deployment while the keyboard runs: PASS (0s)
+[e2e] +319s deploy stamp changed: PASS (before: none, after: 2026-12-22T21:19:19Z-7D67130E)
+[ui-test] old-learn: OrangeCellUITests/KeyboardUITests/testLearnAPhrase
+[e2e] +405s request: footprint-learned
+[e2e] +406s keyboard process footprint after learned (Release, pid 12490): 51.0 MB
+[e2e] +409s no letter fell through to plain text in 中 mode (until learned): PASS (unhandledLetters=0)
+	 Executed 1 test, with 0 failures (0 unexpected) in 58.849 (58.856) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +413s old version: the keyboard learns 种过: PASS 
+[e2e] +428s before the upgrade: version 0.3.72 is installed: PASS (found 0.3.72)
+[e2e] +428s before the upgrade: a deployment of the old version is there: PASS 
+[e2e] +431s after the upgrade: version 0.3.88 is installed: PASS (found 0.3.88)
+[e2e] +431s the shared folder is still the same: PASS 
+[e2e] +445s first opening: the app is still running after 8 s: PASS 
+[e2e] +445s first opening: the old deployment is cleared away: PASS 
+[ui-test] first-open: OrangeCellUITests/UpgradeUITests/testFirstOpenSetsAPassword
+	 Executed 1 test, with 0 failures (0 unexpected) in 44.485 (44.494) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +513s first opening: password asked for once, checked, saved; backup page and first backup: PASS 
+[ui-test] typing: OrangeCellUITests/KeyboardUITests/testTypingAfterUpgrade
+[e2e] +603s request: footprint-upgraded
+[e2e] +604s keyboard process footprint after upgraded (Release, pid 19064): 48.0 MB
+[e2e] +607s no letter fell through to plain text in 中 mode (until upgraded): PASS (unhandledLetters=0)
+	 Executed 1 test, with 0 failures (0 unexpected) in 75.015 (75.020) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +610s keyboard after the upgrade: 种过 still first, a sentence, a new word, English: PASS 
+[e2e] +611s at the end: version 0.3.88 is installed: PASS (found 0.3.88)
+[e2e] +612s the old version saved the changed setting: PASS 
+[e2e] +612s keyboard settings kept (14 old values, added ['backupReady', 'encryptBackup', 'learning', 'weeklyBackup'], changed {}): PASS 
+[e2e] +612s AI settings kept (31 old values, changed []): PASS 
+[e2e] +612s the stored key is still there: PASS 
+[e2e] +612s the user dictionary was not repaired or renamed: PASS 
+[e2e] +612s no readable copy of the learned words in the shared folder: PASS 
+[e2e] +612s left in the shared folder: exchange/exported-at rime-app rime-sync 
+[e2e] +612s backups: OrangeCell-ios-20261222-212230.ocbackup 
+[e2e] +612s keyboard report (old): fullAccess=true userDictionaryMode=learning unhandledLetters=0 engineReadyMs=104.85100746154785 firstCandidatesMs=8365.272998809814
+[e2e] +612s keyboard report (new): fullAccess=true userDictionaryMode=learning unhandledLetters=0 engineReadyMs=84.64694023132324 firstCandidatesMs=9335.713982582092
+[e2e] +612s no crash report of the app or the keyboard: **FAIL** OrangeCell-2026-12-22-211940.ips 
+[e2e] +616s failed checks: 1

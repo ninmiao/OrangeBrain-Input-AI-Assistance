@@ -1,0 +1,92 @@
+Attributes: Application, 0x1029ae800, pid: 8487, label: 'Settings'
+Element subtree:
+ →Application, 0x1029ae800, pid: 8487, label: 'Settings'
+    Window (Main), 0x1029aea80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1029aebc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1029aee40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1029aed00, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1029af5c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1029afe80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1029aef80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1029af0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1029af200, {{0.0, 0.0}, {402.0, 874.0}}
+                      NavigationBar, 0x1029af700, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'UIAlert'
+                        Button, 0x1029af980, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Keyboards'
+                      Other, 0x1029afac0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1029afc00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11318f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x11318e800, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x11318c3c0, {{0.0, 116.0}, {402.0, 724.0}}
+                                Table, 0x11318c000, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x11318e6c0, {{0.0, 116.0}, {402.0, 17.7}}
+                                  Cell, 0x11318c500, {{20.0, 133.7}, {362.0, 53.0}}, identifier: 'Allow Full Access'
+                                    Other, 0x11318e1c0, {{20.0, 133.7}, {362.0, 53.0}}
+                                      Other, 0x11318e300, {{20.0, 133.7}, {362.0, 53.0}}
+                                        Switch, 0x11318e080, {{34.0, 146.3}, {332.0, 28.0}}, identifier: 'Allow Full Access', label: 'Allow Full Access', value: 1
+                                          Button, 0x11318e580, {{76.0, 150.0}, {131.0, 20.3}}, identifier: 'Allow Full Access', label: 'Allow Full Access'
+                                          Switch, 0x11318e440, {{305.0, 146.3}, {63.0, 28.0}}, value: 1
+                                          Button, 0x105ba8280, {{34.0, 146.3}, {28.0, 28.0}}, identifier: 'Allow Full Access'
+                                  Other, 0x105ba8500, {{0.0, 186.7}, {402.0, 17.3}}
+                                  Other, 0x105ba83c0, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x105ba8140, {{396.0, 735.0}, {3.0, 74.0}}
+                                  Other, 0x105ba9400, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                    Other, 0x105ba8000, {{65.0, 868.0}, {272.0, 3.0}}
+                      Other, 0x105ba8640, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x105ba8b40, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x105ba8780, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x105ba92c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x105ba9180, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105ba8a00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105ba9540, {{0.0, 0.0}, {402.0, 874.0}}
+        Alert, 0x105ba88c0, {{41.0, 304.0}, {320.0, 294.0}}, label: 'Allow Full Access for “橘脑一颗” Keyboards?'
+          Other, 0x105ba8c80, {{41.0, 304.0}, {320.0, 294.0}}
+            Other, 0x105ba8dc0, {{41.0, 304.0}, {320.0, 294.0}}
+              Other, 0x105ba9040, {{41.0, 304.0}, {320.0, 294.0}}
+              Other, 0x105ba8f00, {{41.0, 304.0}, {320.0, 294.0}}
+                ScrollView, 0x105ba9e00, {{41.0, 304.0}, {320.0, 214.0}}
+                  Other, 0x105baa1c0, {{41.0, 304.0}, {320.0, 214.0}}
+                    StaticText, 0x105baa080, {{71.0, 326.0}, {260.0, 42.3}}, label: 'Allow Full Access for “橘脑一颗” Keyboards?'
+                    StaticText, 0x105ba9f40, {{71.0, 375.7}, {260.0, 138.0}}, label: 'Full access allows the developer of
+this keyboard to transmit anything
+you type, including things you have
+previously typed with this keyboard.
+This could include sensitive
+information such as your credit card
+number or street address.'
+                  Other, 0x105ba9900, {{41.0, 516.0}, {320.0, 2.0}}
+                  Other, 0x105ba97c0, {{328.0, 304.0}, {30.0, 214.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                    Other, 0x105baa300, {{355.0, 265.0}, {3.0, 36.0}}
+                  Other, 0x105baa440, {{41.0, 485.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x105ba9680, {{2.0, 512.0}, {36.0, 3.0}}
+                  Other, 0x105ba9a40, {{328.0, 304.0}, {30.0, 214.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                    Other, 0x105ba9cc0, {{355.0, 265.0}, {3.0, 36.0}}
+                  Other, 0x105ba9b80, {{41.0, 485.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x105baa6c0, {{2.0, 512.0}, {36.0, 3.0}}
+                ScrollView, 0x105baa580, {{41.0, 518.0}, {320.0, 80.0}}
+                  Other, 0x105baae40, {{41.0, 518.0}, {320.0, 80.0}}
+                    Other, 0x105baa800, {{57.0, 534.0}, {288.0, 48.0}}
+                      Button, 0x105bab5c0, {{57.0, 534.0}, {140.0, 48.0}}, label: 'Don’t Allow'
+                      Button, 0x105bab840, {{205.0, 534.0}, {140.0, 48.0}}, label: 'Allow'
+                  Other, 0x105bab700, {{328.0, 518.0}, {30.0, 80.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x105baaf80, {{355.0, 608.0}, {3.0, 7.0}}
+                  Other, 0x105bab0c0, {{41.0, 565.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x105bab200, {{131.0, 592.0}, {7.0, 3.0}}
+                  Other, 0x105bab480, {{328.0, 518.0}, {30.0, 80.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x105bab340, {{355.0, 608.0}, {3.0, 7.0}}
+                  Other, 0x105baad00, {{41.0, 565.0}, {320.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x105baabc0, {{131.0, 592.0}, {7.0, 3.0}}
+          Other, 0x105baa940, {{41.0, 304.0}, {320.0, 294.0}}
+            Other, 0x105baaa80, {{41.0, 304.0}, {320.0, 294.0}}
+              Other, 0x105bab980, {{41.0, 304.0}, {320.0, 294.0}}
+                Other, 0x105babac0, {{41.0, 304.0}, {320.0, 294.0}}
+                  Other, 0x113248000, {{41.0, 304.0}, {320.0, 294.0}}
+                    Other, 0x113248140, {{41.0, 304.0}, {402.0, 874.0}}
+                Other, 0x113248280, {{41.0, 304.0}, {320.0, 294.0}}
+                  Other, 0x1132483c0, {{41.0, 304.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1029ae800, pid: 8487, label: 'Settings'
+Query chain:
+ →Find: Application 'com.apple.Preferences'
+  Output: {
+    Application, 0x113248500, pid: 8487, label: 'Settings'
+  }

@@ -1,0 +1,18 @@
+[e2e] +142s booted
+[e2e] +187s 71 unused services running
+[e2e] +233s 0 unused services left
+[e2e] +279s install: ok (app with keyboard extension, test host)
+[e2e] +296s idle
+[ui-test] typing: OrangeCellUITests/KeyboardUITests/testRealExtensionTypesChineseAndEnglish
+[e2e] +396s request: footprint-typing
+[e2e] +412s keyboard process footprint after typing (Debug, pid 12510): 47.0 MB
+[e2e] +417s no letter fell through to plain text in 中 mode (until typing): PASS (unhandledLetters=0)
+	 Executed 1 test, with 0 failures (0 unexpected) in 88.529 (88.538) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +423s phase A: typing through the real keyboard extension (nihao, sentence, backspace, 中/EN): PASS 
+[e2e] +424s keyboard report (A): fullAccess=false userDataShared=false rimeRunning=true dictionary=wanxiang v18.1.13
+[e2e] +425s keyboard start-up after it appeared (A, simulator): engine ready 152.1899700164795 ms, first candidates 8622.217059135437 ms, user dictionary learning
+[e2e] +425s phase A: engine running inside the extension: PASS 
+[e2e] +425s phase A: without Full Access the user dictionary is private: PASS (userDataShared=false)
+[e2e] +457s memory (Debug, information only): after typing 47.0 MB, highest 47 MB
+[e2e] +460s failed checks: 0

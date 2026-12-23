@@ -1,0 +1,42 @@
+== App Group
+.
+./.com.apple.mobile_container_manager.metadata.plist
+./config
+./config/ai-config.json
+./config/ai-config.json.lock
+./config/key-backend.txt
+./config/keyboard.json
+./config/loopback-routes.json
+./diagnostics
+./diagnostics/deploy-result.json
+./diagnostics/probe-keyboard.json
+./diagnostics/report-keyboard.json
+./dictionary-assets
+./rime-app
+./rime-app/default.custom.yaml
+./rime-app/default.custom.yaml.bundled-sha256
+./rime-build
+./rime-build/default.yaml
+./rime-build/oc-build.json
+./rime-sync
+./secrets
+./secrets/.store.key
+./secrets/c97413e6642d45ed205f4eaaeb6e335ba4a61cec26a5bedc953a142577de20d3.secret
+./state
+./state/config-stamp
+./state/deploy-stamp
+== keyboard.json
+{"nearKeyCorrection":true,"heightOffset":0,"sound":false,"forceDisablePrivacyDetection":false,"darkAccent":"tabby","grammarEnabled":true,"appearance":"system","popup":true,"swipeToDismiss":false,"vibration":false,"forceDisablePrivacyKeyboard":false,"schema":"orangecell_wanxiang","numberRow":true,"lightAccent":"tabby"}
+== keyboard private folder
+/Users/runner/Library/Developer/CoreSimulator/Devices/6CA4F0A8-EABD-4055-853C-975A498FB615/data/Containers/Data/PluginKitPlugin/89B3BD1B-DFE3-426D-AF0C-D0EC5D34B3E6/Library/Application Support/rime-user
+/Users/runner/Library/Developer/CoreSimulator/Devices/6CA4F0A8-EABD-4055-853C-975A498FB615/data/Containers/Data/PluginKitPlugin/89B3BD1B-DFE3-426D-AF0C-D0EC5D34B3E6/Library/Application Support/rime-user/installation.yaml
+/Users/runner/Library/Developer/CoreSimulator/Devices/6CA4F0A8-EABD-4055-853C-975A498FB615/data/Containers/Data/PluginKitPlugin/89B3BD1B-DFE3-426D-AF0C-D0EC5D34B3E6/Library/Application Support/rime-user/orangecell_wanxiang.userdb
+/Users/runner/Library/Developer/CoreSimulator/Devices/6CA4F0A8-EABD-4055-853C-975A498FB615/data/Containers/Data/PluginKitPlugin/89B3BD1B-DFE3-426D-AF0C-D0EC5D34B3E6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/000003.log
+/Users/runner/Library/Developer/CoreSimulator/Devices/6CA4F0A8-EABD-4055-853C-975A498FB615/data/Containers/Data/PluginKitPlugin/89B3BD1B-DFE3-426D-AF0C-D0EC5D34B3E6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/CURRENT
+/Users/runner/Library/Developer/CoreSimulator/Devices/6CA4F0A8-EABD-4055-853C-975A498FB615/data/Containers/Data/PluginKitPlugin/89B3BD1B-DFE3-426D-AF0C-D0EC5D34B3E6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/LOCK
+/Users/runner/Library/Developer/CoreSimulator/Devices/6CA4F0A8-EABD-4055-853C-975A498FB615/data/Containers/Data/PluginKitPlugin/89B3BD1B-DFE3-426D-AF0C-D0EC5D34B3E6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/LOG
+/Users/runner/Library/Developer/CoreSimulator/Devices/6CA4F0A8-EABD-4055-853C-975A498FB615/data/Containers/Data/PluginKitPlugin/89B3BD1B-DFE3-426D-AF0C-D0EC5D34B3E6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/MANIFEST-000002
+/Users/runner/Library/Developer/CoreSimulator/Devices/6CA4F0A8-EABD-4055-853C-975A498FB615/data/Containers/Data/PluginKitPlugin/89B3BD1B-DFE3-426D-AF0C-D0EC5D34B3E6/Library/Application Support/rime-user/orangecell.lock
+== installation.yaml
+installation_id: "orangecell-ios"
+sync_dir: "/Users/runner/Library/Developer/CoreSimulator/Devices/6CA4F0A8-EABD-4055-853C-975A498FB615/data/Containers/Shared/AppGroup/D6B82D81-51EB-403F-9BCA-B90B1977158E/rime-sync"

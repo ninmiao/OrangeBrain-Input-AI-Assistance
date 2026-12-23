@@ -1,0 +1,30 @@
+    t =    38.96s     Synthesize event
+    t =    39.28s     Wait for io.github.ninmiao.orangecell to idle
+    t =    40.08s Checking existence of `"oc.learning.message" StaticText`
+    t =    40.32s Find the "oc.learning.message" StaticText
+    t =    41.59s Added attachment named 'backup-with-password-waiting'
+    t =    42.10s Checking existence of `"oc.learning.message" StaticText`
+    t =    42.38s Ignoring failure to get hierarchy for remote element in process 19064 (Error getting main window kAXErrorInvalidUIElement)
+    t =    42.38s Find the "oc.learning.message" StaticText
+    t =    42.94s Checking existence of `"oc.learning.message" StaticText`
+    t =    42.99s Find the "oc.learning.message" StaticText
+    t =    44.21s Added attachment named 'backup-with-password'
+OCUI backup-with-password: 已备份 1 个词、0 条输入。请点分享，存到别处一份
+    t =    44.22s Tear Down
+Test Case '-[OrangeCellUITests.UpgradeUITests testFirstOpenSetsAPassword]' passed (44.485 seconds).
+Test Suite 'UpgradeUITests' passed at 2026-12-22 21:22:32.845.
+	 Executed 1 test, with 0 failures (0 unexpected) in 44.485 (44.490) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 21:22:32.847.
+	 Executed 1 test, with 0 failures (0 unexpected) in 44.485 (44.492) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 21:22:32.848.
+	 Executed 1 test, with 0 failures (0 unexpected) in 44.485 (44.494) seconds
+2026-12-22 21:22:33.385 xcodebuild[15962:47046] [MT] IDETestOperationsObserverDebug: 60.889 elapsed -- Testing started completed.
+2026-12-22 21:22:33.385 xcodebuild[15962:47046] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 21:22:33.385 xcodebuild[15962:47046] [MT] IDETestOperationsObserverDebug: 60.889 sec, +60.889 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-first-open.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

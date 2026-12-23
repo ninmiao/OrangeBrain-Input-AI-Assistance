@@ -1,0 +1,36 @@
+======================================================================
+OrangeCellKeyboard [11342]: 64-bit    Footprint: 52 MB (16384 bytes per page)
+======================================================================
+
+  Dirty      Clean  Reclaimable    Regions    Category
+    ---        ---          ---        ---    ---
+  18 MB        0 B       736 KB          7    MALLOC_SMALL
+  15 MB        0 B          0 B         71    dyld private memory
+7251 KB      32 KB          0 B        939    __DATA
+6792 KB      16 KB          0 B        969    __DATA_CONST
+1670 KB        0 B          0 B          1    page table
+1216 KB        0 B          0 B        187    CoreAnimation
+ 966 KB        0 B          0 B       1008    unused dyld shared cache area
+ 240 KB        0 B          0 B          8    MALLOC metadata
+ 192 KB        0 B        32 KB         10    stack
+ 176 KB        0 B          0 B          1    MALLOC_TINY
+ 155 KB        0 B          0 B         14    __DATA_DIRTY
+  52 KB        0 B          0 B          3    __TPRO_CONST
+  48 KB        0 B          0 B          1    Activity Tracing
+  32 KB        0 B          0 B          1    __AUTH_CONST
+  32 KB        0 B          0 B          3    untagged (VM_ALLOCATE)
+  32 KB        0 B          0 B          3    CG raster data
+  32 KB        0 B          0 B          1    MALLOC_NANO
+  16 KB        0 B          0 B          1    Foundation
+  16 KB        0 B          0 B          1    os_alloc_once
+    0 B      14 MB          0 B         21    mapped file
+    0 B    7600 KB          0 B        982    __TEXT
+    0 B     720 KB          0 B         71    __LINKEDIT
+    0 B        0 B          0 B          1    __FONT_DATA
+    ---        ---          ---        ---    ---
+  52 MB      22 MB       768 KB       4306    TOTAL
+
+Auxiliary data:
+    phys_footprint: 52 MB
+    phys_footprint_peak: 57 MB
+

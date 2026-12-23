@@ -1,0 +1,120 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/OrangeCell.xcodeproj -scheme OCUITests -configuration Release -destination id=F014FB47-0D41-4B40-BAD2-27B361F0C6F5 -derivedDataPath /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd -parallel-testing-enabled NO "-only-testing:OrangeCellUITests/KeyboardUITests/testAiNeedsFullAccess" -resultBundlePath /Users/runner/work/_temp/results/ui-ai-off.xcresult
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ e7048f0
+  OCKeyboardUI: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCKeyboardUI
+  OCCore: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCCore
+  OCRime: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCRime
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/results/ui-ai-off.xcresult
+
+2026-12-22 10:32:42.834576+0000 OrangeCellUITests-Runner[36497:112178] [Default] Running tests...
+objc[36497]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10baa4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10adf0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-22 10:32:49.964.
+Test Suite 'OrangeCellUITests.xctest' started at 2026-12-22 10:32:49.965.
+Test Suite 'KeyboardUITests' started at 2026-12-22 10:32:49.966.
+Test Case '-[OrangeCellUITests.KeyboardUITests testAiNeedsFullAccess]' started.
+    t =     0.00s Start Test at 2026-12-22 10:32:49.968
+    t =     1.01s Set Up
+    t =     1.02s Open io.github.ninmiao.orangecell.testhost
+    t =     1.02s     Launch io.github.ninmiao.orangecell.testhost
+2026-12-22 10:32:51.978 xcodebuild[34617:106674] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 10:32:51.978 xcodebuild[34617:106674] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.88s         Setting up automation session
+    t =    10.65s         Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    12.74s Waiting 30.0s for "oc.testhost.field" TextField to exist
+    t =    13.80s     Checking `Expect predicate `existsNoRetry == 1` for object "oc.testhost.field" TextField`
+    t =    13.80s         Checking existence of `"oc.testhost.field" TextField`
+    t =    14.06s Tap "oc.testhost.field" TextField
+    t =    14.06s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    14.06s     Find the "oc.testhost.field" TextField
+    t =    14.09s     Check for interrupting elements affecting "oc.testhost.field" TextField
+    t =    14.24s     Synthesize event
+    t =    14.70s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    26.03s Checking existence of `"inputView" Other`
+    t =    26.46s Find the "inputView" Other
+    t =    26.86s Find the Window (First Match)
+    t =    28.35s Find the Window (First Match)
+    t =    29.85s Find the Window (First Match)
+    t =    31.22s Find the Window (First Match)
+    t =    32.58s Find the Window (First Match)
+    t =    33.97s Find the Window (First Match)
+    t =    35.31s Find the Window (First Match)
+    t =    36.69s Find the Window (First Match)
+    t =    38.02s Find the Window (First Match)
+    t =    39.32s Find the Window (First Match)
+    t =    40.68s Find the Window (First Match)
+    t =    41.97s Find the Window (First Match)
+    t =    43.26s Find the Window (First Match)
+    t =    44.57s Find the Window (First Match)
+    t =    45.87s Find the Window (First Match)
+    t =    47.16s Find the Window (First Match)
+    t =    48.44s Find the Window (First Match)
+    t =    49.73s Find the Window (First Match)
+    t =    51.00s Find the Window (First Match)
+    t =    52.10s Find the Window (First Match)
+    t =    52.13s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (41.0, 837.0)
+    t =    52.13s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    52.13s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    52.18s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    52.23s     Synthesize event
+    t =    52.24s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    52.27s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    52.30s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    52.70s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    55.57s Find the Window (First Match)
+    t =    55.64s Find the Window (First Match)
+    t =    55.70s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (41.0, 837.0)
+    t =    55.70s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    55.71s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    55.90s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    55.97s     Synthesize event
+    t =    55.98s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    56.05s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    56.15s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    56.54s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    59.26s Find the Window (First Match)
+    t =    59.37s Find the Window (First Match)
+    t =    59.39s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (41.0, 837.0)
+    t =    59.39s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    59.40s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    59.51s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    59.56s     Synthesize event
+    t =    59.57s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    59.61s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    59.67s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    60.00s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    62.75s Find the Window (First Match)
+    t =    62.87s Find the Window (First Match)
+OCUI keyboardTop pixels=n/a tree=538.0 width=402.0
+    t =    63.15s Added attachment named 'system-keyboard-not-found'
+    t =    63.36s Find the Window (First Match)
+OCUI bottom row key centres: []
+/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellUITests/KeyboardUITests.swift:276: error: -[OrangeCellUITests.KeyboardUITests testAiNeedsFullAccess] : XCTAssertTrue failed - expected 4 or 5 keys on the bottom row, found 0
+    t =    64.55s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testAiNeedsFullAccess]' failed (65.117 seconds).
+Test Suite 'KeyboardUITests' failed at 2026-12-22 10:33:55.086.
+	 Executed 1 test, with 1 failure (0 unexpected) in 65.117 (65.120) seconds
+Test Suite 'OrangeCellUITests.xctest' failed at 2026-12-22 10:33:55.087.
+	 Executed 1 test, with 1 failure (0 unexpected) in 65.117 (65.122) seconds
+Test Suite 'Selected tests' failed at 2026-12-22 10:33:55.088.
+	 Executed 1 test, with 1 failure (0 unexpected) in 65.117 (65.124) seconds
+2026-12-22 10:34:46.178 xcodebuild[34617:106674] [MT] IDETestOperationsObserverDebug: 160.985 elapsed -- Testing started completed.
+2026-12-22 10:34:46.179 xcodebuild[34617:106674] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:34:46.179 xcodebuild[34617:106674] [MT] IDETestOperationsObserverDebug: 160.985 sec, +160.985 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-ai-off.xcresult
+
+Failing tests:
+	KeyboardUITests.testAiNeedsFullAccess()
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,40 @@
+Test Case '-[OCCoreTests.TextTraitsTests testTwoQuickInsertsAreBothOurs]' started.
+Test Case '-[OCCoreTests.TextTraitsTests testTwoQuickInsertsAreBothOurs]' passed (0.000 seconds).
+Test Case '-[OCCoreTests.TextTraitsTests testWordsCapitaliseAfterWhiteSpaceAndAllCharactersAlways]' started.
+Test Case '-[OCCoreTests.TextTraitsTests testWordsCapitaliseAfterWhiteSpaceAndAllCharactersAlways]' passed (0.000 seconds).
+Test Suite 'TextTraitsTests' passed at 2026-12-22 11:05:40.984.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.010 (0.013) seconds
+Test Suite 'UserDataExchangeTests' started at 2026-12-22 11:05:40.984.
+Test Case '-[OCCoreTests.UserDataExchangeTests testAMergeBringsItsFilesAndTheKeyboardRemovesThem]' started.
+Test Case '-[OCCoreTests.UserDataExchangeTests testAMergeBringsItsFilesAndTheKeyboardRemovesThem]' passed (0.007 seconds).
+Test Case '-[OCCoreTests.UserDataExchangeTests testAnExportIsAnsweredOnceAndLeavesNothingReadable]' started.
+Test Case '-[OCCoreTests.UserDataExchangeTests testAnExportIsAnsweredOnceAndLeavesNothingReadable]' passed (0.003 seconds).
+Test Case '-[OCCoreTests.UserDataExchangeTests testAnOldRequestIsDropped]' started.
+Test Case '-[OCCoreTests.UserDataExchangeTests testAnOldRequestIsDropped]' passed (0.029 seconds).
+Test Case '-[OCCoreTests.UserDataExchangeTests testLearningAndEncryptedBackupsAreTheDefault]' started.
+Test Case '-[OCCoreTests.UserDataExchangeTests testLearningAndEncryptedBackupsAreTheDefault]' passed (0.001 seconds).
+Test Case '-[OCCoreTests.UserDataExchangeTests testTheWeeklyCopyIsCompleteOrAbsent]' started.
+Test Case '-[OCCoreTests.UserDataExchangeTests testTheWeeklyCopyIsCompleteOrAbsent]' passed (0.007 seconds).
+Test Suite 'UserDataExchangeTests' passed at 2026-12-22 11:05:41.032.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.047 (0.049) seconds
+Test Suite 'UserDictionaryTests' started at 2026-12-22 11:05:41.032.
+Test Case '-[OCCoreTests.UserDictionaryTests testInstallationFileIsWrittenOnceAndLosesAnOldSyncDirectory]' started.
+Test Case '-[OCCoreTests.UserDictionaryTests testInstallationFileIsWrittenOnceAndLosesAnOldSyncDirectory]' passed (0.005 seconds).
+Test Case '-[OCCoreTests.UserDictionaryTests testKeyboardDirectoriesDoNotDependOnFullAccess]' started.
+Test Case '-[OCCoreTests.UserDictionaryTests testKeyboardDirectoriesDoNotDependOnFullAccess]' passed (0.003 seconds).
+Test Case '-[OCCoreTests.UserDictionaryTests testLegacyDictionaryMovesWhenThePrivateFolderHasNone]' started.
+Test Case '-[OCCoreTests.UserDictionaryTests testLegacyDictionaryMovesWhenThePrivateFolderHasNone]' passed (0.004 seconds).
+Test Case '-[OCCoreTests.UserDictionaryTests testNothingMovesWhenThePrivateFolderAlreadyHasADictionary]' started.
+Test Case '-[OCCoreTests.UserDictionaryTests testNothingMovesWhenThePrivateFolderAlreadyHasADictionary]' passed (0.005 seconds).
+Test Case '-[OCCoreTests.UserDictionaryTests testNothingToMoveWithoutALegacyDictionary]' started.
+Test Case '-[OCCoreTests.UserDictionaryTests testNothingToMoveWithoutALegacyDictionary]' passed (0.001 seconds).
+Test Suite 'UserDictionaryTests' passed at 2026-12-22 11:05:41.052.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.018 (0.019) seconds
+Test Suite 'OCCorePackageTests.xctest' passed at 2026-12-22 11:05:41.052.
+	 Executed 124 tests, with 0 failures (0 unexpected) in 15.590 (15.623) seconds
+Test Suite 'All tests' passed at 2026-12-22 11:05:41.052.
+	 Executed 124 tests, with 0 failures (0 unexpected) in 15.590 (15.628) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

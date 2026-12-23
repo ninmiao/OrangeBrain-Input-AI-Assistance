@@ -1,0 +1,89 @@
+Attributes: Application, 0x1031eabc0, pid: 10060, label: 'OCTestHost'
+Element subtree:
+ →Application, 0x1031eabc0, pid: 10060, label: 'OCTestHost'
+    Window (Main), 0x1031ead00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1031eae40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1031eaf80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1031eb0c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1031eb200, {{0.0, 0.0}, {402.0, 874.0}}
+              StaticText, 0x1031eb340, {{16.0, 78.0}, {96.3, 20.3}}, label: 'OCTestHost'
+              TextField, 0x11390c000, {{16.0, 110.3}, {370.0, 34.0}}, identifier: 'oc.testhost.field', placeholderValue: 'type here', Keyboard Focused
+              StaticText, 0x11390c140, {{16.0, 156.3}, {42.3, 15.7}}, identifier: 'oc.testhost.mirror', label: 'typed: '
+    Window, 0x11390c280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11390c3c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11390c500, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11390c640, {{0.0, 538.0}, {402.0, 336.0}}
+          Other, 0x11390c780, {{0.0, 555.0}, {402.0, 319.0}}, identifier: 'inputView'
+    Window, 0x11390c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x11390ca00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11390cb40, {{0.0, 538.0}, {402.0, 336.0}}
+          Other, 0x11390cc80, {{0.0, 538.0}, {402.0, 45.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x11390cdc0, {{0.0, 538.0}, {402.0, 45.0}}
+              Other, 0x11390cf00, {{0.0, 538.0}, {402.0, 45.0}}, identifier: 'CenterPageView'
+                Other, 0x11390d040, {{0.0, -62.0}, {402.0, 1245.0}}
+                  ScrollView, 0x11390d180, {{0.0, 538.0}, {402.0, 45.0}}
+                Other, 0x11390d2c0, {{0.0, 538.0}, {402.0, 45.0}}
+                  Other, 0x11390d400, {{0.0, 538.0}, {402.0, 45.0}}
+                    Other, 0x11390d540, {{0.0, 538.0}, {402.0, 55.0}}
+                      Other, 0x11390d680, {{0.0, 538.0}, {402.0, 55.0}}
+                        Other, 0x11390d7c0, {{0.0, 538.0}, {402.0, 55.0}}
+                          CollectionView, 0x11390d900, {{0.0, 538.0}, {402.0, 55.0}}
+          Other, 0x11390da40, {{0.0, 538.0}, {402.0, 336.0}}
+            Other, 0x11390db80, {{0.0, 538.0}, {402.0, 336.0}}
+              Other, 0x11390dcc0, {{0.0, 538.0}, {402.0, 336.0}}
+          Other, 0x11390de00, {{0.0, 583.0}, {402.0, 233.0}}
+            Keyboard, 0x11390df40, {{0.0, 583.0}, {402.0, 233.0}}
+              Other, 0x11390e080, {{0.0, 583.0}, {402.0, 233.0}}
+                Other, 0x11390e1c0, {{0.0, 583.0}, {402.0, 233.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x11390e300, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x11390e440, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x11390e580, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x11390e6c0, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x11390e800, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Left'
+                  Key, 0x11390e940, {{0.0, 583.0}, {0.0, 0.0}}, label: 'Padding-Right'
+                  Key, 0x11390ea80, {{4.7, 590.0}, {39.3, 54.0}}, label: 'q'
+                  Key, 0x11390ebc0, {{44.0, 590.0}, {39.7, 54.0}}, label: 'w'
+                  Key, 0x11390ed00, {{83.7, 590.0}, {39.3, 54.0}}, label: 'e'
+                  Key, 0x11390ee40, {{123.0, 590.0}, {39.7, 54.0}}, label: 'r'
+                  Key, 0x11390ef80, {{162.7, 590.0}, {39.3, 54.0}}, label: 't'
+                  Key, 0x11390f0c0, {{202.0, 590.0}, {39.7, 54.0}}, label: 'y'
+                  Key, 0x11390f200, {{241.7, 590.0}, {39.3, 54.0}}, label: 'u'
+                  Key, 0x11390f340, {{281.0, 590.0}, {39.7, 54.0}}, label: 'i'
+                  Key, 0x11390f480, {{320.7, 590.0}, {39.3, 54.0}}, label: 'o'
+                  Key, 0x11390f5c0, {{360.0, 590.0}, {39.7, 54.0}}, label: 'p'
+                  Key, 0x11390f700, {{24.3, 644.0}, {39.3, 54.0}}, label: 'a'
+                  Key, 0x11390f840, {{63.7, 644.0}, {39.7, 54.0}}, label: 's'
+                  Key, 0x11390f980, {{103.3, 644.0}, {39.3, 54.0}}, label: 'd'
+                  Key, 0x11390fac0, {{142.7, 644.0}, {39.7, 54.0}}, label: 'f'
+                  Key, 0x11390fc00, {{182.3, 644.0}, {39.3, 54.0}}, label: 'g'
+                  Key, 0x11390fd40, {{221.7, 644.0}, {39.7, 54.0}}, label: 'h'
+                  Key, 0x11390fe80, {{261.3, 644.0}, {39.3, 54.0}}, label: 'j'
+                  Key, 0x113910000, {{300.7, 644.0}, {39.7, 54.0}}, label: 'k'
+                  Key, 0x113910140, {{340.3, 644.0}, {39.3, 54.0}}, label: 'l'
+                  Button, 0x113910280, {{4.7, 698.0}, {51.3, 54.0}}, identifier: 'shift', label: 'shift'
+                  Key, 0x1139103c0, {{63.7, 698.0}, {39.7, 54.0}}, label: 'z'
+                  Key, 0x113910500, {{103.3, 698.0}, {39.3, 54.0}}, label: 'x'
+                  Key, 0x113910640, {{142.7, 698.0}, {39.7, 54.0}}, label: 'c'
+                  Key, 0x113910780, {{182.3, 698.0}, {39.3, 54.0}}, label: 'v'
+                  Key, 0x1139108c0, {{221.7, 698.0}, {39.7, 54.0}}, label: 'b'
+                  Key, 0x113910a00, {{261.3, 698.0}, {39.3, 54.0}}, label: 'n'
+                  Key, 0x113910b40, {{300.7, 698.0}, {39.7, 54.0}}, label: 'm'
+                  Key, 0x113910c80, {{348.0, 698.0}, {51.7, 54.0}}, identifier: 'delete', label: '删除'
+                  Key, 0x113910dc0, {{4.7, 752.0}, {49.3, 54.0}}, identifier: 'more', label: '数字'
+                  Button, 0x113910f00, {{54.0, 752.0}, {49.3, 54.0}}, identifier: 'emoji', label: '表情符号'
+                  Key, 0x113911040, {{103.3, 752.0}, {197.3, 54.0}}, identifier: 'space', label: ' '
+                  Button, 0x113911180, {{300.7, 752.0}, {99.0, 54.0}}, identifier: 'Return', label: '换行'
+          Other, 0x1139112c0, {{0.0, 583.0}, {402.0, 291.0}}
+            Button, 0x113911400, {{8.5, 805.7}, {68.1, 68.7}}, label: '下一个键盘', value: 橘脑一颗
+              StaticText, 0x113911540, {{8.5, 805.7}, {0.0, 0.0}}
+            Button, 0x113911680, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: '听写'
+              StaticText, 0x1139117c0, {{325.4, 805.4}, {0.0, 0.0}}
+            Button, 0x113911900, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: '听写'
+              StaticText, 0x113911a40, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x1031eabc0, pid: 10060, label: 'OCTestHost'
+Query chain:
+ →Find: Target Application 'io.github.ninmiao.orangecell.testhost'
+  Output: {
+    Application, 0x113911b80, pid: 10060, label: 'OCTestHost'
+  }

@@ -1,0 +1,212 @@
+Attributes: Application, 0x1160308c0, pid: 39858, label: 'Settings'
+Element subtree:
+ →Application, 0x1160308c0, pid: 39858, label: 'Settings'
+    Window (Main), 0x116030a00, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x116030b40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x116030c80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x116030dc0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x116030f00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x116031040, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x116031180, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1160312c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x116031400, {{0.0, 0.0}, {402.0, 874.0}}
+                      NavigationBar, 0x116031540, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Keyboards'
+                        Button, 0x116031680, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'General'
+                        StaticText, 0x1160317c0, {{158.3, 73.7}, {85.0, 20.7}}, label: 'Keyboards'
+                      Other, 0x116031900, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x116031a40, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x116031b80, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x116031cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x116032bc0, {{0.0, 116.0}, {402.0, 724.0}}
+                                Table, 0x116031e00, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x116031f40, {{0.0, 116.0}, {402.0, 17.7}}
+                                  Cell, 0x116032080, {{20.0, 133.7}, {362.0, 53.0}}, identifier: 'KEYBOARDS', label: 'Keyboards, 3'
+                                    Other, 0x116030500, {{20.0, 133.7}, {331.7, 53.0}}
+                                      Other, 0x116030000, {{20.0, 133.7}, {331.7, 53.0}}
+                                        Button, 0x116030140, {{36.0, 150.0}, {307.7, 20.3}}, identifier: 'KEYBOARDS', label: 'Keyboards, 3'
+                                          StaticText, 0x116030280, {{36.0, 150.0}, {81.0, 20.3}}, label: 'Keyboards'
+                                          StaticText, 0x1160303c0, {{333.3, 150.0}, {10.3, 20.3}}, label: '3'
+                                    Other, 0x1160321c0, {{20.0, 133.7}, {362.0, 53.0}}
+                                      Other, 0x116032300, {{20.0, 133.7}, {362.0, 53.0}}
+                                    Other, 0x116032440, {{20.0, 185.7}, {362.0, 1.0}}
+                                    Button, 0x116032580, {{351.7, 153.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+                                  Other, 0x1160326c0, {{0.0, 186.7}, {402.0, 17.3}}
+                                  Other, 0x116032800, {{0.0, 204.0}, {402.0, 17.7}}
+                                  Cell, 0x116032940, {{20.0, 221.7}, {362.0, 53.0}}, identifier: 'USER_DICTIONARY', label: 'Text Replacement'
+                                    Other, 0x116032a80, {{20.0, 221.7}, {331.7, 53.0}}
+                                      Other, 0x116032d00, {{20.0, 221.7}, {331.7, 53.0}}
+                                        StaticText, 0x116032e40, {{36.0, 238.0}, {136.0, 20.3}}, label: 'Text Replacement'
+                                    Other, 0x116032f80, {{20.0, 221.7}, {362.0, 53.0}}
+                                      Other, 0x1160330c0, {{20.0, 221.7}, {362.0, 53.0}}
+                                    Other, 0x116033200, {{36.0, 273.7}, {330.0, 1.0}}
+                                    Button, 0x116033340, {{351.7, 241.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+                                  Cell, 0x116033480, {{20.0, 274.7}, {362.0, 53.0}}, identifier: 'ReachableKeyboard', label: 'One-Handed Keyboard, Off'
+                                    Other, 0x1160335c0, {{20.0, 274.7}, {331.7, 53.0}}
+                                      Other, 0x116033700, {{20.0, 274.7}, {331.7, 53.0}}
+                                        Button, 0x116033840, {{36.0, 291.0}, {307.7, 20.3}}, identifier: 'ReachableKeyboard', label: 'One-Handed Keyboard, Off'
+                                          StaticText, 0x116033980, {{36.0, 291.0}, {176.0, 20.3}}, label: 'One-Handed Keyboard'
+                                          StaticText, 0x116033ac0, {{319.3, 291.0}, {24.3, 20.3}}, label: 'Off'
+                                    Other, 0x116033c00, {{20.0, 274.7}, {362.0, 53.0}}
+                                      Other, 0x116033d40, {{20.0, 274.7}, {362.0, 53.0}}
+                                    Other, 0x116033e80, {{20.0, 326.7}, {362.0, 1.0}}
+                                    Button, 0x115ffed00, {{351.7, 294.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+                                  Other, 0x115ffee40, {{0.0, 327.7}, {402.0, 17.3}}
+                                  Other, 0x115ffef80, {{0.0, 345.0}, {402.0, 17.7}}
+                                  Cell, 0x115fff0c0, {{20.0, 362.7}, {362.0, 53.0}}, identifier: 'KeyboardAllowPaddle'
+                                    Other, 0x115fff200, {{20.0, 362.7}, {362.0, 53.0}}
+                                      Other, 0x115fff340, {{20.0, 362.7}, {362.0, 53.0}}
+                                        Switch, 0x115fff480, {{36.0, 375.3}, {330.0, 28.0}}, identifier: 'KeyboardAllowPaddle', label: 'Character Preview', value: 1
+                                          Button, 0x115fff5c0, {{36.0, 379.0}, {139.7, 20.3}}, identifier: 'KeyboardAllowPaddle', label: 'Character Preview'
+                                          Switch, 0x115fff700, {{305.0, 375.3}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x115fff840, {{20.0, 415.7}, {362.0, 53.0}}, identifier: 'KeyboardVisceral'
+                                    Other, 0x115fff980, {{20.0, 415.7}, {362.0, 53.0}}
+                                      Other, 0x115fffac0, {{20.0, 415.7}, {362.0, 53.0}}
+                                        Switch, 0x115fffc00, {{36.0, 428.3}, {330.0, 28.0}}, identifier: 'KeyboardVisceral', label: 'Haptic Feedback', value: 0
+                                          Button, 0x115fffd40, {{36.0, 432.0}, {129.0, 20.3}}, identifier: 'KeyboardVisceral', label: 'Haptic Feedback'
+                                          Switch, 0x115fffe80, {{305.0, 428.3}, {63.0, 28.0}}, value: 0
+                                  Cell, 0x115ffd400, {{20.0, 468.7}, {362.0, 53.0}}, identifier: 'keyboard-audio'
+                                    Other, 0x115ffd540, {{20.0, 468.7}, {362.0, 53.0}}
+                                      Other, 0x115ffd680, {{20.0, 468.7}, {362.0, 53.0}}
+                                        Switch, 0x115ffd7c0, {{36.0, 481.3}, {330.0, 28.0}}, identifier: 'keyboard-audio', label: 'Sound', value: 1
+                                          Button, 0x115ffd900, {{36.0, 485.0}, {49.0, 20.3}}, identifier: 'keyboard-audio', label: 'Sound'
+                                          Switch, 0x115ffda40, {{305.0, 481.3}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x115ffdb80, {{20.0, 521.7}, {362.0, 53.0}}, identifier: 'HardwareKeyboard', label: 'Hardware Keyboard'
+                                    Other, 0x115ffdcc0, {{20.0, 521.7}, {331.7, 53.0}}
+                                      Other, 0x115ffde00, {{20.0, 521.7}, {331.7, 53.0}}
+                                        StaticText, 0x115ffdf40, {{36.0, 538.0}, {150.3, 20.3}}, label: 'Hardware Keyboard'
+                                    Other, 0x115ffe080, {{20.0, 521.7}, {362.0, 53.0}}
+                                      Other, 0x115ffe1c0, {{20.0, 521.7}, {362.0, 53.0}}
+                                    Other, 0x115ffe300, {{20.0, 573.7}, {362.0, 1.0}}
+                                    Button, 0x115ffe440, {{351.7, 541.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+                                  Other, 0x115ffe580, {{0.0, 574.7}, {402.0, 17.3}}
+                                  Other, 0x115ffe6c0, {{0.0, 592.0}, {402.0, 45.3}}, identifier: 'All Keyboards'
+                                    Other, 0x115ffe800, {{20.0, 592.0}, {362.0, 45.3}}, label: 'All Keyboards'
+                                  Cell, 0x115ffe940, {{20.0, 637.3}, {362.0, 53.0}}, identifier: 'KeyboardAutocapitalization'
+                                    Other, 0x115ffea80, {{20.0, 637.3}, {362.0, 53.0}}
+                                      Other, 0x115ffebc0, {{20.0, 637.3}, {362.0, 53.0}}
+                                        Switch, 0x1160a8000, {{36.0, 650.0}, {330.0, 28.0}}, identifier: 'KeyboardAutocapitalization', label: 'Auto-Capitalization', value: 1
+                                          Button, 0x1160a8140, {{36.0, 653.7}, {146.0, 20.3}}, identifier: 'KeyboardAutocapitalization', label: 'Auto-Capitalization'
+                                          Switch, 0x1160a8280, {{305.0, 650.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160a83c0, {{20.0, 690.3}, {362.0, 53.0}}, identifier: 'KeyboardAutocorrection'
+                                    Other, 0x1160a8500, {{20.0, 690.3}, {362.0, 53.0}}
+                                      Other, 0x1160a8640, {{20.0, 690.3}, {362.0, 53.0}}
+                                        Switch, 0x1160a8780, {{36.0, 703.0}, {330.0, 28.0}}, identifier: 'KeyboardAutocorrection', label: 'Auto-Correction', value: 1
+                                          Button, 0x1160a88c0, {{36.0, 706.7}, {123.7, 20.3}}, identifier: 'KeyboardAutocorrection', label: 'Auto-Correction'
+                                          Switch, 0x1160a8a00, {{305.0, 703.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160a8b40, {{20.0, 743.3}, {362.0, 53.0}}, identifier: 'KeyboardMathExpressionCompletion'
+                                    Other, 0x1160a8c80, {{20.0, 743.3}, {362.0, 53.0}}
+                                      Other, 0x1160a8dc0, {{20.0, 743.3}, {362.0, 53.0}}
+                                        Switch, 0x1160a8f00, {{36.0, 756.0}, {330.0, 28.0}}, identifier: 'KeyboardMathExpressionCompletion', label: 'Show Math Results', value: 1
+                                          Button, 0x1160a9040, {{36.0, 759.7}, {145.0, 20.3}}, identifier: 'KeyboardMathExpressionCompletion', label: 'Show Math Results'
+                                          Switch, 0x1160a9180, {{305.0, 756.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160a92c0, {{20.0, 796.3}, {362.0, 53.0}}, identifier: 'KeyboardCapsLock'
+                                    Other, 0x1160a9400, {{20.0, 796.3}, {362.0, 53.0}}
+                                      Other, 0x1160a9540, {{20.0, 796.3}, {362.0, 53.0}}
+                                        Switch, 0x1160a9680, {{36.0, 809.0}, {330.0, 28.0}}, identifier: 'KeyboardCapsLock', label: 'Enable Caps Lock', value: 1
+                                          Button, 0x1160a97c0, {{36.0, 812.7}, {135.7, 20.3}}, identifier: 'KeyboardCapsLock', label: 'Enable Caps Lock'
+                                          Switch, 0x1160a9900, {{305.0, 809.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160a9a40, {{20.0, 849.3}, {362.0, 53.0}}, identifier: 'SmartTyping'
+                                    Other, 0x1160a9b80, {{20.0, 849.3}, {362.0, 53.0}}
+                                      Other, 0x1160a9cc0, {{20.0, 849.3}, {362.0, 53.0}}
+                                        Switch, 0x1160a9e00, {{36.0, 862.0}, {330.0, 28.0}}, identifier: 'SmartTyping', label: 'Smart Punctuation', value: 1
+                                          Button, 0x1160a9f40, {{36.0, 865.7}, {141.7, 20.3}}, identifier: 'SmartTyping', label: 'Smart Punctuation'
+                                          Switch, 0x1160aa080, {{305.0, 862.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160aa1c0, {{20.0, 902.3}, {362.0, 53.0}}, identifier: 'KeyboardPeriodShortcut', label: 'Period shortcut'
+                                    StaticText, 0x1160aa300, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardPeriodShortcut', label: 'Period shortcut'
+                                    Other, 0x1160aa440, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160aa580, {{0.0, 116.0}, {362.0, 53.0}}
+                                        Switch, 0x1160aa6c0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardPeriodShortcut', label: '“.” Shortcut', value: 1
+                                          Button, 0x1160aa800, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardPeriodShortcut', label: '“.” Shortcut'
+                                          Switch, 0x1160aa940, {{0.0, 116.0}, {63.0, 28.0}}, value: 1
+                                  Other, 0x1160aaa80, {{0.0, 794.0}, {402.0, 46.0}}
+                                    StaticText, 0x1160aabc0, {{0.0, 794.0}, {402.0, 46.0}}, label: 'Double tapping the space bar will insert a period followed by a space.'
+                                  Other, 0x1160aad00, {{0.0, 1001.3}, {402.0, 38.0}}
+                                    StaticText, 0x1160aae40, {{0.0, 1001.3}, {402.0, 38.0}}, label: 'Dictation'
+                                  Cell, 0x1160aaf80, {{20.0, 1039.3}, {362.0, 53.0}}, identifier: 'Dictation'
+                                    Other, 0x1160ab0c0, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160ab200, {{0.0, 116.0}, {362.0, 53.0}}
+                                        Switch, 0x1160ab340, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Dictation', label: 'Enable Dictation', value: 1
+                                          Button, 0x1160ab480, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Dictation', label: 'Enable Dictation'
+                                          Switch, 0x1160ab5c0, {{0.0, 116.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160ab700, {{20.0, 1092.3}, {362.0, 53.0}}, identifier: 'AutoPunctuationSetting'
+                                    Other, 0x1160ab840, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160ab980, {{0.0, 116.0}, {362.0, 53.0}}
+                                        Switch, 0x1160abac0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'AutoPunctuationSetting', label: 'Auto-Punctuation', value: 1
+                                          Button, 0x1160abc00, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'AutoPunctuationSetting', label: 'Auto-Punctuation'
+                                          Switch, 0x1160abd40, {{0.0, 116.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160abe80, {{20.0, 1145.3}, {362.0, 53.0}}, identifier: 'DictationSettings', label: 'Dictation Languages'
+                                    Other, 0x1160ac000, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160ac140, {{0.0, 116.0}, {362.0, 53.0}}
+                                    Other, 0x1160ac280, {{0.0, 116.0}, {331.7, 53.0}}
+                                      Other, 0x1160ac3c0, {{0.0, 116.0}, {331.7, 53.0}}
+                                        StaticText, 0x1160ac500, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Dictation Languages'
+                                    Button, 0x1160ac640, {{0.0, 116.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+                                    Other, 0x1160ac780, {{0.0, 116.0}, {330.0, 1.0}}
+                                  Cell, 0x1160ac8c0, {{20.0, 1198.3}, {362.0, 53.0}}, identifier: 'DictationHWShortcut', label: 'Dictation Shortcut'
+                                    Other, 0x1160aca00, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160acb40, {{0.0, 116.0}, {362.0, 53.0}}
+                                    Other, 0x1160acc80, {{0.0, 116.0}, {331.7, 53.0}}
+                                      Other, 0x1160acdc0, {{0.0, 116.0}, {331.7, 53.0}}
+                                        StaticText, 0x1160acf00, {{0.0, 0.0}, {0.0, 0.0}}, label: 'Dictation Shortcut'
+                                    Button, 0x1160ad040, {{0.0, 116.0}, {10.3, 14.0}}, label: 'chevron', Disabled
+                                    Other, 0x1160ad180, {{0.0, 116.0}, {362.0, 1.0}}
+                                  Other, 0x1160ad2c0, {{0.0, 1039.3}, {402.0, 32.0}}
+                                    Other, 0x1160ad400, {{0.0, 1039.3}, {402.0, 32.0}}
+                                  Other, 0x1160ad540, {{0.0, 1283.3}, {402.0, 38.0}}
+                                    StaticText, 0x1160ad680, {{0.0, 1283.3}, {402.0, 38.0}}, label: 'English'
+                                  Cell, 0x1160ad7c0, {{20.0, 1321.3}, {362.0, 53.0}}, identifier: 'KeyboardPrediction'
+                                    Other, 0x1160ad900, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160ada40, {{0.0, 116.0}, {362.0, 53.0}}
+                                        Switch, 0x1160adb80, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardPrediction', label: 'Predictive Text', value: 1
+                                          Button, 0x1160adcc0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardPrediction', label: 'Predictive Text'
+                                          Switch, 0x1160ade00, {{0.0, 116.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160adf40, {{20.0, 1374.3}, {362.0, 53.0}}, identifier: 'KeyboardInlineCompletion'
+                                    Other, 0x1160ae080, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160ae1c0, {{0.0, 116.0}, {362.0, 53.0}}
+                                        Switch, 0x1160ae300, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardInlineCompletion', label: 'Show Predictions Inline', value: 1
+                                          Button, 0x1160ae440, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardInlineCompletion', label: 'Show Predictions Inline'
+                                          Switch, 0x1160ae580, {{0.0, 116.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160ae6c0, {{20.0, 1427.3}, {362.0, 53.0}}, identifier: 'KeyboardCheckSpelling'
+                                    Other, 0x1160ae800, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160ae940, {{0.0, 116.0}, {362.0, 53.0}}
+                                        Switch, 0x1160aea80, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardCheckSpelling', label: 'Check Spelling', value: 1
+                                          Button, 0x1160aebc0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardCheckSpelling', label: 'Check Spelling'
+                                          Switch, 0x1160aed00, {{0.0, 116.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160aee40, {{20.0, 1480.3}, {362.0, 53.0}}, identifier: 'KeyboardContinuousPathEnabled'
+                                    Other, 0x1160aef80, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160af0c0, {{0.0, 116.0}, {362.0, 53.0}}
+                                        Switch, 0x1160af200, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardContinuousPathEnabled', label: 'Slide to Type', value: 1
+                                          Button, 0x1160af340, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardContinuousPathEnabled', label: 'Slide to Type'
+                                          Switch, 0x1160af480, {{0.0, 116.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x1160af5c0, {{20.0, 1533.3}, {362.0, 53.0}}, identifier: 'KeyboardContinuousPathDeleteWholeWord'
+                                    Other, 0x1160af700, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160af840, {{0.0, 116.0}, {362.0, 53.0}}
+                                        Switch, 0x1160af980, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardContinuousPathDeleteWholeWord', label: 'Delete Slide-to-Type by Word', value: 1
+                                          Button, 0x1160afac0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'KeyboardContinuousPathDeleteWholeWord', label: 'Delete Slide-to-Type by Word'
+                                          Switch, 0x1160afc00, {{0.0, 116.0}, {63.0, 28.0}}, value: 1
+                                  Other, 0x1160afd40, {{0.0, 1321.3}, {402.0, 17.3}}
+                                  Other, 0x1160afe80, {{0.0, 1603.7}, {402.0, 45.3}}
+                                    StaticText, 0x1160b0000, {{0.0, 1603.7}, {402.0, 45.3}}, label: 'Emoji'
+                                  Cell, 0x1160b0140, {{20.0, 1649.0}, {362.0, 53.0}}, identifier: 'ShowStickers'
+                                    Other, 0x1160b0280, {{0.0, 116.0}, {362.0, 53.0}}
+                                      Other, 0x1160b03c0, {{0.0, 116.0}, {362.0, 53.0}}
+                                        Switch, 0x1160b0500, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'ShowStickers', label: 'Stickers', value: 1
+                                          Button, 0x1160b0640, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'ShowStickers', label: 'Stickers'
+                                          Switch, 0x1160b0780, {{0.0, 116.0}, {63.0, 28.0}}, value: 1
+                                  Other, 0x1160b08c0, {{0.0, 1649.0}, {402.0, 30.0}}
+                                    StaticText, 0x1160b0a00, {{0.0, 1649.0}, {402.0, 30.0}}, label: 'Send stickers from the Emoji keyboard.'
+                                  Other, 0x1160b0b40, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 3 pages', value: 0%
+                                    Other, 0x1160b0c80, {{396.0, 119.0}, {3.0, 359.0}}
+                                  Other, 0x1160b0dc0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                    Other, 0x1160b0f00, {{65.0, 868.0}, {272.0, 3.0}}
+                      Other, 0x1160b1040, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x1160b1180, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x1160b12c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x1160b1400, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x1160308c0, pid: 39858, label: 'Settings'
+Query chain:
+ →Find: Application 'com.apple.Preferences'
+  Output: {
+    Application, 0x1160b1540, pid: 39858, label: 'Settings'
+  }

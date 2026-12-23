@@ -1,0 +1,336 @@
+﻿2026-12-22T21:13:31.9004160Z Current runner version: '2.338.2'
+2026-12-22T21:13:31.9028940Z ##[group]Runner Image Provisioner
+2026-12-22T21:13:31.9029730Z Hosted Compute Agent
+2026-12-22T21:13:31.9030240Z Version: 20261207.648
+2026-12-22T21:13:31.9030790Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T21:13:31.9031450Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T21:13:31.9031950Z Worker ID: {c03a2087-4d4b-46e7-a845-63019471d101}
+2026-12-22T21:13:31.9032460Z Region: westus
+2026-12-22T21:13:31.9032840Z Cloud: MacCloud
+2026-12-22T21:13:31.9033220Z ##[endgroup]
+2026-12-22T21:13:31.9034330Z ##[group]Operating System
+2026-12-22T21:13:31.9034760Z macOS
+2026-12-22T21:13:31.9035180Z 26.7.3
+2026-12-22T21:13:31.9035560Z 25G342
+2026-12-22T21:13:31.9035990Z ##[endgroup]
+2026-12-22T21:13:31.9036440Z ##[group]Runner Image
+2026-12-22T21:13:31.9036880Z Image: macos-26-arm64
+2026-12-22T21:13:31.9037290Z Version: 20261215.0569.1
+2026-12-22T21:13:31.9039240Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261215.0569/images/macos/macos-26-arm64-Readme.md
+2026-12-22T21:13:31.9040450Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261215.0569
+2026-12-22T21:13:31.9041290Z ##[endgroup]
+2026-12-22T21:13:31.9042130Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T21:13:31.9044290Z Contents: read
+2026-12-22T21:13:31.9044760Z Metadata: read
+2026-12-22T21:13:31.9045160Z ##[endgroup]
+2026-12-22T21:13:31.9046950Z Secret source: Actions
+2026-12-22T21:13:31.9047570Z Cache mode: write
+2026-12-22T21:13:31.9048090Z Prepare workflow directory
+2026-12-22T21:13:31.9453050Z Prepare all required actions
+2026-12-22T21:13:31.9519590Z Getting action download info
+2026-12-22T21:13:32.8685560Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-22T21:13:33.0856730Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-12-22T21:13:33.5597300Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-22T21:13:33.7585430Z Complete job name: upgrade-app-first
+2026-12-22T21:13:33.8281600Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-22T21:13:33.8282730Z with:
+2026-12-22T21:13:33.8283520Z   persist-credentials: false
+2026-12-22T21:13:33.8284330Z   repository: ninmiao/OrangeBrain-Input-AI-Assistance
+2026-12-22T21:13:33.8290200Z   token: ***
+2026-12-22T21:13:33.8290770Z   ssh-strict: true
+2026-12-22T21:13:33.8291360Z   ssh-user: git
+2026-12-22T21:13:33.8291930Z   clean: true
+2026-12-22T21:13:33.8292640Z   sparse-checkout-cone-mode: true
+2026-12-22T21:13:33.8293470Z   fetch-depth: 1
+2026-12-22T21:13:33.8294050Z   fetch-tags: false
+2026-12-22T21:13:33.8294660Z   show-progress: true
+2026-12-22T21:13:33.8295260Z   lfs: false
+2026-12-22T21:13:33.8295820Z   submodules: false
+2026-12-22T21:13:33.8296420Z   set-safe-directory: true
+2026-12-22T21:13:33.8297140Z   allow-unsafe-pr-checkout: false
+2026-12-22T21:13:33.8297960Z env:
+2026-12-22T21:13:33.8298550Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-12-22T21:13:33.8299290Z ##[endgroup]
+2026-12-22T21:13:34.2400000Z Syncing repository: ninmiao/OrangeBrain-Input-AI-Assistance
+2026-12-22T21:13:34.2402360Z ##[group]Getting Git version info
+2026-12-22T21:13:34.2403800Z Working directory is '/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance'
+2026-12-22T21:13:34.2405560Z [command]/opt/homebrew/bin/git version
+2026-12-22T21:13:34.3154510Z git version 2.56.1
+2026-12-22T21:13:34.3173770Z ##[endgroup]
+2026-12-22T21:13:34.3186170Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/ff1d4395-295c-407e-be24-b2ad5da44692/.gitconfig'
+2026-12-22T21:13:34.3191750Z Temporarily overriding HOME='/Users/runner/work/_temp/ff1d4395-295c-407e-be24-b2ad5da44692' before making global git config changes
+2026-12-22T21:13:34.3197020Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T21:13:34.3203760Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance
+2026-12-22T21:13:34.3332250Z Deleting the contents of '/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance'
+2026-12-22T21:13:34.3340580Z ##[group]Determining repository object format
+2026-12-22T21:13:34.3343610Z ##[endgroup]
+2026-12-22T21:13:34.3346200Z ##[group]Initializing the repository
+2026-12-22T21:13:34.3348480Z [command]/opt/homebrew/bin/git init /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance
+2026-12-22T21:13:34.3616620Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T21:13:34.3620250Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T21:13:34.3623350Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T21:13:34.3625890Z hint: call:
+2026-12-22T21:13:34.3627320Z hint:
+2026-12-22T21:13:34.3628980Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T21:13:34.3631170Z hint:
+2026-12-22T21:13:34.3632460Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T21:13:34.3633860Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T21:13:34.3634880Z hint:
+2026-12-22T21:13:34.3635570Z hint: 	git branch -m <name>
+2026-12-22T21:13:34.3637050Z hint:
+2026-12-22T21:13:34.3639440Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T21:13:34.3642080Z Initialized empty Git repository in /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git/
+2026-12-22T21:13:34.3659640Z [command]/opt/homebrew/bin/git remote add origin https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance
+2026-12-22T21:13:34.3783700Z ##[endgroup]
+2026-12-22T21:13:34.3786470Z ##[group]Disabling automatic garbage collection
+2026-12-22T21:13:34.3790220Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-22T21:13:34.3870110Z ##[endgroup]
+2026-12-22T21:13:34.3871340Z ##[group]Setting up auth
+2026-12-22T21:13:34.3875140Z Removing SSH command configuration
+2026-12-22T21:13:34.3878760Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T21:13:34.3960470Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T21:13:34.5106430Z Removing HTTP extra header
+2026-12-22T21:13:34.5107850Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T21:13:34.5227940Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T21:13:34.6764490Z Removing includeIf entries pointing to credentials config files
+2026-12-22T21:13:34.6869170Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T21:13:34.7144750Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T21:13:34.8326300Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T21:13:34.8369940Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git.path /Users/runner/work/_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:34.8447400Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:34.8575960Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:34.8697340Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:34.8800830Z ##[endgroup]
+2026-12-22T21:13:34.8802040Z ##[group]Fetching the repository
+2026-12-22T21:13:34.8806440Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0b0181c59bca3da755d452066525eb78cc666827:refs/remotes/origin/ci/ios-upgrade
+2026-12-22T21:13:42.0667100Z From https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance
+2026-12-22T21:13:42.0668530Z  * [new ref]         0b0181c59bca3da755d452066525eb78cc666827 -> origin/ci/ios-upgrade
+2026-12-22T21:13:42.0675250Z [command]/opt/homebrew/bin/git branch --list --remote origin/ci/ios-upgrade
+2026-12-22T21:13:42.0759890Z   origin/ci/ios-upgrade
+2026-12-22T21:13:42.0768290Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/ci/ios-upgrade
+2026-12-22T21:13:42.0829090Z 0b0181c59bca3da755d452066525eb78cc666827
+2026-12-22T21:13:42.0830910Z ##[endgroup]
+2026-12-22T21:13:42.0831410Z ##[group]Determining the checkout info
+2026-12-22T21:13:42.0832170Z ##[endgroup]
+2026-12-22T21:13:42.0836990Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-22T21:13:42.0929630Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T21:13:42.0999640Z ##[group]Checking out the ref
+2026-12-22T21:13:42.1002580Z [command]/opt/homebrew/bin/git checkout --progress --force -B ci/ios-upgrade refs/remotes/origin/ci/ios-upgrade
+2026-12-22T21:13:43.7066080Z Updating files:  88% (4841/5473)
+2026-12-22T21:13:43.7200840Z Updating files:  89% (4871/5473)
+2026-12-22T21:13:43.7276430Z Updating files:  90% (4926/5473)
+2026-12-22T21:13:43.7357980Z Updating files:  91% (4981/5473)
+2026-12-22T21:13:43.7480440Z Updating files:  92% (5036/5473)
+2026-12-22T21:13:43.7874030Z Updating files:  93% (5090/5473)
+2026-12-22T21:13:43.7942630Z Updating files:  94% (5145/5473)
+2026-12-22T21:13:43.8005660Z Updating files:  95% (5200/5473)
+2026-12-22T21:13:43.8061190Z Updating files:  96% (5255/5473)
+2026-12-22T21:13:43.8122560Z Updating files:  97% (5309/5473)
+2026-12-22T21:13:43.8208720Z Updating files:  98% (5364/5473)
+2026-12-22T21:13:43.8255460Z Updating files:  99% (5419/5473)
+2026-12-22T21:13:43.8256840Z Updating files: 100% (5473/5473)
+2026-12-22T21:13:43.8374870Z Updating files: 100% (5473/5473), done.
+2026-12-22T21:13:43.8375370Z Switched to a new branch 'ci/ios-upgrade'
+2026-12-22T21:13:43.8385640Z branch 'ci/ios-upgrade' set up to track 'origin/ci/ios-upgrade'.
+2026-12-22T21:13:43.8470960Z ##[endgroup]
+2026-12-22T21:13:43.8631950Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-22T21:13:43.8718640Z 0b0181c59bca3da755d452066525eb78cc666827
+2026-12-22T21:13:43.8734090Z ##[group]Removing auth
+2026-12-22T21:13:43.8734680Z Removing SSH command configuration
+2026-12-22T21:13:43.8738040Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T21:13:43.8807260Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T21:13:43.9910160Z Removing HTTP extra header
+2026-12-22T21:13:43.9918750Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T21:13:43.9993420Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T21:13:44.1158660Z Removing includeIf entries pointing to credentials config files
+2026-12-22T21:13:44.1161720Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T21:13:44.1223980Z includeif.gitdir:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git.path
+2026-12-22T21:13:44.1226250Z includeif.gitdir:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git/worktrees/*.path
+2026-12-22T21:13:44.1226840Z includeif.gitdir:/github/workspace/.git.path
+2026-12-22T21:13:44.1227250Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T21:13:44.1230750Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git.path
+2026-12-22T21:13:44.1291010Z /Users/runner/work/_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:44.1301810Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git.path /Users/runner/work/_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:44.1371130Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git/worktrees/*.path
+2026-12-22T21:13:44.1432770Z /Users/runner/work/_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:44.1442130Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:44.1516840Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-22T21:13:44.1577980Z /github/runner_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:44.1583940Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:44.1653200Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T21:13:44.1729040Z /github/runner_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:44.1770370Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config
+2026-12-22T21:13:44.1824340Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T21:13:44.2777250Z Removing credentials config '/Users/runner/work/_temp/git-credentials-d00e7f07-b76e-4160-a029-b6e101367e22.config'
+2026-12-22T21:13:44.2782010Z ##[endgroup]
+2026-12-22T21:13:44.2999640Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-22T21:13:44.3000050Z with:
+2026-12-22T21:13:44.3000240Z   pattern: products-*
+2026-12-22T21:13:44.3000500Z   path: downloaded
+2026-12-22T21:13:44.3000650Z   merge-multiple: true
+2026-12-22T21:13:44.3000910Z   repository: ninmiao/OrangeBrain-Input-AI-Assistance
+2026-12-22T21:13:44.3001150Z   run-id: 51170651861
+2026-12-22T21:13:44.3001360Z   skip-decompress: false
+2026-12-22T21:13:44.3001580Z   digest-mismatch: error
+2026-12-22T21:13:44.3001870Z env:
+2026-12-22T21:13:44.3002070Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-12-22T21:13:44.3002320Z ##[endgroup]
+2026-12-22T21:13:44.7984810Z Found 2 artifact(s)
+2026-12-22T21:13:44.7985740Z Filtering artifacts by pattern 'products-*'
+2026-12-22T21:13:44.7996380Z Preparing to download the following artifacts:
+2026-12-22T21:13:44.7997780Z - products-old (ID: 17594953161, Size: 69779646, Expected Digest: sha256:118023a4bed48e6ad4784999ac3b571e7bced2ab2bcbc7422d810342b6a368ea)
+2026-12-22T21:13:44.7998590Z - products-new (ID: 17594841326, Size: 144063361, Expected Digest: sha256:b212df4ed50cedf38a0d80711786446bcda8130d5314afeee40d719f46cbec77)
+2026-12-22T21:13:45.3426130Z Redirecting to blob download url: https://productionresultssa15.blob.core.windows.net/actions-results/3ce84986-276a-8c0e-8dea-1baa57c3a4df/workflow-job-run-c11c4c58-e6d2-5af2-a820-0c5aa74c58dd/artifacts/8d57ca283bde860667737fe460f1aaa5f37af326107f507a09a5e9646751033e.zip
+2026-12-22T21:13:45.3427520Z Starting download of artifact to: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/downloaded
+2026-12-22T21:13:45.3496780Z Redirecting to blob download url: https://productionresultssa15.blob.core.windows.net/actions-results/3ce84986-276a-8c0e-8dea-1baa57c3a4df/workflow-job-run-2a373bfb-cfb3-54c3-99a5-b205aae05992/artifacts/0f42ce3edd41a9faf335246d30b9818eb2eb47e5dc889a94f9a256467bd43372.zip
+2026-12-22T21:13:45.3499050Z Starting download of artifact to: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/downloaded
+2026-12-22T21:13:45.6474710Z (node:1333) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-22T21:13:45.6475610Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-22T21:13:50.7090480Z SHA256 digest of downloaded artifact is 118023a4bed48e6ad4784999ac3b571e7bced2ab2bcbc7422d810342b6a368ea
+2026-12-22T21:13:50.7091150Z Artifact download completed successfully.
+2026-12-22T21:13:54.9394090Z SHA256 digest of downloaded artifact is b212df4ed50cedf38a0d80711786446bcda8130d5314afeee40d719f46cbec77
+2026-12-22T21:13:54.9395040Z Artifact download completed successfully.
+2026-12-22T21:13:54.9395470Z Total of 2 artifact(s) downloaded
+2026-12-22T21:13:54.9402430Z Download artifact has finished successfully
+2026-12-22T21:13:54.9509780Z ##[group]Run out="$GITHUB_WORKSPACE/ci-out/upgrade-app-first"
+2026-12-22T21:13:54.9510370Z [36;1mout="$GITHUB_WORKSPACE/ci-out/upgrade-app-first"[0m
+2026-12-22T21:13:54.9510830Z [36;1mmkdir -p "$out/logs" "$out/screenshots" "$RUNNER_TEMP/results" old new[0m
+2026-12-22T21:13:54.9511260Z [36;1mecho "CI_OUT=$out" >> "$GITHUB_ENV"[0m
+2026-12-22T21:13:54.9511600Z [36;1msudo xcode-select -s "$XCODE_APP"[0m
+2026-12-22T21:13:54.9511890Z [36;1mtar -xf downloaded/products-old.tar -C old[0m
+2026-12-22T21:13:54.9512310Z [36;1mtar -xf downloaded/products-new.tar -C new[0m
+2026-12-22T21:13:54.9512640Z [36;1mrm -rf downloaded[0m
+2026-12-22T21:13:54.9512960Z [36;1mpython3 ios/scripts/upgrade-xctestrun.py new[0m
+2026-12-22T21:13:54.9513470Z [36;1mecho "XCTESTRUN=$(ls "$GITHUB_WORKSPACE"/new/*.xctestrun | head -n 1)" >> "$GITHUB_ENV"[0m
+2026-12-22T21:13:54.9514170Z [36;1mCI_OUT="$out" bash ios/scripts/ci_step.sh simulator-create -- bash ios/scripts/create-sim.sh[0m
+2026-12-22T21:13:54.9558620Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T21:13:54.9558920Z env:
+2026-12-22T21:13:54.9559260Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-12-22T21:13:54.9572060Z ##[endgroup]
+2026-12-22T21:13:55.9406380Z dropped __TESTROOT__/Release-iphonesimulator/OCTestHost2.app
+2026-12-22T21:13:55.9407250Z dropped __TESTROOT__/Release-iphonesimulator/OrangeCell.app
+2026-12-22T21:13:55.9408980Z dropped __TESTROOT__/Release-iphonesimulator/OrangeCellKeyboard.appex
+2026-12-22T21:13:55.9411100Z dropped __TESTROOT__/Release-iphonesimulator/OrangeCellTests.xctest
+2026-12-22T21:13:55.9413850Z OrangeCellUITests {'BlueprintProviderRelativePath': 'OrangeCell.xcodeproj', 'DependentProductPaths': ['__TESTROOT__/Release-iphonesimulator/OCTestHost.app', '__TESTROOT__/Release-iphonesimulator/OrangeCellUITests-Runner.app', '__TESTROOT__/Release-iphonesimulator/OrangeCellUITests-Runner.app/PlugIns/OrangeCellUITests.xctest'], 'TestBundlePath': '__TESTHOST__/PlugIns/OrangeCellUITests.xctest', 'TestHostPath': '__TESTROOT__/Release-iphonesimulator/OrangeCellUITests-Runner.app', 'UITargetAppPath': '__TESTROOT__/Release-iphonesimulator/OCTestHost.app'}
+2026-12-22T21:13:55.9616590Z ##[group]simulator-create
+2026-12-22T21:14:00.6579270Z runtime:     com.apple.CoreSimulator.SimRuntime.iOS-26-5
+2026-12-22T21:14:00.6679200Z device type: com.apple.CoreSimulator.SimDeviceType.iPhone-17
+2026-12-22T21:14:00.9361060Z udid:        DD84327B-6DA2-43EF-9E4A-EB32B199D815
+2026-12-22T21:14:00.9405060Z ##[endgroup]
+2026-12-22T21:14:01.0063030Z ##[group]Run bash ios/scripts/ci_step.sh upgrade -- bash ios/scripts/upgrade-probe.sh app-first
+2026-12-22T21:14:01.0063710Z [36;1mbash ios/scripts/ci_step.sh upgrade -- bash ios/scripts/upgrade-probe.sh app-first[0m
+2026-12-22T21:14:01.0107090Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T21:14:01.0107410Z env:
+2026-12-22T21:14:01.0107770Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-12-22T21:14:01.0108370Z   CI_OUT: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/upgrade-app-first
+2026-12-22T21:14:01.0110110Z   XCTESTRUN: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/new/OCUITests_iphonesimulator26.5-arm64.xctestrun
+2026-12-22T21:14:01.0111630Z   SIM_UDID: DD84327B-6DA2-43EF-9E4A-EB32B199D815
+2026-12-22T21:14:01.0112320Z   OLD_APP: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/old/Release-iphonesimulator/OrangeCell.app
+2026-12-22T21:14:01.0114270Z   PRODUCTS_DIR: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/new/Release-iphonesimulator
+2026-12-22T21:14:01.0115220Z   DERIVED_DATA: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd
+2026-12-22T21:14:01.0116790Z   CONFIGURATION: Release
+2026-12-22T21:14:01.0117920Z ##[endgroup]
+2026-12-22T21:14:01.0585330Z ##[group]upgrade
+2026-12-22T21:14:01.1034080Z [e2e] +0s versions: 0.3.72 -> 0.3.88
+2026-12-22T21:15:26.6979680Z [e2e] +85s 75 unused services running
+2026-12-22T21:15:58.7361100Z [e2e] +117s 0 unused services left
+2026-12-22T21:16:34.5752150Z [e2e] +153s idle
+2026-12-22T21:16:34.5958670Z [ui-test] old-setting: OrangeCellUITests/UpgradeUITests/testOldAppChangesASetting
+2026-12-22T21:17:15.3955220Z 	 Executed 1 test, with 0 failures (0 unexpected) in 13.878 (13.881) seconds
+2026-12-22T21:17:15.7294750Z check_tests: 1 tests executed, none skipped
+2026-12-22T21:17:16.7562230Z [e2e] +195s old version: opens, a setting is changed: PASS 
+2026-12-22T21:17:22.0233010Z [e2e] +201s after the first UI test: version 0.3.72 is installed: PASS (found 0.3.72)
+2026-12-22T21:17:22.0579660Z [ui-test] old-fullaccess: OrangeCellUITests/EnableKeyboardUITests
+2026-12-22T21:19:01.3492450Z 	 Executed 1 test, with 0 failures (0 unexpected) in 63.584 (63.595) seconds
+2026-12-22T21:19:01.5448350Z check_tests: 1 tests executed, none skipped
+2026-12-22T21:19:02.2736650Z [e2e] +301s old version: Allow Full Access: PASS 
+2026-12-22T21:19:20.2456460Z [e2e] +319s app deployment while the keyboard runs: PASS (0s)
+2026-12-22T21:19:20.2491040Z [e2e] +319s deploy stamp changed: PASS (before: none, after: 2026-12-22T21:19:19Z-7D67130E)
+2026-12-22T21:19:20.2814310Z [ui-test] old-learn: OrangeCellUITests/KeyboardUITests/testLearnAPhrase
+2026-12-22T21:20:46.8226760Z [e2e] +405s request: footprint-learned
+2026-12-22T21:20:47.2092320Z [e2e] +406s keyboard process footprint after learned (Release, pid 12490): 51.0 MB
+2026-12-22T21:20:50.9959450Z [e2e] +409s no letter fell through to plain text in 中 mode (until learned): PASS (unhandledLetters=0)
+2026-12-22T21:20:53.1230120Z 	 Executed 1 test, with 0 failures (0 unexpected) in 58.849 (58.856) seconds
+2026-12-22T21:20:53.2616030Z check_tests: 1 tests executed, none skipped
+2026-12-22T21:20:54.3561400Z [e2e] +413s old version: the keyboard learns 种过: PASS 
+2026-12-22T21:21:09.3090760Z [e2e] +428s before the upgrade: version 0.3.72 is installed: PASS (found 0.3.72)
+2026-12-22T21:21:09.3474170Z [e2e] +428s before the upgrade: a deployment of the old version is there: PASS 
+2026-12-22T21:21:12.2870930Z [e2e] +431s after the upgrade: version 0.3.88 is installed: PASS (found 0.3.88)
+2026-12-22T21:21:12.3429270Z [e2e] +431s the shared folder is still the same: PASS 
+2026-12-22T21:21:26.0560400Z [e2e] +445s first opening: the app is still running after 8 s: PASS 
+2026-12-22T21:21:26.0565910Z [e2e] +445s first opening: the old deployment is cleared away: PASS 
+2026-12-22T21:21:26.5001630Z [ui-test] first-open: OrangeCellUITests/UpgradeUITests/testFirstOpenSetsAPassword
+2026-12-22T21:22:34.1889110Z 	 Executed 1 test, with 0 failures (0 unexpected) in 44.485 (44.494) seconds
+2026-12-22T21:22:34.3267670Z check_tests: 1 tests executed, none skipped
+2026-12-22T21:22:34.4034920Z [e2e] +513s first opening: password asked for once, checked, saved; backup page and first backup: PASS 
+2026-12-22T21:22:35.1266330Z [ui-test] typing: OrangeCellUITests/KeyboardUITests/testTypingAfterUpgrade
+2026-12-22T21:24:04.6345350Z [e2e] +603s request: footprint-upgraded
+2026-12-22T21:24:05.3516830Z [e2e] +604s keyboard process footprint after upgraded (Release, pid 19064): 48.0 MB
+2026-12-22T21:24:08.9464370Z [e2e] +607s no letter fell through to plain text in 中 mode (until upgraded): PASS (unhandledLetters=0)
+2026-12-22T21:24:11.0102210Z 	 Executed 1 test, with 0 failures (0 unexpected) in 75.015 (75.020) seconds
+2026-12-22T21:24:11.1347160Z check_tests: 1 tests executed, none skipped
+2026-12-22T21:24:11.1837500Z [e2e] +610s keyboard after the upgrade: 种过 still first, a sentence, a new word, English: PASS 
+2026-12-22T21:24:12.3601270Z [e2e] +611s at the end: version 0.3.88 is installed: PASS (found 0.3.88)
+2026-12-22T21:24:13.1496510Z [e2e] +612s the old version saved the changed setting: PASS 
+2026-12-22T21:24:13.1565280Z [e2e] +612s keyboard settings kept (14 old values, added ['backupReady', 'encryptBackup', 'learning', 'weeklyBackup'], changed {}): PASS 
+2026-12-22T21:24:13.1643390Z [e2e] +612s AI settings kept (31 old values, changed []): PASS 
+2026-12-22T21:24:13.1697270Z [e2e] +612s the stored key is still there: PASS 
+2026-12-22T21:24:13.2866400Z [e2e] +612s the user dictionary was not repaired or renamed: PASS 
+2026-12-22T21:24:13.2913560Z [e2e] +612s no readable copy of the learned words in the shared folder: PASS 
+2026-12-22T21:24:13.2958900Z [e2e] +612s left in the shared folder: exchange/exported-at rime-app rime-sync 
+2026-12-22T21:24:13.3463610Z [e2e] +612s backups: OrangeCell-ios-20261222-212230.ocbackup 
+2026-12-22T21:24:13.5201920Z [e2e] +612s keyboard report (old): fullAccess=true userDictionaryMode=learning unhandledLetters=0 engineReadyMs=104.85100746154785 firstCandidatesMs=8365.272998809814
+2026-12-22T21:24:13.6766200Z [e2e] +612s keyboard report (new): fullAccess=true userDictionaryMode=learning unhandledLetters=0 engineReadyMs=84.64694023132324 firstCandidatesMs=9335.713982582092
+2026-12-22T21:24:13.6923850Z [e2e] +612s no crash report of the app or the keyboard: **FAIL** OrangeCell-2026-12-22-211940.ips 
+2026-12-22T21:24:17.4484090Z [e2e] +616s failed checks: 1
+2026-12-22T21:24:17.4921020Z ##[endgroup]
+2026-12-22T21:24:17.5480910Z ##[error]step 'upgrade' failed with exit code 1
+2026-12-22T21:24:17.5561570Z ##[error]Process completed with exit code 1.
+2026-12-22T21:24:17.5847380Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-22T21:24:17.5848160Z with:
+2026-12-22T21:24:17.5848780Z   name: ci-upgrade-app-first
+2026-12-22T21:24:17.5849540Z   path: ci-out/upgrade-app-first
+!ci-out/upgrade-app-first/logs/*.log
+
+2026-12-22T21:24:17.5849920Z   if-no-files-found: ignore
+2026-12-22T21:24:17.5850400Z   retention-days: 2
+2026-12-22T21:24:17.5850790Z   compression-level: 6
+2026-12-22T21:24:17.5851070Z   overwrite: false
+2026-12-22T21:24:17.5967430Z   include-hidden-files: false
+2026-12-22T21:24:17.5968050Z   archive: true
+2026-12-22T21:24:17.5968370Z env:
+2026-12-22T21:24:17.5968680Z   XCODE_APP: /Applications/Xcode_26.6.app
+2026-12-22T21:24:17.5969410Z   CI_OUT: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ci-out/upgrade-app-first
+2026-12-22T21:24:17.5978360Z   XCTESTRUN: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/new/OCUITests_iphonesimulator26.5-arm64.xctestrun
+2026-12-22T21:24:17.5979050Z   SIM_UDID: DD84327B-6DA2-43EF-9E4A-EB32B199D815
+2026-12-22T21:24:17.5979600Z ##[endgroup]
+2026-12-22T21:24:18.4546090Z With the provided path, there will be 106 files uploaded
+2026-12-22T21:24:18.4550590Z Artifact name is valid!
+2026-12-22T21:24:18.4550930Z Root directory input is valid!
+2026-12-22T21:24:18.8734900Z Uploading artifact: ci-upgrade-app-first.zip
+2026-12-22T21:24:18.8764410Z Beginning upload of artifact content to blob storage
+2026-12-22T21:24:20.4539350Z Uploaded bytes 8284029
+2026-12-22T21:24:20.5280300Z Finished uploading artifact content to blob storage!
+2026-12-22T21:24:20.5286840Z SHA256 digest of uploaded artifact is 1dd7ff627ac2c940cbb255adf400c1ac14baa2625abbb066e624cb433611ea4e
+2026-12-22T21:24:20.5290130Z Finalizing artifact upload
+2026-12-22T21:24:21.0612220Z Artifact ci-upgrade-app-first successfully finalized. Artifact ID 17596088436
+2026-12-22T21:24:21.0613040Z Artifact ci-upgrade-app-first has been successfully uploaded! Final size is 8284029 bytes. Artifact ID is 17596088436
+2026-12-22T21:24:21.0847780Z Artifact download URL: https://github.com/ninmiao/OrangeBrain-Input-AI-Assistance/actions/runs/51170651861/artifacts/17596088436
+2026-12-22T21:24:21.1810720Z Post job cleanup.
+2026-12-22T21:24:21.3559540Z [command]/opt/homebrew/bin/git version
+2026-12-22T21:24:21.4438130Z git version 2.56.1
+2026-12-22T21:24:21.4459490Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/03af8e56-c811-4b30-8f84-6ad3fd47480b/.gitconfig'
+2026-12-22T21:24:21.4492270Z Temporarily overriding HOME='/Users/runner/work/_temp/03af8e56-c811-4b30-8f84-6ad3fd47480b' before making global git config changes
+2026-12-22T21:24:21.4503500Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T21:24:21.4538470Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance
+2026-12-22T21:24:21.5066550Z Removing SSH command configuration
+2026-12-22T21:24:21.5077240Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T21:24:21.5154800Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T21:24:21.6957700Z Removing HTTP extra header
+2026-12-22T21:24:21.6965470Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T21:24:21.7064450Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T21:24:21.8349870Z Removing includeIf entries pointing to credentials config files
+2026-12-22T21:24:21.8358030Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T21:24:21.8459560Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T21:24:21.9975310Z Cleaning up orphan processes
+2026-12-22T21:24:22.1272320Z Terminate orphan process: pid (19616) (DTServiceHub)

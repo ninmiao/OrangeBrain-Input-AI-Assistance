@@ -1,0 +1,30 @@
+    t =    74.44s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (341.7, 627.0)
+    t =    74.44s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    74.44s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    74.54s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    74.61s     Synthesize event
+    t =    74.63s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    74.68s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    74.74s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    75.10s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    75.36s Find the "oc.testhost.field" TextField
+    t =    75.61s Added attachment named 'system-5-english'
+OCUI helper footprint-typing: answered
+    t =   108.09s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testRealExtensionTypesChineseAndEnglish]' passed (108.748 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 10:49:55.415.
+	 Executed 1 test, with 0 failures (0 unexpected) in 108.748 (108.752) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 10:49:55.415.
+	 Executed 1 test, with 0 failures (0 unexpected) in 108.748 (108.753) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 10:49:55.416.
+	 Executed 1 test, with 0 failures (0 unexpected) in 108.748 (108.755) seconds
+2026-12-22 10:49:56.353 xcodebuild[7368:30057] [MT] IDETestOperationsObserverDebug: 159.275 elapsed -- Testing started completed.
+2026-12-22 10:49:56.353 xcodebuild[7368:30057] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:49:56.353 xcodebuild[7368:30057] [MT] IDETestOperationsObserverDebug: 159.275 sec, +159.275 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-typing.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

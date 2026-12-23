@@ -1,0 +1,62 @@
+{
+  "appVersion" : "0.3.88 (88)",
+  "bundleIdentifier" : "io.github.ninmiao.orangecell.keyboard",
+  "containerPath" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/6CA4F0A8-EABD-4055-853C-975A498FB615\/data\/Containers\/Shared\/AppGroup\/D6B82D81-51EB-403F-9BCA-B90B1977158E",
+  "containerWritable" : true,
+  "deployStamp" : "2026-12-22T21:20:33Z-DCE51C3D",
+  "engineReadyMs" : 102.55992412567139,
+  "firstCandidatesMs" : 9281.41701221466,
+  "footprintMB" : 48.8,
+  "fullAccess" : true,
+  "generatedAt" : "2026-12-22T21:24:44Z",
+  "groupNominal" : "group.io.github.ninmiao.orangecell",
+  "groupResolved" : "group.io.github.ninmiao.orangecell",
+  "groupSource" : "nominalNoProfile",
+  "keyStorage" : [
+    {
+      "backend" : "keychain-default",
+      "crossProcessReadOK" : false,
+      "detail" : "sample not found"
+    },
+    {
+      "backend" : "encrypted-file",
+      "crossProcessReadOK" : false,
+      "detail" : "sample not found"
+    }
+  ],
+  "notes" : [
+    "no embedded.mobileprovision (simulator or test bundle)"
+  ],
+  "ocCoreOK" : true,
+  "probeWritten" : true,
+  "profileGroups" : [
+
+  ],
+  "rimeDataBuiltWithLibrime" : "1.17.0",
+  "rimeDataBytes" : 119962652,
+  "rimeDataDictionary" : "wanxiang v18.1.13",
+  "rimeDataSchema" : "orangecell_wanxiang",
+  "rimeDictionaryBytes" : 119377464,
+  "rimeModules" : [
+    "default",
+    "core",
+    "dict",
+    "gears",
+    "levers",
+    "deployer",
+    "lua",
+    "octagram",
+    "grammar",
+    "predict",
+    "qjs"
+  ],
+  "rimeRunning" : true,
+  "rimeVersion" : "1.17.0",
+  "role" : "keyboard",
+  "stagingDirectory" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/6CA4F0A8-EABD-4055-853C-975A498FB615\/data\/Containers\/Shared\/AppGroup\/D6B82D81-51EB-403F-9BCA-B90B1977158E\/rime-build",
+  "unhandledLetters" : 0,
+  "userBuild" : "ignored: made for older bundled data",
+  "userDataDirectory" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/6CA4F0A8-EABD-4055-853C-975A498FB615\/data\/Containers\/Data\/PluginKitPlugin\/AD9D9BA3-DB52-4EBA-BB5F-A0A331C08DB0\/Library\/Application Support\/rime-user",
+  "userDataShared" : false,
+  "userDictionaryMode" : "learning"
+}

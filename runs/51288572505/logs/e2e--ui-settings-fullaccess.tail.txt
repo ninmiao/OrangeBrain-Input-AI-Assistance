@@ -1,0 +1,30 @@
+    t =    33.38s Tap Button (First Match)
+    t =    33.38s     Wait for com.apple.Preferences to idle
+    t =    33.39s     Find the Button (First Match)
+    t =    33.45s     Check for interrupting elements affecting "Allow" Button
+    t =    33.52s     Synthesize event
+    t =    33.83s     Wait for com.apple.Preferences to idle
+    t =    35.46s Added attachment named 'settings-06-full-access-done'
+    t =    35.47s Requesting snapshot of accessibility hierarchy for app with pid 28116
+    t =    35.67s Requesting snapshot of accessibility hierarchy for app with pid 28116
+    t =    35.73s Added attachment named 'settings-06-full-access-done-tree'
+    t =    35.74s Find the "Allow Full Access" Switch
+OCUI settings.fullAccess.after=1
+    t =    35.79s Tear Down
+Test Case '-[OrangeCellUITests.EnableKeyboardUITests testAddOrangeCellKeyboardAndAllowFullAccess]' passed (36.055 seconds).
+Test Suite 'EnableKeyboardUITests' passed at 2026-12-23 08:54:10.925.
+	 Executed 1 test, with 0 failures (0 unexpected) in 36.055 (36.056) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-23 08:54:10.925.
+	 Executed 1 test, with 0 failures (0 unexpected) in 36.055 (36.057) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 08:54:10.925.
+	 Executed 1 test, with 0 failures (0 unexpected) in 36.055 (36.059) seconds
+2026-12-23 08:54:11.580 xcodebuild[26534:73745] [MT] IDETestOperationsObserverDebug: 51.539 elapsed -- Testing started completed.
+2026-12-23 08:54:11.580 xcodebuild[26534:73745] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 08:54:11.580 xcodebuild[26534:73745] [MT] IDETestOperationsObserverDebug: 51.539 sec, +51.539 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-settings-fullaccess.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

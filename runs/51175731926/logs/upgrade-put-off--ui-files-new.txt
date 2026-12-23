@@ -1,0 +1,39 @@
+== App Group
+.
+./.com.apple.mobile_container_manager.metadata.plist
+./config
+./config/ai-config.json
+./config/keyboard.json
+./diagnostics
+./diagnostics/probe-keyboard.json
+./diagnostics/report-keyboard.json
+./dictionary-assets
+./exchange
+./exchange/exported-at
+./secrets
+./state
+./state/config-stamp
+== keyboard.json
+{"learning":true,"weeklyBackup":true,"appearance":"system","swipeToDismiss":true,"nearKeyCorrection":true,"heightOffset":0,"schema":"orangecell_wanxiang","forceDisablePrivacyDetection":false,"encryptBackup":true,"forceDisablePrivacyKeyboard":false,"vibration":false,"backupReady":true,"grammarEnabled":true,"numberRow":true,"darkAccent":"tabby","lightAccent":"tabby","sound":false,"popup":true}
+== keyboard private folder
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/installation.yaml
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/orangecell_wanxiang.userdb
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/000005.ldb
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/000014.ldb
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/000015.log
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/CURRENT
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/LOCK
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/LOG
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/LOG.old
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/orangecell_wanxiang.userdb/MANIFEST-000013
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/orangecell.lock
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/personal.tsv
+/Users/runner/Library/Developer/CoreSimulator/Devices/7CF85F32-2D2A-40C2-B1B9-6951398823D8/data/Containers/Data/PluginKitPlugin/F01DC0A2-AFB9-42A6-8662-75A4E09277D6/Library/Application Support/rime-user/user.yaml
+== installation.yaml
+distribution_code_name: OrangeCell
+distribution_name: "橘脑一颗"
+distribution_version: 0.2.0
+installation_id: "orangecell-ios"
+rime_version: 1.17.0
+update_time: "Tue Dec 22 21:48:20 2026"

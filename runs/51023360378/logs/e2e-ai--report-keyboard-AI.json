@@ -1,0 +1,69 @@
+{
+  "appVersion" : "0.3.80 (80)",
+  "bundleIdentifier" : "io.github.ninmiao.orangecell.keyboard",
+  "containerPath" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/A421E6B9-81BC-46D7-B684-B746F3FC8560\/data\/Containers\/Shared\/AppGroup\/7E2349FD-4EC7-4D5D-8472-51FB1D5567A9",
+  "containerWritable" : true,
+  "engineReadyMs" : 71.56097888946533,
+  "firstCandidatesMs" : 8225.7159948349,
+  "footprintMB" : 50,
+  "fullAccess" : true,
+  "generatedAt" : "2026-12-22T09:49:05Z",
+  "groupNominal" : "group.io.github.ninmiao.orangecell",
+  "groupResolved" : "group.io.github.ninmiao.orangecell",
+  "groupSource" : "nominalNoProfile",
+  "keyStorage" : [
+    {
+      "backend" : "keychain-default",
+      "crossProcessReadOK" : false,
+      "detail" : "sample not found"
+    },
+    {
+      "backend" : "encrypted-file",
+      "crossProcessReadOK" : true,
+      "detail" : ""
+    }
+  ],
+  "notes" : [
+    "no embedded.mobileprovision (simulator or test bundle)"
+  ],
+  "ocCoreOK" : true,
+  "peerProbe" : {
+    "bundleIdentifier" : "io.github.ninmiao.orangecell",
+    "groupIdentifier" : "group.io.github.ninmiao.orangecell",
+    "nonce" : "AE415445-33F4-4515-A9D1-2C9BC64650B1",
+    "processID" : 7103,
+    "role" : "app",
+    "writtenAt" : "2026-12-22T09:39:56Z"
+  },
+  "probeWritten" : true,
+  "profileGroups" : [
+
+  ],
+  "rimeDataBuiltWithLibrime" : "1.17.0",
+  "rimeDataBytes" : 119962652,
+  "rimeDataDictionary" : "wanxiang v18.1.13",
+  "rimeDataSchema" : "orangecell_wanxiang",
+  "rimeDictionaryBytes" : 119377464,
+  "rimeModules" : [
+    "default",
+    "core",
+    "dict",
+    "gears",
+    "levers",
+    "deployer",
+    "lua",
+    "octagram",
+    "grammar",
+    "predict",
+    "qjs"
+  ],
+  "rimeRunning" : true,
+  "rimeVersion" : "1.17.0",
+  "role" : "keyboard",
+  "stagingDirectory" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/A421E6B9-81BC-46D7-B684-B746F3FC8560\/data\/Containers\/Shared\/AppGroup\/7E2349FD-4EC7-4D5D-8472-51FB1D5567A9\/rime-build",
+  "unhandledLetters" : 0,
+  "userBuild" : "none",
+  "userDataDirectory" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/A421E6B9-81BC-46D7-B684-B746F3FC8560\/data\/Containers\/Data\/PluginKitPlugin\/8F4F5EFF-9F49-40A8-8C57-592183C31539\/Library\/Application Support\/rime-user",
+  "userDataShared" : false,
+  "userDictionaryMode" : "learning"
+}

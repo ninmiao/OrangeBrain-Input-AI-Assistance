@@ -1,0 +1,22 @@
+[e2e] +82s booted
+[e2e] +109s 71 unused services running
+[e2e] +179s 0 unused services left
+[e2e] +192s install: ok (app with keyboard extension, test host)
+[e2e] +205s idle
+[ui-test] typing: OrangeCellUITests/KeyboardUITests/testRealExtensionTypesChineseAndEnglish
+[e2e] +309s request: footprint-typing
+[e2e] +322s keyboard process footprint after typing (Debug, pid 10847): 47.0 MB
+[e2e] +326s no letter fell through to plain text in 中 mode (until typing): PASS (unhandledLetters=0)
+	 Executed 1 test, with 0 failures (0 unexpected) in 87.984 (87.990) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +329s phase A: typing through the real keyboard extension (nihao, sentence, backspace, 中/EN): PASS 
+[e2e] +330s keyboard report (A): fullAccess=false userDataShared=false rimeRunning=true dictionary=wanxiang v18.1.13
+[e2e] +330s keyboard start-up after it appeared (A, simulator): engine ready 130.8450698852539 ms, first candidates 8483.247995376587 ms, user dictionary learning
+[e2e] +330s phase A: engine running inside the extension: PASS 
+[e2e] +330s phase A: without Full Access the user dictionary is private: PASS (userDataShared=false)
+[ui-test] model: OrangeCellUITests/ModelIntroductionUITests/testThePasswordComesOnlyAfterAgreeing
+	 Executed 1 test, with 0 failures (0 unexpected) in 68.646 (68.651) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +440s the custom model is introduced first; the backup password comes only after agreeing: PASS 
+[e2e] +465s memory (Debug, information only): after typing 47.0 MB, highest 47 MB
+[e2e] +471s failed checks: 0

@@ -1,0 +1,30 @@
+    t =    48.85s Added attachment named 'system-learn-2-learned'
+    t =    48.85s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (79.0, 533.0)
+    t =    48.85s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    48.86s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    48.91s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    48.96s     Synthesize event
+    t =    48.97s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    49.01s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    49.06s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    49.38s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    49.39s Find the "oc.testhost.field" TextField
+OCUI helper footprint-learned: answered
+    t =    55.54s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testLearnAPhrase]' passed (55.808 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-23 08:22:58.272.
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.808 (55.812) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-23 08:22:58.272.
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.808 (55.813) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 08:22:58.274.
+	 Executed 1 test, with 0 failures (0 unexpected) in 55.808 (55.815) seconds
+2026-12-23 08:22:59.159 xcodebuild[16840:49336] [MT] IDETestOperationsObserverDebug: 74.715 elapsed -- Testing started completed.
+2026-12-23 08:22:59.159 xcodebuild[16840:49336] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 08:22:59.159 xcodebuild[16840:49336] [MT] IDETestOperationsObserverDebug: 74.715 sec, +74.715 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-learn.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

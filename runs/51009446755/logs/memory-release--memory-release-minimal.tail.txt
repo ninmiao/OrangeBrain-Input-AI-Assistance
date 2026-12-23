@@ -1,0 +1,40 @@
+Resolve Package Graph
+
+
+Resolved source packages:
+  OCRime: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCRime
+  OCCore: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCCore
+  OCKeyboardUI: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCKeyboardUI
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ e7048f0
+
+Test Suite 'Selected tests' started at 2026-12-22 08:24:46.829.
+Test Suite 'OrangeCellTests.xctest' started at 2026-12-22 08:24:46.830.
+Test Suite 'MemoryBudgetTests' started at 2026-12-22 08:24:46.830.
+Test Case '-[OrangeCellTests.MemoryBudgetTests testFootprintStagesWithTheShippedDictionary]' started.
+OCINFO memory.minimal.0-baseline=22.7
+OCINFO memory.minimal.1-engine-and-session=22.8
+OCINFO memory.minimal.2-first-sentence-typed=27.8
+OCINFO memory.minimal.3-committed=27.8
+OCINFO memory.minimal.4-five-more-phrases=27.9
+OCINFO memory.minimal.5-stopped=27.8
+Test Case '-[OrangeCellTests.MemoryBudgetTests testFootprintStagesWithTheShippedDictionary]' passed (0.592 seconds).
+Test Case '-[OrangeCellTests.MemoryBudgetTests testMatureUserDictionaryAndAVeryLongInput]' started.
+OCINFO memory.mature.commits=3015 userdbBytes=183306
+OCINFO memory.mature.baseline=27.8 afterStart=29.1 afterLongInput=29.2 afterGrid=29.2 candidates=30
+Test Case '-[OrangeCellTests.MemoryBudgetTests testMatureUserDictionaryAndAVeryLongInput]' passed (49.314 seconds).
+Test Suite 'MemoryBudgetTests' passed at 2026-12-22 08:25:36.738.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 49.906 (49.908) seconds
+Test Suite 'OrangeCellTests.xctest' passed at 2026-12-22 08:25:36.738.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 49.906 (49.908) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 08:25:36.738.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 49.906 (49.909) seconds
+2026-12-22 08:25:38.235 xcodebuild[4290:16041] [MT] IDETestOperationsObserverDebug: 113.266 elapsed -- Testing started completed.
+2026-12-22 08:25:38.235 xcodebuild[4290:16041] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 08:25:38.235 xcodebuild[4290:16041] [MT] IDETestOperationsObserverDebug: 113.266 sec, +113.266 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd/Logs/Test/Test-OrangeCell-2026.12.22_08-23-42-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

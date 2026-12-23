@@ -1,0 +1,23 @@
+### Simulator end-to-end (Release, hosts)
+
+| step | result |
+| --- | --- |
+| install | ok (app with keyboard extension, test host) |
+| keyboard process footprint after host2 (Release, pid 16024) | 48.0 MB |
+| no letter fell through to plain text in 中 mode (until host2) | PASS (unhandledLetters=0) |
+| keyboard process footprint after hosts-done (Release, pid 16024) | 51.0 MB |
+| no letter fell through to plain text in 中 mode (until hosts-done) | PASS (unhandledLetters=0) |
+| two host apps take turns typing and learning (one dictionary, both phrases) | PASS  |
+| after the two hosts: the user dictionary folder exists with a CURRENT file | PASS (/Users/runner/Library/Developer/CoreSimulator/Devices/76B88245-86FA-4710-ADD8-C41BD53FF5EE/data/Containers/Data/PluginKitPlugin/076DEF8B-7DF2-4C32-A23D-1F82C0B77B14/Library/Application Support/rime-user) |
+| after the two hosts: no *.userdb.old (librime did not repair or rename the dictionary) | PASS (0 found) |
+| after the two hosts: user dictionary folders | 1 |
+| keyboard report (two hosts) | userDictionaryMode=learning unhandledLetters=0 engineReadyMs=169.7770357131958 firstCandidatesMs=5956.8610191345215 |
+| two hosts: no letter fell through to plain text | PASS (unhandledLetters=0) |
+| kill keyboard process | killed pid 16024 |
+| kill -9 right after a commit (no hide, no deployment): the last word and the earlier one are both learned | PASS  |
+| after the kill: the user dictionary folder exists with a CURRENT file | PASS (/Users/runner/Library/Developer/CoreSimulator/Devices/76B88245-86FA-4710-ADD8-C41BD53FF5EE/data/Containers/Data/PluginKitPlugin/076DEF8B-7DF2-4C32-A23D-1F82C0B77B14/Library/Application Support/rime-user) |
+| after the kill: no *.userdb.old (librime did not repair or rename the dictionary) | PASS (0 found) |
+| after the kill: user dictionary folders | 1 |
+| the custom model is introduced first; the backup password comes only after agreeing | PASS  |
+| memory budget: the highest keyboard footprint of 2 samples <= 55 MB | PASS (highest 51 MB; after typing n/a MB) |
+| failed checks | 0 |

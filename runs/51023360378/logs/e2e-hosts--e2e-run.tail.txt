@@ -1,0 +1,23 @@
+[e2e] install: ok (app with keyboard extension, test host)
+[ui-test] hosts: OrangeCellUITests/KeyboardUITests/testLearningAcrossTwoHostApps
+[e2e] request: footprint-host2
+[e2e] keyboard process footprint after host2 (Release, pid 10210): 50.0 MB
+[e2e] no letter fell through to plain text in 中 mode (until host2): PASS (unhandledLetters=0)
+	 Executed 1 test, with 1 failure (0 unexpected) in 204.094 (204.100) seconds
+[e2e] two host apps take turns typing and learning (one dictionary, both phrases): **FAIL** (see ui-hosts logs and screenshots)
+[e2e] after the two hosts: the user dictionary folder exists with a CURRENT file: PASS (/Users/runner/Library/Developer/CoreSimulator/Devices/418A7B57-B9CC-42B7-B95D-A824ED30BCCB/data/Containers/Data/PluginKitPlugin/60BC4099-22F3-4EF6-8EEF-C91BE7F7CD64/Library/Application Support/rime-user)
+[e2e] after the two hosts: no *.userdb.old (librime did not repair or rename the dictionary): PASS (0 found)
+[e2e] after the two hosts: user dictionary folders: 1
+[e2e] keyboard report (two hosts): userDictionaryMode=learning unhandledLetters=0 engineReadyMs=107.46002197265625 firstCandidatesMs=
+[e2e] two hosts: no letter fell through to plain text: PASS (unhandledLetters=0)
+[ui-test] kill: OrangeCellUITests/KeyboardUITests/testLearningSurvivesAKillRightAfterTheCommit
+[e2e] request: kill-keyboard
+[e2e] kill keyboard process: killed pid 10210
+	 Executed 1 test, with 0 failures (0 unexpected) in 120.163 (120.169) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] kill -9 right after a commit (no hide, no deployment): the last word and the earlier one are both learned: PASS 
+[e2e] after the kill: the user dictionary folder exists with a CURRENT file: PASS (/Users/runner/Library/Developer/CoreSimulator/Devices/418A7B57-B9CC-42B7-B95D-A824ED30BCCB/data/Containers/Data/PluginKitPlugin/60BC4099-22F3-4EF6-8EEF-C91BE7F7CD64/Library/Application Support/rime-user)
+[e2e] after the kill: no *.userdb.old (librime did not repair or rename the dictionary): PASS (0 found)
+[e2e] after the kill: user dictionary folders: 1
+[e2e] memory budget: the highest keyboard footprint of 1 samples <= 55 MB: PASS (highest 50 MB; after typing n/a MB)
+[e2e] failed checks: 1

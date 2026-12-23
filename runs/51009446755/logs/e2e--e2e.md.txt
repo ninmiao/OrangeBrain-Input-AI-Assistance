@@ -1,0 +1,32 @@
+### Simulator end-to-end (Release, full)
+
+| step | result |
+| --- | --- |
+| install | ok (app with keyboard extension, test host) |
+| near-key correction | off for the user-dictionary tests |
+| keyboard process footprint after typing (Release, pid 11931) | 53.0 MB |
+| no letter fell through to plain text in 中 mode (until typing) | PASS (unhandledLetters=0) |
+| phase A: typing through the real keyboard extension (nihao, sentence, backspace, 中/EN) | PASS  |
+| keyboard report (A) | fullAccess=false userDataShared=false rimeRunning=true dictionary=wanxiang v18.1.13 |
+| keyboard start-up after it appeared (A, simulator) | engine ready 134.08100605010986 ms, first candidates 10288.743019104004 ms, user dictionary learning |
+| phase A: engine running inside the extension | PASS  |
+| phase A: without Full Access the user dictionary is private | PASS (userDataShared=false) |
+| phase A: learn 拟好 without Full Access | **FAIL** (see ui-learn logs and screenshots) |
+| Settings UI: Allow Full Access | PASS  |
+| phase B: with Full Access 拟好 is still first, the app deploys, the keyboard restarts, 拟好 is still first | **FAIL** (see ui-fullaccess logs and screenshots) |
+| keyboard report (B) | fullAccess=true userDataShared=false rimeRunning=true deployStamp= staging=set snapshot=none |
+| phase B: the keyboard runs with Full Access | PASS  |
+| phase B: the live user dictionary is the same private folder as without Full Access | PASS (userDataShared=false) |
+| phase B: with Full Access the keyboard reads the app deployments from the App Group | PASS  |
+| phase B: oc_core round trip inside the extension | PASS  |
+| phase B: librime modules registered (lua, octagram, predict, qjs) | PASS  |
+| phase B: Rime data stamp readable and built by the linked librime | PASS  |
+| phase B: the extension sees the app probe file (App Group shared) | PASS  |
+| phase B: encrypted-file key store readable across processes | PASS  |
+| phase B: the user dictionary files are in the keyboard private folder | PASS  |
+| snapshot export in the App Group (information) | 0 file(s) |
+| Settings UI: Full Access off again | PASS  |
+| phase C: Full Access off again, 拟好 is still first | **FAIL** (see ui-fullaccess-off logs and screenshots) |
+| phase C: Full Access off and the same private user dictionary folder | PASS (fullAccess=false) |
+| memory budget: the highest keyboard footprint of 1 samples <= 55 MB | PASS (highest 53 MB; after typing 53.0 MB) |
+| failed checks | 3 |

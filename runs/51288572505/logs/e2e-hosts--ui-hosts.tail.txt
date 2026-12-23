@@ -1,0 +1,30 @@
+    t =   143.53s     Wait for io.github.ninmiao.orangecell.testhost2 to idle
+    t =   144.80s Tap Application 'io.github.ninmiao.orangecell.testhost2'[0.00, 0.00] -> (79.0, 533.0)
+    t =   144.80s     Wait for io.github.ninmiao.orangecell.testhost2 to idle
+    t =   144.81s     Find the Application 'io.github.ninmiao.orangecell.testhost2'
+    t =   144.85s     Check for interrupting elements affecting "OCTestHost2" Application
+    t =   144.89s     Synthesize event
+    t =   144.90s         Find the Application 'io.github.ninmiao.orangecell.testhost2'
+    t =   144.93s         Find the Application 'io.github.ninmiao.orangecell.testhost2'
+    t =   144.98s         Find the Application 'io.github.ninmiao.orangecell.testhost2'
+    t =   145.32s     Wait for io.github.ninmiao.orangecell.testhost2 to idle
+    t =   145.65s Find the "oc.testhost.field" TextField
+OCUI helper footprint-hosts-done: answered
+    t =   150.29s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testLearningAcrossTwoHostApps]' passed (150.580 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-23 08:57:04.798.
+	 Executed 1 test, with 0 failures (0 unexpected) in 150.580 (150.582) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-23 08:57:04.799.
+	 Executed 1 test, with 0 failures (0 unexpected) in 150.580 (150.583) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 08:57:04.799.
+	 Executed 1 test, with 0 failures (0 unexpected) in 150.580 (150.584) seconds
+2026-12-23 08:57:05.861 xcodebuild[13284:40240] [MT] IDETestOperationsObserverDebug: 174.915 elapsed -- Testing started completed.
+2026-12-23 08:57:05.861 xcodebuild[13284:40240] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 08:57:05.861 xcodebuild[13284:40240] [MT] IDETestOperationsObserverDebug: 174.915 sec, +174.915 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-hosts.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

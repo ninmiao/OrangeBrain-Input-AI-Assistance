@@ -1,0 +1,30 @@
+    t =   134.09s Added attachment named 'system-restart-2-candidates'
+    t =   134.09s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (79.0, 533.0)
+    t =   134.09s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =   134.09s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   134.16s     Check for interrupting elements affecting "OCTestHost" Application
+    t =   134.22s     Synthesize event
+    t =   134.22s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   134.27s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   134.31s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   134.64s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =   134.64s Find the "oc.testhost.field" TextField
+OCUI helper footprint-restarted: answered
+    t =   152.92s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testLearnedPhraseSurvivesDeployAndKeyboardRestart]' passed (153.266 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 09:19:41.831.
+	 Executed 1 test, with 0 failures (0 unexpected) in 153.266 (153.270) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 09:19:41.832.
+	 Executed 1 test, with 0 failures (0 unexpected) in 153.266 (153.271) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 09:19:41.832.
+	 Executed 1 test, with 0 failures (0 unexpected) in 153.266 (153.273) seconds
+2026-12-22 09:19:43.213 xcodebuild[26936:83880] [MT] IDETestOperationsObserverDebug: 191.299 elapsed -- Testing started completed.
+2026-12-22 09:19:43.213 xcodebuild[26936:83880] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 09:19:43.213 xcodebuild[26936:83880] [MT] IDETestOperationsObserverDebug: 191.299 sec, +191.299 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-fullaccess.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

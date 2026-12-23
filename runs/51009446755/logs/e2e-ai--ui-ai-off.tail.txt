@@ -1,0 +1,30 @@
+    t =    29.55s Find the Window (First Match)
+    t =    29.59s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (341.7, 627.0)
+    t =    29.59s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    29.61s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    29.71s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    29.77s     Synthesize event
+    t =    29.77s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    29.82s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    29.88s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    30.21s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    32.66s Added attachment named 'ai-nofullaccess-1-no-ai-row'
+    t =    32.66s Find the "oc.testhost.field" TextField
+    t =    32.75s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testAiNeedsFullAccess]' passed (33.124 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 08:45:56.661.
+	 Executed 1 test, with 0 failures (0 unexpected) in 33.124 (33.126) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 08:45:56.662.
+	 Executed 1 test, with 0 failures (0 unexpected) in 33.124 (33.127) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 08:45:56.662.
+	 Executed 1 test, with 0 failures (0 unexpected) in 33.124 (33.128) seconds
+2026-12-22 08:45:57.750 xcodebuild[30426:95662] [MT] IDETestOperationsObserverDebug: 65.479 elapsed -- Testing started completed.
+2026-12-22 08:45:57.751 xcodebuild[30426:95662] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 08:45:57.751 xcodebuild[30426:95662] [MT] IDETestOperationsObserverDebug: 65.479 sec, +65.479 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-ai-off.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,62 @@
+Attributes: Application, 0x113d93c00, pid: 13718, label: 'Settings'
+Element subtree:
+ →Application, 0x113d93c00, pid: 13718, label: 'Settings'
+    Window (Main), 0x113d93d40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x113d93e80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x113d94000, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x113d94140, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x113d94280, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x113d943c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x113d94500, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x113d94640, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x113d94780, {{0.0, 0.0}, {402.0, 874.0}}
+                      NavigationBar, 0x113d948c0, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Keyboards'
+                        Button, 0x113d94a00, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Keyboards'
+                        StaticText, 0x113d94b40, {{158.3, 73.7}, {85.0, 20.7}}, label: 'Keyboards'
+                        Button, 0x113d94c80, {{327.7, 66.0}, {54.3, 36.0}}, label: 'Edit'
+                      Other, 0x113d94dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x113d94f00, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x113d95040, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x113d95180, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x113d952c0, {{0.0, 116.0}, {402.0, 724.0}}
+                                Table, 0x113d95400, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x113d95540, {{0.0, 116.0}, {402.0, 17.7}}
+                                  Cell, 0x113d95680, {{20.0, 133.7}, {362.0, 62.0}}, identifier: 'io.github.ninmiao.orangecell.keyboard', label: '橘脑一颗', value: Chinese
+                                    StaticText, 0x113d957c0, {{36.0, 142.7}, {67.7, 20.3}}, identifier: 'io.github.ninmiao.orangecell.keyboard', label: '橘脑一颗'
+                                    StaticText, 0x113d95900, {{36.0, 166.0}, {55.7, 18.0}}, label: 'Chinese'
+                                    Other, 0x113d95a40, {{36.0, 194.7}, {330.0, 1.0}}
+                                    Button, 0x113d95b80, {{351.7, 157.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+                                  Cell, 0x113d95cc0, {{20.0, 195.7}, {362.0, 52.0}}, identifier: 'en_US@sw=QWERTY;hw=Automatic', label: 'English (US)'
+                                    StaticText, 0x113d95e00, {{36.0, 211.7}, {94.0, 20.3}}, identifier: 'en_US@sw=QWERTY;hw=Automatic', label: 'English (US)'
+                                    Other, 0x113d95f40, {{36.0, 246.7}, {330.0, 1.0}}
+                                    Button, 0x113d96080, {{351.7, 214.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+                                  Cell, 0x113d961c0, {{20.0, 247.7}, {362.0, 52.0}}, identifier: 'emoji@sw=Emoji', label: 'Emoji'
+                                    StaticText, 0x113d96300, {{36.0, 263.7}, {41.3, 20.3}}, identifier: 'emoji@sw=Emoji', label: 'Emoji'
+                                    Other, 0x113d96440, {{20.0, 298.7}, {362.0, 1.0}}
+                                  Other, 0x113d96580, {{0.0, 299.7}, {402.0, 78.0}}
+                                    Other, 0x113d966c0, {{20.0, 299.7}, {362.0, 78.0}}, label: '
+When using one of these keyboards, the keyboard can access all the data you type. About Third-Party Keyboards & Privacy…'
+                                  Other, 0x113d96800, {{0.0, 377.7}, {402.0, 17.7}}
+                                  Cell, 0x113d96940, {{20.0, 395.3}, {362.0, 53.0}}, identifier: 'AddNewKeyboard', label: 'Add New Keyboard'
+                                    Other, 0x113d96a80, {{20.0, 395.3}, {362.0, 53.0}}
+                                      Other, 0x113d96bc0, {{20.0, 395.3}, {362.0, 53.0}}
+                                        Button, 0x113d96d00, {{36.0, 411.7}, {146.0, 20.3}}, identifier: 'AddNewKeyboard', label: 'Add New Keyboard'
+                                    Other, 0x113d96e40, {{20.0, 395.3}, {362.0, 53.0}}
+                                      Other, 0x113d96f80, {{20.0, 395.3}, {362.0, 53.0}}
+                                    Other, 0x113d970c0, {{20.0, 447.3}, {362.0, 1.0}}
+                                  Other, 0x113d97200, {{0.0, 448.3}, {402.0, 17.3}}
+                                  Other, 0x113d97340, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x113d97480, {{396.0, 473.3}, {3.0, 335.7}}
+                                  Other, 0x113d975c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                    Other, 0x113d97700, {{65.0, 868.0}, {272.0, 3.0}}
+                      Other, 0x113d97840, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x113d97980, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x113d97ac0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x113d97c00, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x113d93c00, pid: 13718, label: 'Settings'
+Query chain:
+ →Find: Application 'com.apple.Preferences'
+  Output: {
+    Application, 0x113d97d40, pid: 13718, label: 'Settings'
+  }

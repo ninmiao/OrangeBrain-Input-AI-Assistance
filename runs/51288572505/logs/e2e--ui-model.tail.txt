@@ -1,0 +1,30 @@
+    t =    67.70s     Find the "oc.learning.enabled" Switch
+    t =    67.90s     Check for interrupting elements affecting "oc.learning.enabled" Switch
+    t =    67.97s     Synthesize event
+    t =    67.97s         Find the "oc.learning.enabled" Switch
+    t =    68.17s         Find the "oc.learning.enabled" Switch
+    t =    68.31s         Find the "oc.learning.enabled" Switch
+    t =    68.75s     Wait for io.github.ninmiao.orangecell to idle
+    t =    70.06s Find the "oc.learning.enabled" Switch
+    t =    70.24s Checking existence of `"oc.learning.backup" Button`
+    t =    70.41s Find the "oc.learning.enabled" Switch
+    t =    70.62s Checking existence of `"oc.learning.backup" Button`
+    t =    70.91s Checking existence of `"oc.password.first" SecureTextField`
+    t =    70.99s Tear Down
+Test Case '-[OrangeCellUITests.ModelIntroductionUITests testThePasswordComesOnlyAfterAgreeing]' passed (71.414 seconds).
+Test Suite 'ModelIntroductionUITests' passed at 2026-12-23 09:01:00.289.
+	 Executed 1 test, with 0 failures (0 unexpected) in 71.414 (71.416) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-23 09:01:00.290.
+	 Executed 1 test, with 0 failures (0 unexpected) in 71.414 (71.417) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 09:01:00.290.
+	 Executed 1 test, with 0 failures (0 unexpected) in 71.414 (71.419) seconds
+2026-12-23 09:01:01.086 xcodebuild[45646:118909] [MT] IDETestOperationsObserverDebug: 86.279 elapsed -- Testing started completed.
+2026-12-23 09:01:01.086 xcodebuild[45646:118909] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 09:01:01.086 xcodebuild[45646:118909] [MT] IDETestOperationsObserverDebug: 86.279 sec, +86.279 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-model.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

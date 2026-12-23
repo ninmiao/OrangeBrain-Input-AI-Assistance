@@ -1,0 +1,30 @@
+    t =    75.86s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (54.0, 538.0)
+    t =    75.86s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    75.87s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    75.92s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    75.99s     Synthesize event
+    t =    76.00s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    76.06s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    76.13s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    76.47s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    76.47s Find the "oc.testhost.field" TextField
+    t =    76.71s Added attachment named 'ai-6-emoticon-adopted'
+OCUI helper footprint-ai: answered
+    t =   104.13s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testAiRowCorrectsAssistsAndPrefersTheEmojiKey]' passed (104.529 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 09:17:32.209.
+	 Executed 1 test, with 0 failures (0 unexpected) in 104.529 (104.532) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 09:17:32.210.
+	 Executed 1 test, with 0 failures (0 unexpected) in 104.529 (104.533) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 09:17:32.210.
+	 Executed 1 test, with 0 failures (0 unexpected) in 104.529 (104.538) seconds
+2026-12-22 09:17:33.204 xcodebuild[14341:52141] [MT] IDETestOperationsObserverDebug: 157.108 elapsed -- Testing started completed.
+2026-12-22 09:17:33.205 xcodebuild[14341:52141] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 09:17:33.205 xcodebuild[14341:52141] [MT] IDETestOperationsObserverDebug: 157.108 sec, +157.108 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-ai.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

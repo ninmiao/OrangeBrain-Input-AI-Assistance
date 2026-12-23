@@ -1,0 +1,67 @@
+{
+  "appVersion" : "0.3.77 (77)",
+  "bundleIdentifier" : "io.github.ninmiao.orangecell.keyboard",
+  "containerPath" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/2E3A87E8-9BE3-4422-8E2C-48B0346898AB\/data\/Containers\/Shared\/AppGroup\/87290F0D-6969-42A7-A492-57204AC39EB7",
+  "containerWritable" : true,
+  "engineReadyMs" : 134.08100605010986,
+  "firstCandidatesMs" : 10288.743019104004,
+  "footprintMB" : 53,
+  "fullAccess" : false,
+  "generatedAt" : "2026-12-22T08:32:10Z",
+  "groupNominal" : "group.io.github.ninmiao.orangecell",
+  "groupResolved" : "group.io.github.ninmiao.orangecell",
+  "groupSource" : "nominalNoProfile",
+  "keyStorage" : [
+    {
+      "backend" : "keychain-default",
+      "crossProcessReadOK" : false,
+      "detail" : "sample not found"
+    },
+    {
+      "backend" : "encrypted-file",
+      "crossProcessReadOK" : true,
+      "detail" : ""
+    }
+  ],
+  "notes" : [
+    "no embedded.mobileprovision (simulator or test bundle)"
+  ],
+  "ocCoreOK" : true,
+  "peerProbe" : {
+    "bundleIdentifier" : "io.github.ninmiao.orangecell",
+    "groupIdentifier" : "group.io.github.ninmiao.orangecell",
+    "nonce" : "81E47146-F606-4450-937E-07859DB34182",
+    "processID" : 7590,
+    "role" : "app",
+    "writtenAt" : "2026-12-22T08:27:10Z"
+  },
+  "probeWritten" : true,
+  "profileGroups" : [
+
+  ],
+  "rimeDataBuiltWithLibrime" : "1.17.0",
+  "rimeDataBytes" : 119962652,
+  "rimeDataDictionary" : "wanxiang v18.1.13",
+  "rimeDataSchema" : "orangecell_wanxiang",
+  "rimeDictionaryBytes" : 119377464,
+  "rimeModules" : [
+    "default",
+    "core",
+    "dict",
+    "gears",
+    "levers",
+    "deployer",
+    "lua",
+    "octagram",
+    "grammar",
+    "predict",
+    "qjs"
+  ],
+  "rimeRunning" : true,
+  "rimeVersion" : "1.17.0",
+  "role" : "keyboard",
+  "unhandledLetters" : 0,
+  "userDataDirectory" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/2E3A87E8-9BE3-4422-8E2C-48B0346898AB\/data\/Containers\/Data\/PluginKitPlugin\/024A1AD1-42C5-4AAE-AC76-C418A78AC9C3\/Library\/Application Support\/rime-user",
+  "userDataShared" : false,
+  "userDictionaryMode" : "learning"
+}

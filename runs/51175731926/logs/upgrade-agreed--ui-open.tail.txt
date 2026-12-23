@@ -1,0 +1,30 @@
+    t =    15.36s     Check for interrupting elements affecting "oc.learning.backup" Button
+    t =    15.45s     Synthesize event
+    t =    15.76s     Wait for io.github.ninmiao.orangecell to idle
+    t =    16.92s Checking existence of `"oc.learning.message" StaticText`
+    t =    17.13s Find the "oc.learning.message" StaticText
+    t =    18.39s Added attachment named 'backup-waiting'
+    t =    18.91s Checking existence of `"oc.learning.message" StaticText`
+    t =    19.02s Find the "oc.learning.message" StaticText
+    t =    20.25s Checking existence of `"oc.learning.message" StaticText`
+    t =    20.30s Find the "oc.learning.message" StaticText
+    t =    21.58s Added attachment named 'backup'
+OCUI backup: 已备份 1 个词、0 条输入。请点分享，存到别处一份
+    t =    21.60s Tear Down
+Test Case '-[OrangeCellUITests.UpgradeUITests testAgreedBeforeTheUpgrade]' passed (21.843 seconds).
+Test Suite 'UpgradeUITests' passed at 2026-12-22 21:46:12.685.
+	 Executed 1 test, with 0 failures (0 unexpected) in 21.843 (21.846) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 21:46:12.686.
+	 Executed 1 test, with 0 failures (0 unexpected) in 21.843 (21.847) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 21:46:12.686.
+	 Executed 1 test, with 0 failures (0 unexpected) in 21.843 (21.848) seconds
+2026-12-22 21:46:13.119 xcodebuild[15841:46963] [MT] IDETestOperationsObserverDebug: 37.060 elapsed -- Testing started completed.
+2026-12-22 21:46:13.120 xcodebuild[15841:46963] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 21:46:13.120 xcodebuild[15841:46963] [MT] IDETestOperationsObserverDebug: 37.060 sec, +37.060 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-open.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

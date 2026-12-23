@@ -1,0 +1,60 @@
+{
+  "appVersion" : "0.3.89 (89)",
+  "bundleIdentifier" : "io.github.ninmiao.orangecell.keyboard",
+  "containerPath" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/C9DE50E8-FE11-47E9-96EC-F7F97C893EAD\/data\/Containers\/Shared\/AppGroup\/1A7379E2-41BA-4F11-99DB-1388B77C4991",
+  "containerWritable" : true,
+  "engineReadyMs" : 111.31393909454346,
+  "footprintMB" : 40,
+  "fullAccess" : true,
+  "generatedAt" : "2026-12-22T21:45:12Z",
+  "groupNominal" : "group.io.github.ninmiao.orangecell",
+  "groupResolved" : "group.io.github.ninmiao.orangecell",
+  "groupSource" : "nominalNoProfile",
+  "keyStorage" : [
+    {
+      "backend" : "keychain-default",
+      "crossProcessReadOK" : false,
+      "detail" : "sample not found"
+    },
+    {
+      "backend" : "encrypted-file",
+      "crossProcessReadOK" : false,
+      "detail" : "sample not found"
+    }
+  ],
+  "notes" : [
+    "no embedded.mobileprovision (simulator or test bundle)"
+  ],
+  "ocCoreOK" : true,
+  "probeWritten" : true,
+  "profileGroups" : [
+
+  ],
+  "rimeDataBuiltWithLibrime" : "1.17.0",
+  "rimeDataBytes" : 119962652,
+  "rimeDataDictionary" : "wanxiang v18.1.13",
+  "rimeDataSchema" : "orangecell_wanxiang",
+  "rimeDictionaryBytes" : 119377464,
+  "rimeModules" : [
+    "default",
+    "core",
+    "dict",
+    "gears",
+    "levers",
+    "deployer",
+    "lua",
+    "octagram",
+    "grammar",
+    "predict",
+    "qjs"
+  ],
+  "rimeRunning" : false,
+  "rimeVersion" : "1.17.0",
+  "role" : "keyboard",
+  "stagingDirectory" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/C9DE50E8-FE11-47E9-96EC-F7F97C893EAD\/data\/Containers\/Shared\/AppGroup\/1A7379E2-41BA-4F11-99DB-1388B77C4991\/rime-build",
+  "unhandledLetters" : 0,
+  "userBuild" : "none",
+  "userDataDirectory" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/C9DE50E8-FE11-47E9-96EC-F7F97C893EAD\/data\/Containers\/Data\/PluginKitPlugin\/5283EA39-1A37-4913-A502-1124BF75020C\/Library\/Application Support\/rime-user",
+  "userDataShared" : false,
+  "userDictionaryMode" : "off"
+}

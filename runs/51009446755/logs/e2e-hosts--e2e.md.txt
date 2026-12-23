@@ -1,0 +1,19 @@
+### Simulator end-to-end (Release, hosts)
+
+| step | result |
+| --- | --- |
+| install | ok (app with keyboard extension, test host) |
+| near-key correction | off for the user-dictionary tests |
+| two host apps take turns typing and learning (one dictionary, both phrases) | **FAIL** (see ui-hosts logs and screenshots) |
+| after the two hosts: the user dictionary folder exists with a CURRENT file | PASS (/Users/runner/Library/Developer/CoreSimulator/Devices/EAFB7D7F-D3A2-43D9-8773-ED77507214E7/data/Containers/Data/PluginKitPlugin/0599C1A6-3CCB-4CFD-A3F9-CE9CA0E30E37/Library/Application Support/rime-user) |
+| after the two hosts: no *.userdb.old (librime did not repair or rename the dictionary) | PASS (0 found) |
+| after the two hosts: user dictionary folders | 1 |
+| keyboard report (two hosts) | userDictionaryMode=learning unhandledLetters=0 engineReadyMs=119.36795711517334 firstCandidatesMs=9898.076891899109 |
+| two hosts: no letter fell through to plain text | PASS (unhandledLetters=0) |
+| kill keyboard process | killed pid 11726 |
+| kill -9 right after a commit (no hide, no deployment): the last word and the earlier one are both learned | **FAIL** (see ui-kill logs and screenshots) |
+| after the kill: the user dictionary folder exists with a CURRENT file | PASS (/Users/runner/Library/Developer/CoreSimulator/Devices/EAFB7D7F-D3A2-43D9-8773-ED77507214E7/data/Containers/Data/PluginKitPlugin/0599C1A6-3CCB-4CFD-A3F9-CE9CA0E30E37/Library/Application Support/rime-user) |
+| after the kill: no *.userdb.old (librime did not repair or rename the dictionary) | PASS (0 found) |
+| after the kill: user dictionary folders | 1 |
+| memory budget: the highest keyboard footprint of 0 samples <= 55 MB | **FAIL** (highest 0 MB; after typing n/a MB) |
+| failed checks | 3 |

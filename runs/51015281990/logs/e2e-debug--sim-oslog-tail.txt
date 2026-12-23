@@ -1,0 +1,400 @@
+2026-12-22 09:08:31.543 Df OrangeCell[17075:df70] [com.apple.PlugInKit:discovery] [d EF8D2F0D-50D8-4643-A524-3DA3AAEF71FD] <PKHost:0x10ae9f4c0> Completed discovery. Final # of matches: 1
+2026-12-22 09:08:31.543 Df OrangeCell[17075:df70] (UIKitCore) Successfully load keyboard extensions
+2026-12-22 09:08:31.544 A  OrangeCell[17075:df70] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-22 09:08:31.544 Df OrangeCell[17075:df70] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = (null), group_identifier = systemgroup.com.apple.configurationprofiles, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-22 09:08:31.544 A  OrangeCell[17075:df70] (libsystem_containermanager.dylib) container_query_t
+2026-12-22 09:08:31.544 Df OrangeCell[17075:df70] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [(null)](0), flags = 900000003
+2026-12-22 09:08:31.546 Df OrangeCell[17075:df70] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-22 09:08:31.546 A  OrangeCell[17075:df70] (libsystem_containermanager.dylib) container_copy_object
+2026-12-22 09:08:31.546 Df OrangeCell[17075:df70] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-22 09:08:31.546 Df OrangeCell[17075:df70] [com.apple.ManagedConfiguration:MC] Got system group container path from MCM for systemgroup.com.apple.configurationprofiles: /Users/runner/Library/Developer/CoreSimulator/Devices/54521D2A-652E-481F-9E3D-3FF7378FB55E/data/Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles
+2026-12-22 09:08:31.549 Df OrangeCell[17075:df70] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-22 09:08:31.550 Df OrangeCell[17075:df70] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-22 09:08:31.551 Df OrangeCell[17075:df70] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-22 09:08:31.594 Df OrangeCell[17075:df70] [com.apple.network:activity] <nw_activity 50:1 [345ECB14-BC09-43A4-8D0A-46CCAC5390BD] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 1994ms
+2026-12-22 09:08:31.594 Df OrangeCell[17075:df70] [com.apple.network:activity] <nw_activity 50:2 [FE1D1AFB-1C5F-4A40-816C-D84EA0134835] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 1994ms
+2026-12-22 09:08:31.594 Df OrangeCell[17075:df70] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [345ECB14-BC09-43A4-8D0A-46CCAC5390BD] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-22 09:08:31.594 Df OrangeCell[17075:df70] [com.apple.network:activity] Unset the global parent activity
+2026-12-22 09:08:31.594 Df OrangeCell[17075:df70] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-22 09:08:34.365 Df BackgroundShortcutRunner[10003:df85] [com.apple.PlugInKit:discovery] [d 633C96D0-9364-4C9B-9C8F-44FEEAF7FBA3] <PKHost:0x1098969c0> Beginning discovery for flags: 1024, point: com.apple.intents-ui-service
+2026-12-22 09:08:34.366 Df pkd[7839:d324] [com.apple.PlugInKit:discovery] [d 633C96D0-9364-4C9B-9C8F-44FEEAF7FBA3] Final plugin count: 0
+2026-12-22 09:08:34.367 Df BackgroundShortcutRunner[10003:df85] [com.apple.PlugInKit:discovery] [d 633C96D0-9364-4C9B-9C8F-44FEEAF7FBA3] <PKHost:0x1098969c0> Completed discovery. Final # of matches: 0
+2026-12-22 09:08:34.422 Df BackgroundShortcutRunner[10003:dbd5] [com.apple.PlugInKit:discovery] [d C6D22BF3-3539-4510-9FBD-7814DB9A14BA] <PKHost:0x1098969c0> Beginning discovery for flags: 1024, point: com.apple.intents-ui-service
+2026-12-22 09:08:34.423 Df pkd[7839:d324] [com.apple.PlugInKit:discovery] [d C6D22BF3-3539-4510-9FBD-7814DB9A14BA] Final plugin count: 0
+2026-12-22 09:08:34.423 Df BackgroundShortcutRunner[10003:dbd5] [com.apple.PlugInKit:discovery] [d C6D22BF3-3539-4510-9FBD-7814DB9A14BA] <PKHost:0x1098969c0> Completed discovery. Final # of matches: 0
+2026-12-22 09:08:52.364 Df OrangeCell[17587:e4ef] [com.apple.xpc:connection] [0x101bebe40] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-22 09:08:52.366 Df OrangeCell[17587:e4f0] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-22 09:08:52.368 Df OrangeCell[17587:e4f0] [com.apple.xpc:connection] [0x101bed280] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-22 09:08:52.370 Df OrangeCell[17587:e4ea] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-22 09:08:52.378 A  OrangeCell[17587:e4ef] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-22 09:08:52.386 Df OrangeCell[17587:e4ed] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-22 09:08:52.386 Df OrangeCell[17587:e4ed] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-22 09:08:52.386 Df OrangeCell[17587:e4ed] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x101bf3f90>
+2026-12-22 09:08:52.386 Df OrangeCell[17587:e4ed] [com.apple.runningboard:connection] Initializing connection
+2026-12-22 09:08:52.387 Df OrangeCell[17587:e4ed] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-22 09:08:52.387 Df OrangeCell[17587:e4ed] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-22 09:08:52.387 Df OrangeCell[17587:e4ed] [com.apple.xpc:connection] [0x102148280] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-22 09:08:52.387 Df OrangeCell[17587:e4ee] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-22 09:08:52.388 Df OrangeCell[17587:e4ea] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-22 09:08:52.389 Df OrangeCell[17587:e4ea] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-22 09:08:52.390 Df OrangeCell[17587:e4ea] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-22 09:08:52.391 Df OrangeCell[17587:e4ea] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-22 09:08:52.393 Df OrangeCell[17587:e4ea] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x1021088a0; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-22 09:08:52.394 Df OrangeCell[17587:e4ee] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-22 09:08:52.394 A  OrangeCell[17587:e4f0] (RunningBoardServices) didChangeInheritances
+2026-12-22 09:08:52.394 Df OrangeCell[17587:e4ea] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x1020d8780 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-22 09:08:52.394 Df OrangeCell[17587:e4ee] [com.apple.runningboard:connection] Identity resolved as app<io.github.ninmiao.orangecell((null))>
+2026-12-22 09:08:52.394 Df OrangeCell[17587:e4ea] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x1020d8780 com.apple.frontboard.systemappservices> sent handshake
+2026-12-22 09:08:52.395 Df OrangeCell[17587:e4ea] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x1021089e0>
+2026-12-22 09:08:52.396 Df OrangeCell[17587:e4ed] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x101bf3f90>
+2026-12-22 09:08:52.396 Df OrangeCell[17587:e4ed] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x102074b00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 923 (elapsed = 0).
+2026-12-22 09:08:52.396 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-22 09:08:52.398 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-22 09:08:52.398 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-22 09:08:52.399 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-22 09:08:52.399 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-22 09:08:52.400 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-22 09:08:52.401 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-22 09:08:52.401 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-22 09:08:52.402 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-22 09:08:52.402 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-22 09:08:52.403 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-22 09:08:52.403 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-22 09:08:52.403 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-22 09:08:52.404 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-22 09:08:52.404 Df OrangeCell[17587:e4ea] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x102148500> for initial
+2026-12-22 09:08:52.404 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-22 09:08:52.405 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-22 09:08:52.405 Df OrangeCell[17587:e4ea] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x102148500> for CADisplay KVO
+2026-12-22 09:08:52.405 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-22 09:08:52.405 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-22 09:08:52.406 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-22 09:08:52.406 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-22 09:08:52.407 Df OrangeCell[17587:e4ea] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-22 09:08:52.407 Df OrangeCell[17587:e4ea] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-22 09:08:52.407 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-22 09:08:52.408 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-22 09:08:52.410 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-22 09:08:52.410 Df OrangeCell[17587:e4ed] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-22 09:08:52.411 Df OrangeCell[17587:e4f3] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-22 09:08:52.413 Df OrangeCell[17587:e4ea] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-22 09:08:52.413 Df OrangeCell[17587:e4f3] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-22 09:08:52.414 Df OrangeCell[17587:e4ea] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-22 09:08:52.414 Df OrangeCell[17587:e4ea] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-22 09:08:52.414 Df OrangeCell[17587:e4ea] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-22 09:08:52.415 Df OrangeCell[17587:e4ea] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-22 09:08:52.417 Df OrangeCell[17587:e4f3] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-22 09:08:52.418 Df OrangeCell[17587:e4ea] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-22 09:08:52.429 Df OrangeCell[17587:e4f3] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-22 09:08:52.429 Df OrangeCell[17587:e4f3] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-22 09:08:52.432 Df OrangeCell[17587:e4ea] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-22 09:08:52.432 Df OrangeCell[17587:e4ea] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-22 09:08:52.432 Df OrangeCell[17587:e4ea] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-22 09:08:52.442 Df OrangeCell[17587:e4ea] [com.apple.xpc:connection] [0x102148a00] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-22 09:08:52.513 Df OrangeCell[17587:e4ea] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-22 09:08:52.513 Df OrangeCell[17587:e4ea] [com.apple.xpc:connection] [0x102148c80] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-22 09:08:52.517 Df OrangeCell[17587:e4ea] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-22 09:08:52.521 Df OrangeCell[17587:e4ea] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-22 09:08:52.522 Df OrangeCell[17587:e4ea] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:08:52.524 Df OrangeCell[17587:e4ea] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:08:52.524 Df OrangeCell[17587:e4ea] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x10223d260>; with scene: <UIWindowScene: 0x1020d4400>
+2026-12-22 09:08:52.525 Df OrangeCell[17587:e4ea] [com.apple.BacklightServices:scenes] 0x10202aeb0 setDelegate:<0x10202ad90 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:io.github.ninmiao.orangecell-default
+2026-12-22 09:08:52.528 Df OrangeCell[17587:e4ea] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:08:52.529 Df OrangeCell[17587:e4ea] [com.apple.UIKit:EventDeferring] [0x10223d420] Initialized with scene: <UIWindowScene: 0x1020d4400>; behavior: <_UIEventDeferringBehavior_iOS: 0x10210bec0>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-22 09:08:52.542 Df OrangeCell[17587:e4ef] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-22 09:08:52.544 Df OrangeCell[17587:e4ea] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10204adc0; process scope; status: target> was:none
+2026-12-22 09:08:52.544 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-22 09:08:52.544 Df OrangeCell[17587:e4ee] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-22 09:08:52.544 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x1020d4400; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default
+2026-12-22 09:08:52.545 Df OrangeCell[17587:e4ea] [com.apple.UIKit:EventDeferring] [0x10223d420] Scene target of event deferring environments did update: scene: 0x1020d4400; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-22 09:08:52.545 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x1020d4400; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default
+2026-12-22 09:08:52.545 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x10202a6d0: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-22 09:08:52.545 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-22 09:08:52.546 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x1020d4400; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x1020d4400: Window scene became target of keyboard environment
+2026-12-22 09:08:52.546 Df OrangeCell[17587:e4ea] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:08:52.548 Df OrangeCell[17587:e4ea] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:08:52.551 Df OrangeCell[17587:e4ea] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:08:52.632 Df OrangeCell[17587:e4ea] [com.apple.UIKit:Orientation] <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A) Scene updated orientation preferences: none -> ( Pu )
+2026-12-22 09:08:52.639 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-22 09:08:52.640 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x1020d4400: Window became key in scene: UIWindow: 0x10219c400; contextId: 0xD78F01C: reason: UIWindowScene: 0x1020d4400: Window requested to become key in scene: 0x10219c400
+2026-12-22 09:08:52.640 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x1020d4400; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10219c400; reason: UIWindowScene: 0x1020d4400: Window requested to become key in scene: 0x10219c400
+2026-12-22 09:08:52.640 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10219c400; contextId: 0xD78F01C; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default
+2026-12-22 09:08:52.640 Df OrangeCell[17587:e4ea] [com.apple.UIKit:EventDeferring] [0x10223d420] Begin local event deferring requested for token: 0x10204ba20; environments: 1; reason: UIWindowScene: 0x1020d4400: Begin event deferring in keyboardFocus for window: 0x10219c400
+2026-12-22 09:08:52.645 Df OrangeCell[17587:e4ea] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:08:52.647 Df OrangeCell[17587:e4ea] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:io.github.ninmiao.orangecell-default  persistentID: 8C4C2DE6-5756-4CA6-843D-3454F653223A
+2026-12-22 09:08:52.647 Df OrangeCell[17587:e4ea] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-22 09:08:52.648 Df OrangeCell[17587:e4ea] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-22 09:08:52.648 Df OrangeCell[17587:e4ea] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-22 09:08:52.649 Df OrangeCell[17587:e4ee] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10204adc0; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default; status: ancestor> was:target
+2026-12-22 09:08:52.649 Df OrangeCell[17587:e4ea] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-22 09:08:52.650 Df OrangeCell[17587:e4ee] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-22 09:08:52.651 Df OrangeCell[17587:e4ea] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:08:52.652 Df OrangeCell[17587:e4ee] [com.apple.xpc:session] [0x1021a0fa0] Session created.
+2026-12-22 09:08:52.652 Df OrangeCell[17587:e4ee] [com.apple.xpc:session] [0x1021a0fa0] Session created from connection [0x1023d6e40]
+2026-12-22 09:08:52.652 Df OrangeCell[17587:e4ee] [com.apple.xpc:connection] [0x1023d6e40] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-22 09:08:52.652 Df OrangeCell[17587:e4ee] [com.apple.xpc:session] [0x1021a0fa0] Session activated
+2026-12-22 09:08:52.659 A  OrangeCell[17587:e4ea] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-22 09:08:52.673 A  OrangeCell[17587:e4ee] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 09:08:52.673 Df OrangeCell[17587:e4ee] [com.apple.containermanager:xpc] Requesting app group container lookup; identifier = group.io.github.ninmiao.orangecell, euid = 501, uid = 501, platform = 7
+2026-12-22 09:08:52.691 A  OrangeCell[17587:e4ea] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 09:08:52.691 Df OrangeCell[17587:e4ea] [com.apple.containermanager:xpc] Requesting app group container lookup; identifier = group.io.github.ninmiao.orangecell, euid = 501, uid = 501, platform = 7
+2026-12-22 09:08:52.696 Df OrangeCell[17587:e4ea] [com.apple.containermanager:sandbox] Consumed sandbox extension; path = [/Users/runner/Library/Developer/CoreSimulator/Devices/54521D2A-652E-481F-9E3D-3FF7378FB55E/data/Containers/Shared/AppGroup/4000F48E-8A46-4FA4-9CBB-94761F52B980], handle = 0
+2026-12-22 09:08:52.696 Df OrangeCell[17587:e4ea] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 09:08:52.704 A  OrangeCell[17587:e4ea] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 09:08:52.704 Df OrangeCell[17587:e4ea] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 09:08:52.734 Df OrangeCell[17587:e4ef] [com.apple.xpc:connection] [0x1023d5540] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-22 09:08:52.755 Df OrangeCell[17587:e4ea] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-22 09:08:52.801 Df OrangeCell[17587:e4ea] [com.apple.FileURL:default] kExcludedFromBackupXattrName set on path: /Users/runner/Library/Developer/CoreSimulator/Devices/54521D2A-652E-481F-9E3D-3FF7378FB55E/data/Containers/Shared/AppGroup/4000F48E-8A46-4FA4-9CBB-94761F52B980/exchange
+2026-12-22 09:08:52.801 A  OrangeCell[17587:e4ea] (Security) SecItemDelete_ios
+2026-12-22 09:08:52.801 Df OrangeCell[17587:e4ea] [com.apple.securityd:secitemratelimit] Not internal release, disabling SIRL
+2026-12-22 09:08:52.802 Df OrangeCell[17587:e4ea] [com.apple.securityd:thread-local-client-debug] SecSecurityClientGet new thread!
+2026-12-22 09:08:52.802 Df OrangeCell[17587:e4ea] [com.apple.securityd:keychain] System Keychain Always Supported set via feature flag to disabled
+2026-12-22 09:08:52.802 Df OrangeCell[17587:e4ea] [com.apple.xpc:connection] [0x104e24000] activating connection: mach=true listener=false peer=false name=com.apple.securityd
+2026-12-22 09:08:52.804 A  OrangeCell[17587:e4ea] (Security) SecItemCopyMatching_ios
+2026-12-22 09:08:52.899 A  OrangeCell[17587:e4f3] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 09:08:52.899 Df OrangeCell[17587:e4f3] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 09:08:52.906 A  OrangeCell[17587:e4f3] (Security) SecItemCopyMatching_ios
+2026-12-22 09:08:52.906 Df OrangeCell[17587:e4f3] [com.apple.securityd:thread-local-client-debug] SecSecurityClientGet new thread!
+2026-12-22 09:08:52.942 A  OrangeCell[17587:e4f3] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 09:08:52.942 Df OrangeCell[17587:e4f3] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 09:08:52.945 A  OrangeCell[17587:e4f3] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 09:08:52.945 Df OrangeCell[17587:e4f3] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 09:08:52.947 A  OrangeCell[17587:e4f3] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 09:08:52.947 Df OrangeCell[17587:e4f3] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 09:08:53.000 Df OrangeCell[17587:e4ee] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 09:08:53.020 Df OrangeCell[17587:e4ea] [com.apple.UIKit:_UIVisualStyleRegistry] Note: no default visual style class registered as fallback for stylable class UIActivityIndicatorView
+2026-12-22 09:08:53.020 Df OrangeCell[17587:e4ea] [com.apple.UIKit:_UIVisualStyleRegistry] Note: no default visual style class registered as fallback for stylable class UIActivityIndicatorView
+2026-12-22 09:08:53.085 Df OrangeCell[17587:e4ea] [com.apple.xpc:connection] [0x11ba1e800] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-22 09:08:53.091 Df OrangeCell[17587:e4ea] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [48972118-E574-4370-BBDA-D04CFF25C381] (reporting strategy default)>
+2026-12-22 09:08:53.091 Df OrangeCell[17587:e4ea] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [96F268B7-BBB7-4FE2-B836-C2ACB9A533AB] (reporting strategy default)>
+2026-12-22 09:08:53.091 Df OrangeCell[17587:e4ea] [com.apple.network:activity] Set activity <nw_activity 50:1 [48972118-E574-4370-BBDA-D04CFF25C381] (reporting strategy default)> as the global parent
+2026-12-22 09:08:53.091 Df OrangeCell[17587:e4ea] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-22 09:08:53.091 Df OrangeCell[17587:e4ea] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x102074b00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 923 (elapsed = 0), _expireHandler: (null)
+2026-12-22 09:08:53.091 Df OrangeCell[17587:e4ea] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x101bf3f90> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x102074b00>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 923 (elapsed = 0))
+2026-12-22 09:08:53.091 Df OrangeCell[17587:e4ea] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x101bf3f90> for task identifier: 1
+2026-12-22 09:08:53.094 A  OrangeCell[17587:e4f3] (RunningBoardServices) didChangeInheritances
+2026-12-22 09:08:53.096 Df OrangeCell[17587:e4ea] [com.apple.UIKit:EventDeferring] [0x10223d420] Scene target of event deferring environments did update: scene: 0x1020d4400; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-22 09:08:53.096 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x1020d4400; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default
+2026-12-22 09:08:53.098 A  OrangeCell[17587:e4f3] (RunningBoardServices) didChangeInheritances
+2026-12-22 09:08:53.098 Df OrangeCell[17587:e4ea] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-22 09:08:53.098 Df OrangeCell[17587:e4ea] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-22 09:08:53.099 Df OrangeCell[17587:e4ea] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:io.github.ninmiao.orangecell-default  persistentID: 8C4C2DE6-5756-4CA6-843D-3454F653223A
+2026-12-22 09:08:53.099 Df OrangeCell[17587:e4ea] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:08:53.099 Df OrangeCell[17587:e4ea] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020d4400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:08:53.100 Df OrangeCell[17587:e4ea] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:io.github.ninmiao.orangecell-default  persistentID: 8C4C2DE6-5756-4CA6-843D-3454F653223A
+2026-12-22 09:08:53.100 Df OrangeCell[17587:e4ea] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-22 09:08:53.100 Df OrangeCell[17587:e4ea] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-22 09:08:53.102 Df OrangeCell[17587:e4ea] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-22 09:08:53.195 A  OrangeCell[17587:e4ee] (RunningBoardServices) didChangeInheritances
+2026-12-22 09:08:53.528 Df OrangeCell[17587:e4ea] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-22 09:08:53.529 Df OrangeCell[17587:e4ea] [com.apple.xpc:connection] [0x11b8c8140] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-22 09:08:53.533 Df OrangeCell[17587:e4ea] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-22 09:08:53.542 Df OrangeCell[17587:e4ea] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-22 09:08:53.542 Df OrangeCell[17587:e4ea] [com.apple.xpc:connection] [0x11b8c92c0] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-22 09:08:53.542 A  OrangeCell[17587:e4ea] (PlugInKit) discovery
+2026-12-22 09:08:53.542 Df OrangeCell[17587:e4ea] [com.apple.PlugInKit:discovery] [d 0B28E2DA-C475-4703-8C47-D0A86E9A6931] <PKHost:0x11bbf1ec0> Beginning discovery for flags: 1024, point: com.apple.keyboard-service
+2026-12-22 09:08:53.547 Df pkd[7839:e42d] [com.apple.PlugInKit:discovery] [d 0B28E2DA-C475-4703-8C47-D0A86E9A6931] Final plugin count: 1
+2026-12-22 09:08:53.549 Df OrangeCell[17587:e4ea] [com.apple.PlugInKit:discovery] [d 0B28E2DA-C475-4703-8C47-D0A86E9A6931] <PKHost:0x11bbf1ec0> Completed discovery. Final # of matches: 1
+2026-12-22 09:08:53.549 A  OrangeCell[17587:e4ee] (RunningBoardServices) didChangeInheritances
+2026-12-22 09:08:53.550 Df OrangeCell[17587:e4ea] (UIKitCore) Successfully load keyboard extensions
+2026-12-22 09:08:53.551 A  OrangeCell[17587:e4ea] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-22 09:08:53.551 Df OrangeCell[17587:e4ea] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = (null), group_identifier = systemgroup.com.apple.configurationprofiles, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-22 09:08:53.551 A  OrangeCell[17587:e4ea] (libsystem_containermanager.dylib) container_query_t
+2026-12-22 09:08:53.551 Df OrangeCell[17587:e4ea] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [(null)](0), flags = 900000003
+2026-12-22 09:08:53.557 Df OrangeCell[17587:e4ea] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-22 09:08:53.557 A  OrangeCell[17587:e4ea] (libsystem_containermanager.dylib) container_copy_object
+2026-12-22 09:08:53.557 Df OrangeCell[17587:e4ea] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-22 09:08:53.557 Df OrangeCell[17587:e4ea] [com.apple.ManagedConfiguration:MC] Got system group container path from MCM for systemgroup.com.apple.configurationprofiles: /Users/runner/Library/Developer/CoreSimulator/Devices/54521D2A-652E-481F-9E3D-3FF7378FB55E/data/Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles
+2026-12-22 09:08:53.561 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-22 09:08:53.561 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-22 09:08:53.562 Df OrangeCell[17587:e4ea] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-22 09:08:53.607 Df OrangeCell[17587:e4ea] [com.apple.network:activity] <nw_activity 50:1 [48972118-E574-4370-BBDA-D04CFF25C381] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 2320ms
+2026-12-22 09:08:53.607 Df OrangeCell[17587:e4ea] [com.apple.network:activity] <nw_activity 50:2 [96F268B7-BBB7-4FE2-B836-C2ACB9A533AB] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 2320ms
+2026-12-22 09:08:53.607 Df OrangeCell[17587:e4ea] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [48972118-E574-4370-BBDA-D04CFF25C381] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-22 09:08:53.607 Df OrangeCell[17587:e4ea] [com.apple.network:activity] Unset the global parent activity
+2026-12-22 09:08:53.607 Df OrangeCell[17587:e4ea] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-22 09:09:03.521 Df OrangeCell[17756:e6a7] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-22 09:09:03.522 Df OrangeCell[17756:e6ae] [com.apple.xpc:connection] [0x101929110] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-22 09:09:03.522 Df OrangeCell[17756:e6b0] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-22 09:09:03.524 Df OrangeCell[17756:e6b0] [com.apple.xpc:connection] [0x10192a070] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-22 09:09:03.530 Df OrangeCell[17756:e6ae] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-22 09:09:03.532 A  OrangeCell[17756:e6af] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-22 09:09:03.537 Df OrangeCell[17756:e6ae] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-22 09:09:03.537 Df OrangeCell[17756:e6ae] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x101928f70>
+2026-12-22 09:09:03.537 Df OrangeCell[17756:e6ae] [com.apple.runningboard:connection] Initializing connection
+2026-12-22 09:09:03.538 Df OrangeCell[17756:e6ae] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-22 09:09:03.538 Df OrangeCell[17756:e6ae] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-22 09:09:03.538 Df OrangeCell[17756:e6ae] [com.apple.xpc:connection] [0x102144280] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-22 09:09:03.539 Df OrangeCell[17756:e6b1] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-22 09:09:03.539 Df OrangeCell[17756:e6a7] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-22 09:09:03.540 Df OrangeCell[17756:e6a7] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-22 09:09:03.541 Df OrangeCell[17756:e6a7] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-22 09:09:03.542 Df OrangeCell[17756:e6b1] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-22 09:09:03.542 Df OrangeCell[17756:e6b1] [com.apple.runningboard:connection] Identity resolved as app<io.github.ninmiao.orangecell((null))>
+2026-12-22 09:09:03.542 Df OrangeCell[17756:e6a7] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-22 09:09:03.543 Df OrangeCell[17756:e6ae] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x101928f70>
+2026-12-22 09:09:03.543 A  OrangeCell[17756:e6b0] (RunningBoardServices) didChangeInheritances
+2026-12-22 09:09:03.543 Df OrangeCell[17756:e6ae] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x102070f40>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 934 (elapsed = 0).
+2026-12-22 09:09:03.544 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-22 09:09:03.545 Df OrangeCell[17756:e6a7] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x10210ca80; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-22 09:09:03.545 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-22 09:09:03.545 Df OrangeCell[17756:e6a7] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x1020ece60 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-22 09:09:03.546 Df OrangeCell[17756:e6a7] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x1020ece60 com.apple.frontboard.systemappservices> sent handshake
+2026-12-22 09:09:03.547 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-22 09:09:03.547 Df OrangeCell[17756:e6a7] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x10210ce00>
+2026-12-22 09:09:03.548 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-22 09:09:03.548 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-22 09:09:03.550 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-22 09:09:03.551 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-22 09:09:03.551 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-22 09:09:03.551 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-22 09:09:03.552 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-22 09:09:03.552 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-22 09:09:03.552 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-22 09:09:03.552 Df OrangeCell[17756:e6a7] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x102144500> for initial
+2026-12-22 09:09:03.552 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-22 09:09:03.553 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-22 09:09:03.553 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-22 09:09:03.553 Df OrangeCell[17756:e6a7] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x102144500> for CADisplay KVO
+2026-12-22 09:09:03.553 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-22 09:09:03.553 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-22 09:09:03.554 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-22 09:09:03.554 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-22 09:09:03.554 Df OrangeCell[17756:e6a7] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-22 09:09:03.554 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-22 09:09:03.554 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-22 09:09:03.554 Df OrangeCell[17756:e6a7] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-22 09:09:03.555 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-22 09:09:03.556 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-22 09:09:03.556 Df OrangeCell[17756:e6ae] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-22 09:09:03.557 Df OrangeCell[17756:e6b4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-22 09:09:03.560 Df OrangeCell[17756:e6b4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-22 09:09:03.563 Df OrangeCell[17756:e6a7] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-22 09:09:03.564 Df OrangeCell[17756:e6a7] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-22 09:09:03.565 Df OrangeCell[17756:e6b4] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-22 09:09:03.566 Df OrangeCell[17756:e6b4] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-22 09:09:03.566 Df OrangeCell[17756:e6b4] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-22 09:09:03.567 Df OrangeCell[17756:e6a7] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-22 09:09:03.568 Df OrangeCell[17756:e6a7] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-22 09:09:03.579 Df OrangeCell[17756:e6a7] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-22 09:09:03.584 Df OrangeCell[17756:e6a7] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-22 09:09:03.586 Df OrangeCell[17756:e6a7] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-22 09:09:03.586 Df OrangeCell[17756:e6a7] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-22 09:09:03.586 Df OrangeCell[17756:e6a7] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-22 09:09:03.594 Df OrangeCell[17756:e6a7] [com.apple.xpc:connection] [0x102144a00] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-22 09:09:03.659 Df OrangeCell[17756:e6a7] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-22 09:09:03.659 Df OrangeCell[17756:e6a7] [com.apple.xpc:connection] [0x102144c80] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-22 09:09:03.662 Df OrangeCell[17756:e6a7] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-22 09:09:03.665 Df OrangeCell[17756:e6b0] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-22 09:09:03.669 Df OrangeCell[17756:e6a7] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-22 09:09:03.669 Df OrangeCell[17756:e6a7] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x101928f70>
+2026-12-22 09:09:03.670 Df OrangeCell[17756:e6a7] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x101928f70>
+2026-12-22 09:09:03.670 Df OrangeCell[17756:e6a7] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x102219840>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 934 (elapsed = 0).
+2026-12-22 09:09:03.671 Df OrangeCell[17756:e6a7] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-22 09:09:03.672 Df OrangeCell[17756:e6a7] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:09:03.673 Df OrangeCell[17756:e6a7] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:09:03.674 Df OrangeCell[17756:e6a7] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x10221d6c0>; with scene: <UIWindowScene: 0x1020dc400>
+2026-12-22 09:09:03.674 Df OrangeCell[17756:e6a7] [com.apple.BacklightServices:scenes] 0x10202abb0 setDelegate:<0x10202ac70 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:io.github.ninmiao.orangecell-default
+2026-12-22 09:09:03.675 Df OrangeCell[17756:e6a7] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:09:03.675 Df OrangeCell[17756:e6a7] [com.apple.UIKit:EventDeferring] [0x10221cee0] Initialized with scene: <UIWindowScene: 0x1020dc400>; behavior: <_UIEventDeferringBehavior_iOS: 0x10238c080>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-22 09:09:03.678 Df OrangeCell[17756:e6a7] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10204af40; process scope; status: target> was:none
+2026-12-22 09:09:03.678 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-22 09:09:03.679 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x1020dc400; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default
+2026-12-22 09:09:03.679 Df OrangeCell[17756:e6a7] [com.apple.UIKit:EventDeferring] [0x10221cee0] Scene target of event deferring environments did update: scene: 0x1020dc400; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-22 09:09:03.679 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x1020dc400; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default
+2026-12-22 09:09:03.679 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x10202af10: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-22 09:09:03.679 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-22 09:09:03.679 Df OrangeCell[17756:e6af] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-22 09:09:03.679 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x1020dc400; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x1020dc400: Window scene became target of keyboard environment
+2026-12-22 09:09:03.679 Df OrangeCell[17756:e6a7] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:09:03.681 Df OrangeCell[17756:e6a7] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:09:03.685 Df OrangeCell[17756:e6a7] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:09:03.764 Df OrangeCell[17756:e6a7] [com.apple.UIKit:Orientation] <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A) Scene updated orientation preferences: none -> ( Pu )
+2026-12-22 09:09:03.773 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-22 09:09:03.773 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x1020dc400: Window became key in scene: UIWindow: 0x10219c400; contextId: 0xFD6434DE: reason: UIWindowScene: 0x1020dc400: Window requested to become key in scene: 0x10219c400
+2026-12-22 09:09:03.773 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x1020dc400; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10219c400; reason: UIWindowScene: 0x1020dc400: Window requested to become key in scene: 0x10219c400
+2026-12-22 09:09:03.773 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10219c400; contextId: 0xFD6434DE; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default
+2026-12-22 09:09:03.773 Df OrangeCell[17756:e6a7] [com.apple.UIKit:EventDeferring] [0x10221cee0] Begin local event deferring requested for token: 0x102048b40; environments: 1; reason: UIWindowScene: 0x1020dc400: Begin event deferring in keyboardFocus for window: 0x10219c400
+2026-12-22 09:09:03.776 Df OrangeCell[17756:e6a7] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:09:03.777 Df OrangeCell[17756:e6a7] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:io.github.ninmiao.orangecell-default  persistentID: 8C4C2DE6-5756-4CA6-843D-3454F653223A
+2026-12-22 09:09:03.778 Df OrangeCell[17756:e6a7] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-22 09:09:03.778 Df OrangeCell[17756:e6a7] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-22 09:09:03.779 Df OrangeCell[17756:e6a7] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-22 09:09:03.779 Df OrangeCell[17756:e6a7] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-22 09:09:03.780 Df OrangeCell[17756:e6ae] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10204af40; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default; status: ancestor> was:target
+2026-12-22 09:09:03.781 Df OrangeCell[17756:e6af] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-22 09:09:03.781 Df OrangeCell[17756:e6a7] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:09:03.782 Df OrangeCell[17756:e6af] [com.apple.xpc:session] [0x1021a4780] Session created.
+2026-12-22 09:09:03.782 Df OrangeCell[17756:e6af] [com.apple.xpc:session] [0x1021a4780] Session created from connection [0x1023d6e40]
+2026-12-22 09:09:03.782 Df OrangeCell[17756:e6af] [com.apple.xpc:connection] [0x1023d6e40] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-22 09:09:03.782 Df OrangeCell[17756:e6af] [com.apple.xpc:session] [0x1021a4780] Session activated
+2026-12-22 09:09:03.789 A  OrangeCell[17756:e6a7] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-22 09:09:03.819 A  OrangeCell[17756:e6a7] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 09:09:03.819 Df OrangeCell[17756:e6a7] [com.apple.containermanager:xpc] Requesting app group container lookup; identifier = group.io.github.ninmiao.orangecell, euid = 501, uid = 501, platform = 7
+2026-12-22 09:09:03.823 Df OrangeCell[17756:e6a7] [com.apple.containermanager:sandbox] Consumed sandbox extension; path = [/Users/runner/Library/Developer/CoreSimulator/Devices/54521D2A-652E-481F-9E3D-3FF7378FB55E/data/Containers/Shared/AppGroup/4000F48E-8A46-4FA4-9CBB-94761F52B980], handle = 0
+2026-12-22 09:09:03.823 Df OrangeCell[17756:e6a7] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 09:09:03.829 A  OrangeCell[17756:e6a7] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 09:09:03.829 Df OrangeCell[17756:e6a7] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 09:09:03.856 Df OrangeCell[17756:e6b1] [com.apple.xpc:connection] [0x1023d5540] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-22 09:09:03.875 Df OrangeCell[17756:e6a7] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-22 09:09:03.884 A  OrangeCell[17756:e6af] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 09:09:03.884 Df OrangeCell[17756:e6af] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 09:09:03.905 Df OrangeCell[17756:e6a7] [com.apple.FileURL:default] kExcludedFromBackupXattrName set on path: /Users/runner/Library/Developer/CoreSimulator/Devices/54521D2A-652E-481F-9E3D-3FF7378FB55E/data/Containers/Shared/AppGroup/4000F48E-8A46-4FA4-9CBB-94761F52B980/exchange
+2026-12-22 09:09:03.906 A  OrangeCell[17756:e6a7] (Security) SecItemDelete_ios
+2026-12-22 09:09:03.906 Df OrangeCell[17756:e6a7] [com.apple.securityd:secitemratelimit] Not internal release, disabling SIRL
+2026-12-22 09:09:03.906 Df OrangeCell[17756:e6a7] [com.apple.securityd:thread-local-client-debug] SecSecurityClientGet new thread!
+2026-12-22 09:09:03.907 Df OrangeCell[17756:e6a7] [com.apple.securityd:keychain] System Keychain Always Supported set via feature flag to disabled
+2026-12-22 09:09:03.907 Df OrangeCell[17756:e6a7] [com.apple.xpc:connection] [0x104e2c000] activating connection: mach=true listener=false peer=false name=com.apple.securityd
+2026-12-22 09:09:03.909 A  OrangeCell[17756:e6a7] (Security) SecItemCopyMatching_ios
+2026-12-22 09:09:04.190 Df OrangeCell[17756:e6b1] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-22 09:09:04.190 Df OrangeCell[17756:e6b1] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x102219840>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 934 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-22 09:09:04.190 Df OrangeCell[17756:e6b1] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x101928f70> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x102219840>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 934 (elapsed = 0))
+2026-12-22 09:09:04.370 Df OrangeCell[17756:e6a7] [com.apple.xpc:connection] [0x113e78b40] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-22 09:09:04.375 Df OrangeCell[17756:e6a7] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [48A9698C-8089-461E-9028-006D74401CE4] (reporting strategy default)>
+2026-12-22 09:09:04.375 Df OrangeCell[17756:e6a7] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [A9A9F7F8-3915-4DCE-BE76-E3DA722DA9B6] (reporting strategy default)>
+2026-12-22 09:09:04.375 Df OrangeCell[17756:e6a7] [com.apple.network:activity] Set activity <nw_activity 50:1 [48A9698C-8089-461E-9028-006D74401CE4] (reporting strategy default)> as the global parent
+2026-12-22 09:09:04.375 Df OrangeCell[17756:e6a7] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-22 09:09:04.375 Df OrangeCell[17756:e6a7] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x102070f40>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 934 (elapsed = 1), _expireHandler: (null)
+2026-12-22 09:09:04.375 Df OrangeCell[17756:e6a7] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x101928f70> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x102070f40>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 934 (elapsed = 1))
+2026-12-22 09:09:04.375 Df OrangeCell[17756:e6a7] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x101928f70> for task identifier: 1
+2026-12-22 09:09:04.376 Df OrangeCell[17756:e6a7] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-22 09:09:04.377 Df OrangeCell[17756:e6a7] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:io.github.ninmiao.orangecell-default  persistentID: 8C4C2DE6-5756-4CA6-843D-3454F653223A
+2026-12-22 09:09:04.377 Df OrangeCell[17756:e6a7] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:09:04.378 A  OrangeCell[17756:e6b1] (RunningBoardServices) didChangeInheritances
+2026-12-22 09:09:04.382 A  OrangeCell[17756:e6af] (RunningBoardServices) didChangeInheritances
+2026-12-22 09:09:04.383 Df OrangeCell[17756:e6a7] [com.apple.UIKit:EventDeferring] [0x10221cee0] Scene target of event deferring environments did update: scene: 0x1020dc400; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-22 09:09:04.383 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x1020dc400; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default
+2026-12-22 09:09:04.387 Df OrangeCell[17756:e6a7] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-22 09:09:04.391 Df OrangeCell[17756:e6a7] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x1020dc400> (8C4C2DE6-5756-4CA6-843D-3454F653223A)
+2026-12-22 09:09:04.392 Df OrangeCell[17756:e6a7] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:io.github.ninmiao.orangecell-default  persistentID: 8C4C2DE6-5756-4CA6-843D-3454F653223A
+2026-12-22 09:09:04.393 Df OrangeCell[17756:e6a7] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-22 09:09:04.393 Df OrangeCell[17756:e6a7] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-22 09:09:04.394 Df OrangeCell[17756:e6a7] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-22 09:09:04.396 Df OrangeCell[17756:e6a7] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-22 09:09:04.396 Df OrangeCell[17756:e6a7] [com.apple.xpc:connection] [0x113e788c0] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-22 09:09:04.399 Df OrangeCell[17756:e6a7] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-22 09:09:04.405 Df OrangeCell[17756:e6a7] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-22 09:09:04.405 Df OrangeCell[17756:e6a7] [com.apple.xpc:connection] [0x113e79180] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-22 09:09:04.405 A  OrangeCell[17756:e6a7] (PlugInKit) discovery
+2026-12-22 09:09:04.405 Df OrangeCell[17756:e6a7] [com.apple.PlugInKit:discovery] [d E332FB73-1A1D-410D-911E-715D1668803B] <PKHost:0x113e3a080> Beginning discovery for flags: 1024, point: com.apple.keyboard-service
+2026-12-22 09:09:04.408 Df pkd[7839:e42d] [com.apple.PlugInKit:discovery] [d E332FB73-1A1D-410D-911E-715D1668803B] Final plugin count: 1
+2026-12-22 09:09:04.409 Df OrangeCell[17756:e6a7] [com.apple.PlugInKit:discovery] [d E332FB73-1A1D-410D-911E-715D1668803B] <PKHost:0x113e3a080> Completed discovery. Final # of matches: 1
+2026-12-22 09:09:04.409 Df OrangeCell[17756:e6a7] (UIKitCore) Successfully load keyboard extensions
+2026-12-22 09:09:04.411 A  OrangeCell[17756:e6a7] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-22 09:09:04.412 Df OrangeCell[17756:e6a7] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = (null), group_identifier = systemgroup.com.apple.configurationprofiles, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-22 09:09:04.412 A  OrangeCell[17756:e6a7] (libsystem_containermanager.dylib) container_query_t
+2026-12-22 09:09:04.412 Df OrangeCell[17756:e6a7] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [(null)](0), flags = 900000003
+2026-12-22 09:09:04.421 Df OrangeCell[17756:e6a7] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-22 09:09:04.422 A  OrangeCell[17756:e6a7] (libsystem_containermanager.dylib) container_copy_object
+2026-12-22 09:09:04.422 Df OrangeCell[17756:e6a7] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-22 09:09:04.422 Df OrangeCell[17756:e6a7] [com.apple.ManagedConfiguration:MC] Got system group container path from MCM for systemgroup.com.apple.configurationprofiles: /Users/runner/Library/Developer/CoreSimulator/Devices/54521D2A-652E-481F-9E3D-3FF7378FB55E/data/Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles
+2026-12-22 09:09:04.432 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-22 09:09:04.433 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-22 09:09:04.434 Df OrangeCell[17756:e6a7] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-22 09:09:04.485 A  OrangeCell[17756:e6ae] (RunningBoardServices) didChangeInheritances
+2026-12-22 09:09:04.505 Df OrangeCell[17756:e6a7] [com.apple.network:activity] <nw_activity 50:1 [48A9698C-8089-461E-9028-006D74401CE4] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 1951ms
+2026-12-22 09:09:04.505 Df OrangeCell[17756:e6a7] [com.apple.network:activity] <nw_activity 50:2 [A9A9F7F8-3915-4DCE-BE76-E3DA722DA9B6] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 1951ms
+2026-12-22 09:09:04.505 Df OrangeCell[17756:e6a7] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [48A9698C-8089-461E-9028-006D74401CE4] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-22 09:09:04.505 Df OrangeCell[17756:e6a7] [com.apple.network:activity] Unset the global parent activity
+2026-12-22 09:09:04.505 Df OrangeCell[17756:e6a7] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-22 09:09:04.610 A  OrangeCell[17756:e6b1] (RunningBoardServices) didChangeInheritances

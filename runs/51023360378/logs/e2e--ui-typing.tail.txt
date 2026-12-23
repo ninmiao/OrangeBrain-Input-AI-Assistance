@@ -1,0 +1,30 @@
+    t =   142.06s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (341.7, 627.0)
+    t =   142.06s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =   142.06s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   142.18s     Check for interrupting elements affecting "OCTestHost" Application
+    t =   142.44s     Synthesize event
+    t =   142.46s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   142.54s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   142.61s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   142.95s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =   143.22s Find the "oc.testhost.field" TextField
+    t =   143.53s Added attachment named 'system-5-english'
+OCUI helper footprint-typing: answered
+    t =   204.26s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testRealExtensionTypesChineseAndEnglish]' passed (204.749 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 09:48:44.595.
+	 Executed 1 test, with 0 failures (0 unexpected) in 204.749 (204.752) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 09:48:44.597.
+	 Executed 1 test, with 0 failures (0 unexpected) in 204.749 (204.754) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 09:48:44.598.
+	 Executed 1 test, with 0 failures (0 unexpected) in 204.749 (204.756) seconds
+2026-12-22 09:48:47.188 xcodebuild[10911:39113] [MT] IDETestOperationsObserverDebug: 242.554 elapsed -- Testing started completed.
+2026-12-22 09:48:47.188 xcodebuild[10911:39113] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 09:48:47.188 xcodebuild[10911:39113] [MT] IDETestOperationsObserverDebug: 242.554 sec, +242.554 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-typing.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

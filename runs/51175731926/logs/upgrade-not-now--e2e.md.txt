@@ -1,0 +1,17 @@
+### iOS custom model, not-now
+
+| step | result |
+| --- | --- |
+| versions | 0.3.88 -> 0.3.89 |
+| Allow Full Access | PASS  |
+| keyboard process footprint after learned (Release, pid 11277) | 47.0 MB |
+| no letter fell through to plain text in 中 mode (until learned) | PASS (unhandledLetters=0) |
+| the keyboard learns 种过 (in 0.3.89) | PASS  |
+| now: version 0.3.89 is installed | PASS (found 0.3.89) |
+| 暂不打开 is final; the switch asks, can be cancelled, and works without a password | PASS  |
+| after the switch: learning, backupReady, encryptBackup = true true false | PASS (found true true false) |
+| backup without a password | PASS  |
+| no readable copy of the learned words in the shared folder | PASS  |
+| backups | OrangeCell-ios-20261222-214511.ocbackup  |
+| no crash report of the app or the keyboard | PASS  |
+| failed checks | 0 |

@@ -1,0 +1,30 @@
+    t =    68.92s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (341.7, 627.0)
+    t =    68.92s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    68.93s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    68.98s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    69.03s     Synthesize event
+    t =    69.03s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    69.06s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    69.09s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    69.42s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    69.67s Find the "oc.testhost.field" TextField
+    t =    69.88s Added attachment named 'system-5-english'
+OCUI helper footprint-typing: answered
+    t =    87.70s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testRealExtensionTypesChineseAndEnglish]' passed (87.984 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-23 08:19:21.185.
+	 Executed 1 test, with 0 failures (0 unexpected) in 87.984 (87.988) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-23 08:19:21.185.
+	 Executed 1 test, with 0 failures (0 unexpected) in 87.984 (87.989) seconds
+Test Suite 'Selected tests' passed at 2026-12-23 08:19:21.186.
+	 Executed 1 test, with 0 failures (0 unexpected) in 87.984 (87.990) seconds
+2026-12-23 08:19:22.446 xcodebuild[8695:28719] [MT] IDETestOperationsObserverDebug: 109.945 elapsed -- Testing started completed.
+2026-12-23 08:19:22.446 xcodebuild[8695:28719] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 08:19:22.446 xcodebuild[8695:28719] [MT] IDETestOperationsObserverDebug: 109.945 sec, +109.945 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-typing.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

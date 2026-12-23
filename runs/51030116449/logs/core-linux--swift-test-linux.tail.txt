@@ -1,0 +1,40 @@
+Test Case 'TextTraitsTests.testTwoQuickInsertsAreBothOurs' started at 2026-12-22 10:09:46.997
+Test Case 'TextTraitsTests.testTwoQuickInsertsAreBothOurs' passed (0.0 seconds)
+Test Case 'TextTraitsTests.testWordsCapitaliseAfterWhiteSpaceAndAllCharactersAlways' started at 2026-12-22 10:09:46.997
+Test Case 'TextTraitsTests.testWordsCapitaliseAfterWhiteSpaceAndAllCharactersAlways' passed (0.003 seconds)
+Test Suite 'TextTraitsTests' passed at 2026-12-22 10:09:47.000
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'UserDataExchangeTests' started at 2026-12-22 10:09:47.000
+Test Case 'UserDataExchangeTests.testAMergeBringsItsFilesAndTheKeyboardRemovesThem' started at 2026-12-22 10:09:47.000
+Test Case 'UserDataExchangeTests.testAMergeBringsItsFilesAndTheKeyboardRemovesThem' passed (0.004 seconds)
+Test Case 'UserDataExchangeTests.testAnExportIsAnsweredOnceAndLeavesNothingReadable' started at 2026-12-22 10:09:47.004
+Test Case 'UserDataExchangeTests.testAnExportIsAnsweredOnceAndLeavesNothingReadable' passed (0.003 seconds)
+Test Case 'UserDataExchangeTests.testAnOldRequestIsDropped' started at 2026-12-22 10:09:47.006
+Test Case 'UserDataExchangeTests.testAnOldRequestIsDropped' passed (0.002 seconds)
+Test Case 'UserDataExchangeTests.testLearningAndEncryptedBackupsAreTheDefault' started at 2026-12-22 10:09:47.008
+Test Case 'UserDataExchangeTests.testLearningAndEncryptedBackupsAreTheDefault' passed (0.0 seconds)
+Test Case 'UserDataExchangeTests.testTheWeeklyCopyIsCompleteOrAbsent' started at 2026-12-22 10:09:47.008
+Test Case 'UserDataExchangeTests.testTheWeeklyCopyIsCompleteOrAbsent' passed (0.003 seconds)
+Test Suite 'UserDataExchangeTests' passed at 2026-12-22 10:09:47.011
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.011 (0.011) seconds
+Test Suite 'UserDictionaryTests' started at 2026-12-22 10:09:47.011
+Test Case 'UserDictionaryTests.testInstallationFileIsWrittenOnceAndLosesAnOldSyncDirectory' started at 2026-12-22 10:09:47.011
+Test Case 'UserDictionaryTests.testInstallationFileIsWrittenOnceAndLosesAnOldSyncDirectory' passed (0.002 seconds)
+Test Case 'UserDictionaryTests.testKeyboardDirectoriesDoNotDependOnFullAccess' started at 2026-12-22 10:09:47.013
+Test Case 'UserDictionaryTests.testKeyboardDirectoriesDoNotDependOnFullAccess' passed (0.0 seconds)
+Test Case 'UserDictionaryTests.testLegacyDictionaryMovesWhenThePrivateFolderHasNone' started at 2026-12-22 10:09:47.014
+Test Case 'UserDictionaryTests.testLegacyDictionaryMovesWhenThePrivateFolderHasNone' passed (0.002 seconds)
+Test Case 'UserDictionaryTests.testNothingMovesWhenThePrivateFolderAlreadyHasADictionary' started at 2026-12-22 10:09:47.016
+Test Case 'UserDictionaryTests.testNothingMovesWhenThePrivateFolderAlreadyHasADictionary' passed (0.003 seconds)
+Test Case 'UserDictionaryTests.testNothingToMoveWithoutALegacyDictionary' started at 2026-12-22 10:09:47.019
+Test Case 'UserDictionaryTests.testNothingToMoveWithoutALegacyDictionary' passed (0.0 seconds)
+Test Suite 'UserDictionaryTests' passed at 2026-12-22 10:09:47.020
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.008 (0.008) seconds
+Test Suite 'debug.xctest' passed at 2026-12-22 10:09:47.020
+	 Executed 101 tests, with 0 failures (0 unexpected) in 5.022 (5.022) seconds
+Test Suite 'All tests' passed at 2026-12-22 10:09:47.020
+	 Executed 101 tests, with 0 failures (0 unexpected) in 5.022 (5.022) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2.4 (5ee435b15ad40ec)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

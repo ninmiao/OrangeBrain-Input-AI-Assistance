@@ -1,0 +1,177 @@
+Attributes: Application, 0x104e6ee40, pid: 29333, label: 'Settings'
+Element subtree:
+ →Application, 0x104e6ee40, pid: 29333, label: 'Settings'
+    Window (Main), 0x104e6ef80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x104e6f0c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x104e6f200, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x104e6f340, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x104e6f480, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x104e6f5c0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x104e6f700, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x104e6f840, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x104e6f980, {{0.0, 0.0}, {402.0, 874.0}}
+                      NavigationBar, 0x104e6fac0, {{0.0, 62.0}, {402.0, 106.0}}, identifier: 'Settings'
+                        StaticText, 0x104e6fc00, {{16.0, 119.7}, {133.0, 40.7}}, label: 'Settings'
+                      Other, 0x104e6fd40, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x104e6fe80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11542c000, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x11542c140, {{0.0, 0.0}, {402.0, 874.0}}
+                              CollectionView, 0x11542c280, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x11542c3c0, {{-16.0, -1580.0}, {434.0, 1856.0}}
+                                Other, 0x11542c500, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x11542c640, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x11542c780, {{0.0, 733.2}, {402.0, 140.8}}
+                                    Image, 0x11542c8c0, {{-120.0, 738.0}, {642.0, 272.0}}, identifier: 'AdditionalDimmingOverlay'
+                                    Other, 0x11542ca00, {{0.0, 733.2}, {402.0, 140.8}}
+                                      Other, 0x11542cb40, {{0.0, 733.2}, {402.0, 140.8}}
+                                    Other, 0x11542cc80, {{0.0, 733.2}, {402.0, 140.8}}
+                                      Other, 0x11542cdc0, {{0.0, 733.2}, {402.0, 140.8}}
+                                      Other, 0x11542cf00, {{0.0, 733.2}, {402.0, 140.8}}
+                                Cell, 0x11542d040, {{16.0, 168.0}, {370.0, 90.3}}
+                                  Other, 0x11542d180, {{16.0, 168.0}, {370.0, 90.3}}
+                                    Other, 0x11542d2c0, {{16.0, 168.0}, {370.0, 90.3}}
+                                  Other, 0x11542d400, {{16.0, 168.0}, {370.0, 90.3}}
+                                    Other, 0x11542d540, {{16.0, 168.0}, {370.0, 90.3}}
+                                      Other, 0x11542d680, {{16.0, 168.0}, {370.0, 90.3}}
+                                        Button, 0x11542d7c0, {{16.0, 168.0}, {370.0, 90.3}}, identifier: 'com.apple.settings.primaryAppleAccount', label: 'Apple Account, Sign in to access your iCloud data, the App Store, Apple services, and more.'
+                                          Image, 0x11542d900, {{32.0, 183.0}, {60.0, 60.3}}, identifier: 'apple.id', label: 'apple.id'
+                                          StaticText, 0x11542da40, {{100.0, 183.0}, {134.7, 24.0}}, label: 'Apple Account'
+                                          StaticText, 0x11542db80, {{100.0, 209.7}, {236.0, 33.7}}, label: 'Sign in to access your iCloud data, the App Store, Apple services, and more.'
+                                          Image, 0x11542dcc0, {{360.7, 207.0}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Other, 0x11542de00, {{-16.0, 276.0}, {434.0, 451.0}}
+                                Cell, 0x11542df40, {{16.0, 293.3}, {370.0, 52.0}}
+                                  Other, 0x11542e080, {{16.0, 293.3}, {370.0, 52.0}}
+                                    Other, 0x11542e1c0, {{16.0, 293.3}, {370.0, 52.0}}
+                                  Other, 0x11542e300, {{16.0, 293.3}, {370.0, 52.0}}
+                                    Other, 0x11542e440, {{16.0, 293.3}, {370.0, 52.0}}
+                                      Other, 0x11542e580, {{16.0, 293.3}, {370.0, 52.0}}
+                                        Button, 0x11542e6c0, {{16.0, 293.3}, {370.0, 52.0}}, identifier: 'com.apple.settings.general', label: 'General'
+                                          Image, 0x11542e800, {{29.7, 305.0}, {29.0, 29.0}}
+                                          StaticText, 0x11542e940, {{29.7, 305.0}, {101.7, 29.0}}, label: 'General'
+                                          Image, 0x11542ea80, {{360.7, 313.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Cell, 0x11542ebc0, {{16.0, 345.3}, {370.0, 52.0}}
+                                  Other, 0x11542ed00, {{16.0, 345.3}, {370.0, 52.0}}
+                                    Other, 0x11542ee40, {{16.0, 345.3}, {370.0, 52.0}}
+                                  Other, 0x11542ef80, {{16.0, 345.3}, {370.0, 52.0}}
+                                    Other, 0x11542f0c0, {{16.0, 345.3}, {370.0, 52.0}}
+                                      Other, 0x11542f200, {{16.0, 345.3}, {370.0, 52.0}}
+                                        Button, 0x11542f340, {{16.0, 345.3}, {370.0, 52.0}}, identifier: 'com.apple.settings.accessibility', label: 'Accessibility'
+                                          Image, 0x11542f480, {{29.7, 357.0}, {29.0, 29.0}}
+                                          StaticText, 0x11542f5c0, {{29.7, 357.0}, {137.0, 29.0}}, label: 'Accessibility'
+                                          Image, 0x11542f700, {{360.7, 365.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Other, 0x11542f840, {{72.0, 344.3}, {298.0, 1.0}}
+                                Cell, 0x11542f980, {{16.0, 397.3}, {370.0, 52.0}}
+                                  Other, 0x11542fac0, {{16.0, 397.3}, {370.0, 52.0}}
+                                    Other, 0x11542fc00, {{16.0, 397.3}, {370.0, 52.0}}
+                                  Other, 0x11542fd40, {{16.0, 397.3}, {370.0, 52.0}}
+                                    Other, 0x11542fe80, {{16.0, 397.3}, {370.0, 52.0}}
+                                      Other, 0x115430000, {{16.0, 397.3}, {370.0, 52.0}}
+                                        Button, 0x115430140, {{16.0, 397.3}, {370.0, 52.0}}, identifier: 'com.apple.settings.actionButton', label: 'Action Button'
+                                          Image, 0x115430280, {{29.7, 409.0}, {29.0, 29.0}}
+                                          StaticText, 0x1154303c0, {{29.7, 409.0}, {146.0, 29.0}}, label: 'Action Button'
+                                          Image, 0x115430500, {{360.7, 417.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Other, 0x115430640, {{72.0, 396.3}, {298.0, 1.0}}
+                                Cell, 0x115430780, {{16.0, 449.3}, {370.0, 52.0}}
+                                  Other, 0x1154308c0, {{16.0, 449.3}, {370.0, 52.0}}
+                                    Other, 0x115430a00, {{16.0, 449.3}, {370.0, 52.0}}
+                                  Other, 0x115430b40, {{16.0, 449.3}, {370.0, 52.0}}
+                                    Other, 0x115430c80, {{16.0, 449.3}, {370.0, 52.0}}
+                                      Other, 0x115430dc0, {{16.0, 449.3}, {370.0, 52.0}}
+                                        Button, 0x115430f00, {{16.0, 449.3}, {370.0, 52.0}}, identifier: 'com.apple.settings.siri', label: 'Apple Intelligence & Siri'
+                                          Image, 0x115431040, {{29.7, 461.0}, {29.0, 29.0}}
+                                          StaticText, 0x115431180, {{29.7, 461.0}, {222.3, 29.0}}, label: 'Apple Intelligence & Siri'
+                                          Image, 0x1154312c0, {{360.7, 469.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Other, 0x115431400, {{72.0, 448.3}, {298.0, 1.0}}
+                                Cell, 0x115431540, {{16.0, 501.3}, {370.0, 52.0}}
+                                  Other, 0x115431680, {{16.0, 501.3}, {370.0, 52.0}}
+                                    Other, 0x1154317c0, {{16.0, 501.3}, {370.0, 52.0}}
+                                  Other, 0x115431900, {{16.0, 501.3}, {370.0, 52.0}}
+                                    Other, 0x115431a40, {{16.0, 501.3}, {370.0, 52.0}}
+                                      Other, 0x115431b80, {{16.0, 501.3}, {370.0, 52.0}}
+                                        Button, 0x115431cc0, {{16.0, 501.3}, {370.0, 52.0}}, identifier: 'com.apple.settings.camera', label: 'Camera'
+                                          Image, 0x115431e00, {{29.7, 513.0}, {29.0, 29.0}}
+                                          StaticText, 0x115431f40, {{29.7, 513.0}, {101.7, 29.0}}, label: 'Camera'
+                                          Image, 0x115432080, {{360.7, 521.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Other, 0x1154321c0, {{72.0, 500.3}, {298.0, 1.0}}
+                                Cell, 0x115432300, {{16.0, 553.3}, {370.0, 52.0}}
+                                  Other, 0x115432440, {{16.0, 553.3}, {370.0, 52.0}}
+                                    Other, 0x115432580, {{16.0, 553.3}, {370.0, 52.0}}
+                                  Other, 0x1154326c0, {{16.0, 553.3}, {370.0, 52.0}}
+                                    Other, 0x115432800, {{16.0, 553.3}, {370.0, 52.0}}
+                                      Other, 0x115432940, {{16.0, 553.3}, {370.0, 52.0}}
+                                        Button, 0x115432a80, {{16.0, 553.3}, {370.0, 52.0}}, identifier: 'com.apple.settings.homeScreen', label: 'Home Screen & App Library'
+                                          Image, 0x115432bc0, {{29.7, 565.0}, {29.0, 29.0}}
+                                          StaticText, 0x115432d00, {{29.7, 565.0}, {254.0, 29.0}}, label: 'Home Screen & App Library'
+                                          Image, 0x115432e40, {{360.7, 573.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Other, 0x115432f80, {{72.0, 552.3}, {298.0, 1.0}}
+                                Cell, 0x1154330c0, {{16.0, 605.3}, {370.0, 52.0}}
+                                  Other, 0x115433200, {{16.0, 605.3}, {370.0, 52.0}}
+                                    Other, 0x115433340, {{16.0, 605.3}, {370.0, 52.0}}
+                                  Other, 0x115433480, {{16.0, 605.3}, {370.0, 52.0}}
+                                    Other, 0x1154335c0, {{16.0, 605.3}, {370.0, 52.0}}
+                                      Other, 0x115433700, {{16.0, 605.3}, {370.0, 52.0}}
+                                        Button, 0x115433840, {{16.0, 605.3}, {370.0, 52.0}}, identifier: 'com.apple.settings.search', label: 'Search'
+                                          Image, 0x115433980, {{29.7, 617.0}, {29.0, 29.0}}
+                                          StaticText, 0x115433ac0, {{29.7, 617.0}, {95.7, 29.0}}, label: 'Search'
+                                          Image, 0x115433c00, {{360.7, 625.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Other, 0x115433d40, {{72.0, 604.3}, {298.0, 1.0}}
+                                Cell, 0x115433e80, {{16.0, 657.3}, {370.0, 52.0}}
+                                  Other, 0x115438000, {{16.0, 657.3}, {370.0, 52.0}}
+                                    Other, 0x115438140, {{16.0, 657.3}, {370.0, 52.0}}
+                                  Other, 0x115438280, {{16.0, 657.3}, {370.0, 52.0}}
+                                    Other, 0x1154383c0, {{16.0, 657.3}, {370.0, 52.0}}
+                                      Other, 0x115438500, {{16.0, 657.3}, {370.0, 52.0}}
+                                        Button, 0x115438640, {{16.0, 657.3}, {370.0, 52.0}}, identifier: 'com.apple.settings.standBy', label: 'StandBy'
+                                          Image, 0x115438780, {{29.7, 669.0}, {29.0, 29.0}}
+                                          StaticText, 0x1154388c0, {{29.7, 669.0}, {106.7, 29.0}}, label: 'StandBy'
+                                          Image, 0x115438a00, {{360.7, 677.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Other, 0x115438b40, {{72.0, 656.3}, {298.0, 1.0}}
+                                Other, 0x115438c80, {{-16.0, 727.0}, {434.0, 87.0}}
+                                Cell, 0x115438dc0, {{16.0, 744.3}, {370.0, 52.0}}
+                                  Other, 0x115438f00, {{16.0, 744.3}, {370.0, 52.0}}
+                                    Other, 0x115439040, {{16.0, 744.3}, {370.0, 52.0}}
+                                  Other, 0x115439180, {{16.0, 744.3}, {370.0, 52.0}}
+                                    Other, 0x1154392c0, {{16.0, 744.3}, {370.0, 52.0}}
+                                      Other, 0x115439400, {{16.0, 744.3}, {370.0, 52.0}}
+                                        Button, 0x115439540, {{16.0, 744.3}, {370.0, 52.0}}, identifier: 'com.apple.settings.screenTime', label: 'Screen Time'
+                                          Image, 0x115439680, {{29.7, 756.0}, {29.0, 29.0}}
+                                          StaticText, 0x1154397c0, {{29.7, 756.0}, {137.7, 29.0}}, label: 'Screen Time'
+                                          Image, 0x115439900, {{360.7, 764.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Other, 0x115439a40, {{-16.0, 814.0}, {434.0, 139.0}}
+                                Cell, 0x115439b80, {{16.0, 831.3}, {370.0, 52.0}}
+                                  Other, 0x115439cc0, {{16.0, 831.3}, {370.0, 52.0}}
+                                    Other, 0x115439e00, {{16.0, 831.3}, {370.0, 52.0}}
+                                  Other, 0x115439f40, {{16.0, 831.3}, {370.0, 52.0}}
+                                    Other, 0x11543a080, {{16.0, 831.3}, {370.0, 52.0}}
+                                      Other, 0x11543a1c0, {{16.0, 831.3}, {370.0, 52.0}}
+                                        Button, 0x11543a300, {{16.0, 831.3}, {370.0, 52.0}}, identifier: 'com.apple.settings.passcodeAndBiometrics', label: 'Passcode'
+                                          Image, 0x11543a440, {{29.7, 843.0}, {29.0, 29.0}}
+                                          StaticText, 0x11543a580, {{29.7, 843.0}, {116.3, 29.0}}, label: 'Passcode'
+                                          Image, 0x11543a6c0, {{360.7, 851.3}, {7.0, 12.0}}, identifier: 'chevron.forward'
+                                Other, 0x11543a800, {{369.0, 116.0}, {30.0, 672.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                  Other, 0x11543a940, {{396.0, 119.0}, {3.0, 429.7}}
+                                Other, 0x11543aa80, {{369.0, 116.0}, {30.0, 672.0}}, label: 'Vertical scroll bar, 2 pages', value: 0%
+                                  Other, 0x11543abc0, {{396.0, 119.0}, {3.0, 429.7}}
+                              Other, 0x11543ad00, {{201.0, 478.0}, {0.0, 0.0}}
+                      Other, 0x11543ae40, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x11543af80, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11543b0c0, {{0.0, 788.0}, {402.0, 86.0}}
+                            Other, 0x11543b200, {{28.0, 798.0}, {346.0, 48.0}}
+                              Other, 0x11543b340, {{28.0, 798.0}, {346.0, 48.0}}
+                                Other, 0x11543b480, {{28.0, 798.0}, {0.0, 0.0}}
+                                  Other, 0x11543b5c0, {{28.0, 798.0}, {346.0, 48.0}}
+                                    Other, 0x11543b700, {{28.0, 798.0}, {346.0, 48.0}}
+                                      Other, 0x11543b840, {{33.0, 803.0}, {336.0, 38.0}}
+                                        SearchField, 0x11543b980, {{33.0, 803.0}, {336.0, 38.0}}, label: 'Search', placeholderValue: 'Search'
+                                          Button, 0x11543bac0, {{335.7, 811.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                                          Image, 0x11543bc00, {{46.0, 812.3}, {20.3, 18.7}}, identifier: 'magnifyingglass', label: 'Search'
+                                          Button, 0x11543bd40, {{335.7, 811.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                Other, 0x11543be80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11543c000, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x104e6ee40, pid: 29333, label: 'Settings'
+Query chain:
+ →Find: Application 'com.apple.Preferences'
+  Output: {
+    Application, 0x11543c140, pid: 29333, label: 'Settings'
+  }

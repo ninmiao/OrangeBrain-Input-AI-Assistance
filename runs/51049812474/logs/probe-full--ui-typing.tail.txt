@@ -1,0 +1,30 @@
+    t =    68.25s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (341.7, 627.0)
+    t =    68.25s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    68.25s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    68.32s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    68.39s     Synthesize event
+    t =    68.39s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    68.44s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    68.51s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    68.85s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    69.11s Find the "oc.testhost.field" TextField
+    t =    69.37s Added attachment named 'system-5-english'
+OCUI helper footprint-typing: answered
+    t =    88.64s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testRealExtensionTypesChineseAndEnglish]' passed (88.950 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 11:59:29.238.
+	 Executed 1 test, with 0 failures (0 unexpected) in 88.950 (88.952) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 11:59:29.239.
+	 Executed 1 test, with 0 failures (0 unexpected) in 88.950 (88.954) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 11:59:29.240.
+	 Executed 1 test, with 0 failures (0 unexpected) in 88.950 (88.955) seconds
+2026-12-22 11:59:30.456 xcodebuild[11156:35911] [MT] IDETestOperationsObserverDebug: 111.759 elapsed -- Testing started completed.
+2026-12-22 11:59:30.456 xcodebuild[11156:35911] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:59:30.456 xcodebuild[11156:35911] [MT] IDETestOperationsObserverDebug: 111.759 sec, +111.759 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-typing.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

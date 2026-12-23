@@ -1,0 +1,30 @@
+    t =    60.12s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (54.0, 538.0)
+    t =    60.12s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    60.12s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    60.17s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    60.26s     Synthesize event
+    t =    60.27s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    60.32s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    60.38s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    60.72s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    60.73s Find the "oc.testhost.field" TextField
+    t =    60.96s Added attachment named 'ai-6-emoticon-adopted'
+OCUI helper footprint-ai: answered
+    t =    82.74s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testAiRowCorrectsAssistsAndPrefersTheEmojiKey]' passed (83.207 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 11:00:44.166.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.207 (83.209) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 11:00:44.166.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.207 (83.210) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 11:00:44.167.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.207 (83.211) seconds
+2026-12-22 11:00:46.148 xcodebuild[15832:55767] [MT] IDETestOperationsObserverDebug: 122.534 elapsed -- Testing started completed.
+2026-12-22 11:00:46.148 xcodebuild[15832:55767] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:00:46.148 xcodebuild[15832:55767] [MT] IDETestOperationsObserverDebug: 122.534 sec, +122.534 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-ai.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,30 @@
+    t =    62.63s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    63.61s Added attachment named 'system-keyboard-surface'
+    t =    63.62s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (79.0, 533.0)
+    t =    63.62s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    63.63s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    71.44s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    71.56s     Synthesize event
+    t =    71.56s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    71.63s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    71.70s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    72.03s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    73.67s Find the "oc.testhost.field" TextField
+    t =    73.78s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testInstalledKeyboardCommitsFirstCandidate]' passed (74.216 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 11:33:30.894.
+	 Executed 1 test, with 0 failures (0 unexpected) in 74.216 (74.219) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 11:33:30.895.
+	 Executed 1 test, with 0 failures (0 unexpected) in 74.216 (74.220) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 11:33:30.896.
+	 Executed 1 test, with 0 failures (0 unexpected) in 74.216 (74.221) seconds
+2026-12-22 11:33:31.964 xcodebuild[12160:44661] [MT] IDETestOperationsObserverDebug: 114.126 elapsed -- Testing started completed.
+2026-12-22 11:33:31.964 xcodebuild[12160:44661] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:33:31.964 xcodebuild[12160:44661] [MT] IDETestOperationsObserverDebug: 114.126 sec, +114.126 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-probe-1.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,30 @@
+    t =     7.00s Waiting 30.0s for "oc.password.first" SecureTextField to exist
+    t =     8.01s     Checking `Expect predicate `existsNoRetry == 1` for object "oc.password.first" SecureTextField`
+    t =     8.01s         Checking existence of `"oc.password.first" SecureTextField`
+    t =     8.54s Added attachment named 'old-password'
+    t =     8.55s Tap "oc.password.later" Any
+    t =     8.56s     Wait for io.github.ninmiao.orangecell to idle
+    t =     8.56s     Find the "oc.password.later" Any
+    t =     8.84s     Check for interrupting elements affecting "oc.password.later" Button
+    t =     8.97s     Synthesize event
+    t =     9.31s     Wait for io.github.ninmiao.orangecell to idle
+    t =     9.85s Checking existence of `"oc.password.first" SecureTextField`
+    t =     9.92s Checking existence of `"oc.password.first" SecureTextField`
+    t =     9.96s Tear Down
+Test Case '-[OrangeCellUITests.UpgradeUITests testOldAppPutsThePasswordOff]' passed (10.177 seconds).
+Test Suite 'UpgradeUITests' passed at 2026-12-22 21:46:18.655.
+	 Executed 1 test, with 0 failures (0 unexpected) in 10.177 (10.185) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 21:46:18.656.
+	 Executed 1 test, with 0 failures (0 unexpected) in 10.177 (10.186) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 21:46:18.656.
+	 Executed 1 test, with 0 failures (0 unexpected) in 10.177 (10.188) seconds
+2026-12-22 21:46:19.165 xcodebuild[14006:42316] [MT] IDETestOperationsObserverDebug: 27.031 elapsed -- Testing started completed.
+2026-12-22 21:46:19.165 xcodebuild[14006:42316] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 21:46:19.165 xcodebuild[14006:42316] [MT] IDETestOperationsObserverDebug: 27.031 sec, +27.031 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-old-open.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

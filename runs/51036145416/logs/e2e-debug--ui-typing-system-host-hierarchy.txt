@@ -1,0 +1,97 @@
+Attributes: Application, 0x105c20140, pid: 9903, label: 'OCTestHost'
+Element subtree:
+ →Application, 0x105c20140, pid: 9903, label: 'OCTestHost'
+    Window (Main), 0x105c20280, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x105c203c0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105c20500, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x105c20640, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x105c20780, {{0.0, 0.0}, {402.0, 874.0}}
+              StaticText, 0x105c208c0, {{16.0, 78.0}, {96.3, 20.3}}, label: 'OCTestHost'
+              TextField, 0x105c20a00, {{16.0, 110.3}, {370.0, 34.0}}, identifier: 'oc.testhost.field', placeholderValue: 'type here', Keyboard Focused
+              StaticText, 0x105c20b40, {{16.0, 156.3}, {42.3, 15.7}}, identifier: 'oc.testhost.mirror', label: 'typed: '
+    Window, 0x105c20c80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x105c20dc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105c20f00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105c21040, {{0.0, 474.0}, {402.0, 400.0}}
+          Other, 0x105c21180, {{0.0, 491.0}, {402.0, 383.0}}, identifier: 'inputView'
+    Window, 0x105c212c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x105c21400, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x105c21540, {{0.0, 474.0}, {402.0, 400.0}}
+          Other, 0x105c21680, {{0.0, 474.0}, {402.0, 400.0}}
+            Other, 0x105c217c0, {{0.0, 474.0}, {402.0, 400.0}}
+              Other, 0x105c21900, {{0.0, 474.0}, {402.0, 400.0}}
+          Other, 0x105c21a40, {{0.0, 491.0}, {402.0, 308.0}}
+            Other, 0x105c21b80, {{0.0, 491.0}, {402.0, 308.0}}
+              Other, 0x105c21cc0, {{0.0, 491.0}, {402.0, 308.0}}
+                Other, 0x105c21e00, {{0.0, 491.0}, {402.0, 308.0}}
+                  Other, 0x105c21f40, {{0.0, 491.0}, {402.0, 308.0}}
+                    Other, 0x105c22080, {{0.0, 491.0}, {402.0, 308.0}}
+                      Other, 0x105c221c0, {{0.0, 491.0}, {402.0, 308.0}}
+                        Other, 0x105c22300, {{0.0, 491.0}, {402.0, 308.0}}
+                          Other, 0x105c22440, {{0.0, 491.0}, {402.0, 308.0}}
+                            Other, 0x105c22580, {{0.0, 491.0}, {402.0, 308.0}}, identifier: 'oc.keyboard'
+                              StaticText, 0x105c226c0, {{44.0, 495.0}, {314.0, 18.0}}, identifier: 'oc.composition'
+                              Button, 0x105c22800, {{0.0, 509.0}, {44.0, 44.0}}, identifier: 'oc.tools', label: '输入法功能与设置'
+                              CollectionView, 0x105c22940, {{44.0, 513.0}, {314.0, 40.0}}, identifier: 'oc.candidates'
+                                Other, 0x105c22a80, {{325.0, 513.0}, {30.0, 40.0}}, label: 'Vertical scroll bar, 1 pages', value: 0%
+                                  Other, 0x105c22bc0, {{352.0, -17.0}, {3.0, 36.0}}
+                                Other, 0x105c22d00, {{325.0, 513.0}, {30.0, 40.0}}, label: 'Vertical scroll bar, 1 pages', value: 0%
+                                  Other, 0x105c22e40, {{352.0, -17.0}, {3.0, 36.0}}
+                              Button, 0x105c22f80, {{358.0, 509.0}, {44.0, 44.0}}, identifier: 'oc.hide', label: '收起键盘'
+                              Other, 0x105c230c0, {{0.0, 553.0}, {402.0, 0.3}}
+                              Button, 0x105c23200, {{3.0, 559.0}, {35.0, 40.0}}, identifier: 'oc.key.d1', label: '1'
+                              Button, 0x105c23340, {{43.0, 559.0}, {35.0, 40.0}}, identifier: 'oc.key.d2', label: '2'
+                              Button, 0x105c23480, {{83.0, 559.0}, {35.0, 40.0}}, identifier: 'oc.key.d3', label: '3'
+                              Button, 0x105c235c0, {{123.0, 559.0}, {35.0, 40.0}}, identifier: 'oc.key.d4', label: '4'
+                              Button, 0x105c23700, {{163.0, 559.0}, {35.0, 40.0}}, identifier: 'oc.key.d5', label: '5'
+                              Button, 0x105c23840, {{204.0, 559.0}, {35.0, 40.0}}, identifier: 'oc.key.d6', label: '6'
+                              Button, 0x105c23980, {{244.0, 559.0}, {35.0, 40.0}}, identifier: 'oc.key.d7', label: '7'
+                              Button, 0x105c23ac0, {{284.0, 559.0}, {35.0, 40.0}}, identifier: 'oc.key.d8', label: '8'
+                              Button, 0x105c23c00, {{324.0, 559.0}, {35.0, 40.0}}, identifier: 'oc.key.d9', label: '9'
+                              Button, 0x105c23d40, {{364.0, 559.0}, {35.0, 40.0}}, identifier: 'oc.key.d0', label: '0'
+                              Button, 0x105c23e80, {{3.0, 607.0}, {35.0, 40.0}}, identifier: 'oc.key.q', label: 'Q'
+                              Button, 0x10266ed00, {{43.0, 607.0}, {35.0, 40.0}}, identifier: 'oc.key.w', label: 'W'
+                              Button, 0x10266ee40, {{83.0, 607.0}, {35.0, 40.0}}, identifier: 'oc.key.e', label: 'E'
+                              Button, 0x10266ef80, {{123.0, 607.0}, {35.0, 40.0}}, identifier: 'oc.key.r', label: 'R'
+                              Button, 0x10266f0c0, {{163.0, 607.0}, {35.0, 40.0}}, identifier: 'oc.key.t', label: 'T'
+                              Button, 0x10266f200, {{204.0, 607.0}, {35.0, 40.0}}, identifier: 'oc.key.y', label: 'Y'
+                              Button, 0x10266f340, {{244.0, 607.0}, {35.0, 40.0}}, identifier: 'oc.key.u', label: 'U'
+                              Button, 0x10266f480, {{284.0, 607.0}, {35.0, 40.0}}, identifier: 'oc.key.i', label: 'I'
+                              Button, 0x105c5c000, {{324.0, 607.0}, {35.0, 40.0}}, identifier: 'oc.key.o', label: 'O'
+                              Button, 0x105c5c140, {{364.0, 607.0}, {35.0, 40.0}}, identifier: 'oc.key.p', label: 'P'
+                              Button, 0x105c5c280, {{25.0, 655.0}, {35.0, 40.0}}, identifier: 'oc.key.a', label: 'A'
+                              Button, 0x105c5c3c0, {{65.0, 655.0}, {34.0, 40.0}}, identifier: 'oc.key.s', label: 'S'
+                              Button, 0x105c5c500, {{105.0, 655.0}, {34.0, 40.0}}, identifier: 'oc.key.d', label: 'D'
+                              Button, 0x105c5c640, {{144.0, 655.0}, {35.0, 40.0}}, identifier: 'oc.key.f', label: 'F'
+                              Button, 0x105c5c780, {{184.0, 655.0}, {34.0, 40.0}}, identifier: 'oc.key.g', label: 'G'
+                              Button, 0x105c5c8c0, {{223.0, 655.0}, {35.0, 40.0}}, identifier: 'oc.key.h', label: 'H'
+                              Button, 0x105c5ca00, {{263.0, 655.0}, {34.0, 40.0}}, identifier: 'oc.key.j', label: 'J'
+                              Button, 0x105c5cb40, {{303.0, 655.0}, {34.0, 40.0}}, identifier: 'oc.key.k', label: 'K'
+                              Button, 0x105c5cc80, {{342.0, 655.0}, {35.0, 40.0}}, identifier: 'oc.key.l', label: 'L'
+                              Button, 0x105c5cdc0, {{3.0, 703.0}, {53.0, 40.0}}, identifier: 'oc.key.shift-disabled', label: 'shift'
+                              Button, 0x105c5cf00, {{61.0, 703.0}, {35.0, 40.0}}, identifier: 'oc.key.z', label: 'Z'
+                              Button, 0x105c5d040, {{102.0, 703.0}, {35.0, 40.0}}, identifier: 'oc.key.x', label: 'X'
+                              Button, 0x105c5d180, {{142.0, 703.0}, {36.0, 40.0}}, identifier: 'oc.key.c', label: 'C'
+                              Button, 0x105c5d2c0, {{183.0, 703.0}, {36.0, 40.0}}, identifier: 'oc.key.v', label: 'V'
+                              Button, 0x105c5d400, {{224.0, 703.0}, {36.0, 40.0}}, identifier: 'oc.key.b', label: 'B'
+                              Button, 0x105c5d540, {{265.0, 703.0}, {36.0, 40.0}}, identifier: 'oc.key.n', label: 'N'
+                              Button, 0x105c5d680, {{306.0, 703.0}, {35.0, 40.0}}, identifier: 'oc.key.m', label: 'M'
+                              Button, 0x105c5d7c0, {{346.0, 703.0}, {54.0, 40.0}}, identifier: 'oc.key.delete', label: 'delete'
+                              Button, 0x105c5d900, {{3.0, 751.0}, {50.0, 40.0}}, identifier: 'oc.key.numbers', label: '123'
+                              Button, 0x105c5da40, {{58.0, 751.0}, {50.0, 40.0}}, identifier: 'oc.key.language', label: '中'
+                              Button, 0x105c5db80, {{113.0, 751.0}, {190.0, 40.0}}, identifier: 'oc.key.space', label: '空格'
+                              Button, 0x105c5dcc0, {{308.0, 751.0}, {91.0, 40.0}}, identifier: 'oc.key.return', label: 'return'
+          Other, 0x105c5de00, {{0.0, 491.0}, {402.0, 383.0}}
+            Button, 0x105c5df40, {{8.5, 805.7}, {68.1, 68.7}}, label: '下一个键盘', value: English (US)
+              StaticText, 0x105c5e080, {{8.5, 805.7}, {0.0, 0.0}}
+            Button, 0x105c5e1c0, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: '听写'
+              StaticText, 0x105c5e300, {{325.4, 805.4}, {0.0, 0.0}}
+            Button, 0x105c5e440, {{325.4, 805.4}, {68.1, 68.7}}, identifier: 'dictation', label: '听写'
+              StaticText, 0x105c5e580, {{325.4, 805.4}, {0.0, 0.0}}
+Path to element:
+ →Application, 0x105c20140, pid: 9903, label: 'OCTestHost'
+Query chain:
+ →Find: Target Application 'io.github.ninmiao.orangecell.testhost'
+  Output: {
+    Application, 0x105c5e6c0, pid: 9903, label: 'OCTestHost'
+  }

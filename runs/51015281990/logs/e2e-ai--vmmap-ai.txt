@@ -1,0 +1,71 @@
+Process:         OrangeCellKeyboard [17082]
+Path:            /Users/runner/Library/Developer/CoreSimulator/Devices/D18BE635-3E46-4907-BAAE-79D1F27F3767/data/Containers/Bundle/Application/494FFF7E-15B3-4DC2-BC59-374A8D5FF3E3/OrangeCell.app/PlugIns/OrangeCellKeyboard.appex/OrangeCellKeyboard
+Load Address:    0x104824000
+Identifier:      io.github.ninmiao.orangecell.keyboard
+Version:         0.3.79 (79)
+Code Type:       ARM64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [12056]
+Target Type:     corpse
+
+Date/Time:       2026-12-22 09:17:19.406 +0000
+Launch Time:     2026-12-22 09:16:08.668 +0000
+OS Version:      macOS 26.7.3 (25G342)
+Report Version:  7
+Analysis Tool:   /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/usr/bin/vmmap
+Analysis Tool Version:  iOS Simulator 26.5 (23F77)
+
+Physical footprint:         49.8M
+Physical footprint (peak):  49.8M
+Idle exit:                  untracked
+----
+
+ReadOnly portion of Libraries: Total=1.8G resident=258.3M(14%) swapped_out_or_unallocated=1.5G(86%)
+Writable regions: Total=46.5M written=1654K(3%) resident=19.6M(42%) swapped_out=2192K(5%) unallocated=24.8M(53%)
+
+                                VIRTUAL RESIDENT    DIRTY  SWAPPED VOLATILE   NONVOL    EMPTY   REGION 
+REGION TYPE                        SIZE     SIZE     SIZE     SIZE     SIZE     SIZE     SIZE    COUNT (non-coalesced) 
+===========                     ======= ========    =====  ======= ========   ======    =====  ======= 
+Activity Tracing                   256K      48K      48K       0K       0K      48K       0K        1 
+CG raster data                    1440K      32K      32K       0K       0K       0K       0K        3 
+CoreAnimation                     1536K    1344K     576K     768K       0K    1344K      16K       47 
+Foundation                          16K      16K      16K       0K       0K       0K       0K        1 
+Kernel Alloc Once                   32K      16K      16K       0K       0K       0K       0K        1 
+MALLOC guard page                   32K       0K       0K       0K       0K       0K       0K        2 
+MALLOC metadata                    704K     224K     208K      16K       0K       0K       0K        4 
+MALLOC_NANO metadata                32K      16K      16K       0K       0K       0K       0K        1         see MALLOC ZONE table below
+MALLOC_SMALL                      27.9M    16.0M    13.3M    1376K       0K       0K       0K       53         see MALLOC ZONE table below
+MALLOC_SMALL (empty)               112K      32K       0K       0K       0K       0K       0K        6         see MALLOC ZONE table below
+MALLOC_TINY                       4096K     160K     160K       0K       0K       0K       0K        1         see MALLOC ZONE table below
+STACK GUARD                       56.1M       0K       0K       0K       0K       0K       0K        5 
+Stack                             10.1M     224K     192K      32K       0K       0K       0K        5 
+Stack (reserved)                   544K       0K       0K       0K       0K       0K       0K        1         reserved VM address space (unallocated)
+Stack Guard                         16K       0K       0K       0K       0K       0K       0K        1 
+VM_ALLOCATE                         16K      16K      16K       0K       0K       0K       0K        1 
+__AUTH_CONST                        32K      32K      32K       0K       0K       0K       0K        1 
+__DATA                            53.4M    20.7M    4696K    2865K       0K       0K       0K      936 
+__DATA_CONST                     115.9M    71.5M    4637K    7276K       0K       0K       0K      969 
+__DATA_DIRTY                       155K     128K     128K      27K       0K       0K       0K       13 
+__FONT_DATA                        2352       0K       0K       0K       0K       0K       0K        1 
+__LINKEDIT                       716.8M    14.9M       0K       0K       0K       0K       0K       70 
+__OBJC_RO                         55.6M    32.8M       0K       0K       0K       0K       0K        1 
+__OBJC_RW                         2332K    2144K       0K      28K       0K       0K       0K        1 
+__TEXT                             1.1G   243.4M       0K       0K       0K       0K       0K      982 
+__TPRO_CONST                       164K      48K      48K       4K       0K       0K       0K        3 
+dyld private memory                3.0G    2032K    2032K    13.6M       0K       0K       0K       76 
+mapped file                      488.9M    33.3M       0K       0K       0K       0K       0K       22 
+page table in kernel              1654K    1654K    1654K       0K       0K       0K       0K        1 
+shared memory                       48K      16K      16K       0K       0K       0K       0K        2 
+unused but dirty shlib __DATA     28.5M    12.1M     714K    3496K       0K       0K       0K      558 
+===========                     ======= ========    =====  ======= ========   ======    =====  ======= 
+TOTAL                              5.6G   452.8M    28.1M    29.1M       0K    1392K      16K     3769 
+TOTAL, minus reserved VM space     5.6G   452.8M    28.1M    29.1M       0K    1392K      16K     3769 
+
+                                 VIRTUAL   RESIDENT      DIRTY    SWAPPED ALLOCATION      BYTES DIRTY+SWAP          REGION
+MALLOC ZONE                         SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+===========                      =======  =========  =========  =========  =========  =========  =========  ======  ======
+DefaultMallocZone_0x105898000      31.9M      15.8M      13.1M      1344K      83224      12.6M      1848K     13%      37
+QuartzCore_0x105944000              736K       560K       480K        32K       1604       139K       373K     73%      26
+===========                      =======  =========  =========  =========  =========  =========  =========  ======  ======
+TOTAL                              32.7M      16.4M      13.6M      1376K      84828      12.8M      2221K     15%      63
+

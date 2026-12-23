@@ -1,0 +1,300 @@
+    t =    16.95s     Find the "oc.key.symbols" Any
+    t =    17.31s     Check for interrupting elements affecting "oc.key.symbols" Button
+    t =    17.41s     Synthesize event
+    t =    17.72s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    17.89s Added attachment named 'embedded-dark-5-symbols'
+    t =    17.89s Tear Down
+Test Case '-[OrangeCellUITests.EmbeddedKeyboardUITests testScreenshotsDark]' passed (18.116 seconds).
+Test Case '-[OrangeCellUITests.EmbeddedKeyboardUITests testScreenshotsLight]' started.
+    t =     0.00s Start Test at 2026-12-22 08:09:40.018
+    t =     0.04s Set Up
+    t =     0.04s Open io.github.ninmiao.orangecell.testhost
+    t =     0.04s     Launch io.github.ninmiao.orangecell.testhost
+    t =     0.04s         Terminate io.github.ninmiao.orangecell.testhost:30618
+2026-12-22 08:09:41.160 xcodebuild[5901:23173] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 08:09:41.161 xcodebuild[5901:23173] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.98s         Setting up automation session
+    t =     3.61s         Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     5.09s Waiting 30.0s for "oc.testhost.field" TextView to exist
+    t =     6.11s     Checking `Expect predicate `existsNoRetry == 1` for object "oc.testhost.field" TextView`
+    t =     6.11s         Checking existence of `"oc.testhost.field" TextView`
+    t =     6.18s Tap "oc.testhost.field" TextView
+    t =     6.18s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     6.18s     Find the "oc.testhost.field" TextView
+    t =     6.20s     Check for interrupting elements affecting "oc.testhost.field" TextView
+    t =     6.22s     Synthesize event
+    t =     6.52s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     6.80s Waiting 20.0s for "oc.key.space" Any to exist
+    t =     7.84s     Checking `Expect predicate `existsNoRetry == 1` for object "oc.key.space" Any`
+    t =     7.84s         Checking existence of `"oc.key.space" Any`
+    t =     8.25s Added attachment named 'embedded-light-1-zh-idle'
+    t =     8.25s Tap "oc.key.n" Any
+    t =     8.25s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     8.26s     Find the "oc.key.n" Any
+    t =     8.50s     Check for interrupting elements affecting "oc.key.n" Button
+    t =     8.58s     Synthesize event
+    t =     8.89s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     8.90s Tap "oc.key.i" Any
+    t =     8.90s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     8.90s     Find the "oc.key.i" Any
+    t =     9.08s     Check for interrupting elements affecting "oc.key.i" Button
+    t =     9.16s     Synthesize event
+    t =     9.46s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     9.47s Checking existence of `"oc.candidate.5" Any`
+    t =     9.98s Added attachment named 'embedded-light-2-zh-candidates'
+    t =     9.98s Tap "oc.key.delete" Any
+    t =     9.98s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     9.99s     Find the "oc.key.delete" Any
+    t =    10.16s     Check for interrupting elements affecting "oc.key.delete" Button
+    t =    10.24s     Synthesize event
+    t =    10.54s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    10.54s Tap "oc.key.delete" Any
+    t =    10.55s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    10.55s     Find the "oc.key.delete" Any
+    t =    10.75s     Check for interrupting elements affecting "oc.key.delete" Button
+    t =    10.83s     Synthesize event
+    t =    11.13s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    11.13s Tap "oc.key.language" Any
+    t =    11.14s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    11.14s     Find the "oc.key.language" Any
+    t =    11.41s     Check for interrupting elements affecting "oc.key.language" Button
+    t =    11.49s     Synthesize event
+    t =    11.79s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    11.79s Tap "oc.key.h" Any
+    t =    11.80s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    11.80s     Find the "oc.key.h" Any
+    t =    11.99s     Check for interrupting elements affecting "oc.key.h" Button
+    t =    12.06s     Synthesize event
+    t =    12.37s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    12.38s Tap "oc.key.e" Any
+    t =    12.38s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    12.38s     Find the "oc.key.e" Any
+    t =    12.55s     Check for interrupting elements affecting "oc.key.e" Button
+    t =    12.65s     Synthesize event
+    t =    12.97s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    12.97s Tap "oc.key.l" Any
+    t =    12.97s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    12.98s     Find the "oc.key.l" Any
+    t =    13.22s     Check for interrupting elements affecting "oc.key.l" Button
+    t =    13.34s     Synthesize event
+    t =    13.66s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    13.67s Tap "oc.key.l" Any
+    t =    13.67s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    13.67s     Find the "oc.key.l" Any
+    t =    13.92s     Check for interrupting elements affecting "oc.key.l" Button
+    t =    14.01s     Synthesize event
+    t =    14.32s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    14.32s Tap "oc.key.o" Any
+    t =    14.32s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    14.34s     Find the "oc.key.o" Any
+    t =    14.53s     Check for interrupting elements affecting "oc.key.o" Button
+    t =    14.61s     Synthesize event
+    t =    14.92s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    15.08s Added attachment named 'embedded-light-3-en'
+    t =    15.08s Tap "oc.key.numbers" Any
+    t =    15.08s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    15.10s     Find the "oc.key.numbers" Any
+    t =    15.41s     Check for interrupting elements affecting "oc.key.numbers" Button
+    t =    15.50s     Synthesize event
+    t =    15.80s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    15.97s Added attachment named 'embedded-light-4-123'
+    t =    15.98s Tap "oc.key.symbols" Any
+    t =    15.98s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    15.98s     Find the "oc.key.symbols" Any
+    t =    16.36s     Check for interrupting elements affecting "oc.key.symbols" Button
+    t =    16.46s     Synthesize event
+    t =    16.77s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    16.94s Added attachment named 'embedded-light-5-symbols'
+    t =    16.94s Tear Down
+Test Case '-[OrangeCellUITests.EmbeddedKeyboardUITests testScreenshotsLight]' passed (17.200 seconds).
+Test Case '-[OrangeCellUITests.EmbeddedKeyboardUITests testSpaceMarksBoundaryUntilCandidateSelected]' started.
+    t =     0.00s Start Test at 2026-12-22 08:09:57.219
+    t =     0.04s Set Up
+    t =     0.04s Open io.github.ninmiao.orangecell.testhost
+    t =     0.04s     Launch io.github.ninmiao.orangecell.testhost
+    t =     0.04s         Terminate io.github.ninmiao.orangecell.testhost:31462
+2026-12-22 08:09:58.366 xcodebuild[5901:23173] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 08:09:58.366 xcodebuild[5901:23173] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.36s         Setting up automation session
+    t =     4.58s         Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     6.15s Waiting 30.0s for "oc.testhost.field" TextView to exist
+    t =     7.15s     Checking `Expect predicate `existsNoRetry == 1` for object "oc.testhost.field" TextView`
+    t =     7.15s         Checking existence of `"oc.testhost.field" TextView`
+    t =     7.24s Tap "oc.testhost.field" TextView
+    t =     7.24s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     7.24s     Find the "oc.testhost.field" TextView
+    t =     7.29s     Check for interrupting elements affecting "oc.testhost.field" TextView
+    t =     7.31s     Synthesize event
+    t =     7.63s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     7.88s Waiting 20.0s for "oc.key.space" Any to exist
+    t =     8.89s     Checking `Expect predicate `existsNoRetry == 1` for object "oc.key.space" Any`
+    t =     8.89s         Checking existence of `"oc.key.space" Any`
+    t =     9.18s Tap "oc.key.w" Any
+    t =     9.18s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     9.19s     Find the "oc.key.w" Any
+    t =     9.33s     Check for interrupting elements affecting "oc.key.w" Button
+    t =     9.43s     Synthesize event
+    t =     9.73s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     9.74s Tap "oc.key.o" Any
+    t =     9.74s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     9.74s     Find the "oc.key.o" Any
+    t =    10.00s     Check for interrupting elements affecting "oc.key.o" Button
+    t =    10.13s     Synthesize event
+    t =    10.47s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    10.47s Tap "oc.key.y" Any
+    t =    10.47s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    10.48s     Find the "oc.key.y" Any
+    t =    10.60s     Check for interrupting elements affecting "oc.key.y" Button
+    t =    10.66s     Synthesize event
+    t =    10.97s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    10.98s Tap "oc.key.a" Any
+    t =    10.98s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    10.98s     Find the "oc.key.a" Any
+    t =    11.16s     Check for interrupting elements affecting "oc.key.a" Button
+    t =    11.23s     Synthesize event
+    t =    11.55s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    11.56s Tap "oc.key.o" Any
+    t =    11.56s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    11.56s     Find the "oc.key.o" Any
+    t =    11.74s     Check for interrupting elements affecting "oc.key.o" Button
+    t =    11.84s     Synthesize event
+    t =    12.14s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    12.15s Tap "oc.key.c" Any
+    t =    12.15s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    12.15s     Find the "oc.key.c" Any
+    t =    12.37s     Check for interrupting elements affecting "oc.key.c" Button
+    t =    12.45s     Synthesize event
+    t =    12.78s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    12.78s Tap "oc.key.h" Any
+    t =    12.78s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    12.79s     Find the "oc.key.h" Any
+    t =    13.17s     Check for interrupting elements affecting "oc.key.h" Button
+    t =    13.28s     Synthesize event
+    t =    13.61s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    13.62s Tap "oc.key.i" Any
+    t =    13.62s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    13.62s     Find the "oc.key.i" Any
+    t =    13.82s     Check for interrupting elements affecting "oc.key.i" Button
+    t =    13.92s     Synthesize event
+    t =    14.23s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    14.24s Tap "oc.key.h" Any
+    t =    14.24s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    14.25s     Find the "oc.key.h" Any
+    t =    14.51s     Check for interrupting elements affecting "oc.key.h" Button
+    t =    14.59s     Synthesize event
+    t =    14.90s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    14.90s Tap "oc.key.u" Any
+    t =    14.90s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    14.91s     Find the "oc.key.u" Any
+    t =    15.03s     Check for interrupting elements affecting "oc.key.u" Button
+    t =    15.10s     Synthesize event
+    t =    15.40s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    15.40s Tap "oc.key.o" Any
+    t =    15.41s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    15.41s     Find the "oc.key.o" Any
+    t =    15.59s     Check for interrupting elements affecting "oc.key.o" Button
+    t =    15.65s     Synthesize event
+    t =    15.96s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    15.96s Tap "oc.key.g" Any
+    t =    15.97s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    15.97s     Find the "oc.key.g" Any
+    t =    16.15s     Check for interrupting elements affecting "oc.key.g" Button
+    t =    16.23s     Synthesize event
+    t =    16.55s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    16.59s Tap "oc.key.u" Any
+    t =    16.59s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    16.61s     Find the "oc.key.u" Any
+    t =    16.79s     Check for interrupting elements affecting "oc.key.u" Button
+    t =    16.87s     Synthesize event
+    t =    17.18s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    17.19s Checking existence of `"oc.candidate.0" Any`
+    t =    17.72s Added attachment named 'embedded-sentence-light'
+    t =    17.72s Tap "oc.key.space" Any
+    t =    17.72s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    17.72s     Find the "oc.key.space" Any
+    t =    17.94s     Check for interrupting elements affecting "oc.key.space" Button
+    t =    18.01s     Synthesize event
+    t =    18.32s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    18.33s Find the "oc.testhost.field" TextView
+    t =    18.39s Tap "oc.candidate.0" Any
+    t =    18.39s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    18.39s     Find the "oc.candidate.0" Any
+    t =    18.60s     Check for interrupting elements affecting "oc.candidate.0" Cell
+    t =    18.66s     Synthesize event
+    t =    18.97s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    18.98s Find the "oc.testhost.field" TextView
+    t =    19.33s Find the "oc.testhost.field" TextView
+    t =    19.68s Find the "oc.testhost.field" TextView
+    t =    20.03s Find the "oc.testhost.field" TextView
+    t =    20.38s Find the "oc.testhost.field" TextView
+    t =    20.74s Find the "oc.testhost.field" TextView
+    t =    21.14s Find the "oc.testhost.field" TextView
+    t =    21.51s Find the "oc.testhost.field" TextView
+    t =    21.87s Find the "oc.testhost.field" TextView
+    t =    22.27s Find the "oc.testhost.field" TextView
+    t =    22.62s Find the "oc.testhost.field" TextView
+    t =    22.98s Find the "oc.testhost.field" TextView
+    t =    23.33s Find the "oc.testhost.field" TextView
+    t =    23.68s Find the "oc.testhost.field" TextView
+    t =    24.05s Find the "oc.testhost.field" TextView
+    t =    24.40s Find the "oc.testhost.field" TextView
+    t =    24.77s Find the "oc.testhost.field" TextView
+    t =    25.12s Find the "oc.testhost.field" TextView
+    t =    25.48s Find the "oc.testhost.field" TextView
+    t =    25.85s Find the "oc.testhost.field" TextView
+    t =    26.20s Find the "oc.testhost.field" TextView
+    t =    26.58s Find the "oc.testhost.field" TextView
+    t =    26.92s Find the "oc.testhost.field" TextView
+    t =    27.29s Find the "oc.testhost.field" TextView
+    t =    27.64s Find the "oc.testhost.field" TextView
+    t =    28.19s Find the "oc.testhost.field" TextView
+    t =    29.25s Find the "oc.testhost.field" TextView
+    t =    29.61s Find the "oc.testhost.field" TextView
+    t =    29.96s Find the "oc.testhost.field" TextView
+    t =    30.32s Find the "oc.testhost.field" TextView
+    t =    30.67s Find the "oc.testhost.field" TextView
+    t =    31.02s Find the "oc.testhost.field" TextView
+    t =    31.39s Find the "oc.testhost.field" TextView
+    t =    31.76s Find the "oc.testhost.field" TextView
+    t =    32.11s Find the "oc.testhost.field" TextView
+    t =    32.49s Find the "oc.testhost.field" TextView
+    t =    32.83s Find the "oc.testhost.field" TextView
+    t =    33.18s Find the "oc.testhost.field" TextView
+    t =    33.54s Find the "oc.testhost.field" TextView
+    t =    33.90s Find the "oc.testhost.field" TextView
+    t =    34.27s Find the "oc.testhost.field" TextView
+    t =    34.63s Find the "oc.testhost.field" TextView
+    t =    34.97s Find the "oc.testhost.field" TextView
+    t =    35.33s Find the "oc.testhost.field" TextView
+    t =    35.69s Find the "oc.testhost.field" TextView
+    t =    36.05s Find the "oc.testhost.field" TextView
+    t =    36.43s Find the "oc.testhost.field" TextView
+    t =    36.81s Find the "oc.testhost.field" TextView
+    t =    37.19s Find the "oc.testhost.field" TextView
+    t =    37.53s Find the "oc.testhost.field" TextView
+    t =    37.92s Find the "oc.testhost.field" TextView
+    t =    38.89s Find the "oc.testhost.field" TextView
+/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellUITests/EmbeddedKeyboardUITests.swift:51: error: -[OrangeCellUITests.EmbeddedKeyboardUITests testSpaceMarksBoundaryUntilCandidateSelected] : failed - the selected sentence was not committed
+    t =    39.34s Tear Down
+Test Case '-[OrangeCellUITests.EmbeddedKeyboardUITests testSpaceMarksBoundaryUntilCandidateSelected]' failed (39.616 seconds).
+Test Suite 'EmbeddedKeyboardUITests' failed at 2026-12-22 08:10:36.836.
+	 Executed 19 tests, with 3 failures (0 unexpected) in 652.088 (652.112) seconds
+Test Suite 'OrangeCellUITests.xctest' failed at 2026-12-22 08:10:36.837.
+	 Executed 19 tests, with 3 failures (0 unexpected) in 652.088 (652.114) seconds
+Test Suite 'Selected tests' failed at 2026-12-22 08:10:36.837.
+	 Executed 19 tests, with 3 failures (0 unexpected) in 652.088 (652.116) seconds
+2026-12-22 08:11:33.803 xcodebuild[5901:23173] [MT] IDETestOperationsObserverDebug: 857.136 elapsed -- Testing started completed.
+2026-12-22 08:11:33.805 xcodebuild[5901:23173] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 08:11:33.805 xcodebuild[5901:23173] [MT] IDETestOperationsObserverDebug: 857.136 sec, +857.136 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-embedded.xcresult
+
+Failing tests:
+	EmbeddedKeyboardUITests.testChineseEnglishToggleAndShift()
+	EmbeddedKeyboardUITests.testHoldingSpaceEditsTheRimeCaretWithoutCommitting()
+	EmbeddedKeyboardUITests.testSpaceMarksBoundaryUntilCandidateSelected()
+
+** TEST EXECUTE FAILED **
+
+Testing started

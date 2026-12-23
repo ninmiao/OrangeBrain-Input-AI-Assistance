@@ -1,0 +1,400 @@
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-22 21:48:20.622 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Snapshot attributes 5004, 5019, 5003, 5058, 2001, 2004, 2158, 5002, 5043
+2026-12-22 21:48:20.655 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x121936550> {pid=20642} {uid=[ID:1 hash:0x0]}
+2026-12-22 21:48:20.655 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-22 21:48:20.655 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.04s
+2026-12-22 21:48:20.655 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:48:20.655 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-22 21:48:20.655 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:48:20.655 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Checking '自定义模型' for privileged AX value slot attributes
+2026-12-22 21:48:20.655 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:48:20.656 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, identifier: 'oc.learning.enabled', label: '自定义模型', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:20.656 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, label: '每周自动备份一次', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:20.656 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] CollectionView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:20.656 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Other is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:20.656 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UITextEffectsWindow window Window is not main window
+2026-12-22 21:48:20.656 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-22 21:48:20.656 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:48:20.656 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:48:20.656 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:48:20.657 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:48:20.657 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x105e458c0>
+2026-12-22 21:48:20.657 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:48:20.657 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 20642, label: '橘脑一颗' using transformers 
+↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:20.657 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendants matching type StaticText` to input {(
+    Application, pid: 20642, label: '橘脑一颗'
+)}, found {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '正在处理…',
+    StaticText, label: '备份包含自学习词库和学到的习惯，不含 AI 密钥。恢复是合并，不会覆盖现
+2026-12-22 21:48:20.658 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] [Match All] applied transformer `Elements matching predicate '"oc.learning.message" IN identifiers'` to input {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '正在处理…',
+    StaticText, label: '备份包含自学习词库和学到的习惯，不含 AI 密钥。恢复是合并，不会覆盖现有的词。文件在「文件」Ap, found <decode: missing data>
+2026-12-22 21:48:20.658 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] [Match All] setting out related elements {(
+)}
+2026-12-22 21:48:20.659 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x125677980, pid: 20642, label: '橘脑一颗' <App element pid: 20642>
+  Window (Main), 0x125677200 <AX element pid: 20642, elementOrHash.elementID: 4393273344.4>
+    Other, 0x125675cc0 <AX element pid: 20642, elementOrHash.elementID: 4451058688.5>
+      Other, 0x125676800 <AX element pid: 20642, elementOrHash.elementID: 4452272000.6>
+        Other, 0x1256775c0 <AX element pid: 20642, elementOrHash.elementID: 4393272320.7>
+          Other, 0x1256770c0 <AX element pid: 20642, elementOrHash.elementID: 4395313216.8>
+            Other, 0x125674a00 <AX element pid: 20642, elementOrHash.elementID: 4450999296.9>
+              NavigationBar, 0x125677700, identifier: '自定义模型' <AX element pid: 20642, elementOrHash.elementID: 4452696064.10>
+                Button, 0x125677480, identifier: 'BackButton', label: '橘脑一颗' <AX element pid: 20642, elementOrHash.elementID: 4922467712.127>
+                StaticText, 0x1256766c0, label: '自定义模型' <AX element pid: 20642, elementOrHas
+2026-12-22 21:48:20.660 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' found matching snapshots: {(
+    StaticText, identifier: 'oc.learning.message', label: '正在处理…'
+)} (error: (null))
+2026-12-22 21:48:20.660 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' with results: <XCTElementQueryResults: 0x121abcc60> (error: (null))
+2026-12-22 21:48:20.662 Df OrangeCell[20642:eba3] [com.apple.dt.xctest:Default] Received request to fetch matches for query: ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:20.663 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Evaluating query:
+ ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:20.663 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-22 21:48:20.663 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 20642 for query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:20.663 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeValue, XC_kAXXCAttributeTraits, XC_kAXXCAttributePlaceholderValue.
+2026-12-22 21:48:20.663 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:48:20.663 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:48:20.663 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:48:20.663 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:48:20.663 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:48:20.663 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x125eb5770> {pid=20642} {uid=[ID:4 hash:0x105dc0800]}
+2026-12-22 21:48:20.664 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeTraits, XC_kAXXCAttributeTruncatedValue, XC_kAXXCAttributeParent, XC_kAXXCAttributePlaceholderValue
+2026-12-22 21:48:20.664 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5004,
+        5019,
+        5003,
+        5058,
+        2001,
+        2004,
+        2158,
+        5002,
+        5043
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-22 21:48:20.664 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Snapshot attributes 5004, 5019, 5003, 5058, 2001, 2004, 2158, 5002, 5043
+2026-12-22 21:48:20.679 A  OrangeCell[20642:eba3] (RunningBoardServices) didChangeInheritances
+2026-12-22 21:48:20.679 A  OrangeCellKeyboard[20841:ea2b] (RunningBoardServices) didChangeInheritances
+2026-12-22 21:48:20.693 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x1219373c0> {pid=20642} {uid=[ID:1 hash:0x0]}
+2026-12-22 21:48:20.693 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-22 21:48:20.693 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.03s
+2026-12-22 21:48:20.693 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:48:20.693 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-22 21:48:20.693 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:48:20.693 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Checking '自定义模型' for privileged AX value slot attributes
+2026-12-22 21:48:20.693 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:48:20.693 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, identifier: 'oc.learning.enabled', label: '自定义模型', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, label: '每周自动备份一次', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] CollectionView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Other is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UITextEffectsWindow window Window is not main window
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x105e458c0>
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:48:20.694 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 20642, label: '橘脑一颗' using transformers 
+↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:20.695 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendants matching type StaticText` to input {(
+    Application, pid: 20642, label: '橘脑一颗'
+)}, found {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '正在处理…',
+    StaticText, label: '备份包含自学习词库和学到的习惯，不含 AI 密钥。恢复是合并，不会覆盖现
+2026-12-22 21:48:20.695 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] [Match All] applied transformer `Elements matching predicate '"oc.learning.message" IN identifiers'` to input {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '正在处理…',
+    StaticText, label: '备份包含自学习词库和学到的习惯，不含 AI 密钥。恢复是合并，不会覆盖现有的词。文件在「文件」Ap, found <decode: missing data>
+2026-12-22 21:48:20.696 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] [Match All] setting out related elements {(
+)}
+2026-12-22 21:48:20.698 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x121814a00, pid: 20642, label: '橘脑一颗' <App element pid: 20642>
+  Window (Main), 0x121816080 <AX element pid: 20642, elementOrHash.elementID: 4393273344.4>
+    Other, 0x121815cc0 <AX element pid: 20642, elementOrHash.elementID: 4451058688.5>
+      Other, 0x121814500 <AX element pid: 20642, elementOrHash.elementID: 4452272000.6>
+        Other, 0x121817840 <AX element pid: 20642, elementOrHash.elementID: 4393272320.7>
+          Other, 0x121816940 <AX element pid: 20642, elementOrHash.elementID: 4395313216.8>
+            Other, 0x121814f00 <AX element pid: 20642, elementOrHash.elementID: 4450999296.9>
+              NavigationBar, 0x1218175c0, identifier: '自定义模型' <AX element pid: 20642, elementOrHash.elementID: 4452696064.10>
+                Button, 0x121816440, identifier: 'BackButton', label: '橘脑一颗' <AX element pid: 20642, elementOrHash.elementID: 4922467712.127>
+                StaticText, 0x1218157c0, label: '自定义模型' <AX element pid: 20642, elementOrHas
+2026-12-22 21:48:20.698 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' found matching snapshots: {(
+    StaticText, identifier: 'oc.learning.message', label: '正在处理…'
+)} (error: (null))
+2026-12-22 21:48:20.698 Df OrangeCell[20642:e756] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' with results: <XCTElementQueryResults: 0x121abcc60> (error: (null))
+2026-12-22 21:48:20.712 A  OrangeCell[20642:e749] (Security) SecItemCopyMatching_ios
+2026-12-22 21:48:21.205 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Received request to fetch matches for query: ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:21.205 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Evaluating query:
+ ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:21.205 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-22 21:48:21.205 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 20642 for query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:21.205 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeValue, XC_kAXXCAttributeTraits, XC_kAXXCAttributePlaceholderValue.
+2026-12-22 21:48:21.205 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:48:21.205 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:48:21.205 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:48:21.205 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:48:21.206 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:48:21.207 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x125ec6490> {pid=20642} {uid=[ID:4 hash:0x105dc0800]}
+2026-12-22 21:48:21.207 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeTraits, XC_kAXXCAttributeTruncatedValue, XC_kAXXCAttributeParent, XC_kAXXCAttributePlaceholderValue
+2026-12-22 21:48:21.207 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5004,
+        5019,
+        5003,
+        5058,
+        2001,
+        2004,
+        2158,
+        5002,
+        5043
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-22 21:48:21.207 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Snapshot attributes 5004, 5019, 5003, 5058, 2001, 2004, 2158, 5002, 5043
+2026-12-22 21:48:21.268 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x121937150> {pid=20642} {uid=[ID:1 hash:0x0]}
+2026-12-22 21:48:21.269 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-22 21:48:21.269 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.06s
+2026-12-22 21:48:21.269 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:48:21.269 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-22 21:48:21.269 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:48:21.269 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Checking '自定义模型' for privileged AX value slot attributes
+2026-12-22 21:48:21.269 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:48:21.270 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, identifier: 'oc.learning.enabled', label: '自定义模型', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:21.271 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, label: '每周自动备份一次', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:21.271 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] CollectionView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:21.272 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Other is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:21.272 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UITextEffectsWindow window Window is not main window
+2026-12-22 21:48:21.272 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-22 21:48:21.272 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:48:21.272 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:48:21.272 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:48:21.273 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:48:21.273 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:48:21.273 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x105e458c0>
+2026-12-22 21:48:21.273 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 20642, label: '橘脑一颗' using transformers 
+↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:21.275 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendants matching type StaticText` to input {(
+    Application, pid: 20642, label: '橘脑一颗'
+)}, found {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份',
+    StaticText, label: 'OrangeCell-ios-20261222-214820',
+    StaticText,
+2026-12-22 21:48:21.275 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] [Match All] applied transformer `Elements matching predicate '"oc.learning.message" IN identifiers'` to input {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份',
+    StaticText, label: 'OrangeCell-ios-20261222-214820',
+    StaticText, label: '备份包含自学习词, found <decode: missing data>
+2026-12-22 21:48:21.275 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] [Match All] setting out related elements {(
+)}
+2026-12-22 21:48:21.279 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x1255ac280, pid: 20642, label: '橘脑一颗' <App element pid: 20642>
+  Window (Main), 0x1255ad680 <AX element pid: 20642, elementOrHash.elementID: 4393273344.4>
+    Other, 0x1255ac140 <AX element pid: 20642, elementOrHash.elementID: 4451058688.5>
+      Other, 0x1255ad7c0 <AX element pid: 20642, elementOrHash.elementID: 4452272000.6>
+        Other, 0x1255acf00 <AX element pid: 20642, elementOrHash.elementID: 4393272320.7>
+          Other, 0x1255acdc0 <AX element pid: 20642, elementOrHash.elementID: 4395313216.8>
+            Other, 0x1255aca00 <AX element pid: 20642, elementOrHash.elementID: 4450999296.9>
+              NavigationBar, 0x1255ac780, identifier: '自定义模型' <AX element pid: 20642, elementOrHash.elementID: 4452696064.10>
+                Button, 0x1255adb80, identifier: 'BackButton', label: '橘脑一颗' <AX element pid: 20642, elementOrHash.elementID: 4922467712.127>
+                StaticText, 0x1255ac3c0, label: '自定义模型' <AX element pid: 20642, elementOrHas
+2026-12-22 21:48:21.279 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' found matching snapshots: {(
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份'
+)} (error: (null))
+2026-12-22 21:48:21.279 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' with results: <XCTElementQueryResults: 0x121abf180> (error: (null))
+2026-12-22 21:48:21.283 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Received request to fetch matches for query: ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:21.283 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Evaluating query:
+ ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:21.283 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-22 21:48:21.283 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 20642 for query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:21.283 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeValue, XC_kAXXCAttributeTraits, XC_kAXXCAttributePlaceholderValue.
+2026-12-22 21:48:21.283 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:48:21.283 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:48:21.283 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:48:21.284 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:48:21.284 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:48:21.284 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x12576ea00> {pid=20642} {uid=[ID:4 hash:0x105dc0800]}
+2026-12-22 21:48:21.284 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeTraits, XC_kAXXCAttributeTruncatedValue, XC_kAXXCAttributeParent, XC_kAXXCAttributePlaceholderValue
+2026-12-22 21:48:21.284 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5004,
+        5019,
+        5003,
+        5058,
+        2001,
+        2004,
+        2158,
+        5002,
+        5043
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-22 21:48:21.284 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Snapshot attributes 5004, 5019, 5003, 5058, 2001, 2004, 2158, 5002, 5043
+2026-12-22 21:48:21.329 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x121934e10> {pid=20642} {uid=[ID:1 hash:0x0]}
+2026-12-22 21:48:21.329 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-22 21:48:21.329 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.05s
+2026-12-22 21:48:21.329 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:48:21.329 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-22 21:48:21.330 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:48:21.330 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Checking '自定义模型' for privileged AX value slot attributes
+2026-12-22 21:48:21.330 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:48:21.330 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, identifier: 'oc.learning.enabled', label: '自定义模型', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:21.330 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, label: '每周自动备份一次', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:21.330 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] CollectionView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:21.330 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Other is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:48:21.330 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UITextEffectsWindow window Window is not main window
+2026-12-22 21:48:21.330 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-22 21:48:21.330 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:48:21.331 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:48:21.331 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:48:21.331 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:48:21.331 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:48:21.331 Df OrangeCell[20642:e749] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x105e458c0>
+2026-12-22 21:48:21.331 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 20642, label: '橘脑一颗' using transformers 
+↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:48:21.331 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendants matching type StaticText` to input {(
+    Application, pid: 20642, label: '橘脑一颗'
+)}, found {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份',
+    StaticText, label: 'OrangeCell-ios-20261222-214820',
+    StaticText,
+2026-12-22 21:48:21.332 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] [Match All] applied transformer `Elements matching predicate '"oc.learning.message" IN identifiers'` to input {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份',
+    StaticText, label: 'OrangeCell-ios-20261222-214820',
+    StaticText, label: '备份包含自学习词, found <decode: missing data>
+2026-12-22 21:48:21.332 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] [Match All] setting out related elements {(
+)}
+2026-12-22 21:48:21.336 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x109903c00, pid: 20642, label: '橘脑一颗' <App element pid: 20642>
+  Window (Main), 0x109900500 <AX element pid: 20642, elementOrHash.elementID: 4393273344.4>
+    Other, 0x109900140 <AX element pid: 20642, elementOrHash.elementID: 4451058688.5>
+      Other, 0x1099003c0 <AX element pid: 20642, elementOrHash.elementID: 4452272000.6>
+        Other, 0x109902a80 <AX element pid: 20642, elementOrHash.elementID: 4393272320.7>
+          Other, 0x109901a40 <AX element pid: 20642, elementOrHash.elementID: 4395313216.8>
+            Other, 0x109903700 <AX element pid: 20642, elementOrHash.elementID: 4450999296.9>
+              NavigationBar, 0x109901040, identifier: '自定义模型' <AX element pid: 20642, elementOrHash.elementID: 4452696064.10>
+                Button, 0x1099026c0, identifier: 'BackButton', label: '橘脑一颗' <AX element pid: 20642, elementOrHash.elementID: 4922467712.127>
+                StaticText, 0x109901cc0, label: '自定义模型' <AX element pid: 20642, elementOrHas
+2026-12-22 21:48:21.336 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' found matching snapshots: {(
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份'
+)} (error: (null))
+2026-12-22 21:48:21.337 Df OrangeCell[20642:e76b] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' with results: <XCTElementQueryResults: 0x121abef40> (error: (null))
+2026-12-22 21:48:21.628 Df OrangeCell[20642:eba0] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'io.github.ninmiao.orangecell.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Disconnect requested}
+2026-12-22 21:48:21.628 Df OrangeCell[20642:eba0] [com.apple.UIKit:ViewServiceHostSession] View service session ended with error 'io.github.ninmiao.orangecell.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Invalidation requested}
+2026-12-22 21:48:21.628 Df OrangeCell[20642:e759] [com.apple.UIKit:ViewServiceHostSession] Connection <NSXPCConnection: 0x105cef840> connection to service with pid 20841 named (null) halted; onQueue:YES; permanent:YES; localCancel:YES;
+2026-12-22 21:48:21.628 Df OrangeCell[20642:eba0] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'io.github.ninmiao.orangecell.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Invalidation requested}
+2026-12-22 21:48:21.628 Df OrangeCell[20642:e749] [com.apple.UIKit:ViewServices] Finishing termination for remote view controller: <_UIRemoteViewControllerLegacyImpl: 0x125d9e580>
+2026-12-22 21:48:21.628 Df OrangeCell[20642:e749] [com.apple.UIKit:KBProxyForwarding] <ForwardingPresentationViewService:0x121b6a640> Remote view controller invalidated: (null).
+2026-12-22 21:48:21.629 Df OrangeCell[20642:e749] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x125ebec00> Presentation environment invalidated: <_UISceneKeyboardProxyLayerForwardingPresentationViewService: 0x121b6a640> Tracking remote view controller: (null)
+2026-12-22 21:48:21.629 Df OrangeCell[20642:e749] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x125ebec00> Dealloc.
+2026-12-22 21:48:21.629 Df OrangeCell[20642:e749] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'io.github.ninmiao.orangecell.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Disconnect requested}
+2026-12-22 21:48:21.630 Df OrangeCellKeyboard[20841:e9f2] [com.apple.UIKit:ViewServices] Initiating deallocation for operator: <_UIViewServiceViewControllerOperator: 0x1064e4000>
+2026-12-22 21:48:21.730 Df OrangeCell[20642:e9d7] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-22 21:48:22.918 Df OrangeCell[20642:e9d7] [com.apple.xpc:connection] [0x105e9c300] invalidated because the client process (pid 19991) either cancelled the connection or exited
+2026-12-22 21:48:22.918 Df OrangeCell[20642:e9d7] [com.apple.dt.xctest:Default] Connection from client with pid 19991 was invalidated.
+2026-12-22 21:48:22.922 Df OrangeCell[20642:e9d7] [com.apple.dt.automationmode:Default] Handling posted change notification (com.apple.dt.automationmode.state-changed)
+2026-12-22 21:48:22.922 Df OrangeCell[20642:e9d7] [com.apple.dt.automationmode:Default] XAM shared observer connecting to com.apple.dt.automationmode.reader
+2026-12-22 21:48:22.923 Df OrangeCell[20642:e9d7] [com.apple.xpc:connection] [0x1255ac780] activating connection: mach=true listener=false peer=false name=com.apple.dt.automationmode.reader
+2026-12-22 21:48:22.930 Df OrangeCell[20642:e9d7] [com.apple.xpc:connection] [0x1255ac780] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 21:48:22.930 Df OrangeCell[20642:e9d7] [com.apple.dt.automationmode:Default] Comparing previous enabled state (1) to current enabled state (0)
+2026-12-22 21:48:22.930 Df OrangeCell[20642:eba0] [com.apple.dt.xctest:Default] Automation Mode has been disabled, existing connections will be invalidated.
+2026-12-22 21:48:25.735 Df OrangeCell[20642:eba0] [com.apple.PlugInKit:lifecycle] [u E611EEE5-A558-4B26-BDF6-E98235FE8A71:m (null)] [io.github.ninmiao.orangecell.keyboard(0.3.89)] all extension sessions ended
+2026-12-22 21:48:25.735 Df OrangeCell[20642:eba0] [com.apple.xpc:connection] [0x109adb5c0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 21:48:25.737 Df OrangeCell[20642:eba0] [com.apple.PlugInKit:lifecycle] [u E611EEE5-A558-4B26-BDF6-E98235FE8A71:m (null)] [io.github.ninmiao.orangecell.keyboard(0.3.89)] Emptying requests set
+2026-12-22 21:48:25.738 Df OrangeCellKeyboard[20841:ea3a] [com.apple.PlugInKit:lifecycle] [u 08536256-0AFA-4B72-B117-9A6B4933D43D] [io.github.ninmiao.orangecell.keyboard(0.3.89)] Removed sole personality.
+2026-12-22 21:48:25.739 Df OrangeCellKeyboard[20841:ea3a] [com.apple.xpc:connection] [0x1066b4180] invalidated because the client process (pid 20642) either cancelled the connection or exited
+2026-12-22 21:48:25.740 Df OrangeCellKeyboard[20841:ea3a] [com.apple.PlugInKit:xpc] [u 08536256-0AFA-4B72-B117-9A6B4933D43D] [io.github.ninmiao.orangecell.keyboard(0.3.89)] host connection from pid 20642 invalidated
+2026-12-22 21:48:26.878 Df OrangeCell[20642:e759] [com.apple.xpc:connection] [0x125674000] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()

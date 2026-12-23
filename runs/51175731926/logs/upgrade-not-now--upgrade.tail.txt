@@ -1,0 +1,29 @@
+[e2e] +0s versions: 0.3.88 -> 0.3.89
+[e2e] +92s 77 unused services running
+[e2e] +126s 0 unused services left
+[e2e] +151s idle
+[ui-test] fullaccess: OrangeCellUITests/EnableKeyboardUITests
+	 Executed 1 test, with 0 failures (0 unexpected) in 31.460 (31.464) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +220s Allow Full Access: PASS 
+[ui-test] learn: OrangeCellUITests/KeyboardUITests/testLearnAPhrase
+[e2e] +310s request: footprint-learned
+[e2e] +310s keyboard process footprint after learned (Release, pid 11277): 47.0 MB
+[e2e] +314s no letter fell through to plain text in 中 mode (until learned): PASS (unhandledLetters=0)
+	 Executed 1 test, with 0 failures (0 unexpected) in 53.628 (53.633) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +316s the keyboard learns 种过 (in 0.3.89): PASS 
+[e2e] +322s now: version 0.3.89 is installed: PASS (found 0.3.89)
+[ui-test] open: OrangeCellUITests/ModelIntroductionUITests/testNotNowIsFinalAndTheSwitchTurnsItOnLater
+	 Executed 1 test, with 0 failures (0 unexpected) in 26.945 (26.955) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +373s 暂不打开 is final; the switch asks, can be cancelled, and works without a password: PASS 
+[e2e] +373s after the switch: learning, backupReady, encryptBackup = true true false: PASS (found true true false)
+[ui-test] backup: OrangeCellUITests/UpgradeUITests/testBackUp
+	 Executed 1 test, with 0 failures (0 unexpected) in 12.876 (12.880) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +405s backup without a password: PASS 
+[e2e] +406s no readable copy of the learned words in the shared folder: PASS 
+[e2e] +406s backups: OrangeCell-ios-20261222-214511.ocbackup 
+[e2e] +406s no crash report of the app or the keyboard: PASS 
+[e2e] +410s failed checks: 0

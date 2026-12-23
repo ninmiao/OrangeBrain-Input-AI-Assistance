@@ -1,0 +1,30 @@
+    t =    66.96s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (343.0, 616.0)
+    t =    66.96s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    66.96s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    66.99s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    67.02s     Synthesize event
+    t =    67.02s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    67.04s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    67.07s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    67.37s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    69.55s Added attachment named 'ai-secure-2-keys-pressed'
+    t =    69.55s Find the "oc.testhost.mirror" StaticText
+OCUI helper footprint-ai-secure: answered
+    t =    83.27s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testAiNeverSendsFromASecureField]' passed (83.571 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 08:41:55.709.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.571 (83.574) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 08:41:55.710.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.571 (83.575) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 08:41:55.710.
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.571 (83.576) seconds
+2026-12-22 08:41:57.104 xcodebuild[21385:70125] [MT] IDETestOperationsObserverDebug: 99.761 elapsed -- Testing started completed.
+2026-12-22 08:41:57.105 xcodebuild[21385:70125] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 08:41:57.105 xcodebuild[21385:70125] [MT] IDETestOperationsObserverDebug: 99.761 sec, +99.761 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-ai-secure.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

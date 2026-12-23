@@ -1,0 +1,30 @@
+    t =    13.33s     Synthesize event
+    t =    13.34s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    13.82s     Wait for io.github.ninmiao.orangecell to idle
+    t =    14.13s Added attachment named 'old-password'
+    t =    14.14s Tap "oc.password.save" Any
+    t =    14.14s     Wait for io.github.ninmiao.orangecell to idle
+    t =    14.14s     Find the "oc.password.save" Any
+    t =    14.31s     Check for interrupting elements affecting "oc.password.save" Other
+    t =    14.50s     Synthesize event
+    t =    14.84s     Wait for io.github.ninmiao.orangecell to idle
+    t =    15.68s Checking existence of `"oc.password.first" SecureTextField`
+    t =    15.80s Checking existence of `"oc.password.first" SecureTextField`
+    t =    15.85s Tear Down
+Test Case '-[OrangeCellUITests.UpgradeUITests testOldAppSetsAPassword]' passed (16.170 seconds).
+Test Suite 'UpgradeUITests' passed at 2026-12-22 21:45:22.236.
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.170 (16.174) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 21:45:22.236.
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.170 (16.175) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 21:45:22.237.
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.170 (16.176) seconds
+2026-12-22 21:45:22.727 xcodebuild[13301:40563] [MT] IDETestOperationsObserverDebug: 33.387 elapsed -- Testing started completed.
+2026-12-22 21:45:22.727 xcodebuild[13301:40563] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 21:45:22.727 xcodebuild[13301:40563] [MT] IDETestOperationsObserverDebug: 33.387 sec, +33.387 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-old-open.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

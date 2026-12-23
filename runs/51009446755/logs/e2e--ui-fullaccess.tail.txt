@@ -1,0 +1,197 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios/OrangeCell.xcodeproj -scheme OCUITests -configuration Release -destination id=2E3A87E8-9BE3-4422-8E2C-48B0346898AB -derivedDataPath /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/build/dd -parallel-testing-enabled NO "-only-testing:OrangeCellUITests/KeyboardUITests/testLearnedPhraseSurvivesDeployAndKeyboardRestart" -resultBundlePath /Users/runner/work/_temp/results/ui-fullaccess.xcresult
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  OCRime: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCRime
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ e7048f0
+  OCCore: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCCore
+  OCKeyboardUI: /Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Packages/OCKeyboardUI
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/results/ui-fullaccess.xcresult
+
+2026-12-22 08:40:26.822993+0000 OrangeCellUITests-Runner[30110:94586] [Default] Running tests...
+objc[30110]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109d6c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a648398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-22 08:40:32.791.
+Test Suite 'OrangeCellUITests.xctest' started at 2026-12-22 08:40:32.792.
+Test Suite 'KeyboardUITests' started at 2026-12-22 08:40:32.793.
+Test Case '-[OrangeCellUITests.KeyboardUITests testLearnedPhraseSurvivesDeployAndKeyboardRestart]' started.
+    t =     0.00s Start Test at 2026-12-22 08:40:32.794
+    t =     0.92s Set Up
+    t =     0.92s Open io.github.ninmiao.orangecell.testhost
+    t =     0.92s     Launch io.github.ninmiao.orangecell.testhost
+2026-12-22 08:40:35.077 xcodebuild[28417:89283] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-22 08:40:35.078 xcodebuild[28417:89283] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     5.75s         Setting up automation session
+    t =     8.04s         Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =     9.79s Waiting 30.0s for "oc.testhost.field" TextField to exist
+    t =    10.80s     Checking `Expect predicate `existsNoRetry == 1` for object "oc.testhost.field" TextField`
+    t =    10.80s         Checking existence of `"oc.testhost.field" TextField`
+    t =    10.92s Tap "oc.testhost.field" TextField
+    t =    10.92s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    10.92s     Find the "oc.testhost.field" TextField
+    t =    10.97s     Check for interrupting elements affecting "oc.testhost.field" TextField
+    t =    11.02s     Synthesize event
+    t =    11.43s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    21.63s Checking existence of `"inputView" Other`
+    t =    21.88s Find the "inputView" Other
+    t =    22.23s Find the Window (First Match)
+    t =    22.31s Find the Window (First Match)
+OCUI keyboardTop pixels=461.0 tree=508.0 width=402.0
+    t =    22.48s Find the Window (First Match)
+OCUI bottom row key centres: [28, 83, 208, 353]
+    t =    22.57s Find the "oc.testhost.field" TextField
+    t =    22.64s Find the Window (First Match)
+    t =    22.65s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (282.6, 723.0)
+    t =    22.65s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    22.65s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    22.69s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    22.75s     Synthesize event
+    t =    22.76s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    22.79s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    22.85s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    23.19s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    24.45s Find the Window (First Match)
+    t =    24.48s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (372.9, 723.0)
+    t =    24.48s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    24.48s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    24.57s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    24.63s     Synthesize event
+    t =    24.64s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    24.69s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    24.76s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    25.10s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    25.62s Find the Window (First Match)
+    t =    25.65s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (372.9, 723.0)
+    t =    25.65s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    25.65s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    25.71s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    25.77s     Synthesize event
+    t =    25.77s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    25.83s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    25.89s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    26.30s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    26.81s Find the "oc.testhost.field" TextField
+OCUI warm-up: field before= after=
+    t =    26.88s Find the Window (First Match)
+    t =    26.92s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (282.6, 723.0)
+    t =    26.92s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    26.92s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    27.01s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    27.08s     Synthesize event
+    t =    27.09s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    27.13s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    27.20s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    27.55s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    27.81s Find the Window (First Match)
+    t =    27.82s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (301.5, 627.0)
+    t =    27.82s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    27.82s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    27.86s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    27.91s     Synthesize event
+    t =    27.92s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    27.96s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    28.01s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    28.36s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    28.63s Find the Window (First Match)
+    t =    28.69s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (240.6, 675.0)
+    t =    28.69s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    28.70s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    28.75s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    28.84s     Synthesize event
+    t =    28.84s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    28.89s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    28.94s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    29.27s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    29.53s Find the Window (First Match)
+    t =    29.55s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (42.6, 675.0)
+    t =    29.55s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    29.56s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    29.64s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    29.71s     Synthesize event
+    t =    29.73s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    29.83s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    29.91s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    30.39s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    30.65s Find the Window (First Match)
+    t =    30.70s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (341.7, 627.0)
+    t =    30.70s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    30.70s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    30.76s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    30.83s     Synthesize event
+    t =    30.84s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    30.88s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    30.94s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    31.30s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    32.81s Added attachment named 'system-learned-candidates'
+    t =    32.81s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (79.0, 533.0)
+    t =    32.81s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    32.82s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    32.88s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    32.98s     Synthesize event
+    t =    32.99s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    33.04s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    33.11s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    33.44s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    33.44s Find the "oc.testhost.field" TextField
+    t =    33.89s Find the "oc.testhost.field" TextField
+    t =    34.35s Find the "oc.testhost.field" TextField
+    t =    34.80s Find the "oc.testhost.field" TextField
+    t =    35.27s Find the "oc.testhost.field" TextField
+    t =    35.71s Find the "oc.testhost.field" TextField
+    t =    36.19s Find the "oc.testhost.field" TextField
+    t =    36.66s Find the "oc.testhost.field" TextField
+    t =    37.13s Find the "oc.testhost.field" TextField
+    t =    37.60s Find the "oc.testhost.field" TextField
+    t =    38.06s Find the "oc.testhost.field" TextField
+    t =    38.53s Find the "oc.testhost.field" TextField
+    t =    38.98s Find the "oc.testhost.field" TextField
+    t =    39.43s Find the "oc.testhost.field" TextField
+    t =    39.87s Find the "oc.testhost.field" TextField
+    t =    40.33s Find the "oc.testhost.field" TextField
+    t =    40.83s Find the "oc.testhost.field" TextField
+    t =    41.31s Find the "oc.testhost.field" TextField
+    t =    41.78s Find the "oc.testhost.field" TextField
+    t =    42.26s Find the "oc.testhost.field" TextField
+    t =    42.83s Find the "oc.testhost.field" TextField
+    t =    43.30s Find the "oc.testhost.field" TextField
+    t =    43.76s Find the "oc.testhost.field" TextField
+    t =    44.22s Find the "oc.testhost.field" TextField
+    t =    44.68s Find the "oc.testhost.field" TextField
+    t =    45.14s Find the "oc.testhost.field" TextField
+    t =    45.62s Find the "oc.testhost.field" TextField
+    t =    46.08s Find the "oc.testhost.field" TextField
+    t =    46.54s Find the "oc.testhost.field" TextField
+    t =    46.99s Find the "oc.testhost.field" TextField
+    t =    47.45s Find the "oc.testhost.field" TextField
+    t =    47.91s Find the "oc.testhost.field" TextField
+    t =    48.41s Find the "oc.testhost.field" TextField
+    t =    49.19s Added attachment named 'failure'
+    t =    49.19s Find the "oc.testhost.field" TextField
+OCUI field=你好
+/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellUITests/KeyboardUITests.swift:310: error: -[OrangeCellUITests.KeyboardUITests testLearnedPhraseSurvivesDeployAndKeyboardRestart] : failed - the learned 拟好 should be first with Full Access on
+    t =    50.04s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testLearnedPhraseSurvivesDeployAndKeyboardRestart]' failed (50.598 seconds).
+Test Suite 'KeyboardUITests' failed at 2026-12-22 08:41:23.393.
+	 Executed 1 test, with 1 failure (0 unexpected) in 50.598 (50.600) seconds
+Test Suite 'OrangeCellUITests.xctest' failed at 2026-12-22 08:41:23.393.
+	 Executed 1 test, with 1 failure (0 unexpected) in 50.598 (50.601) seconds
+Test Suite 'Selected tests' failed at 2026-12-22 08:41:23.394.
+	 Executed 1 test, with 1 failure (0 unexpected) in 50.598 (50.602) seconds
+2026-12-22 08:42:05.082 xcodebuild[28417:89283] [MT] IDETestOperationsObserverDebug: 130.935 elapsed -- Testing started completed.
+2026-12-22 08:42:05.083 xcodebuild[28417:89283] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 08:42:05.083 xcodebuild[28417:89283] [MT] IDETestOperationsObserverDebug: 130.935 sec, +130.935 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-fullaccess.xcresult
+
+Failing tests:
+	KeyboardUITests.testLearnedPhraseSurvivesDeployAndKeyboardRestart()
+
+** TEST EXECUTE FAILED **
+
+Testing started

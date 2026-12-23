@@ -1,0 +1,30 @@
+    t =    17.33s     Find the "oc.key.space" Any
+    t =    17.56s     Check for interrupting elements affecting "oc.key.space" Button
+    t =    17.62s     Synthesize event
+    t =    17.99s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    18.00s Find the "oc.testhost.field" TextView
+    t =    18.09s Tap "oc.candidate.0" Any
+    t =    18.09s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    18.09s     Find the "oc.candidate.0" Any
+    t =    18.57s     Check for interrupting elements affecting "oc.candidate.0" Cell
+    t =    18.68s     Synthesize event
+    t =    19.00s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    19.01s Find the "oc.testhost.field" TextView
+    t =    19.20s Tear Down
+Test Case '-[OrangeCellUITests.EmbeddedKeyboardUITests testSpaceMarksBoundaryUntilCandidateSelected]' passed (19.479 seconds).
+Test Suite 'EmbeddedKeyboardUITests' passed at 2026-12-22 10:26:00.435.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 543.541 (543.564) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 10:26:00.436.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 543.541 (543.565) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 10:26:00.436.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 543.541 (543.567) seconds
+2026-12-22 10:26:04.129 xcodebuild[5870:23468] [MT] IDETestOperationsObserverDebug: 722.411 elapsed -- Testing started completed.
+2026-12-22 10:26:04.130 xcodebuild[5870:23468] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 10:26:04.130 xcodebuild[5870:23468] [MT] IDETestOperationsObserverDebug: 722.411 sec, +722.411 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-embedded.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

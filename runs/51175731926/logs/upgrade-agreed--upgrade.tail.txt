@@ -1,0 +1,31 @@
+[e2e] +0s versions: 0.3.88 -> 0.3.89
+[e2e] +128s 75 unused services running
+[e2e] +168s 0 unused services left
+[e2e] +222s idle
+[ui-test] fullaccess: OrangeCellUITests/EnableKeyboardUITests
+	 Executed 1 test, with 0 failures (0 unexpected) in 47.724 (47.737) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +312s Allow Full Access: PASS 
+[ui-test] learn: OrangeCellUITests/KeyboardUITests/testLearnAPhrase
+[e2e] +398s request: footprint-learned
+[e2e] +398s keyboard process footprint after learned (Release, pid 11445): 47.0 MB
+[e2e] +402s no letter fell through to plain text in 中 mode (until learned): PASS (unhandledLetters=0)
+	 Executed 1 test, with 0 failures (0 unexpected) in 59.548 (59.556) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +405s the keyboard learns 种过 (in 0.3.88): PASS 
+[ui-test] old-open: OrangeCellUITests/UpgradeUITests/testOldAppSetsAPassword
+	 Executed 1 test, with 0 failures (0 unexpected) in 16.170 (16.176) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +452s old version: a backup password is set: PASS 
+[e2e] +452s before the upgrade: learning, backupReady, encryptBackup = true true true: PASS (found true true true)
+[e2e] +453s before the upgrade: version 0.3.88 is installed: PASS (found 0.3.88)
+[e2e] +460s now: version 0.3.89 is installed: PASS (found 0.3.89)
+[ui-test] open: OrangeCellUITests/UpgradeUITests/testAgreedBeforeTheUpgrade
+	 Executed 1 test, with 0 failures (0 unexpected) in 21.843 (21.848) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +503s agreed before: nothing is asked, the model stays on, the old password still makes backups: PASS 
+[e2e] +503s at the end: learning, backupReady, encryptBackup = true true true: PASS (found true true true)
+[e2e] +505s no readable copy of the learned words in the shared folder: PASS 
+[e2e] +505s backups: OrangeCell-ios-20261222-214610.ocbackup 
+[e2e] +505s no crash report of the app or the keyboard: PASS 
+[e2e] +509s failed checks: 0

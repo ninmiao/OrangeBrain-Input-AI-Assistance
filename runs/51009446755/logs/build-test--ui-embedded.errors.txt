@@ -1,0 +1,9 @@
+82:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellUITests/EmbeddedKeyboardUITests.swift:166: error: -[OrangeCellUITests.EmbeddedKeyboardUITests testChineseEnglishToggleAndShift] : XCTAssertEqual failed: ("hello") is not equal to ("") - English letters must not compose
+84:Test Case '-[OrangeCellUITests.EmbeddedKeyboardUITests testChineseEnglishToggleAndShift]' failed (81.411 seconds).
+952:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellUITests/EmbeddedKeyboardUITests.swift:51: error: -[OrangeCellUITests.EmbeddedKeyboardUITests testHoldingSpaceEditsTheRimeCaretWithoutCommitting] : failed - the digit did not insert at the Rime caret
+954:Test Case '-[OrangeCellUITests.EmbeddedKeyboardUITests testHoldingSpaceEditsTheRimeCaretWithoutCommitting]' failed (34.011 seconds).
+2169:/Users/runner/work/OrangeBrain-Input-AI-Assistance/OrangeBrain-Input-AI-Assistance/ios/Tests/OrangeCellUITests/EmbeddedKeyboardUITests.swift:51: error: -[OrangeCellUITests.EmbeddedKeyboardUITests testSpaceMarksBoundaryUntilCandidateSelected] : failed - the selected sentence was not committed
+2171:Test Case '-[OrangeCellUITests.EmbeddedKeyboardUITests testSpaceMarksBoundaryUntilCandidateSelected]' failed (39.915 seconds).
+2172:Test Suite 'EmbeddedKeyboardUITests' failed at 2026-12-22 08:34:17.361.
+2174:Test Suite 'OrangeCellUITests.xctest' failed at 2026-12-22 08:34:17.362.
+2176:Test Suite 'Selected tests' failed at 2026-12-22 08:34:17.363.

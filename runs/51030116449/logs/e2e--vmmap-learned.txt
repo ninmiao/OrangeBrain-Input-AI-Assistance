@@ -1,0 +1,68 @@
+Process:         OrangeCellKeyboard [10017]
+Path:            /Users/runner/Library/Developer/CoreSimulator/Devices/CE6EF89D-F917-4F66-8FCD-55F0B8AED19B/data/Containers/Bundle/Application/B28DD5CE-3446-4C14-9501-F64CFC853E03/OrangeCell.app/PlugIns/OrangeCellKeyboard.appex/OrangeCellKeyboard
+Load Address:    0x104354000
+Identifier:      io.github.ninmiao.orangecell.keyboard
+Version:         0.3.81 (81)
+Code Type:       ARM64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [7505]
+Target Type:     corpse
+
+Date/Time:       2026-12-22 10:22:07.222 +0000
+Launch Time:     2026-12-22 10:17:59.635 +0000
+OS Version:      macOS 26.7.3 (25G342)
+Report Version:  7
+Analysis Tool:   /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/usr/bin/vmmap
+Analysis Tool Version:  iOS Simulator 26.5 (23F77)
+
+Physical footprint:         49.4M
+Physical footprint (peak):  52.2M
+Idle exit:                  untracked
+----
+
+ReadOnly portion of Libraries: Total=1.8G resident=234.0M(13%) swapped_out_or_unallocated=1.6G(87%)
+Writable regions: Total=47.4M written=1654K(3%) resident=15.4M(32%) swapped_out=5808K(12%) unallocated=26.4M(56%)
+
+                                VIRTUAL RESIDENT    DIRTY  SWAPPED VOLATILE   NONVOL    EMPTY   REGION 
+REGION TYPE                        SIZE     SIZE     SIZE     SIZE     SIZE     SIZE     SIZE    COUNT (non-coalesced) 
+===========                     ======= ========    =====  ======= ========   ======    =====  ======= 
+Activity Tracing                   256K      48K      48K       0K       0K      48K       0K        1 
+CG raster data                    1440K       0K       0K      32K       0K       0K       0K        3 
+CoreAnimation                     3024K    1168K     192K     976K       0K    1168K    1536K       98 
+Foundation                          16K      16K      16K       0K       0K       0K       0K        1 
+Kernel Alloc Once                   32K      16K      16K       0K       0K       0K       0K        1 
+MALLOC guard page                   32K       0K       0K       0K       0K       0K       0K        2 
+MALLOC metadata                    704K     224K     224K      16K       0K       0K       0K        4 
+MALLOC_NANO metadata                32K      32K      32K       0K       0K       0K       0K        1         see MALLOC ZONE table below
+MALLOC_SMALL                      27.9M    12.0M    11.0M    4752K       0K       0K       0K       67         see MALLOC ZONE table below
+MALLOC_SMALL (empty)                64K      48K       0K       0K       0K       0K       0K        4         see MALLOC ZONE table below
+MALLOC_TINY                       4096K     176K     176K      16K       0K       0K       0K        1         see MALLOC ZONE table below
+STACK GUARD                       56.1M       0K       0K       0K       0K       0K       0K        5 
+Stack                             10.1M     176K     160K      48K       0K       0K       0K        5 
+VM_ALLOCATE                         16K      16K      16K       0K       0K       0K       0K        1 
+__AUTH_CONST                        32K      16K      16K      16K       0K       0K       0K        1 
+__DATA                            53.4M    12.9M    1023K    6229K       0K       0K       0K      936 
+__DATA_CONST                     115.9M    60.0M     937K    10.7M       0K       0K       0K      969 
+__DATA_DIRTY                       155K     112K     112K      43K       0K       0K       0K       13 
+__FONT_DATA                        2352       0K       0K       0K       0K       0K       0K        1 
+__LINKEDIT                       716.8M    7888K       0K       0K       0K       0K       0K       70 
+__OBJC_RO                         55.6M    26.7M       0K       0K       0K       0K       0K        1 
+__OBJC_RW                         2332K    2000K       0K      28K       0K       0K       0K        1 
+__TEXT                             1.1G   226.3M       0K       0K       0K       0K       0K      982 
+__TPRO_CONST                       164K       0K       0K      52K       0K       0K       0K        3 
+dyld private memory                3.0G     496K     496K    15.0M       0K       0K       0K       75 
+mapped file                      491.0M    16.1M       0K       0K       0K       0K       0K       19 
+page table in kernel              1654K    1654K    1654K       0K       0K       0K       0K        1 
+shared memory                       48K      16K      16K       0K       0K       0K       0K        2 
+unused but dirty shlib __DATA     28.4M    10.3M      24K    4128K       0K       0K       0K      543 
+===========                     ======= ========    =====  ======= ========   ======    =====  ======= 
+TOTAL                              5.6G   378.0M    16.0M    41.7M       0K    1216K    1536K     3811 
+
+                                 VIRTUAL   RESIDENT      DIRTY    SWAPPED ALLOCATION      BYTES DIRTY+SWAP          REGION
+MALLOC ZONE                         SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
+===========                      =======  =========  =========  =========  =========  =========  =========  ======  ======
+DefaultMallocZone_0x105334000      32.0M      11.8M      10.9M      4704K      87301      12.9M      2690K     17%      43
+QuartzCore_0x1053e0000              704K       576K       496K        64K       2515       225K       335K     60%      32
+===========                      =======  =========  =========  =========  =========  =========  =========  ======  ======
+TOTAL                              32.7M      12.4M      11.4M      4768K      89816      13.1M      3025K     19%      75
+

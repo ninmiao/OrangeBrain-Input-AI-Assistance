@@ -1,0 +1,30 @@
+    t =    68.20s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (319.8, 675.0)
+    t =    68.20s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    68.21s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    68.24s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    68.28s     Synthesize event
+    t =    68.29s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    68.32s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    68.36s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    68.69s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    68.96s Find the "oc.testhost.field" TextField
+    t =    69.14s Added attachment named 'upgrade-4-done'
+OCUI helper footprint-upgraded: answered
+    t =    74.75s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testTypingAfterUpgrade]' passed (75.015 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 21:24:09.733.
+	 Executed 1 test, with 0 failures (0 unexpected) in 75.015 (75.017) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 21:24:09.735.
+	 Executed 1 test, with 0 failures (0 unexpected) in 75.015 (75.018) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 21:24:09.736.
+	 Executed 1 test, with 0 failures (0 unexpected) in 75.015 (75.020) seconds
+2026-12-22 21:24:10.515 xcodebuild[19547:55880] [MT] IDETestOperationsObserverDebug: 89.950 elapsed -- Testing started completed.
+2026-12-22 21:24:10.517 xcodebuild[19547:55880] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 21:24:10.517 xcodebuild[19547:55880] [MT] IDETestOperationsObserverDebug: 89.951 sec, +89.951 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-typing.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

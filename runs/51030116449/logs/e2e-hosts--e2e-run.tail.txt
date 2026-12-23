@@ -1,0 +1,27 @@
+[e2e] install: ok (app with keyboard extension, test host)
+[ui-test] hosts: OrangeCellUITests/KeyboardUITests/testLearningAcrossTwoHostApps
+[e2e] request: footprint-host2
+[e2e] keyboard process footprint after host2 (Release, pid 14536): 50.0 MB
+[e2e] no letter fell through to plain text in 中 mode (until host2): PASS (unhandledLetters=0)
+[e2e] request: footprint-hosts-done
+[e2e] keyboard process footprint after hosts-done (Release, pid 14536): 52.0 MB
+[e2e] no letter fell through to plain text in 中 mode (until hosts-done): PASS (unhandledLetters=0)
+	 Executed 1 test, with 0 failures (0 unexpected) in 196.402 (196.407) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] two host apps take turns typing and learning (one dictionary, both phrases): PASS 
+[e2e] after the two hosts: the user dictionary folder exists with a CURRENT file: PASS (/Users/runner/Library/Developer/CoreSimulator/Devices/3CE8D51D-7ADD-425F-82D0-E7E6CE73F811/data/Containers/Data/PluginKitPlugin/19CE131B-C054-46BF-B2F1-FF663C1BE075/Library/Application Support/rime-user)
+[e2e] after the two hosts: no *.userdb.old (librime did not repair or rename the dictionary): PASS (0 found)
+[e2e] after the two hosts: user dictionary folders: 1
+[e2e] keyboard report (two hosts): userDictionaryMode=learning unhandledLetters=0 engineReadyMs=38.902997970581055 firstCandidatesMs=6249.828100204468
+[e2e] two hosts: no letter fell through to plain text: PASS (unhandledLetters=0)
+[ui-test] kill: OrangeCellUITests/KeyboardUITests/testLearningSurvivesAKillRightAfterTheCommit
+[e2e] request: kill-keyboard
+[e2e] kill keyboard process: killed pid 14536
+	 Executed 1 test, with 0 failures (0 unexpected) in 73.991 (73.994) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] kill -9 right after a commit (no hide, no deployment): the last word and the earlier one are both learned: PASS 
+[e2e] after the kill: the user dictionary folder exists with a CURRENT file: PASS (/Users/runner/Library/Developer/CoreSimulator/Devices/3CE8D51D-7ADD-425F-82D0-E7E6CE73F811/data/Containers/Data/PluginKitPlugin/19CE131B-C054-46BF-B2F1-FF663C1BE075/Library/Application Support/rime-user)
+[e2e] after the kill: no *.userdb.old (librime did not repair or rename the dictionary): PASS (0 found)
+[e2e] after the kill: user dictionary folders: 1
+[e2e] memory budget: the highest keyboard footprint of 2 samples <= 55 MB: PASS (highest 52 MB; after typing n/a MB)
+[e2e] failed checks: 0

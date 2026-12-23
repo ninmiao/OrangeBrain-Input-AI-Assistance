@@ -1,0 +1,44 @@
+Attributes: Application, 0x117d4fc00, pid: 30908, label: 'Settings'
+Element subtree:
+ →Application, 0x117d4fc00, pid: 30908, label: 'Settings'
+    Window (Main), 0x117d4fd40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x117d4fe80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x117c9c280, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x117c9df40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x117c9f480, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x117c9fe80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x117c9c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x117c9ca00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x117c9ebc0, {{0.0, 0.0}, {402.0, 874.0}}
+                      NavigationBar, 0x117c9de00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                        Button, 0x117c9db80, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Keyboards'
+                      Other, 0x117c9dcc0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x117c9d7c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x117c9cc80, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x117c9cdc0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x117c9d680, {{0.0, 116.0}, {402.0, 724.0}}
+                                Table, 0x117c9cf00, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x117c9d540, {{0.0, 116.0}, {402.0, 17.7}}
+                                  Cell, 0x117c9d180, {{20.0, 133.7}, {362.0, 53.0}}, identifier: 'Allow Full Access'
+                                    Other, 0x117c9d040, {{20.0, 133.7}, {362.0, 53.0}}
+                                      Other, 0x117c9cb40, {{20.0, 133.7}, {362.0, 53.0}}
+                                        Switch, 0x117c60000, {{34.0, 146.3}, {332.0, 28.0}}, identifier: 'Allow Full Access', label: 'Allow Full Access', value: 0
+                                          Button, 0x117c60140, {{76.0, 150.0}, {131.0, 20.3}}, identifier: 'Allow Full Access', label: 'Allow Full Access'
+                                          Switch, 0x117c60280, {{305.0, 146.3}, {63.0, 28.0}}, value: 0
+                                          Button, 0x117c603c0, {{34.0, 146.3}, {28.0, 28.0}}, identifier: 'Allow Full Access'
+                                  Other, 0x117c60500, {{0.0, 186.7}, {402.0, 17.3}}
+                                  Other, 0x117c60640, {{369.0, 116.0}, {30.0, 696.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x117c60780, {{396.0, 735.0}, {3.0, 74.0}}
+                                  Other, 0x117c608c0, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                    Other, 0x117c60a00, {{65.0, 868.0}, {272.0, 3.0}}
+                      Other, 0x117c60b40, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x117c60c80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x117c60dc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x117c60f00, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x117d4fc00, pid: 30908, label: 'Settings'
+Query chain:
+ →Find: Application 'com.apple.Preferences'
+  Output: {
+    Application, 0x117c61040, pid: 30908, label: 'Settings'
+  }

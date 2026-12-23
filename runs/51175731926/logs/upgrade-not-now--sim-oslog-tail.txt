@@ -1,0 +1,400 @@
+2026-12-22 21:45:11.084 Df OrangeCell[16759:be90] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-22 21:45:11.084 Df OrangeCell[16759:be90] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x105d00380> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: ABC;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-22 21:45:11.084 Df OrangeCell[16759:be90] [com.apple.UIKit:InputSessionChange] -_teardownExistingDelegate:<UITextField: 0x1214df200> forSetDelegate:(nil) force:NO delayEndInputSession:NO
+2026-12-22 21:45:11.084 Df OrangeCell[16759:be94] [com.apple.network:path] nw_path_evaluator_cancel [65A2BAEF-0CDB-4D8F-BEC6-F30505B9189F] cancel
+2026-12-22 21:45:11.087 Df OrangeCell[16759:be90] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient endRemoteTextInputSessionWithID:options:completion:]  Ending text input session. sessionID = A59CEF8E-DF5C-4B4B-AC30-A3124E6B71B8, options = <RTISessionOptions: 0x105d00380; shouldResign = YES; animated = YES; offscreenDirection = 0; enhancedWindowingModeEnabled = NO
+2026-12-22 21:45:11.087 Df OrangeCell[16759:be90] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _endSessionWithID:forServices:options:completion:]  End input session: A59CEF8E-DF5C-4B4B-AC30-A3124E6B71B8
+2026-12-22 21:45:11.089 Df OrangeCell[16759:be90] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient endAllowingRemoteTextInput:completion:]  End allowing remote text input: A59CEF8E-DF5C-4B4B-AC30-A3124E6B71B8
+2026-12-22 21:45:11.089 Df OrangeCell[16759:be90] [com.apple.RemoteTextInput:InputSessionChange] -[RTIInputSystemClient _modifyTextEditingAllowedForReason:notify:animated:modifyAllowancesBlock:completion:]  Text editing allowed did change (editingAllowedAfter = NO)
+2026-12-22 21:45:11.091 Df OrangeCell[16759:be90] [com.apple.UIKit:SmartReply] Handling responseContextDidChange - existing: (null), new: (null)
+2026-12-22 21:45:11.094 Df OrangeCell[16759:be90] [com.apple.UIKit:UIKeyboardExtended] Requesting scene for autofill UI
+2026-12-22 21:45:11.095 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121f58fc0>; (empty)> windowScene: <UIWindowScene: 0x1058f8200; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: 959E32A0-D148-479E-81D8-BC654374C5CE; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.096 Df OrangeCell[16759:be90] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards prepareToMoveKeyboard:withIAV:isIAVRelevant:showing:notifyRemote:forScene:] position: {{0, 0}, {0, 0}} visible: 0; notifyRemote: 1; isMinimized: NO
+2026-12-22 21:45:11.096 A  OrangeCellKeyboard[17111:c1df] (TCC) TCCAccessRequest() IPC
+2026-12-22 21:45:11.096 Df OrangeCell[16759:be90] [com.apple.KeyboardArbiter:Client] prepareToMoveKeyboard: set currentKeyboard:N
+2026-12-22 21:45:11.096 Df OrangeCell[16759:be90] [com.apple.KeyboardArbiter:Client] TX signalKeyboardChanged
+2026-12-22 21:45:11.096 Df OrangeCell[16759:be90] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards signalToProxyKeyboardChanged:onCompletion:]  Signaling keyboard changed <<<_UIKeyboardChangedInformation: 0x101f77000>; appId (null) bundleId (null) animation fence <BKSAnimationFenceHandle:0x121e28d30 -> <CAFenceHandle:0x105960e00 name=21 fence=98b00000013 usable=YES>>; position {{0, 0}, {0, 0}}; animated YES; on screen NO; tracking NO; resizing NO; local NO, dock state: Unknown, hasValidNotif: NO>; source canvas com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aio.github.ninmiao.orangecell-default; source display Main; source bundle io.github.ninmiao.orangecell; host bundle (null); animation fence <BKSAnimationFenceHandle:0x121e28d30 -> <CAFenceHandle:0x105960e00 name=21 fence=98b00000013 usable=YES>>; position {{0, 0}, {0, 0}} (with IAV same); floating 0; on screen NO;  intersectable YES; snapshot YES>
+2026-12-22 21:45:11.096 Df OrangeCell[16759:be90] [com.apple.UIKit:KeyboardVisualMode] Show keyboard with visual mode windowed (0)
+2026-12-22 21:45:11.097 Df OrangeCell[16759:be90] [com.apple.UIKit:InputWindowController] Setting input views: <<UIInputViewSet: 0x121f59140>; (empty)>
+2026-12-22 21:45:11.097 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121544000>; view = <_UIKBCompatInputView: 0x105898e00; frame = (0 0; 402 308); >; assistant = <TUISystemInputAssistantView: 0x121675500; frame = (0 0; 402 0); hidden = YES; >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x121d76800; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x121d71680; role: _UIScreenBasedSceneSession; persistentIdentifier: 66449090-CD30-4C96-8799-967CD7D11B80; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.097 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-22 21:45:11.097 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121544000>; view = <_UIKBCompatInputView: 0x105898e00; frame = (0 0; 402 308); >; assistant = <TUISystemInputAssistantView: 0x121675500; frame = (0 0; 402 0); hidden = YES; >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x121d76800; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x121d71680; role: _UIScreenBasedSceneSession; persistentIdentifier: 66449090-CD30-4C96-8799-967CD7D11B80; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.097 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-22 21:45:11.098 A  OrangeCellKeyboard[17111:c1df] (TCC) TCCAccessRequest() IPC
+2026-12-22 21:45:11.098 A  OrangeCellKeyboard[17111:c1df] (TCC) TCCAccessRequest() IPC
+2026-12-22 21:45:11.098 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121544000>; view = <_UIKBCompatInputView: 0x105898e00; frame = (0 0; 402 308); >; assistant = <TUISystemInputAssistantView: 0x121675500; frame = (0 0; 402 0); hidden = YES; >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x121d76800; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x121d71680; role: _UIScreenBasedSceneSession; persistentIdentifier: 66449090-CD30-4C96-8799-967CD7D11B80; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.098 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-22 21:45:11.098 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121544000>; view = <_UIKBCompatInputView: 0x105898e00; frame = (0 0; 402 308); >; assistant = <TUISystemInputAssistantView: 0x121675500; frame = (0 0; 402 0); hidden = YES; >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x121d76800; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x121d71680; role: _UIScreenBasedSceneSession; persistentIdentifier: 66449090-CD30-4C96-8799-967CD7D11B80; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.099 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-22 21:45:11.099 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121f59140>; (empty)> windowScene: <_UIKeyboardWindowScene: 0x121d71680; role: _UIScreenBasedSceneSession; persistentIdentifier: 66449090-CD30-4C96-8799-967CD7D11B80; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.099 Df OrangeCell[16759:be90] [com.apple.UIKit:InputWindowController] Moving from placement: <UIInputViewSetPlacementOnScreenWithAccessory> to placement: <UIInputViewSetPlacementOffScreenDown> (currentPlacement: <UIInputViewSetPlacementOnScreenWithAccessory>)
+2026-12-22 21:45:11.100 A  OrangeCellKeyboard[17111:c1df] (TCC) TCCAccessRequest() IPC
+2026-12-22 21:45:11.101 Df OrangeCell[16759:be90] [com.apple.UIKit:InputWindowController] updatePlacementWithPlacement: <UIInputViewSetPlacementOffScreenDown>
+2026-12-22 21:45:11.101 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121544000>; view = <_UIKBCompatInputView: 0x105898e00; frame = (0 0; 402 308); >; assistant = <TUISystemInputAssistantView: 0x121675500; frame = (0 0; 402 0); hidden = YES; >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x121d76800; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x121d71680; role: _UIScreenBasedSceneSession; persistentIdentifier: 66449090-CD30-4C96-8799-967CD7D11B80; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.101 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-22 21:45:11.102 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121544000>; view = <_UIKBCompatInputView: 0x105898e00; frame = (0 0; 402 308); >; assistant = <TUISystemInputAssistantView: 0x121675500; frame = (0 0; 402 0); hidden = YES; >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x121d76800; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x121d71680; role: _UIScreenBasedSceneSession; persistentIdentifier: 66449090-CD30-4C96-8799-967CD7D11B80; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.102 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-22 21:45:11.102 A  OrangeCellKeyboard[17111:c1df] (TCC) TCCAccessRequest() IPC
+2026-12-22 21:45:11.102 Df OrangeCellKeyboard[17111:c1df] [com.apple.FileURL:default] kExcludedFromBackupXattrName set on path: /Users/runner/Library/Developer/CoreSimulator/Devices/C9DE50E8-FE11-47E9-96EC-F7F97C893EAD/data/Containers/Shared/AppGroup/1A7379E2-41BA-4F11-99DB-1388B77C4991/exchange
+2026-12-22 21:45:11.103 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121544000>; view = <_UIKBCompatInputView: 0x105898e00; frame = (0 0; 402 308); >; assistant = <TUISystemInputAssistantView: 0x121675500; frame = (0 0; 402 0); hidden = YES; >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x121d76800; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x121d71680; role: _UIScreenBasedSceneSession; persistentIdentifier: 66449090-CD30-4C96-8799-967CD7D11B80; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.103 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-22 21:45:11.103 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:ViewServiceSessionActivityTracking] Activity: viewControllerAppearance; appearState: disappearing; window: <_UIHostedWindow: 0x106180400>; provider: <_UIViewServiceViewControllerOperator: 0x1060e8000>; session: 17731E16-685D-402A-898E-9AD455ACA9E7
+2026-12-22 21:45:11.103 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121544000>; view = <_UIKBCompatInputView: 0x105898e00; frame = (0 0; 402 308); >; assistant = <TUISystemInputAssistantView: 0x121675500; frame = (0 0; 402 0); hidden = YES; >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x121d76800; frame = (0 0; 402 0); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x121d71680; role: _UIScreenBasedSceneSession; persistentIdentifier: 66449090-CD30-4C96-8799-967CD7D11B80; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.104 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreenWithAccessory>
+2026-12-22 21:45:11.105 Df OrangeCell[16759:be90] [com.apple.UIKit:InputWindowController] Tracking provider: moveFromPlacement: <UIInputViewSetPlacementOnScreenWithAccessory> toPlacement: <UIInputViewSetPlacementOffScreenDown> update to: {{0, 874}, {402, 383}}
+2026-12-22 21:45:11.105 Df OrangeCell[16759:be90] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Updating tracking clients for start <TUIKeyboardTrackingCoordinator:0x1215e6e40 state=<TUIKeyboardState: 0x11df899a0 State: offscreen; is docked>; frame={{0, 874}, {402, 383}}; animation=<TUIKeyboardAnimationInfo: 0x121e0bac0, duration: 0.38, from local keyboard, is not rotating, should animate, type: 0, notificationInfo: {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = "0.3833";
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 383}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 682.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1065.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 491}, {402, 383}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 383}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+}notificationsDebug: >>
+2026-12-22 21:45:11.106 Df OrangeCell[16759:be90] [com.apple.UIKit:KeyboardLayoutGuide] changeSizingConstants: size is changing [not transitioning] to {402, 0} [previous size: {402, 383}]
+2026-12-22 21:45:11.110 Df OrangeCell[16759:be90] [com.apple.UIKit:TrackingElementWindowController] Setting tracking element input views: <<UIInputViewSet: 0x121f59200>; (empty)>
+2026-12-22 21:45:11.110 Df OrangeCell[16759:be90] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 0} [previous size={402, 0}]
+2026-12-22 21:45:11.111 Df OrangeCell[16759:be90] [com.apple.UIKit:TrackingElementWindowController] Placeholder height changed from 366.0 to 0.0
+2026-12-22 21:45:11.111 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121f59200>; (empty)> windowScene: <UIWindowScene: 0x1058f8200; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: 959E32A0-D148-479E-81D8-BC654374C5CE; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.111 Df OrangeCell[16759:be90] [com.apple.UIKit:TrackingElementWindowController] Moving from placement: <UIInputViewSetPlacementOnScreenWithAccessory> to placement: <UIInputViewSetPlacementOffScreenDown> (currentPlacement: <UIInputViewSetPlacementOnScreenWithAccessory>)
+2026-12-22 21:45:11.111 Df OrangeCell[16759:be90] [com.apple.UIKit:TrackingElementWindowController] updatePlacementWithPlacement: <UIInputViewSetPlacementOffScreenDown>
+2026-12-22 21:45:11.112 Df OrangeCell[16759:be90] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification willHide with {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 383}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 682.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1065.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 491}, {402, 383}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 383}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-22 21:45:11.112 Df OrangeCell[16759:be90] [com.apple.RemoteTextInput:RTILog] -[RTIInputSystemClient remoteTextInputSessionWithID:textSuggestionsChanged:]  Text input session suggestions changed. sessionID = (null)
+2026-12-22 21:45:11.114 A  OrangeCell[16759:be90] (UIKitCore) send control actions
+2026-12-22 21:45:11.152 A  OrangeCell[16759:be90] (Security) SecItemCopyMatching_ios
+2026-12-22 21:45:11.156 Df OrangeCell[16759:be90] [com.apple.UIKit:InputWindowController] Change from input view set: <<UIInputViewSet: 0x121544000>; view = <_UIKBCompatInputView: 0x105898e00; frame = (0 0; 402 308); >; assistant = <TUISystemInputAssistantView: 0x121675500; frame = (0 0; 402 0); hidden = YES; >; accessory = <_UIRemoteKeyboardPlaceholderView: 0x121d76800; frame = (0 0; 402 0); >; usesKeyClicks = NO;  >
+2026-12-22 21:45:11.156 Df OrangeCell[16759:be90] [com.apple.UIKit:InputWindowController] Change to input view set: <<UIInputViewSet: 0x121f59140>; (empty)>
+2026-12-22 21:45:11.157 Df OrangeCell[16759:be90] [com.apple.UIKit:KBProxyForwarding] <ForwardingPresentationViewService:0x1216bc000> Size tracking view moved to window: (null).
+2026-12-22 21:45:11.157 Df OrangeCell[16759:be90] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x121e99300> Hosting window did change to (null).
+2026-12-22 21:45:11.157 Df OrangeCell[16759:be90] [com.apple.UIKit:_UIChildRemoteContentRegistry] <_UIChildRemoteContentRegistry: 0x121d95050; parentScene: <FBSScene: 0x101cdc8c0>; childScenes: 0; childViewServices: 0> Registry is no longer tracking child view service <_UIRemoteInputViewController: 0x121c8d800>
+2026-12-22 21:45:11.157 Df OrangeCell[16759:be90] [com.apple.UIKit:ViewServices] Initiating deallocation for remote view controller: <_UIRemoteViewControllerLegacyImpl: 0x121d71400>
+2026-12-22 21:45:11.157 Df OrangeCell[16759:be90] [com.apple.UIKit:ViewServices] Disconnect requested for remote view controller: <_UIRemoteViewControllerLegacyImpl: 0x121d71400>
+2026-12-22 21:45:11.160 Df OrangeCell[16759:be90] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification didHide with {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 383}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 682.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1065.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 491}, {402, 383}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 383}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-22 21:45:11.161 Df OrangeCell[16759:be90] [com.apple.KeyboardArbiter:Client] TX setWindowContextID:2538404232 windowState:Disabled level:5.0
+    focusContext:<contextID:1522424615 sceneID:io.github.ninmiao.orangecell-default>
+2026-12-22 21:45:11.162 Df OrangeCell[16759:be90] [com.apple.UIKit:TrackingElementWindowController] Change from input view set: <<UIInputViewSet: 0x121545bc0>; view = <_UIRemoteKeyboardPlaceholderView: 0x121d76600; frame = (0 0; 402 366); >; accessory = <_TtCC7SwiftUI23InputAccessoryGeneratorP33_5C36F4A49E2E2562B910FE6399D2C51E10RootUIView: 0x1058856c0; frame = (0 0; 402 0); >; usesKeyClicks = NO;  >
+2026-12-22 21:45:11.163 Df OrangeCell[16759:be90] [com.apple.UIKit:TrackingElementWindowController] Change to input view set: <<UIInputViewSet: 0x121f59200>; (empty)>
+2026-12-22 21:45:11.164 Df OrangeCell[16759:be90] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x121f59200>; (empty)> windowScene: <UIWindowScene: 0x1058f8200; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: 959E32A0-D148-479E-81D8-BC654374C5CE; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.165 Df OrangeCell[16759:be94] [com.apple.network:path] nw_path_evaluator_start [CBABC97F-24D2-4E14-99FD-966A5CB42B65 <NULL> generic, multipath service: handover, attribution: developer]
+	path: satisfied (Path is satisfied), interface: en0
+2026-12-22 21:45:11.168 Df OrangeCell[16759:be90] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification didHide with {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 383}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 682.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 1065.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 491}, {402, 383}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 874}, {402, 383}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-22 21:45:11.180 A  OrangeCellKeyboard[17111:c1df] (TCC) TCCAccessRequest() IPC
+2026-12-22 21:45:11.180 Df OrangeCellKeyboard[17111:c1df] [com.apple.FileURL:default] kExcludedFromBackupXattrName set on path: /Users/runner/Library/Developer/CoreSimulator/Devices/C9DE50E8-FE11-47E9-96EC-F7F97C893EAD/data/Containers/Shared/AppGroup/1A7379E2-41BA-4F11-99DB-1388B77C4991/exchange
+2026-12-22 21:45:11.181 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:ViewServiceSessionActivityTracking] Activity: viewControllerAppearance; appearState: disappearing; window: <_UIHostedWindow: 0x106180400>; provider: <_UIViewServiceViewControllerOperator: 0x1060e8000>; session: 17731E16-685D-402A-898E-9AD455ACA9E7
+2026-12-22 21:45:11.276 Df OrangeCellKeyboard[17111:c1e8] [com.apple.extensionkit:NSExtension] preparing to call _completeRequestReturningItems:forExtensionContextWithUUID: UUID: 0897CFBD-0358-493B-B0C7-B69AC8AD168D
+2026-12-22 21:45:11.311 A  OrangeCellKeyboard[17111:c1e8] (ExtensionFoundation) completing request
+2026-12-22 21:45:11.311 A  OrangeCellKeyboard[17111:c1e8] (ExtensionFoundation) completing request - consume items
+2026-12-22 21:45:11.311 A  OrangeCellKeyboard[17111:c1e8] (ExtensionFoundation) completing request - completion part 1
+2026-12-22 21:45:11.311 A  OrangeCellKeyboard[17111:c1e8] (ExtensionFoundation) completing request - completion part 2
+2026-12-22 21:45:11.311 Df OrangeCellKeyboard[17111:c1e8] [com.apple.extensionkit:NSExtension] call _completeRequestReturningItems:forExtensionContextWithUUID:
+2026-12-22 21:45:11.312 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:ViewServices] Received request to prepare operator for disconnection: <_UIViewServiceViewControllerOperator: 0x1060e8000>
+2026-12-22 21:45:11.314 A  OrangeCell[16759:c1ce] (ExtensionFoundation) completing extension request
+2026-12-22 21:45:11.314 A  OrangeCell[16759:c1ce] (ExtensionFoundation) tear down extension request
+2026-12-22 21:45:11.314 Df OrangeCell[16759:c1ce] [com.apple.extensionkit:NSExtension] in EXConcreteExtensionTearDownRequestCompletion for plugin pid 17111
+2026-12-22 21:45:11.314 Df OrangeCell[16759:c1ce] [com.apple.extensionkit:NSExtension] tearing down extension request 0897CFBD-0358-493B-B0C7-B69AC8AD168D to extension <EXConcreteExtension: 0x101da7aa0> {id = io.github.ninmiao.orangecell.keyboard} (last known pid 17111)
+2026-12-22 21:45:11.314 Df OrangeCell[16759:c1ce] [com.apple.xpc:connection] [0x1214b1500] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 21:45:11.314 Df OrangeCell[16759:c1ce] [com.apple.xpc:connection] [0x1215f4640] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 21:45:11.314 Df OrangeCell[16759:c1ce] [com.apple.xpc:connection] [0x1214b3d80] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 21:45:11.316 Df OrangeCellKeyboard[17111:c1e7] [com.apple.extensionkit:NSExtension] calling out to _completeRequestReturningItemsSecondHalf
+2026-12-22 21:45:11.317 Df OrangeCellKeyboard[17111:c1e7] [com.apple.extensionkit:NSExtension] in _NSExtensionCompleteRequestReturningItemsContinuation
+2026-12-22 21:45:11.318 A  OrangeCellKeyboard[17111:c1e7] (ExtensionFoundation) tearing down extension context
+2026-12-22 21:45:11.335 Df OrangeCell[16759:be90] [com.apple.UIKit:ViewServices] Disconnecting remote view controller for extension invalidation: <EXConcreteExtension: 0x101da7aa0> {id = io.github.ninmiao.orangecell.keyboard}; contextToken: 0897CFBD-0358-493B-B0C7-B69AC8AD168D, rvc: (nil)
+2026-12-22 21:45:11.337 Df OrangeCellKeyboard[17111:c1e7] [com.apple.xpc:connection] [0x10610cdc0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 21:45:11.337 Df OrangeCellKeyboard[17111:c1e7] [com.apple.xpc:connection] [0x10629c900] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 21:45:11.338 Df OrangeCell[16759:be90] [com.apple.xpc:connection] [0x105c6dcc0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 21:45:11.359 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Received request to fetch matches for query: ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:45:11.359 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Evaluating query:
+ ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:45:11.359 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-22 21:45:11.359 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 16759 for query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:45:11.359 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeValue, XC_kAXXCAttributeTraits, XC_kAXXCAttributePlaceholderValue.
+2026-12-22 21:45:11.359 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:45:11.359 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:45:11.359 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:45:11.359 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:45:11.360 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x121e9e040> {pid=16759} {uid=[ID:4 hash:0x101d94800]}
+2026-12-22 21:45:11.360 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeTraits, XC_kAXXCAttributeTruncatedValue, XC_kAXXCAttributeParent, XC_kAXXCAttributePlaceholderValue
+2026-12-22 21:45:11.360 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5004,
+        5019,
+        5003,
+        5058,
+        2001,
+        2004,
+        2158,
+        5002,
+        5043
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-22 21:45:11.360 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Snapshot attributes 5004, 5019, 5003, 5058, 2001, 2004, 2158, 5002, 5043
+2026-12-22 21:45:11.361 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:45:11.387 Df OrangeCellKeyboard[17111:c1e8] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Called by UIKitCore, from __28-[_UIAsyncInvocation invoke]_block_invoke, expirationHandler: (null)
+2026-12-22 21:45:11.388 Df OrangeCellKeyboard[17111:c1e8] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-22 21:45:11.388 Df OrangeCellKeyboard[17111:c1e8] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-22 21:45:11.388 Df OrangeCellKeyboard[17111:c1e8] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x1179bd9f0>
+2026-12-22 21:45:11.389 Df OrangeCellKeyboard[17111:c1e8] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1179bd9f0>
+2026-12-22 21:45:11.389 Df OrangeCellKeyboard[17111:c1e8] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10a092900>: taskID = 2, taskName = Called by UIKitCore, from __28-[_UIAsyncInvocation invoke]_block_invoke, creationTime = 529 (elapsed = 0).
+2026-12-22 21:45:11.389 A  OrangeCell[16759:be94] (RunningBoardServices) didChangeInheritances
+2026-12-22 21:45:11.390 A  OrangeCellKeyboard[17111:c1eb] (RunningBoardServices) didChangeInheritances
+2026-12-22 21:45:11.395 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:ViewServices] Prepare for disconnection of operator: <_UIViewServiceViewControllerOperator: 0x1060e8000>
+2026-12-22 21:45:11.396 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:ViewServiceSessionActivityTracking] Removing session: <_UIViewServiceSessionActivityRecord: 0x10a2146e0; sessionIdentifier: 17731E16-685D-402A-898E-9AD455ACA9E7; tracker: <_UIActiveViewServiceSessionTracker: 0x10a0c6580>; primaryHostedWindow: <_UIHostedWindow: 0x106180400>>
+2026-12-22 21:45:11.396 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:PhysicalButtonInteraction] [0x1060b5ae0] Arbiter: received new most active view service session: (null)
+2026-12-22 21:45:11.396 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:PhysicalButtonInteraction] [0x1060b5ae0] Arbiter: unregistering view service observer: <_UIViewServiceViewControllerOperator: 0x1060e8000>; with registrationToken: <BSSimpleAssertion: 0x10a009ad0; Registering view service observer with: <_UIPhysicalButtonInteractionArbiter: 0x1060b5ae0>; identifier: _UIViewServiceViewControllerOperator-0x1060e8000-1; state: invalidated>
+2026-12-22 21:45:11.396 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:EventDeferring] [0x10a14f870] Removing all event deferring rules for deallocating window: 0x106180400; contextId: 0x0
+2026-12-22 21:45:11.397 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:KeyWindow] _UIScreenBasedWindowScene: 0x10a06f700: Window became key in scene: (nil): 0x0; contextId: 0x0: reason: <_UIScreenBasedWindowScene: 0x10a06f700>: Key window changed visibility: 0x106180400
+2026-12-22 21:45:11.397 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x10a06f700; evaluatedKeyWindowScene: 0x10a06f700; currentApplicationKeyWindow: 0x106180400; evaluatedApplicationKeyWindow: 0x0; reason: <_UIScreenBasedWindowScene: 0x10a06f700>: Key window changed visibility: 0x106180400
+2026-12-22 21:45:11.397 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:KeyWindow] Window did become application key: (nil): 0x0; contextId: 0x0; scene identity: (nil)
+2026-12-22 21:45:11.397 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:KeyWindow] Window resigning application key: _UIHostedWindow: 0x106180400; contextId: 0x0; scene identity: (nil)
+2026-12-22 21:45:11.398 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:SceneAutoInvalidation] Marking scene as needing invalidation: <_UIScreenBasedWindowScene: 0x10a06f700>
+2026-12-22 21:45:11.398 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:SceneAutoInvalidation] Performing invalidation for scene: <_UIScreenBasedWindowScene: 0x10a06f700; role: _UIScreenBasedSceneSession; persistentIdentifier: A4A352D7-8E9E-4307-A0C0-2633C91C9C04; activationState: UISceneActivationStateForegroundActive>
+2026-12-22 21:45:11.398 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:EventDeferring] [0x10a14f870] End local event deferring requested for token: 0x106046d60; environments: 1; reason: _UIScreenBasedWindowScene: 0x10a06f700: end event deferring for scene invalidation
+2026-12-22 21:45:11.398 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:EventDeferring] [0x10a14f870] No existing records found, invalidating token for all environments: 0x106046d60
+2026-12-22 21:45:11.399 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:EventDeferring] [0x10a14f870] Removing all event deferring rules for reason: _UIEventDeferringManager: 0x10a14f870: removing all deferring rules due to scene invalidation: 0x10a06f700
+2026-12-22 21:45:11.399 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:KeyWindow] Scene will invalidate: _UIScreenBasedWindowScene: 0x10a06f700; scene identity: (nil)
+2026-12-22 21:45:11.399 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: _UIScreenBasedWindowScene: 0x10a06f700: Window scene was invalidated
+2026-12-22 21:45:11.399 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:HomeAffordanceObservation] Resetting home affordance notifier: <_UIHomeAffordanceSceneNotifier: 0x10a14f330; observers.count: 0>; for invalidating scene: <_UIScreenBasedWindowScene: 0x10a06f700>
+2026-12-22 21:45:11.400 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:UpdateScheduler] Target list changed:
+2026-12-22 21:45:11.401 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-22 21:45:11.401 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x10a092900>: taskID = 2, taskName = Called by UIKitCore, from __28-[_UIAsyncInvocation invoke]_block_invoke, creationTime = 529 (elapsed = 0), _expireHandler: (null)
+2026-12-22 21:45:11.401 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1179bd9f0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x10a092900>: taskID = 2, taskName = Called by UIKitCore, from __28-[_UIAsyncInvocation invoke]_block_invoke, creationTime = 529 (elapsed = 0))
+2026-12-22 21:45:11.401 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x1179bd9f0> for task identifier: 2
+2026-12-22 21:45:11.405 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x121e9dd10> {pid=16759} {uid=[ID:1 hash:0x0]}
+2026-12-22 21:45:11.405 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-22 21:45:11.405 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.05s
+2026-12-22 21:45:11.411 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:45:11.412 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-22 21:45:11.412 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:45:11.412 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Checking '自定义模型' for privileged AX value slot attributes
+2026-12-22 21:45:11.412 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:45:11.412 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, identifier: 'oc.learning.enabled', label: '自定义模型', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:45:11.413 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, label: '每周自动备份一次', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:45:11.413 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] CollectionView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:45:11.413 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Other is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:45:11.413 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UITextEffectsWindow window Window is not main window
+2026-12-22 21:45:11.413 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-22 21:45:11.414 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:45:11.414 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:45:11.414 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:45:11.414 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:45:11.414 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x101c459e0>
+2026-12-22 21:45:11.414 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:45:11.414 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 16759, label: '橘脑一颗' using transformers 
+↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:45:11.415 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendants matching type StaticText` to input {(
+    Application, pid: 16759, label: '橘脑一颗'
+)}, found {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份',
+    StaticText, label: 'OrangeCell-ios-20261222-214511',
+    StaticText,
+2026-12-22 21:45:11.415 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] [Match All] applied transformer `Elements matching predicate '"oc.learning.message" IN identifiers'` to input {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份',
+    StaticText, label: 'OrangeCell-ios-20261222-214511',
+    StaticText, label: '备份包含自学习词, found <decode: missing data>
+2026-12-22 21:45:11.415 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] [Match All] setting out related elements {(
+)}
+2026-12-22 21:45:11.417 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x121db0500, pid: 16759, label: '橘脑一颗' <App element pid: 16759>
+  Window (Main), 0x121db26c0 <AX element pid: 16759, elementOrHash.elementID: 4325984256.4>
+    Other, 0x121db1f40 <AX element pid: 16759, elementOrHash.elementID: 4388258816.5>
+      Other, 0x121db2080 <AX element pid: 16759, elementOrHash.elementID: 4389488512.6>
+        Other, 0x121db1540 <AX element pid: 16759, elementOrHash.elementID: 4325983232.7>
+          Other, 0x121db1a40 <AX element pid: 16759, elementOrHash.elementID: 4328139712.8>
+            Other, 0x121db2300 <AX element pid: 16759, elementOrHash.elementID: 4388248128.9>
+              NavigationBar, 0x121db3c00, identifier: '自定义模型' <AX element pid: 16759, elementOrHash.elementID: 4390420480.10>
+                Button, 0x121db3980, identifier: 'BackButton', label: '橘脑一颗' <AX element pid: 16759, elementOrHash.elementID: 4855424000.127>
+                StaticText, 0x121db08c0, label: '自定义模型' <AX element pid: 16759, elementOrHas
+2026-12-22 21:45:11.417 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' found matching snapshots: {(
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份'
+)} (error: (null))
+2026-12-22 21:45:11.418 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' with results: <XCTElementQueryResults: 0x11deb1140> (error: (null))
+2026-12-22 21:45:11.422 Df OrangeCell[16759:c1ce] [com.apple.dt.xctest:Default] Received request to fetch matches for query: ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:45:11.422 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Evaluating query:
+ ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:45:11.422 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-22 21:45:11.422 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 16759 for query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:45:11.422 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeValue, XC_kAXXCAttributeTraits, XC_kAXXCAttributePlaceholderValue.
+2026-12-22 21:45:11.422 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:45:11.422 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:45:11.422 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:45:11.422 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:45:11.422 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:45:11.423 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x11dd36d90> {pid=16759} {uid=[ID:4 hash:0x101d94800]}
+2026-12-22 21:45:11.423 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeTraits, XC_kAXXCAttributeTruncatedValue, XC_kAXXCAttributeParent, XC_kAXXCAttributePlaceholderValue
+2026-12-22 21:45:11.423 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5004,
+        5019,
+        5003,
+        5058,
+        2001,
+        2004,
+        2158,
+        5002,
+        5043
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-22 21:45:11.423 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Snapshot attributes 5004, 5019, 5003, 5058, 2001, 2004, 2158, 5002, 5043
+2026-12-22 21:45:11.462 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x11dd34270> {pid=16759} {uid=[ID:1 hash:0x0]}
+2026-12-22 21:45:11.462 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-22 21:45:11.462 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.04s
+2026-12-22 21:45:11.462 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:45:11.462 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-22 21:45:11.462 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Checking '橘脑一颗' for privileged AX value slot attributes
+2026-12-22 21:45:11.462 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Checking '自定义模型' for privileged AX value slot attributes
+2026-12-22 21:45:11.462 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:45:11.462 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, identifier: 'oc.learning.enabled', label: '自定义模型', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:45:11.463 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Switch, value: 1 is not actually a child of Switch, label: '每周自动备份一次', value: 1, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:45:11.463 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] CollectionView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:45:11.463 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Other is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-22 21:45:11.463 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UITextEffectsWindow window Window is not main window
+2026-12-22 21:45:11.463 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-22 21:45:11.463 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-22 21:45:11.463 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-22 21:45:11.463 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-22 21:45:11.463 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-22 21:45:11.463 Df OrangeCell[16759:be90] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x101c459e0>
+2026-12-22 21:45:11.463 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-22 21:45:11.463 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 16759, label: '橘脑一颗' using transformers 
+↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers'
+2026-12-22 21:45:11.464 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendants matching type StaticText` to input {(
+    Application, pid: 16759, label: '橘脑一颗'
+)}, found {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份',
+    StaticText, label: 'OrangeCell-ios-20261222-214511',
+    StaticText,
+2026-12-22 21:45:11.464 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] [Match All] applied transformer `Elements matching predicate '"oc.learning.message" IN identifiers'` to input {(
+    StaticText, label: '自定义模型',
+    StaticText, label: '记住您的输入习惯',
+    StaticText, label: '选了纠错候选或 AI 纠错结果后，记住这个词、您常按错的键，以及这串字母对应的文字。下次打出同样的错，不用等 AI。全部保存在本机，不上传，也不发给 AI；密码等隐私输入框不学习。上屏后马上删掉，就不会记住。',
+    StaticText, label: '下次打开键盘生效。需要在系统设置里打开「允许完全访问」，键盘才能读到这个开关。',
+    StaticText, label: '学到的内容',
+    StaticText, label: '清空不影响词库里已经学会的词。',
+    StaticText, label: '备份',
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份',
+    StaticText, label: 'OrangeCell-ios-20261222-214511',
+    StaticText, label: '备份包含自学习词, found <decode: missing data>
+2026-12-22 21:45:11.465 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] [Match All] setting out related elements {(
+)}
+2026-12-22 21:45:11.467 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x1215df480, pid: 16759, label: '橘脑一颗' <App element pid: 16759>
+  Window (Main), 0x1215dda40 <AX element pid: 16759, elementOrHash.elementID: 4325984256.4>
+    Other, 0x1215de080 <AX element pid: 16759, elementOrHash.elementID: 4388258816.5>
+      Other, 0x1215de300 <AX element pid: 16759, elementOrHash.elementID: 4389488512.6>
+        Other, 0x1215de940 <AX element pid: 16759, elementOrHash.elementID: 4325983232.7>
+          Other, 0x1215debc0 <AX element pid: 16759, elementOrHash.elementID: 4328139712.8>
+            Other, 0x1215df340 <AX element pid: 16759, elementOrHash.elementID: 4388248128.9>
+              NavigationBar, 0x1215dfc00, identifier: '自定义模型' <AX element pid: 16759, elementOrHash.elementID: 4390420480.10>
+                Button, 0x1215ddb80, identifier: 'BackButton', label: '橘脑一颗' <AX element pid: 16759, elementOrHash.elementID: 4855424000.127>
+                StaticText, 0x1215de440, label: '自定义模型' <AX element pid: 16759, elementOrHas
+2026-12-22 21:45:11.467 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' found matching snapshots: {(
+    StaticText, identifier: 'oc.learning.message', label: '已备份 1 个词、0 条输入。请点分享，存到别处一份'
+)} (error: (null))
+2026-12-22 21:45:11.467 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching type StaticText
+    ↪︎ Elements matching predicate '"oc.learning.message" IN identifiers' with results: <XCTElementQueryResults: 0x11deb2fa0> (error: (null))
+2026-12-22 21:45:11.488 Df OrangeCell[16759:be94] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-22 21:45:12.248 A  OrangeCellKeyboard[17111:c1ea] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 21:45:12.248 Df OrangeCellKeyboard[17111:c1ea] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 21:45:12.278 A  OrangeCellKeyboard[17111:c1ea] (Security) SecItemCopyMatching_ios
+2026-12-22 21:45:12.278 Df OrangeCellKeyboard[17111:c1ea] [com.apple.securityd:secitemratelimit] Not internal release, disabling SIRL
+2026-12-22 21:45:12.279 Df OrangeCellKeyboard[17111:c1ea] [com.apple.securityd:thread-local-client-debug] SecSecurityClientGet new thread!
+2026-12-22 21:45:12.280 Df OrangeCellKeyboard[17111:c1ea] [com.apple.securityd:keychain] System Keychain Always Supported set via feature flag to disabled
+2026-12-22 21:45:12.280 Df OrangeCellKeyboard[17111:c1ea] [com.apple.xpc:connection] [0x10a377e80] activating connection: mach=true listener=false peer=false name=com.apple.securityd
+2026-12-22 21:45:12.322 A  OrangeCellKeyboard[17111:c1ea] (libsystem_containermanager.dylib) container_create_or_lookup_app_group_path_by_app_group_identifier
+2026-12-22 21:45:12.322 Df OrangeCellKeyboard[17111:c1ea] [com.apple.containermanager:unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: success
+2026-12-22 21:45:12.368 Df OrangeCell[16759:beb0] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'io.github.ninmiao.orangecell.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Disconnect requested}
+2026-12-22 21:45:12.368 Df OrangeCell[16759:beb0] [com.apple.UIKit:ViewServiceHostSession] View service session ended with error 'io.github.ninmiao.orangecell.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Invalidation requested}
+2026-12-22 21:45:12.369 Df OrangeCell[16759:c1c5] [com.apple.UIKit:ViewServiceHostSession] Connection <NSXPCConnection: 0x1217b6940> connection to service with pid 17111 named (null) halted; onQueue:YES; permanent:YES; localCancel:YES;
+2026-12-22 21:45:12.369 Df OrangeCell[16759:beb0] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'io.github.ninmiao.orangecell.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Invalidation requested}
+2026-12-22 21:45:12.369 Df OrangeCell[16759:be90] [com.apple.UIKit:ViewServices] Finishing termination for remote view controller: <_UIRemoteViewControllerLegacyImpl: 0x121d71400>
+2026-12-22 21:45:12.369 Df OrangeCell[16759:be90] [com.apple.UIKit:KBProxyForwarding] <ForwardingPresentationViewService:0x1216bc000> Remote view controller invalidated: (null).
+2026-12-22 21:45:12.369 Df OrangeCell[16759:be90] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x121e99300> Presentation environment invalidated: <_UISceneKeyboardProxyLayerForwardingPresentationViewService: 0x1216bc000> Tracking remote view controller: (null)
+2026-12-22 21:45:12.369 Df OrangeCellKeyboard[17111:c1df] [com.apple.UIKit:ViewServices] Initiating deallocation for operator: <_UIViewServiceViewControllerOperator: 0x1060e8000>
+2026-12-22 21:45:12.369 Df OrangeCell[16759:be90] [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x121e99300> Dealloc.
+2026-12-22 21:45:12.369 Df OrangeCell[16759:be90] [com.apple.UIKit:ViewServiceConnectionRequest] Ignoring request to call completion handler for already finished session deputy shim: 'io.github.ninmiao.orangecell.keyboard' : Error Domain=_UIViewServiceHostSessionErrorDomain Code=4 "(null)" UserInfo={Message=Disconnect requested}
+2026-12-22 21:45:12.873 Df OrangeCell[16759:c1c5] [com.apple.xpc:connection] [0x101ec4180] invalidated because the client process (pid 15726) either cancelled the connection or exited
+2026-12-22 21:45:12.873 Df OrangeCell[16759:c1c5] [com.apple.dt.xctest:Default] Connection from client with pid 15726 was invalidated.
+2026-12-22 21:45:12.875 Df OrangeCell[16759:c1c5] [com.apple.dt.automationmode:Default] Handling posted change notification (com.apple.dt.automationmode.state-changed)
+2026-12-22 21:45:12.876 Df OrangeCell[16759:c1c5] [com.apple.dt.automationmode:Default] XAM shared observer connecting to com.apple.dt.automationmode.reader
+2026-12-22 21:45:12.876 Df OrangeCell[16759:c1c5] [com.apple.xpc:connection] [0x105a4db80] activating connection: mach=true listener=false peer=false name=com.apple.dt.automationmode.reader
+2026-12-22 21:45:12.877 Df OrangeCell[16759:c1c5] [com.apple.xpc:connection] [0x105a4db80] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 21:45:12.877 Df OrangeCell[16759:c1c5] [com.apple.dt.automationmode:Default] Comparing previous enabled state (1) to current enabled state (0)
+2026-12-22 21:45:12.877 Df OrangeCell[16759:beb0] [com.apple.dt.xctest:Default] Automation Mode has been disabled, existing connections will be invalidated.
+2026-12-22 21:45:16.384 Df OrangeCell[16759:c1c5] [com.apple.PlugInKit:lifecycle] [u EB838C97-AED4-4F75-B3B6-B1F0CB0EAE02:m (null)] [io.github.ninmiao.orangecell.keyboard(0.3.89)] all extension sessions ended
+2026-12-22 21:45:16.385 Df OrangeCell[16759:c1c5] [com.apple.xpc:connection] [0x105d3da40] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 21:45:16.385 Df OrangeCell[16759:c1c5] [com.apple.PlugInKit:lifecycle] [u EB838C97-AED4-4F75-B3B6-B1F0CB0EAE02:m (null)] [io.github.ninmiao.orangecell.keyboard(0.3.89)] Emptying requests set
+2026-12-22 21:45:16.386 Df OrangeCellKeyboard[17111:c1ea] [com.apple.PlugInKit:lifecycle] [u 60756455-2D70-4C20-9F7B-B77D1A2F7D37] [io.github.ninmiao.orangecell.keyboard(0.3.89)] Removed sole personality.
+2026-12-22 21:45:16.386 Df OrangeCellKeyboard[17111:c1ea] [com.apple.xpc:connection] [0x10629c180] invalidated because the client process (pid 16759) either cancelled the connection or exited
+2026-12-22 21:45:16.386 Df OrangeCellKeyboard[17111:c1ea] [com.apple.PlugInKit:xpc] [u 60756455-2D70-4C20-9F7B-B77D1A2F7D37] [io.github.ninmiao.orangecell.keyboard(0.3.89)] host connection from pid 16759 invalidated

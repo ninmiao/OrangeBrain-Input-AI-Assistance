@@ -1,0 +1,21 @@
+### iOS custom model, put-off
+
+| step | result |
+| --- | --- |
+| versions | 0.3.88 -> 0.3.89 |
+| Allow Full Access | PASS  |
+| keyboard process footprint after learned (Release, pid 12428) | 48.0 MB |
+| no letter fell through to plain text in 中 mode (until learned) | PASS (unhandledLetters=0) |
+| the keyboard learns 种过 (in 0.3.88) | PASS  |
+| old version: the password is put off | PASS  |
+| before the upgrade: learning, backupReady, encryptBackup | absent absent absent |
+| before the upgrade: version 0.3.88 is installed | PASS (found 0.3.88) |
+| now: version 0.3.89 is installed | PASS (found 0.3.89) |
+| introduced, not answered: the model is off | PASS (absent absent absent) |
+| introduction, password only after 打开, back leads to it again, the switch | PASS  |
+| after agreeing: learning, backupReady, encryptBackup = true true true | PASS (found true true true) |
+| backup with the new password | PASS  |
+| no readable copy of the learned words in the shared folder | PASS  |
+| backups | OrangeCell-ios-20261222-214820.ocbackup  |
+| no crash report of the app or the keyboard | PASS  |
+| failed checks | 0 |

@@ -1,0 +1,30 @@
+    t =   117.56s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =   119.03s Added attachment named 'system-kill-2-earlier-word'
+    t =   119.03s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (79.0, 533.0)
+    t =   119.03s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =   119.04s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   119.13s     Check for interrupting elements affecting "OCTestHost" Application
+    t =   119.18s     Synthesize event
+    t =   119.18s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   119.23s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   119.28s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =   119.62s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =   119.62s Find the "oc.testhost.field" TextField
+    t =   119.69s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testLearningSurvivesAKillRightAfterTheCommit]' passed (120.163 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 09:50:44.108.
+	 Executed 1 test, with 0 failures (0 unexpected) in 120.163 (120.167) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 09:50:44.109.
+	 Executed 1 test, with 0 failures (0 unexpected) in 120.163 (120.168) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 09:50:44.109.
+	 Executed 1 test, with 0 failures (0 unexpected) in 120.163 (120.169) seconds
+2026-12-22 09:50:45.413 xcodebuild[19449:64349] [MT] IDETestOperationsObserverDebug: 162.626 elapsed -- Testing started completed.
+2026-12-22 09:50:45.413 xcodebuild[19449:64349] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 09:50:45.413 xcodebuild[19449:64349] [MT] IDETestOperationsObserverDebug: 162.626 sec, +162.626 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-kill.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

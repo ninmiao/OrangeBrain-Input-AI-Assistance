@@ -1,0 +1,35 @@
+[e2e] +93s booted
+[e2e] +121s 76 unused services running
+[e2e] +174s 0 unused services left
+[e2e] +197s install: ok (app with keyboard extension, test host)
+[e2e] +264s idle
+[ui-test] hosts: OrangeCellUITests/KeyboardUITests/testLearningAcrossTwoHostApps
+[e2e] +410s request: footprint-host2
+[e2e] +410s keyboard process footprint after host2 (Release, pid 16024): 48.0 MB
+[e2e] +414s no letter fell through to plain text in 中 mode (until host2): PASS (unhandledLetters=0)
+[e2e] +467s request: footprint-hosts-done
+[e2e] +467s keyboard process footprint after hosts-done (Release, pid 16024): 51.0 MB
+[e2e] +471s no letter fell through to plain text in 中 mode (until hosts-done): PASS (unhandledLetters=0)
+	 Executed 1 test, with 0 failures (0 unexpected) in 150.580 (150.584) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +474s two host apps take turns typing and learning (one dictionary, both phrases): PASS 
+[e2e] +475s after the two hosts: the user dictionary folder exists with a CURRENT file: PASS (/Users/runner/Library/Developer/CoreSimulator/Devices/76B88245-86FA-4710-ADD8-C41BD53FF5EE/data/Containers/Data/PluginKitPlugin/076DEF8B-7DF2-4C32-A23D-1F82C0B77B14/Library/Application Support/rime-user)
+[e2e] +475s after the two hosts: no *.userdb.old (librime did not repair or rename the dictionary): PASS (0 found)
+[e2e] +475s after the two hosts: user dictionary folders: 1
+[e2e] +475s keyboard report (two hosts): userDictionaryMode=learning unhandledLetters=0 engineReadyMs=169.7770357131958 firstCandidatesMs=5956.8610191345215
+[e2e] +475s two hosts: no letter fell through to plain text: PASS (unhandledLetters=0)
+[ui-test] kill: OrangeCellUITests/KeyboardUITests/testLearningSurvivesAKillRightAfterTheCommit
+[e2e] +541s request: kill-keyboard
+[e2e] +544s kill keyboard process: killed pid 16024
+	 Executed 1 test, with 0 failures (0 unexpected) in 83.131 (83.139) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +589s kill -9 right after a commit (no hide, no deployment): the last word and the earlier one are both learned: PASS 
+[e2e] +590s after the kill: the user dictionary folder exists with a CURRENT file: PASS (/Users/runner/Library/Developer/CoreSimulator/Devices/76B88245-86FA-4710-ADD8-C41BD53FF5EE/data/Containers/Data/PluginKitPlugin/076DEF8B-7DF2-4C32-A23D-1F82C0B77B14/Library/Application Support/rime-user)
+[e2e] +590s after the kill: no *.userdb.old (librime did not repair or rename the dictionary): PASS (0 found)
+[e2e] +590s after the kill: user dictionary folders: 1
+[ui-test] model: OrangeCellUITests/ModelIntroductionUITests/testThePasswordComesOnlyAfterAgreeing
+	 Executed 1 test, with 0 failures (0 unexpected) in 62.093 (62.096) seconds
+check_tests: 1 tests executed, none skipped
+[e2e] +678s the custom model is introduced first; the backup password comes only after agreeing: PASS 
+[e2e] +700s memory budget: the highest keyboard footprint of 2 samples <= 55 MB: PASS (highest 51 MB; after typing n/a MB)
+[e2e] +703s failed checks: 0

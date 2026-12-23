@@ -1,0 +1,30 @@
+    t =    78.36s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (341.7, 627.0)
+    t =    78.36s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    78.36s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    78.45s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    78.52s     Synthesize event
+    t =    78.53s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    78.62s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    78.72s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    79.07s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    79.33s Find the "oc.testhost.field" TextField
+    t =    79.60s Added attachment named 'system-5-english'
+OCUI helper footprint-typing: NO ANSWER
+    t =   199.93s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testRealExtensionTypesChineseAndEnglish]' passed (200.986 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 09:48:46.760.
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.986 (200.990) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 09:48:46.760.
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.986 (200.991) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 09:48:46.760.
+	 Executed 1 test, with 0 failures (0 unexpected) in 200.986 (200.993) seconds
+2026-12-22 09:48:51.214 xcodebuild[7049:29309] [MT] IDETestOperationsObserverDebug: 251.184 elapsed -- Testing started completed.
+2026-12-22 09:48:51.220 xcodebuild[7049:29309] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 09:48:51.220 xcodebuild[7049:29309] [MT] IDETestOperationsObserverDebug: 251.184 sec, +251.184 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-typing.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,40 @@
+Test Case '-[OrangeCellTests.RimeSessionTests testLocalSpellingChoicesKeepRawAndCommitSelectedText]' started.
+Test Case '-[OrangeCellTests.RimeSessionTests testLocalSpellingChoicesKeepRawAndCommitSelectedText]' passed (0.110 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testLuaPluginRunsATranslatorFromASchema]' started.
+OCINFO lua.deployed=true
+OCINFO lua.candidates=LUA-OK composing=true
+Test Case '-[OrangeCellTests.RimeSessionTests testLuaPluginRunsATranslatorFromASchema]' passed (0.054 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testNihaoGivesNiHaoAndCommitsIt]' started.
+OCINFO nihao.candidates=你好|不好|你是|你要|你还|拟邀|您好|记号
+OCINFO nihao.preedit=ni hao
+Test Case '-[OrangeCellTests.RimeSessionTests testNihaoGivesNiHaoAndCommitsIt]' passed (0.054 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testPagingMovesTheHighlight]' started.
+Test Case '-[OrangeCellTests.RimeSessionTests testPagingMovesTheHighlight]' passed (0.090 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart]' started.
+OCINFO learning.before=你好|你号|拟好|你|泥 learn=拟好
+OCINFO learning.orderAfterEachRound=拟好,你\345\245\275,你号 | 拟好,你好,你号 | 拟好,你好,你号 | 拟好,你好,你号 | 拟好,你好,你号 | 拟好,你好,你号
+OCINFO learning.tapIndices=2,0,0,0,0,0
+OCINFO learning.roundsToTop=1
+OCINFO learning.after=拟好|你好|你号|你|泥
+Test Case '-[OrangeCellTests.RimeSessionTests testSelectingAnotherCandidateTeachesTheUserDictionaryAndSurvivesARestart]' passed (0.245 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testSentenceCommitsWithSpace]' started.
+OCINFO woyaochihuoguo.candidates=我要吃火锅|我要吃|我要出|我掏出|我逃出
+Test Case '-[OrangeCellTests.RimeSessionTests testSentenceCommitsWithSpace]' passed (0.301 seconds).
+Test Case '-[OrangeCellTests.RimeSessionTests testTheWordsOfTheEndToEndRunAreSecondAndThenFirst]' started.
+Test Case '-[OrangeCellTests.RimeSessionTests testTheWordsOfTheEndToEndRunAreSecondAndThenFirst]' passed (0.740 seconds).
+Test Suite 'RimeSessionTests' passed at 2026-12-22 12:16:07.513.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 1.830 (1.839) seconds
+Test Suite 'OrangeCellTests.xctest' passed at 2026-12-22 12:16:07.515.
+	 Executed 61 tests, with 0 failures (0 unexpected) in 16.113 (16.830) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 12:16:07.516.
+	 Executed 61 tests, with 0 failures (0 unexpected) in 16.113 (16.833) seconds
+2026-12-22 12:16:08.464 xcodebuild[3631:14213] [MT] IDETestOperationsObserverDebug: 69.751 elapsed -- Testing started completed.
+2026-12-22 12:16:08.464 xcodebuild[3631:14213] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 12:16:08.464 xcodebuild[3631:14213] [MT] IDETestOperationsObserverDebug: 69.751 sec, +69.751 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/unit.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,30 @@
+    t =     9.72s     Wait for io.github.ninmiao.orangecell to idle
+    t =     9.72s     Find the "从键盘两侧向内滑动收起" Switch
+    t =     9.79s     Check for interrupting elements affecting "从键盘两侧向内滑动收起" Switch
+    t =     9.88s     Synthesize event
+    t =     9.88s         Find the "从键盘两侧向内滑动收起" Switch
+    t =     9.97s         Find the "从键盘两侧向内滑动收起" Switch
+    t =    10.05s         Find the "从键盘两侧向内滑动收起" Switch
+    t =    10.40s     Wait for io.github.ninmiao.orangecell to idle
+    t =    13.42s Added attachment named 'old-setting'
+    t =    13.43s Find the "从键盘两侧向内滑动收起" Switch
+OCUI old setting: 1 -> 0
+    t =    13.51s Find the "从键盘两侧向内滑动收起" Switch
+    t =    13.57s Tear Down
+Test Case '-[OrangeCellUITests.UpgradeUITests testOldAppChangesASetting]' passed (13.878 seconds).
+Test Suite 'UpgradeUITests' passed at 2026-12-22 21:17:14.513.
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.878 (13.880) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 21:17:14.514.
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.878 (13.881) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 21:17:14.514.
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.878 (13.881) seconds
+2026-12-22 21:17:15.025 xcodebuild[6046:20276] [MT] IDETestOperationsObserverDebug: 33.853 elapsed -- Testing started completed.
+2026-12-22 21:17:15.025 xcodebuild[6046:20276] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 21:17:15.025 xcodebuild[6046:20276] [MT] IDETestOperationsObserverDebug: 33.853 sec, +33.853 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-old-setting.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

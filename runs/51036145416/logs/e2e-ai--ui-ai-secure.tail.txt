@@ -1,0 +1,30 @@
+    t =    65.92s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (343.0, 616.0)
+    t =    65.92s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    65.93s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    65.95s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    65.97s     Synthesize event
+    t =    65.97s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    65.99s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    66.01s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    66.31s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    68.43s Added attachment named 'ai-secure-2-keys-pressed'
+    t =    68.43s Find the "oc.testhost.mirror" StaticText
+OCUI helper footprint-ai-secure: answered
+    t =    86.74s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testAiNeverSendsFromASecureField]' passed (87.069 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 11:02:46.904.
+	 Executed 1 test, with 0 failures (0 unexpected) in 87.069 (87.074) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 11:02:46.905.
+	 Executed 1 test, with 0 failures (0 unexpected) in 87.069 (87.075) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 11:02:46.906.
+	 Executed 1 test, with 0 failures (0 unexpected) in 87.069 (87.077) seconds
+2026-12-22 11:02:47.793 xcodebuild[21071:69622] [MT] IDETestOperationsObserverDebug: 100.580 elapsed -- Testing started completed.
+2026-12-22 11:02:47.793 xcodebuild[21071:69622] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 11:02:47.793 xcodebuild[21071:69622] [MT] IDETestOperationsObserverDebug: 100.580 sec, +100.580 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-ai-secure.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

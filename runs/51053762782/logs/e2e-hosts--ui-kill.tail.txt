@@ -1,0 +1,30 @@
+    t =    83.13s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    84.55s Added attachment named 'system-kill-2-earlier-word'
+    t =    84.55s Tap Target Application 'io.github.ninmiao.orangecell.testhost'[0.00, 0.00] -> (79.0, 533.0)
+    t =    84.55s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    84.56s     Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    84.59s     Check for interrupting elements affecting "OCTestHost" Application
+    t =    84.63s     Synthesize event
+    t =    84.63s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    84.67s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    84.71s         Find the Target Application 'io.github.ninmiao.orangecell.testhost'
+    t =    85.03s     Wait for io.github.ninmiao.orangecell.testhost to idle
+    t =    85.03s Find the "oc.testhost.field" TextField
+    t =    85.07s Tear Down
+Test Case '-[OrangeCellUITests.KeyboardUITests testLearningSurvivesAKillRightAfterTheCommit]' passed (85.313 seconds).
+Test Suite 'KeyboardUITests' passed at 2026-12-22 12:23:44.662.
+	 Executed 1 test, with 0 failures (0 unexpected) in 85.313 (85.315) seconds
+Test Suite 'OrangeCellUITests.xctest' passed at 2026-12-22 12:23:44.662.
+	 Executed 1 test, with 0 failures (0 unexpected) in 85.313 (85.315) seconds
+Test Suite 'Selected tests' passed at 2026-12-22 12:23:44.663.
+	 Executed 1 test, with 0 failures (0 unexpected) in 85.313 (85.316) seconds
+2026-12-22 12:23:45.370 xcodebuild[23474:65883] [MT] IDETestOperationsObserverDebug: 100.308 elapsed -- Testing started completed.
+2026-12-22 12:23:45.370 xcodebuild[23474:65883] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 12:23:45.370 xcodebuild[23474:65883] [MT] IDETestOperationsObserverDebug: 100.308 sec, +100.308 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/results/ui-kill.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
