@@ -300,6 +300,7 @@ jobs:
         env:
           DERIVED_DATA: ${{ github.workspace }}/build/dd
           OC_RIME_SHARED: ${{ github.workspace }}/ios/.rime-data/rime-shared
+          RETRY_STALLED: 1
         run: bash ios/scripts/ci_step.sh uitests-embedded -- bash ios/scripts/ui-test.sh embedded OrangeCellUITests/EmbeddedKeyboardUITests
       - name: Memory with the shipped dictionary (Debug, minimal modules)
         if: ${{ !cancelled() }}

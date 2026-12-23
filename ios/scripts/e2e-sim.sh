@@ -245,7 +245,7 @@ run_ui_test_once() {
 simulator_stalled() {
   local errors
   errors="$(grep -E ': error: -\[' "$LOGS/ui-$1.log" 2>/dev/null || true)"
-  [ -n "$errors" ] && ! grep -qvE 'Timed out attempting to launch app|kAXErrorIPCTimeout' <<< "$errors"
+  [ -n "$errors" ] && ! grep -qvE 'Timed out attempting to launch app|Timed out while requesting launch progress|kAXErrorIPCTimeout' <<< "$errors"
 }
 
 # run_ui_test <tag> <test> [again|fresh|never]: one more run after a stalled simulator, and only then.
