@@ -2,6 +2,8 @@
 
 # 🐈 橘脑一颗 · OneOrangeBraincell
 
+你好
+
 **尽量让单脑细胞橘猫也能用的输入法。**
 
 *An input method simple enough for a cat with one orange braincell.*
